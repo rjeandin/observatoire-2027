@@ -12,13 +12,25 @@
     .tab-inactive:hover { color: #e2e8f0; }
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { background-color: #e2e8f0; }
-    .info-btn {
+
+    /* Tooltip infobulle universelle au survol (hover) */
+    .has-tooltip { position: relative; display: inline-flex; align-items: center; }
+    .has-tooltip .tooltip-box {
+      visibility: hidden; opacity: 0;
+      position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+      width: 260px; background-color: #0f172a; color: #f8fafc;
+      text-align: left; font-size: 11px; line-height: 1.45; font-weight: 400;
+      padding: 10px 12px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 60; transition: opacity 0.15s ease; pointer-events: none;
+      white-space: normal;
+    }
+    .has-tooltip:hover .tooltip-box { visibility: visible; opacity: 1; }
+    .info-badge {
       display: inline-flex; align-items: center; justify-content: center;
       width: 15px; height: 15px; border-radius: 9999px;
       background-color: #e2e8f0; color: #334155; font-size: 10px; font-weight: 700;
-      cursor: pointer; margin-left: 4px; vertical-align: middle;
+      margin-left: 4px; cursor: help;
     }
-    .info-btn:hover { background-color: #2563eb; color: #ffffff; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
@@ -39,30 +51,44 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 text-xs">
-        <div class="bg-blue-950/80 border border-blue-700/60 px-3 py-1.5 rounded-lg flex items-center gap-2">
-          <span class="text-blue-300 font-semibold" id="texte-decompte">J-... avant le 1er tour</span>
-          <span class="text-slate-400 hidden sm:inline" id="texte-dates-scrutin">(1er tour : 18/04/2027 • 2nd tour : 02/05/2027)</span>
+        <div class="bg-blue-950/90 border border-blue-700/60 px-3.5 py-1.5 rounded-lg flex items-center gap-2">
+          <span class="text-blue-300 font-bold" id="texte-decompte">Calcul du décompte...</span>
+          <span class="text-slate-300" id="texte-dates-scrutin">(1er tour : 18/04/2027 • 2nd tour : 02/05/2027)</span>
         </div>
         <span id="badge-maj" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-300">Synchronisation...</span>
         <span id="badge-silence" class="hidden bg-amber-600 text-white font-semibold px-3 py-1.5 rounded-full">Silence Électoral Actif</span>
       </div>
     </div>
 
-    <!-- Navigation 7 pages -->
-    <nav class="max-w-7xl mx-auto px-4 flex gap-5 overflow-x-auto text-sm mt-1.5 border-t border-slate-800 pt-2">
+    <!-- Navigation 8 pages -->
+    <nav class="max-w-7xl mx-auto px-4 flex gap-4 overflow-x-auto text-xs sm:text-sm mt-1.5 border-t border-slate-800 pt-2">
       <button onclick="naviguerVers('accueil')" id="nav-accueil" class="pb-2.5 whitespace-nowrap tab-active">1. Vue d'ensemble</button>
       <button onclick="naviguerVers('clivages')" id="nav-clivages" class="pb-2.5 whitespace-nowrap tab-inactive">2. Clivages & Radar</button>
-      <button onclick="naviguerVers('scopes')" id="nav-scopes" class="pb-2.5 whitespace-nowrap tab-inactive">3. Économie, Scopes & Indices UE</button>
+      <button onclick="naviguerVers('scopes')" id="nav-scopes" class="pb-2.5 whitespace-nowrap tab-inactive">3. Économie & Indices UE</button>
       <button onclick="naviguerVers('sondages')" id="nav-sondages" class="pb-2.5 whitespace-nowrap tab-inactive">4. Sondages & Parrainages</button>
       <button onclick="naviguerVers('fiche')" id="nav-fiche" class="pb-2.5 whitespace-nowrap tab-inactive">5. Fiche Candidat</button>
       <button onclick="naviguerVers('duel')" id="nav-duel" class="pb-2.5 whitespace-nowrap tab-inactive">6. Comparer 2 Candidats</button>
-      <button onclick="naviguerVers('aide')" id="nav-aide" class="pb-2.5 whitespace-nowrap tab-inactive">7. Aide & Neutralité</button>
+      <button onclick="naviguerVers('affinite')" id="nav-affinite" class="pb-2.5 whitespace-nowrap tab-inactive">7. Test d'Affinité</button>
+      <button onclick="naviguerVers('aide')" id="nav-aide" class="pb-2.5 whitespace-nowrap tab-inactive">8. Aide, Neutralité & Idées</button>
     </nav>
   </header>
 
+  <!-- BARRE GLOBALE DE FILTRAGE MULTI-CHOIX DES CANDIDATS (ACTIF SUR TOUTES LES PAGES) -->
+  <div class="bg-white border-b border-slate-200 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2">
+      <div class="flex items-center gap-2 shrink-0 text-xs">
+        <span class="font-bold text-slate-700 uppercase tracking-wide">Candidats affichés :</span>
+        <button onclick="selectionnerTousCandidats(true)" class="text-blue-600 hover:underline font-medium">Tous</button>
+        <span class="text-slate-300">|</span>
+        <button onclick="selectionnerTousCandidats(false)" class="text-slate-500 hover:underline">Aucun</button>
+      </div>
+      <div id="barre-pills-candidats" class="flex flex-wrap gap-1.5"></div>
+    </div>
+  </div>
+
   <div id="alerte-silence" class="hidden bg-amber-50 border-b border-amber-300 text-amber-900 px-4 py-3 text-sm text-center font-medium"></div>
 
-  <main class="max-w-7xl mx-auto px-4 py-8">
+  <main class="max-w-7xl mx-auto px-4 py-7">
 
     <!-- ===================================================================== -->
     <!-- PAGE 1 : VUE D'ENSEMBLE                                               -->
@@ -72,33 +98,33 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <h2 class="text-sm font-bold uppercase tracking-wider text-blue-300">Guide rapide & Garanties de neutralité</h2>
           <button onclick="naviguerVers('aide')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full text-white font-medium w-fit">
-            Comment garantissons-nous la neutralité ? →
+            Charte de neutralité & proposer une idée →
           </button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs text-slate-300">
           <div class="bg-white/10 rounded-lg p-3">
-            <span class="text-blue-400 font-bold block mb-1">① Fiches & Programmes</span>
-            Cliquez sur un candidat pour ouvrir son résumé ou sa <strong>fiche complète</strong> (programme intégral, équipe, polémiques).
+            <span class="text-blue-400 font-bold block mb-1">① Filtre Global Candidats</span>
+            Décochez des candidats dans la barre blanche ci-dessus pour les masquer sur <strong>toutes les pages</strong>.
           </div>
           <div class="bg-white/10 rounded-lg p-3 cursor-pointer hover:bg-white/15" onclick="naviguerVers('clivages')">
             <span class="text-emerald-400 font-bold block mb-1">② Clivages & Radar →</span>
-            Comparez les positions sur 5 axes (-2 à +2) codés en double aveugle et pondérables.
+            Visualisez les positions codées de -2 à +2 aux couleurs officielles de chaque parti.
           </div>
           <div class="bg-white/10 rounded-lg p-3 cursor-pointer hover:bg-white/15" onclick="naviguerVers('scopes')">
-            <span class="text-amber-400 font-bold block mb-1">③ Budget, Hypothèses & UE →</span>
-            Confrontez les hypothèses des candidats aux prévisions officielles de la Commission européenne.
+            <span class="text-amber-400 font-bold block mb-1">③ Budget & Indices UE →</span>
+            Comparez les dépenses, recettes et hypothèses face aux prévisions officielles européennes.
           </div>
-          <div class="bg-white/10 rounded-lg p-3 cursor-pointer hover:bg-white/15" onclick="naviguerVers('duel')">
-            <span class="text-purple-400 font-bold block mb-1">④ Duel Face-à-Face →</span>
-            Comparez 2 candidats côte à côte sur leurs chiffres, programmes et radars.
+          <div class="bg-white/10 rounded-lg p-3 cursor-pointer hover:bg-white/15" onclick="naviguerVers('affinite')">
+            <span class="text-purple-400 font-bold block mb-1">④ Test d'Affinité Citoyen →</span>
+            Répondez à 12 questions clés (économie, Europe, Ukraine, racisme...) pour voir votre proximité.
           </div>
         </div>
       </section>
 
-      <!-- Barre de recherche, filtre et tri -->
+      <!-- Barre de recherche, filtre statut et tri -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2 flex-1">
-          <input type="text" id="recherche-accueil" placeholder="Filtrer par nom, parti ou mot-clé programme..." class="border border-slate-300 rounded-lg px-3 py-2 text-xs w-full sm:w-64">
+          <input type="text" id="recherche-accueil" placeholder="Rechercher par nom, parti ou mot-clé programme..." class="border border-slate-300 rounded-lg px-3 py-2 text-xs w-full sm:w-64">
           <select id="filtre-statut-accueil" class="border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white">
             <option value="TOUS">Tous les statuts</option>
             <option value="Officiel">Officiels (≥ 500 parrainages)</option>
@@ -106,7 +132,9 @@
           </select>
         </div>
         <div class="flex items-center gap-2 text-xs">
-          <span class="text-slate-500">Trier par : <button onclick="ouvrirAide('neutralite_ordre')" class="info-btn" title="Pourquoi aléatoire par défaut ?">?</button></span>
+          <span class="text-slate-500">Trier par :
+            <span class="has-tooltip"><span class="info-badge">?</span><span class="tooltip-box">Ordre aléatoire par défaut à chaque ouverture pour garantir une stricte neutralité d'exposition entre candidats.</span></span>
+          </span>
           <select id="tri-accueil" class="border border-slate-300 rounded-lg px-3 py-2 bg-white">
             <option value="aleatoire">Ordre aléatoire (Neutre)</option>
             <option value="nom">Nom (A → Z)</option>
@@ -127,12 +155,14 @@
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <h2 class="text-xl font-bold text-slate-800">Positionnement sur les Axes Clivants (-2 à +2) <button onclick="ouvrirAide('double_codage')" class="info-btn">?</button></h2>
-            <p class="text-sm text-slate-500">Comparez les candidats sur deux axes (Matrice 2D) ou sur l'ensemble des 5 axes (Radar).</p>
+            <h2 class="text-xl font-bold text-slate-800">Positionnement sur les Axes Clivants (-2 à +2)
+              <span class="has-tooltip"><span class="info-badge">?</span><span class="tooltip-box">Moyenne du double codage indépendant (-2 à +2). Chaque candidat est représenté dans la couleur officielle de son mouvement politique.</span></span>
+            </h2>
+            <p class="text-sm text-slate-500">Comparez les candidats sélectionnés sur deux axes (Matrice 2D) ou sur l'ensemble des 5 axes (Radar).</p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
             <select id="filtre-statut-clivages" class="border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white">
-              <option value="TOUS">Tous les candidats</option>
+              <option value="TOUS">Tous les statuts</option>
               <option value="Officiel">Officiels uniquement</option>
               <option value="Déclaré">Déclarés uniquement</option>
             </select>
@@ -172,8 +202,12 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          <div class="lg:col-span-2 bg-slate-50 rounded-lg p-4 border border-slate-200 h-[430px]">
-            <canvas id="chart-principal"></canvas>
+          <div class="lg:col-span-2 space-y-3">
+            <div class="bg-slate-50 rounded-lg p-4 border border-slate-200 h-[430px]">
+              <canvas id="chart-principal"></canvas>
+            </div>
+            <!-- Légende nominative aux couleurs des partis -->
+            <div id="legende-partis-clivages" class="flex flex-wrap gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs"></div>
           </div>
 
           <div class="bg-slate-50 p-5 rounded-lg border border-slate-200 space-y-4">
@@ -202,7 +236,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
           <div>
             <h2 class="text-xl font-bold text-slate-800">Comparateur Thématique, Budget & Benchmarks UE</h2>
-            <p class="text-xs text-slate-500">Explorez les graphiques comparatifs, vérifiez la crédibilité des hypothèses face aux données UE/mondiales, et triez les colonnes.</p>
+            <p class="text-xs text-slate-500">Utilisez la barre "Candidats affichés" en haut pour choisir les candidats comparés dans les graphiques et tableaux.</p>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
             <input type="text" id="filtre-texte-scope" placeholder="Rechercher un candidat..." class="border border-slate-300 rounded-lg px-3 py-1.5">
@@ -214,7 +248,6 @@
           </div>
         </div>
 
-        <!-- Sous-navigation des Scopes -->
         <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-4 mb-6">
           <button onclick="changerScope('Economie')" id="scope-btn-Economie" class="scope-btn px-4 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white">Économie, Budget & Benchmarks UE</button>
           <button onclick="changerScope('Europe')" id="scope-btn-Europe" class="scope-btn px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Europe</button>
@@ -228,11 +261,11 @@
 
       <!-- Panneau des Benchmarks Européens & Indices Mondiaux -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-base font-bold text-slate-800">Référentiel Officiel : Prévisions Européennes & Indices Mondiaux <button onclick="ouvrirAide('benchmarks')" class="info-btn">?</button></h3>
-            <p class="text-xs text-slate-500">Étalons institutionnels (Commission européenne, BCE, HCFP, PNUD, IMD, WJP) servant à tester le réalisme des programmes.</p>
-          </div>
+        <div class="mb-4">
+          <h3 class="text-base font-bold text-slate-800">Référentiel Officiel : Prévisions Européennes & Indices Mondiaux
+            <span class="has-tooltip"><span class="info-badge">?</span><span class="tooltip-box">Étalons officiels publiés par la Commission européenne (AMECO), la BCE, le HCFP, l'AFT, le PNUD, l'IMD et le World Justice Project pour vérifier le réalisme des programmes.</span></span>
+          </h3>
+          <p class="text-xs text-slate-500">Survolez chaque carte pour lire l'explication complète de l'indicateur.</p>
         </div>
         <div id="grille-benchmarks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs"></div>
       </section>
@@ -262,13 +295,17 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-          <h2 class="text-lg font-bold text-slate-800 mb-1">Intentions de Vote (1er Tour) <button onclick="ouvrirAide('sondages')" class="info-btn">?</button></h2>
+          <h2 class="text-lg font-bold text-slate-800 mb-1">Intentions de Vote (1er Tour)
+            <span class="has-tooltip"><span class="info-badge">?</span><span class="tooltip-box">Moyennes pondérées des instituts agréés avec marge d'erreur statistique (±1,5 à ±3 pts) et indice de certitude du choix.</span></span>
+          </h2>
           <p class="text-xs text-slate-500 mb-4">Moyennes pondérées, marges d'erreur et indice de certitude du vote.</p>
           <div id="contenu-page-sondages"></div>
         </section>
 
         <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-          <h2 class="text-lg font-bold text-slate-800 mb-1">Suivi des 500 Parrainages (Conseil Constitutionnel) <button onclick="ouvrirAide('parrainages')" class="info-btn">?</button></h2>
+          <h2 class="text-lg font-bold text-slate-800 mb-1">Suivi des 500 Parrainages (Conseil Constitutionnel)
+            <span class="has-tooltip"><span class="info-badge">?</span><span class="tooltip-box">Seuil légal pour concourir : 500 signatures d'élus réparties dans au moins 30 départements/collectivités (max 50 par département).</span></span>
+          </h2>
           <p class="text-xs text-slate-500 mb-4">Seuil légal : 500 élus issus d'au moins 30 départements/collectivités.</p>
           <div id="contenu-page-parrainages"></div>
         </section>
@@ -292,19 +329,23 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PAGE 6 : COMPARATEUR FACE-À-FACE DE 2 CANDIDATS                       -->
+    <!-- PAGE 6 : COMPARATEUR FACE-À-FACE DE 2 CANDIDATS (COULEURS PARTIS)     -->
     <!-- ===================================================================== -->
     <div id="page-duel" class="hidden space-y-6">
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
-          <div>
-            <h2 class="text-xl font-bold text-slate-800">Comparateur Face-à-Face (2 Candidats)</h2>
-            <p class="text-xs text-slate-500">Confrontez deux candidats sur leurs hypothèses économiques, indices de qualité, programmes et radars.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <select id="duel-cand-1" onchange="afficherPageDuel()" class="border-2 border-blue-500 rounded-lg px-3 py-2 text-sm font-bold bg-blue-50/40 text-slate-900"></select>
-            <span class="font-bold text-slate-400 text-xs">VS</span>
-            <select id="duel-cand-2" onchange="afficherPageDuel()" class="border-2 border-rose-500 rounded-lg px-3 py-2 text-sm font-bold bg-rose-50/40 text-slate-900"></select>
+        <div class="border-b border-slate-100 pb-4 mb-6">
+          <h2 class="text-xl font-bold text-slate-800">Comparateur Face-à-Face (2 Candidats)</h2>
+          <p class="text-xs text-slate-500">Cliquez sur un candidat dans chaque colonne : le bouton prend la couleur officielle de son parti (gris si non sélectionné).</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500 mb-2">Candidat A :</div>
+              <div id="boutons-duel-1" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase text-slate-500 mb-2">Candidat B :</div>
+              <div id="boutons-duel-2" class="flex flex-wrap gap-1.5"></div>
+            </div>
           </div>
         </div>
         <div id="contenu-duel"></div>
@@ -312,47 +353,132 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PAGE 7 : AIDE, LEXIQUE & DÉMONSTRATION DE NEUTRALITÉ                  -->
+    <!-- PAGE 7 : TEST D'AFFINITÉ POLITIQUE & PROXIMITÉ PROGRAMMATIQUE         -->
+    <!-- ===================================================================== -->
+    <div id="page-affinite" class="hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Outil interactif citoyen (type Smartvote / Wahl-O-Mat)</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">Test d'Affinité sur 12 Questions Clés</h2>
+            <p class="text-xs text-slate-500 mt-1">Donnez votre avis (Pour / Neutre / Contre) sur les grands enjeux de 2027 pour mesurer objectivement votre proximité avec les propositions de chaque candidat.</p>
+          </div>
+          <button onclick="reinitialiserTestAffinite()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50 w-fit">
+            Réinitialiser mes réponses
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          <!-- Colonne des 12 questions -->
+          <div id="liste-questions-affinite" class="lg:col-span-2 space-y-3"></div>
+
+          <!-- Colonne des résultats en temps réel -->
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 sticky top-28 space-y-4">
+            <h3 class="font-bold text-sm uppercase text-slate-800">Votre Proximité par Candidat</h3>
+            <p class="text-[11px] text-slate-500">Calculée en temps réel selon vos réponses aux questions renseignées.</p>
+            <div id="resultats-affinite" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 8 : AIDE, NEUTRALITÉ, DEMANDES DE FEATURES & GESTION ADMIN       -->
     <!-- ===================================================================== -->
     <div id="page-aide" class="hidden space-y-6">
+      <!-- Section Neutralité & Lexique -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
         <div class="border-b border-slate-100 pb-4">
           <span class="text-xs uppercase tracking-widest text-blue-600 font-bold">Charte Éthique & Méthodologie</span>
-          <h2 class="text-2xl font-bold text-slate-900 mt-1">Comment garantissons-nous la neutralité et la fiabilité des données ?</h2>
-          <p class="text-sm text-slate-600 mt-2">Cet observatoire est conçu selon un cahier des charges strict d'audit citoyen : aucune recommandation de vote, aucune hiérarchie partisane, et une traçabilité intégrale vers les institutions publiques.</p>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">Garanties de Neutralité & Lexique des Indicateurs</h2>
         </div>
 
-        <!-- 4 Piliers de Neutralité -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
-          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-1.5">
-            <h3 class="font-bold text-sm text-blue-950">1. Ordre aléatoire par défaut (Zéro biais d'affichage)</h3>
-            <p class="text-slate-700 leading-relaxed">À chaque chargement de la page d'accueil, l'ordre d'apparition des candidats est tiré au sort aléatoirement afin qu'aucun candidat ni parti ne bénéficie d'une exposition privilégiée en tête de liste.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+            <h3 class="font-bold text-sm text-blue-950 mb-1">1. Ordre aléatoire par défaut</h3>
+            <p class="text-slate-700 leading-relaxed">À chaque chargement de la page d'accueil, les candidats sont mélangés aléatoirement afin qu'aucun parti ne bénéficie d'un avantage de positionnement.</p>
           </div>
-          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
-            <h3 class="font-bold text-sm text-emerald-950">2. Double codage indépendant des positions (-2 à +2)</h3>
-            <p class="text-slate-700 leading-relaxed">Chaque score sur les 5 axes clivants est évalué séparément par deux analystes à partir des programmes écrits et votes parlementaires. Le système calcule la moyenne et mesure l'écart de dispersion.</p>
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+            <h3 class="font-bold text-sm text-emerald-950 mb-1">2. Double codage indépendant (-2 à +2)</h3>
+            <p class="text-slate-700 leading-relaxed">Chaque axe est évalué séparément par deux analystes sur la base des programmes officiels et votes parlementaires.</p>
           </div>
-          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
-            <h3 class="font-bold text-sm text-amber-950">3. Confrontation aux étalons européens officiels</h3>
-            <p class="text-slate-700 leading-relaxed">Les hypothèses macroéconomiques des candidats (croissance, inflation, déficit) sont systématiquement comparées aux prévisions publiques de la Commission européenne (AMECO), de la BCE et du Haut Conseil des Finances Publiques (HCFP).</p>
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+            <h3 class="font-bold text-sm text-amber-950 mb-1">3. Étalons européens & mondiaux officiels</h3>
+            <p class="text-slate-700 leading-relaxed">Les hypothèses économiques des candidats sont comparées aux prévisions de la Commission européenne (AMECO), de la BCE et du HCFP.</p>
           </div>
-          <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-200 space-y-1.5">
-            <h3 class="font-bold text-sm text-purple-950">4. Pluralisme des instituts & Silence électoral légal</h3>
-            <p class="text-slate-700 leading-relaxed">Les chiffrages croisent des think tanks d'orientations distinctes (Institut Montaigne, OFCE, Rexecode, IFRAP, Terra Nova) dont les financements sont publiés. Le site applique automatiquement le blocage légal des sondages 24h avant chaque scrutin (art. L.52-2 du Code électoral).</p>
+          <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-200">
+            <h3 class="font-bold text-sm text-purple-950 mb-1">4. Silence électoral légal automatique</h3>
+            <p class="text-slate-700 leading-relaxed">Conformément à l'art. L.52-2 du Code électoral, les sondages sont automatiquement masqués 24h avant chaque tour de scrutin.</p>
           </div>
         </div>
 
-        <!-- Lexique complet des indicateurs -->
-        <div class="pt-4 border-t border-slate-200">
-          <h3 class="text-lg font-bold text-slate-900 mb-4">Lexique détaillé des indicateurs utilisés sur le site</h3>
-          <div id="liste-lexique-complet" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"></div>
+        <div id="liste-lexique-complet" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-2"></div>
+      </div>
+
+      <!-- Section Demandes de Fonctionnalités & Gestion Admin -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-emerald-600 font-bold">Évolution Continue</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-1">Proposer une Fonctionnalité & Suivi des Demandes</h2>
+          </div>
+          <button onclick="basculerModeAdmin()" id="btn-mode-admin" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 w-fit">
+            🔒 Espace Administrateur
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Formulaire de demande citoyenne -->
+          <form onsubmit="soumettreDemandeFeature(event)" class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3 text-xs">
+            <h3 class="font-bold text-sm text-slate-800">Soumettre une idée d'amélioration</h3>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Catégorie</label>
+              <select id="feat-categorie" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white">
+                <option value="Graphiques & Données">Graphiques & Données</option>
+                <option value="Test d'Affinité">Test d'Affinité</option>
+                <option value="Programmes & Sources">Programmes & Sources</option>
+                <option value="Ergonomie & Mobile">Ergonomie & Mobile</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Titre de la fonctionnalité *</label>
+              <input type="text" id="feat-titre" required placeholder="Ex: Ajouter un simulateur d'impôt..." class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Description détaillée *</label>
+              <textarea id="feat-desc" rows="3" required placeholder="Décrivez votre besoin..." class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white"></textarea>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Votre e-mail (optionnel)</label>
+              <input type="email" id="feat-email" placeholder="nom@exemple.fr" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white">
+            </div>
+            <button type="submit" id="btn-submit-feat" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition">
+              Envoyer la demande
+            </button>
+            <div id="msg-submit-feat" class="text-center font-medium hidden"></div>
+          </form>
+
+          <!-- Liste des demandes + Panneau Admin -->
+          <div class="lg:col-span-2 space-y-4">
+            <div id="panneau-login-admin" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div>
+                <strong>Connexion Administrateur :</strong> Saisissez votre code pour modifier les statuts et répondre aux demandes (code par défaut : <code class="bg-white px-1.5 py-0.5 rounded">ADMIN2027</code>).
+              </div>
+              <div class="flex gap-2">
+                <input type="password" id="input-code-admin" placeholder="Code admin..." class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
+                <button onclick="validerCodeAdmin()" class="bg-slate-900 text-white px-3 py-1.5 rounded-lg font-semibold">Déverrouiller</button>
+              </div>
+            </div>
+
+            <div id="liste-demandes-features" class="space-y-3 text-xs"></div>
+          </div>
         </div>
       </div>
     </div>
 
   </main>
 
-  <!-- MODALE CONTEXTUELLE (CANDIDAT OU INFO-BULLE D'AIDE) -->
+  <!-- MODALE CONTEXTUELLE CANDIDAT -->
   <div id="modal-candidat" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4" onclick="fermerModal(event)">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden" onclick="event.stopPropagation()">
       <div id="modal-contenu"></div>
@@ -368,54 +494,58 @@
       Ecologie: "Énergie & Écologie",
       Regalien: "Régalien & Institutions"
     };
-    const COULEURS_RADAR = [
-      { border: "#2563eb", bg: "rgba(37, 99, 235, 0.15)" },
-      { border: "#dc2626", bg: "rgba(220, 38, 38, 0.15)" },
-      { border: "#059669", bg: "rgba(5, 150, 105, 0.15)" },
-      { border: "#d97706", bg: "rgba(217, 119, 6, 0.15)" }
-    ];
 
-    // Dictionnaire des popups d'aide
-    const LEXIQUE_AIDE = {
-      neutralite_ordre: {
-        titre: "Ordre d'affichage aléatoire (Neutralité)",
-        texte: "Pour éviter tout biais cognitif favorisant le premier nom affiché, la liste des candidats est mélangée aléatoirement à chaque ouverture du site. Vous pouvez ensuite appliquer votre propre tri (alphabétique, budget, sondages)."
-      },
-      assiduite: {
-        titre: "Assiduité parlementaire (%)",
-        texte: "Taux de présence effective aux scrutins publics, travaux en commission et séances hémicycle mesuré sur les données ouvertes de l'Assemblée nationale, du Sénat ou du Parlement européen. Indiqué 'ND' pour les candidats n'exerçant pas de mandat parlementaire."
-      },
-      arcom: {
-        titre: "Temps de parole Arcom (minutes)",
-        texte: "Volume cumulé de temps de parole et d'antenne relevé par l'Autorité de régulation de la communication audiovisuelle et numérique (Arcom) sur les chaînes de télévision et stations de radio nationales au titre du principe d'équité puis d'égalité."
-      },
-      hatvp: {
-        titre: "Déclaration HATVP",
-        texte: "Lien direct vers le portail officiel de la Haute Autorité pour la Transparence de la Vie Publique publiant les déclarations de patrimoine et d'intérêts des responsables publics et candidats à l'élection présidentielle."
-      },
-      double_codage: {
-        titre: "Méthode du Double Codage (-2 à +2)",
-        texte: "Chaque axe est noté de -2 (pôle souverainiste / interventionniste / protecteur / productiviste / ouvert) à +2 (pôle fédéraliste / libéral / flexible / sobriété / fermeté). Deux analystes codent indépendamment chaque programme ; le site affiche la moyenne."
-      },
-      qualite_eco: {
-        titre: "Indice de Qualité & Crédibilité Économique (/10)",
-        texte: "Note synthétique sur 10 évaluant la cohérence macroéconomique d'un programme selon 3 critères : (1) réalisme des hypothèses de croissance face aux prévisions de la Commission européenne, (2) soutenabilité de la trajectoire de dette à 2032, et (3) documentation des recettes et économies."
-      },
-      benchmarks: {
-        titre: "Benchmarks Européens & Indices Mondiaux",
-        texte: "Valeurs de référence publiées par des institutions indépendantes (Commission européenne AMECO, BCE, HCFP, Agence France Trésor, PNUD, IMD, World Justice Project). Elles permettent de détecter immédiatement si un candidat fonde son budget sur des hypothèses irréalistes."
-      },
-      sondages: {
-        titre: "Intentions de vote & Indice de certitude",
-        texte: "Les sondages comportent toujours une marge d'erreur statistique (généralement ±1,5 à ±3 points). L'indice de certitude indique la proportion d'électeurs déclarant que leur choix est définitif."
-      },
-      parrainages: {
-        titre: "Parrainages Conseil Constitutionnel (Règle des 500)",
-        texte: "Pour être candidat officiel, il faut recueillir au moins 500 signatures d'élus habilités, réparties dans au moins 30 départements ou collectivités d'outre-mer, sans qu'un même département ne représente plus d'un dixième (50) des signatures."
-      }
+    // Palette officielle homogène par candidat / parti sur TOUS les onglets
+    const COULEURS_PARTIS = {
+      cand_01: { hex: "#1e3a8a", bgSoft: "rgba(30, 58, 138, 0.16)", label: "Bleu marine RN" },
+      cand_02: { hex: "#dc2626", bgSoft: "rgba(220, 38, 38, 0.16)", label: "Rouge LFI" },
+      cand_03: { hex: "#0284c7", bgSoft: "rgba(2, 132, 199, 0.16)", label: "Bleu Horizons" },
+      cand_04: { hex: "#e11d48", bgSoft: "rgba(225, 29, 72, 0.16)", label: "Rose Place Publique" },
+      cand_05: { hex: "#1d4ed8", bgSoft: "rgba(29, 78, 216, 0.16)", label: "Bleu Nouvelle Énergie" },
+      cand_06: { hex: "#4f46e5", bgSoft: "rgba(79, 70, 229, 0.16)", label: "Indigo Renaissance" },
+      cand_07: { hex: "#2563eb", bgSoft: "rgba(37, 99, 235, 0.16)", label: "Bleu LR" },
+      cand_08: { hex: "#0f172a", bgSoft: "rgba(15, 23, 42, 0.16)", label: "Bleu nuit Reconquête" },
+      cand_09: { hex: "#b91c1c", bgSoft: "rgba(185, 28, 28, 0.16)", label: "Rouge PCF" },
+      cand_10: { hex: "#475569", bgSoft: "rgba(71, 85, 105, 0.16)", label: "Ardoise France Humaniste" }
     };
 
+    function getCouleurCandidat(cid) {
+      return COULEURS_PARTIS[cid] || { hex: "#3b82f6", bgSoft: "rgba(59, 130, 246, 0.16)" };
+    }
+
+    // 12 Questions clés pour le Test d'Affinité Citoyen (Page 7)
+    const QUESTIONS_AFFINITE = [
+      { id: "q1", theme: "Retraites & Travail", texte: "Faut-il abroger la réforme des retraites à 64 ans et revenir à un départ à 60 ou 62 ans ?", positions: { cand_01: 1, cand_02: 1, cand_03: -1, cand_04: 1, cand_05: -1, cand_06: -1, cand_07: -1, cand_08: -1, cand_09: 1, cand_10: 0 } },
+      { id: "q2", theme: "Économie & Fiscalité", texte: "Faut-il instaurer un impôt renforcé sur la fortune (ISF climatique ou taxation européenne des ultra-riches) ?", positions: { cand_01: 0, cand_02: 1, cand_03: -1, cand_04: 1, cand_05: -1, cand_06: -1, cand_07: -1, cand_08: -1, cand_09: 1, cand_10: 0 } },
+      { id: "q3", theme: "Dépenses Publiques", texte: "Faut-il réduire massivement la dépense publique et le nombre de fonctionnaires pour baisser les impôts ?", positions: { cand_01: 0, cand_02: -1, cand_03: 1, cand_04: -1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 } },
+      { id: "q4", theme: "Pouvoir d'achat", texte: "Faut-il augmenter fortement le SMIC par décret (autour de 1 600 € nets) et bloquer les prix de première nécessité ?", positions: { cand_01: 0, cand_02: 1, cand_03: -1, cand_04: 0, cand_05: -1, cand_06: -1, cand_07: -1, cand_08: -1, cand_09: 1, cand_10: -1 } },
+      { id: "q5", theme: "Europe & Souveraineté", texte: "Le droit national français doit-il primer sur les directives européennes et les arrêts de la CJUE ?", positions: { cand_01: 1, cand_02: 1, cand_03: -1, cand_04: -1, cand_05: 0, cand_06: -1, cand_07: 1, cand_08: 1, cand_09: 1, cand_10: 1 } },
+      { id: "q6", theme: "Guerre en Ukraine & Défense", texte: "Faut-il poursuivre et amplifier le soutien militaire et financier à l'Ukraine face à la Russie, y compris par un emprunt européen ?", positions: { cand_01: -1, cand_02: -1, cand_03: 1, cand_04: 1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: -1, cand_09: -1, cand_10: 0 } },
+      { id: "q7", theme: "Immigration & Régalien", texte: "Faut-il instaurer la priorité nationale pour les aides sociales et le logement, et réduire drastiquement l'immigration ?", positions: { cand_01: 1, cand_02: -1, cand_03: 0, cand_04: -1, cand_05: 1, cand_06: 0, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 } },
+      { id: "q8", theme: "Lutte contre le racisme & Discriminations", texte: "Faut-il renforcer les moyens publics contre le racisme, l'antisémitisme et les discriminations (testing systématique à l'embauche, récépissé de contrôle) ?", positions: { cand_01: -1, cand_02: 1, cand_03: 0, cand_04: 1, cand_05: 0, cand_06: 0, cand_07: -1, cand_08: -1, cand_09: 1, cand_10: 1 } },
+      { id: "q9", theme: "Énergie & Nucléaire", texte: "Faut-il relancer massivement la construction de nouveaux réacteurs nucléaires (EPR2) plutôt que sortir du nucléaire ?", positions: { cand_01: 1, cand_02: -1, cand_03: 1, cand_04: 0, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: 1, cand_10: 1 } },
+      { id: "q10", theme: "Institutions & Démocratie", texte: "Faut-il instaurer le Référendum d'Initiative Citoyenne (RIC) et la proportionnelle intégrale aux législatives ?", positions: { cand_01: 1, cand_02: 1, cand_03: -1, cand_04: 1, cand_05: 0, cand_06: -1, cand_07: -1, cand_08: 0, cand_09: 1, cand_10: 0 } },
+      { id: "q11", theme: "Sécurité & Justice", texte: "Faut-il instaurer des peines planchers automatiques, abaisser la majorité pénale et construire de nouvelles places de prison ?", positions: { cand_01: 1, cand_02: -1, cand_03: 1, cand_04: -1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 } },
+      { id: "q12", theme: "Écologie & Transition", texte: "Faut-il accélérer la planification écologique et interdire rapidement les véhicules thermiques et pesticides de synthèse ?", positions: { cand_01: -1, cand_02: 1, cand_03: 0, cand_04: 1, cand_05: -1, cand_06: 0, cand_07: -1, cand_08: -1, cand_09: 0, cand_10: 0 } }
+    ];
+
+    const LEXIQUE_COMPLET = [
+      { titre: "Indice de Qualité & Crédibilité Économique (/10)", texte: "Note synthétique sur 10 évaluant le réalisme des hypothèses de croissance face aux prévisions de la Commission européenne, la soutenabilité de la dette à 2032 et la documentation des recettes." },
+      { titre: "Assiduité parlementaire (%)", texte: "Taux de présence effective aux scrutins publics, travaux en commission et séances hémicycle mesuré sur les données ouvertes de l'Assemblée nationale, du Sénat ou du Parlement européen." },
+      { titre: "Temps de parole Arcom (minutes)", texte: "Volume cumulé de temps de parole et d'antenne relevé par l'Arcom sur les chaînes de télévision et stations de radio nationales au titre de l'équité puis de l'égalité." },
+      { titre: "Double Codage (-2 à +2)", texte: "Chaque axe est noté de -2 à +2 indépendamment par deux analystes à partir des programmes écrits et votes. Le site affiche la moyenne." },
+      { titre: "Benchmarks Européens (AMECO / BCE / HCFP)", texte: "Prévisions officielles de croissance tendancielle (1,2 %), cible d'inflation BCE (1,9 %) et plafond de déficit UE (-3,0 % du PIB)." },
+      { titre: "Parrainages Conseil Constitutionnel (Règle des 500)", texte: "500 signatures d'élus habilités réparties dans au moins 30 départements/collectivités (maximum 50 par département)." }
+    ];
+
     let appData = null;
+    let candidatsVisibles = new Set();
+    let duelCand1 = "";
+    let duelCand2 = "";
+    let reponsesAffinite = {};
+    let adminConnecte = false;
+    let codeAdminSaisi = "";
+
     let chartInstance = null;
     let chartBudgetGlobal = null;
     let chartHypothesesUE = null;
@@ -436,7 +566,13 @@
         delete window[nomCallback];
         appData = data;
         appData.candidats.sort(() => Math.random() - 0.5);
+        if (candidatsVisibles.size === 0) {
+          appData.candidats.forEach(c => candidatsVisibles.add(c.id));
+        }
         candidatsRadarSelectionnes = appData.candidats.slice(0, 3).map(c => c.id);
+        const tries = [...appData.candidats].sort((a, b) => a.nom.localeCompare(b.nom));
+        if (!duelCand1 && tries.length > 0) duelCand1 = tries[0].id;
+        if (!duelCand2 && tries.length > 1) duelCand2 = tries[1].id;
         initialiserInterface();
       };
 
@@ -448,38 +584,28 @@
       document.body.appendChild(script);
     }
 
-    function ouvrirAide(cle) {
-      const info = LEXIQUE_AIDE[cle];
-      if (!info) return;
-      document.getElementById("modal-contenu").innerHTML = `
-        <div class="bg-blue-950 text-white p-5 flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center font-bold text-xs">?</span>
-            <h3 class="font-bold text-base">${info.titre}</h3>
-          </div>
-          <button onclick="fermerModal()" class="text-slate-300 hover:text-white text-lg font-bold">✕</button>
-        </div>
-        <div class="p-5 space-y-4 text-xs">
-          <p class="text-slate-700 leading-relaxed text-sm">${info.texte}</p>
-          <div class="pt-2 border-t border-slate-100 flex justify-between items-center">
-            <button onclick="fermerModal(); naviguerVers('aide');" class="text-blue-600 font-semibold hover:underline">
-              Consulter la charte complète de neutralité & le lexique →
-            </button>
-            <button onclick="fermerModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold">
-              Compris
-            </button>
-          </div>
-        </div>
-      `;
-      document.getElementById("modal-candidat").classList.remove("hidden");
+    // Normalisation robuste des dates (corrige l'affichage ISO 2027-04-17T22:00:00.000Z)
+    function extraireDatePropre(val, defaut) {
+      if (!val) return defaut;
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+      return defaut;
     }
 
     function calculerDecompteElections() {
-      const d1Str = (appData && appData.meta && appData.meta.date_tour_1) ? appData.meta.date_tour_1 : "2027-04-18";
-      const d2Str = (appData && appData.meta && appData.meta.date_tour_2) ? appData.meta.date_tour_2 : "2027-05-02";
+      const d1Iso = extraireDatePropre(appData && appData.meta && appData.meta.date_tour_1, "2027-04-18");
+      const d2Iso = extraireDatePropre(appData && appData.meta && appData.meta.date_tour_2, "2027-05-02");
+
       const maintenant = new Date();
-      const d1 = new Date(d1Str + "T08:00:00");
-      const d2 = new Date(d2Str + "T08:00:00");
+      const d1 = new Date(d1Iso + "T08:00:00");
+      const d2 = new Date(d2Iso + "T08:00:00");
 
       const diffJours1 = Math.ceil((d1 - maintenant) / (1000 * 60 * 60 * 24));
       const diffJours2 = Math.ceil((d2 - maintenant) / (1000 * 60 * 60 * 24));
@@ -491,7 +617,8 @@
       if (diffJours1 > 0) elDecompte.textContent = `J-${diffJours1} avant le 1er tour`;
       else if (diffJours2 > 0) elDecompte.textContent = `J-${diffJours2} avant le 2nd tour`;
       else elDecompte.textContent = `Scrutin 2027 clôturé`;
-      elDates.textContent = `(1er tour : ${formatFr(d1Str)} • 2nd tour : ${formatFr(d2Str)})`;
+
+      elDates.textContent = `(1er tour : ${formatFr(d1Iso)} • 2nd tour : ${formatFr(d2Iso)})`;
     }
 
     function initialiserInterface() {
@@ -504,6 +631,8 @@
         alerte.textContent = appData.meta.message_legal;
         alerte.classList.remove("hidden");
       }
+
+      construireBarrePillsCandidats();
 
       document.getElementById("recherche-accueil").addEventListener("input", afficherPageAccueil);
       document.getElementById("filtre-statut-accueil").addEventListener("change", afficherPageAccueil);
@@ -545,19 +674,59 @@
         .join("");
 
       document.getElementById("selecteur-fiche-candidat").innerHTML = optionsCandidats;
-      document.getElementById("duel-cand-1").innerHTML = optionsCandidats;
-      document.getElementById("duel-cand-2").innerHTML = optionsCandidats;
-      if (appData.candidats.length > 1) document.getElementById("duel-cand-2").selectedIndex = 1;
 
       construireSelecteursRadar();
       afficherPageAccueil();
       afficherBenchmarks();
       afficherThinkTanks();
+      construireTestAffinite();
       afficherLexiqueComplet();
+      afficherDemandesFeatures();
+    }
+
+    // Barre globale multi-choix pour afficher/masquer des candidats sur TOUT le site
+    function construireBarrePillsCandidats() {
+      const tries = [...appData.candidats].sort((a, b) => a.nom.localeCompare(b.nom));
+      document.getElementById("barre-pills-candidats").innerHTML = tries.map(c => {
+        const actif = candidatsVisibles.has(c.id);
+        const coul = getCouleurCandidat(c.id).hex;
+        const styleBtn = actif
+          ? `background-color: ${coul}; color: #ffffff; border-color: ${coul};`
+          : `background-color: #f1f5f9; color: #64748b; border-color: #cbd5e1;`;
+        return `
+          <button onclick="basculerVisibiliteCandidat('${c.id}')" style="${styleBtn}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition flex items-center gap-1.5">
+            <span>${actif ? '✓' : '✕'}</span>
+            <span>${c.nom.split(" ").pop()}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function basculerVisibiliteCandidat(cid) {
+      if (candidatsVisibles.has(cid)) candidatsVisibles.delete(cid);
+      else candidatsVisibles.add(cid);
+      construireBarrePillsCandidats();
+      rafraichirVueActuelle();
+    }
+
+    function selectionnerTousCandidats(etat) {
+      if (etat) appData.candidats.forEach(c => candidatsVisibles.add(c.id));
+      else candidatsVisibles.clear();
+      construireBarrePillsCandidats();
+      rafraichirVueActuelle();
+    }
+
+    function rafraichirVueActuelle() {
+      afficherPageAccueil();
+      if (!document.getElementById("page-clivages").classList.contains("hidden")) afficherPageClivages();
+      if (!document.getElementById("page-scopes").classList.contains("hidden")) changerScope(scopeActif);
+      if (!document.getElementById("page-sondages").classList.contains("hidden")) afficherPageSondages();
+      if (!document.getElementById("page-duel").classList.contains("hidden")) afficherPageDuel();
+      if (!document.getElementById("page-affinite").classList.contains("hidden")) calculerResultatsAffinite();
     }
 
     function naviguerVers(page) {
-      ["accueil", "clivages", "scopes", "sondages", "fiche", "duel", "aide"].forEach(p => {
+      ["accueil", "clivages", "scopes", "sondages", "fiche", "duel", "affinite", "aide"].forEach(p => {
         document.getElementById("page-" + p).classList.add("hidden");
         const navBtn = document.getElementById("nav-" + p);
         if (navBtn) {
@@ -584,33 +753,46 @@
         if (sel.value) ouvrirFicheComplete(sel.value, false);
       }
       if (page === "duel") afficherPageDuel();
+      if (page === "affinite") calculerResultatsAffinite();
+      if (page === "aide") afficherDemandesFeatures();
     }
 
-    // Portrait du candidat avec repli propre
-    function avatarHtml(cand, tailleClasses = "w-12 h-12") {
-      const initiales = cand.nom.split(" ").map(n => n[0]).slice(0, 2).join("");
-      const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(cand.nom)}&background=1e293b&color=fff&size=200`;
+    // Portrait réel du candidat avec bordure couleur parti et fallback propre
+    function avatarHtml(cand, tailleClasses = "w-14 h-14") {
+      const coul = getCouleurCandidat(cand.id).hex;
+      const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(cand.nom)}&background=${coul.replace('#','')}&color=fff&size=200`;
       const src = cand.photo_url || fallbackAvatar;
-      return `<img src="${src}" alt="${cand.nom}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackAvatar}';" class="${tailleClasses} rounded-full object-cover border-2 border-slate-200 shrink-0 bg-slate-100">`;
+      return `<img src="${src}" alt="${cand.nom}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackAvatar}';" style="border-color: ${coul};" class="${tailleClasses} rounded-full object-cover object-top border-2 shrink-0 bg-slate-100">`;
     }
 
-    // Badge Parti avec Logo officiel
+    // Badge Parti avec pastille couleur + logo officiel
     function badgePartiHtml(cand) {
-      if (cand.logo_parti_url) {
-        return `<span class="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium">
-                  <img src="${cand.logo_parti_url}" alt="${cand.parti}" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-4 h-4 object-contain rounded-xs bg-white">
-                  <span>${cand.parti}</span>
-                </span>`;
-      }
-      return `<span class="text-xs text-slate-500">${cand.parti}</span>`;
+      const coul = getCouleurCandidat(cand.id).hex;
+      return `<span class="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium max-w-full">
+                <span style="background-color:${coul};" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+                ${cand.logo_parti_url ? `<img src="${cand.logo_parti_url}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-4 h-4 object-contain shrink-0">` : ''}
+                <span class="truncate">${cand.parti}</span>
+              </span>`;
     }
 
+    // Badge Indice de Qualité Économique avec POPUP AU SURVOL (HOVER)
     function badgeQualiteEcoHtml(candidatId) {
       const q = (appData.qualite_economique || []).find(x => x.candidat_id === candidatId);
-      if (!q) return `<span class="text-slate-400">ND</span>`;
+      if (!q) return `<span class="text-slate-400 text-[11px]">ND</span>`;
       const note = parseFloat(q.indice_global_qualite);
       const coul = note >= 7 ? "bg-emerald-100 text-emerald-800 border-emerald-200" : note >= 5.5 ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-rose-100 text-rose-800 border-rose-200";
-      return `<span class="px-2 py-0.5 rounded-full border font-bold text-[11px] ${coul}">${note}/10</span>`;
+      return `
+        <span class="has-tooltip">
+          <span class="px-2 py-0.5 rounded-full border font-bold text-[11px] cursor-help ${coul}">
+            Qualité éco : ${note}/10
+          </span>
+          <span class="tooltip-box">
+            <strong class="block text-blue-300 mb-1">Indice de Qualité Économique (${note}/10)</strong>
+            Crédibilité macro : ${q.score_credibilite_macro}/10 • Soutenabilité dette : ${q.score_soutenable_dette}/10 • Réalisme recettes : ${q.score_realisme_recettes}/10.<br>
+            <em class="text-slate-300 block mt-1">${q.verdict_audit || ''}</em>
+          </span>
+        </span>
+      `;
     }
 
     function scoreMoyenCandidat(candidatId, axe) {
@@ -626,6 +808,7 @@
     function ouvrirMenuCandidat(candidatId) {
       const c = appData.candidats.find(x => x.id === candidatId);
       if (!c) return;
+      const coul = getCouleurCandidat(c.id).hex;
       const sond = appData.sondages.find(s => s.candidat_id === c.id);
       const parr = appData.parrainages.find(p => p.candidat_id === c.id) || {};
       const budg = appData.audit_budgetaire.find(b => b.candidat_id === c.id) || {};
@@ -633,14 +816,13 @@
       const qual = (appData.qualite_economique || []).find(q => q.candidat_id === c.id) || {};
 
       document.getElementById("modal-contenu").innerHTML = `
-        <div class="bg-slate-900 text-white p-5 flex items-center justify-between">
+        <div style="border-top: 6px solid ${coul};" class="bg-slate-900 text-white p-5 flex items-center justify-between">
           <div class="flex items-center gap-3.5">
             ${avatarHtml(c, "w-16 h-16")}
             <div>
-              <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-blue-600 font-semibold">${c.statut_candidature}</span>
+              <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/15 font-semibold">${c.statut_candidature}</span>
               <h3 class="text-lg font-bold mt-1">${c.nom}</h3>
               <div class="flex items-center gap-1.5 text-xs text-slate-300 mt-0.5">
-                ${c.logo_parti_url ? `<img src="${c.logo_parti_url}" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-4 h-4 object-contain bg-white rounded-xs p-0.5">` : ''}
                 <span>${c.parti} • ${c.age} ans</span>
               </div>
             </div>
@@ -669,7 +851,7 @@
           </div>
 
           <div class="pt-1 flex gap-3">
-            <button onclick="ouvrirFicheComplete('${c.id}')" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition">
+            <button onclick="ouvrirFicheComplete('${c.id}')" style="background-color:${coul};" class="flex-1 text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition hover:opacity-90">
               Ouvrir la fiche & le programme complet →
             </button>
             <button onclick="fermerModal()" class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
@@ -688,7 +870,7 @@
     }
 
     // =========================================================================
-    // PAGE 1 : VUE D'ENSEMBLE
+    // PAGE 1 : VUE D'ENSEMBLE (TEXTE WIDGETS CORRIGÉ + HOVER INDICES)
     // =========================================================================
     function afficherPageAccueil() {
       const q = document.getElementById("recherche-accueil").value.toLowerCase().trim();
@@ -696,6 +878,7 @@
       const tri = document.getElementById("tri-accueil").value;
 
       let liste = appData.candidats.filter(c => {
+        if (!candidatsVisibles.has(c.id)) return false;
         if (statut !== "TOUS" && c.statut_candidature !== statut) return false;
         if (!q) return true;
         const prog = (appData.programmes || []).find(p => p.candidat_id === c.id) || {};
@@ -712,31 +895,46 @@
       }
 
       document.getElementById("grille-cartes-courtes").innerHTML = liste.map(c => {
+        const coul = getCouleurCandidat(c.id).hex;
         const sond = appData.sondages.find(s => s.candidat_id === c.id);
         const budg = appData.audit_budgetaire.find(b => b.candidat_id === c.id) || {};
         const prog = (appData.programmes || []).find(p => p.candidat_id === c.id) || {};
 
         return `
-          <div onclick="ouvrirMenuCandidat('${c.id}')" class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-blue-400 transition cursor-pointer flex flex-col justify-between">
+          <div onclick="ouvrirMenuCandidat('${c.id}')" style="border-top: 4px solid ${coul};" class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between">
             <div>
-              <div class="flex items-center gap-3.5">
+              <div class="flex items-start gap-3.5">
                 ${avatarHtml(c, "w-16 h-16")}
                 <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-1">
-                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${c.statut_candidature === 'Officiel' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-50 text-blue-700'}">${c.statut_candidature}</span>
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${c.statut_candidature === 'Officiel' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">${c.statut_candidature}</span>
                     ${badgeQualiteEcoHtml(c.id)}
                   </div>
-                  <h3 class="font-bold text-base text-slate-900 truncate mt-1">${c.nom}</h3>
-                  <div class="truncate mt-0.5">${badgePartiHtml(c)}</div>
+                  <h3 class="font-bold text-base text-slate-900 mt-1.5 leading-snug">${c.nom}</h3>
+                  <div class="mt-0.5">${badgePartiHtml(c)}</div>
                 </div>
               </div>
-              <p class="text-[11px] text-slate-600 mt-3 line-clamp-2 bg-slate-50 p-2 rounded border border-slate-100">${prog.points_cles_court || ''}</p>
+              <div class="text-xs text-slate-600 mt-3.5 bg-slate-50 p-3 rounded-lg border border-slate-100 leading-relaxed">
+                ${prog.points_cles_court || 'Synthèse du programme en cours de publication.'}
+              </div>
             </div>
 
             <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center text-xs">
-              <div><span class="text-slate-400 block text-[11px]">Sondages</span><span class="font-bold text-slate-800">${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</span></div>
-              <div><span class="text-slate-400 block text-[11px]">Croissance hyp.</span><span class="font-bold text-slate-800">${budg.hypothese_croissance_pct || 'ND'}% <span class="text-[10px] font-normal text-slate-400">(UE:1.2)</span></span></div>
-              <div><span class="text-slate-400 block text-[11px]">Solde/an</span><span class="font-bold ${parseFloat(budg.solde_net_annuel_md) > 0 ? 'text-rose-700' : 'text-emerald-700'}">${budg.solde_net_annuel_md || 'ND'} Md€</span></div>
+              <div class="has-tooltip flex-col">
+                <span class="text-slate-400 block text-[11px]">Sondages</span>
+                <span class="font-bold text-slate-800">${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</span>
+                <span class="tooltip-box">Moyenne des intentions de vote au 1er tour (avec marge d'erreur statistique).</span>
+              </div>
+              <div class="has-tooltip flex-col">
+                <span class="text-slate-400 block text-[11px]">Croiss. hyp.</span>
+                <span class="font-bold text-slate-800">${budg.hypothese_croissance_pct || 'ND'}%</span>
+                <span class="tooltip-box">Hypothèse de croissance annuelle du PIB retenue par le candidat (prévision officielle UE/HCFP : 1.2%).</span>
+              </div>
+              <div class="has-tooltip flex-col">
+                <span class="text-slate-400 block text-[11px]">Solde/an</span>
+                <span class="font-bold ${parseFloat(budg.solde_net_annuel_md) > 0 ? 'text-rose-700' : 'text-emerald-700'}">${budg.solde_net_annuel_md || 'ND'} Md€</span>
+                <span class="tooltip-box">Impact net annuel sur le déficit public (+ = creusement du déficit, - = réduction du déficit).</span>
+              </div>
             </div>
           </div>
         `;
@@ -744,7 +942,7 @@
     }
 
     // =========================================================================
-    // PAGE 2 : CLIVAGES & RADAR
+    // PAGE 2 : CLIVAGES & RADAR (COULEURS DES PARTIS + LÉGENDE NOMINATIVE)
     // =========================================================================
     function basculerModeGraphique(mode) {
       modeGraphique = mode;
@@ -759,7 +957,9 @@
       const zone = document.getElementById("selecteurs-radar");
       zone.innerHTML = appData.candidats.map(c => {
         const actif = candidatsRadarSelectionnes.includes(c.id);
-        return `<button data-cid="${c.id}" class="btn-cand-radar px-3 py-1 rounded-full text-xs font-medium border transition ${actif ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">${c.nom}</button>`;
+        const coul = getCouleurCandidat(c.id).hex;
+        const styleBtn = actif ? `background-color:${coul}; color:#fff; border-color:${coul};` : `background-color:#fff; color:#334155; border-color:#cbd5e1;`;
+        return `<button data-cid="${c.id}" style="${styleBtn}" class="btn-cand-radar px-3 py-1 rounded-full text-xs font-medium border transition">${c.nom}</button>`;
       }).join("");
 
       zone.querySelectorAll(".btn-cand-radar").forEach(btn => {
@@ -778,7 +978,19 @@
 
     function afficherPageClivages() {
       const statut = document.getElementById("filtre-statut-clivages").value;
-      const filtres = appData.candidats.filter(c => statut === "TOUS" || c.statut_candidature === statut);
+      const filtres = appData.candidats.filter(c => candidatsVisibles.has(c.id) && (statut === "TOUS" || c.statut_candidature === statut));
+
+      // Légende nominative aux couleurs des partis
+      document.getElementById("legende-partis-clivages").innerHTML = filtres.map(c => {
+        const coul = getCouleurCandidat(c.id).hex;
+        return `
+          <span onclick="ouvrirMenuCandidat('${c.id}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 cursor-pointer hover:border-slate-400">
+            <span style="background-color:${coul};" class="w-3 h-3 rounded-full shrink-0"></span>
+            <strong class="text-slate-800">${c.nom}</strong>
+            <span class="text-slate-400">(${c.parti.split("(")[0].trim()})</span>
+          </span>
+        `;
+      }).join("");
 
       if (chartInstance) chartInstance.destroy();
       const ctx = document.getElementById("chart-principal").getContext("2d");
@@ -790,12 +1002,24 @@
           x: Number(((scoreMoyenCandidat(c.id, axeX) ?? 0) * poidsAxes[axeX]).toFixed(2)),
           y: Number(((scoreMoyenCandidat(c.id, axeY) ?? 0) * poidsAxes[axeY]).toFixed(2)),
           label: c.nom,
-          cid: c.id
+          parti: c.parti,
+          cid: c.id,
+          color: getCouleurCandidat(c.id).hex
         }));
 
         chartInstance = new Chart(ctx, {
           type: "scatter",
-          data: { datasets: [{ label: "Candidats (cliquez sur un point)", data: points, backgroundColor: "#2563eb", pointRadius: 8, pointHoverRadius: 11 }] },
+          data: {
+            datasets: [{
+              label: "Candidats (Survolez ou cliquez un point)",
+              data: points,
+              backgroundColor: points.map(p => p.color),
+              borderColor: "#ffffff",
+              borderWidth: 2,
+              pointRadius: 10,
+              pointHoverRadius: 13
+            }]
+          },
           options: {
             responsive: true,
             maintainAspectRatio: false,
@@ -804,20 +1028,24 @@
               x: { min: -2.5, max: 2.5, title: { display: true, text: AXES_LABELS[axeX] }, grid: { color: c => c.tick.value === 0 ? "#0f172a" : "#e2e8f0" } },
               y: { min: -2.5, max: 2.5, title: { display: true, text: AXES_LABELS[axeY] }, grid: { color: c => c.tick.value === 0 ? "#0f172a" : "#e2e8f0" } }
             },
-            plugins: { tooltip: { callbacks: { label: c => `${c.raw.label} (${c.raw.x} / ${c.raw.y})` } } }
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: c => `${c.raw.label} [${c.raw.parti}] : X=${c.raw.x} / Y=${c.raw.y}` } }
+            }
           }
         });
       } else {
-        const datasets = candidatsRadarSelectionnes.map((cid, idx) => {
+        const datasets = candidatsRadarSelectionnes.map(cid => {
           const cand = filtres.find(c => c.id === cid);
           if (!cand) return null;
-          const coul = COULEURS_RADAR[idx % COULEURS_RADAR.length];
+          const coul = getCouleurCandidat(cid);
           return {
             label: cand.nom,
             data: AXES_LISTE.map(axe => Number(((scoreMoyenCandidat(cid, axe) ?? 0) * poidsAxes[axe]).toFixed(2))),
-            borderColor: coul.border,
-            backgroundColor: coul.bg,
-            borderWidth: 2,
+            borderColor: coul.hex,
+            backgroundColor: coul.bgSoft,
+            borderWidth: 2.5,
+            pointBackgroundColor: coul.hex,
             pointRadius: 4
           };
         }).filter(Boolean);
@@ -831,7 +1059,7 @@
     }
 
     // =========================================================================
-    // PAGE 3 : ÉCONOMIE (GRAPHES COMPARATIFS + HYPOTHÈSES UE + TABLEAUX)
+    // PAGE 3 : ÉCONOMIE (FILTRE GLOBAL + GRAPHES + BENCHMARKS UE)
     // =========================================================================
     function trierParColonneScope(col) {
       if (triScope.col === col) triScope.asc = !triScope.asc;
@@ -851,7 +1079,7 @@
       const statut = document.getElementById("filtre-statut-scope").value;
 
       let lignes = appData.candidats
-        .filter(c => statut === "TOUS" || c.statut_candidature === statut)
+        .filter(c => candidatsVisibles.has(c.id) && (statut === "TOUS" || c.statut_candidature === statut))
         .map(c => {
           const b = appData.audit_budgetaire.find(x => x.candidat_id === c.id) || {};
           const qual = (appData.qualite_economique || []).find(x => x.candidat_id === c.id) || {};
@@ -866,7 +1094,6 @@
             qualite: parseFloat(qual.indice_global_qualite || 0),
             qualObj: qual,
             croiss: parseFloat(b.hypothese_croissance_pct || 0),
-            infl: parseFloat(b.hypothese_inflation_pct || 0),
             depenses: parseFloat(b.depenses_nouvelles_md_an || 0),
             recettes: recTot,
             solde: parseFloat(b.solde_net_annuel_md || 0),
@@ -890,7 +1117,6 @@
 
       if (scope === "Economie") {
         conteneur.innerHTML = `
-          <!-- 2 GRAPHES COMPARATIFS : BUDGET + HYPOTHÈSES FACE AUX PRÉVISIONS UE -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
               <h3 class="font-bold text-xs uppercase text-slate-700 mb-2">Comparatif Budgétaire : Dépenses, Recettes & Solde Net (Md€/an)</h3>
@@ -898,20 +1124,19 @@
             </div>
             <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
               <div class="flex justify-between items-center mb-2">
-                <h3 class="font-bold text-xs uppercase text-slate-700">Hypothèses Croissance (%) vs Prévision Officielle UE (1.2%)</h3>
+                <h3 class="font-bold text-xs uppercase text-slate-700">Hypothèses Croissance (%) vs Référence UE (1.2%)</h3>
                 <span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-semibold">Ligne bleue = Réf. UE/HCFP</span>
               </div>
               <div class="h-64"><canvas id="chart-hypotheses-ue"></canvas></div>
             </div>
           </div>
 
-          <!-- TABLEAU DÉTAILLÉ ÉCONOMIE, HYPOTHÈSES & QUALITÉ -->
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                   <th onclick="trierParColonneScope('nom')" class="p-3 sortable">Candidat${fleche('nom')}</th>
-                  <th onclick="trierParColonneScope('qualite')" class="p-3 text-center sortable">Qualité Éco <button onclick="event.stopPropagation(); ouvrirAide('qualite_eco')" class="info-btn">?</button>${fleche('qualite')}</th>
+                  <th onclick="trierParColonneScope('qualite')" class="p-3 text-center sortable">Qualité Éco${fleche('qualite')}</th>
                   <th onclick="trierParColonneScope('croiss')" class="p-3 text-center sortable">Hyp. Croiss. (vs UE 1.2%)${fleche('croiss')}</th>
                   <th onclick="trierParColonneScope('depenses')" class="p-3 text-right sortable">Dépenses/an${fleche('depenses')}</th>
                   <th onclick="trierParColonneScope('recettes')" class="p-3 text-right sortable">Recettes & Éco.${fleche('recettes')}</th>
@@ -942,7 +1167,6 @@
           </div>
         `;
 
-        // Dessin des 2 graphiques économiques
         setTimeout(() => {
           if (chartBudgetGlobal) chartBudgetGlobal.destroy();
           const ctxB = document.getElementById("chart-budget-global").getContext("2d");
@@ -979,7 +1203,7 @@
                   type: "bar",
                   label: "Hypothèse croissance candidat (%)",
                   data: lignes.map(l => l.croiss),
-                  backgroundColor: lignes.map(l => l.croiss > 1.7 ? "#f59e0b" : "#64748b")
+                  backgroundColor: lignes.map(l => getCouleurCandidat(l.c.id).hex)
                 }
               ]
             },
@@ -1024,17 +1248,20 @@
     function afficherBenchmarks() {
       const liste = appData.benchmarks_macros || [];
       document.getElementById("grille-benchmarks").innerHTML = liste.map(b => `
-        <div class="p-3 rounded-lg border border-slate-200 bg-slate-50 flex flex-col justify-between">
+        <div class="has-tooltip p-3 rounded-lg border border-slate-200 bg-slate-50 flex flex-col justify-between cursor-help">
           <div>
             <span class="text-[10px] font-bold uppercase text-blue-700">${b.categorie}</span>
             <div class="font-bold text-slate-900 mt-0.5">${b.indicateur}</div>
             <div class="text-lg font-extrabold text-slate-900 my-1">${b.valeur_reference} <span class="text-xs font-normal text-slate-500">${b.unite}</span></div>
-            <p class="text-[11px] text-slate-600 leading-snug">${b.explication_aide}</p>
           </div>
           <div class="mt-2 pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
             <span>${b.organisme_source}</span>
-            <a href="${b.source_url}" target="_blank" class="text-blue-600 underline">Source ↗</a>
+            <a href="${b.source_url}" target="_blank" onclick="event.stopPropagation()" class="text-blue-600 underline">Source ↗</a>
           </div>
+          <span class="tooltip-box">
+            <strong class="block text-blue-300 mb-1">${b.indicateur} (${b.horizon})</strong>
+            ${b.explication_aide}
+          </span>
         </div>
       `).join("");
     }
@@ -1061,6 +1288,7 @@
       const statut = document.getElementById("filtre-statut-sondages").value;
 
       const candidatsFiltres = appData.candidats.filter(c => {
+        if (!candidatsVisibles.has(c.id)) return false;
         if (statut !== "TOUS" && c.statut_candidature !== statut) return false;
         if (!q) return true;
         return c.nom.toLowerCase().includes(q) || c.parti.toLowerCase().includes(q);
@@ -1140,6 +1368,7 @@
       fermerModal();
       const c = appData.candidats.find(x => x.id === candidatId);
       if (!c) return;
+      const coul = getCouleurCandidat(c.id);
 
       document.getElementById("selecteur-fiche-candidat").value = candidatId;
 
@@ -1149,18 +1378,16 @@
       const prog = (appData.programmes || []).find(p => p.candidat_id === c.id) || {};
       const props = appData.propositions.filter(p => p.candidat_id === c.id);
       const jud = appData.judiciaire_cnccfp.filter(j => j.candidat_id === c.id);
-      const chg = appData.changelog.filter(ch => ch.candidat_id === c.id);
       const eqp = appData.equipe_campagne.filter(e => e.candidat_id === c.id);
       const polemiques = (appData.polemiques_declarations || []).filter(p => p.candidat_id === c.id);
 
       document.getElementById("contenu-fiche-complete").innerHTML = `
-        <!-- En-tête Portrait + Logo Parti -->
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div style="border-top: 5px solid ${coul.hex};" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div class="flex items-center gap-5">
             ${avatarHtml(c, "w-24 h-24")}
             <div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">${c.statut_candidature}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800">${c.statut_candidature}</span>
                 ${badgePartiHtml(c)}
                 <span class="text-xs text-slate-400">• ${c.age} ans</span>
               </div>
@@ -1171,13 +1398,13 @@
           </div>
 
           <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-center text-xs w-full md:w-auto">
-            <div><span class="text-slate-500 block">Intentions T1 <button onclick="ouvrirAide('sondages')" class="info-btn">?</button></span><strong class="text-base text-slate-900">${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</strong></div>
-            <div><span class="text-slate-500 block">Assiduité <button onclick="ouvrirAide('assiduite')" class="info-btn">?</button></span><strong class="text-base text-slate-900">${c.assiduite_parlement_pct || 'ND'}%</strong></div>
-            <div><span class="text-slate-500 block">Arcom <button onclick="ouvrirAide('arcom')" class="info-btn">?</button></span><strong class="text-base text-slate-900">${c.arcom_temps_parole_min || 0} min</strong></div>
+            <div class="has-tooltip flex-col"><span class="text-slate-500 block">Intentions T1</span><strong class="text-base text-slate-900">${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</strong><span class="tooltip-box">Moyenne des intentions de vote au 1er tour.</span></div>
+            <div class="has-tooltip flex-col"><span class="text-slate-500 block">Assiduité</span><strong class="text-base text-slate-900">${c.assiduite_parlement_pct || 'ND'}%</strong><span class="tooltip-box">Taux de présence aux scrutins publics et commissions parlementaires.</span></div>
+            <div class="has-tooltip flex-col"><span class="text-slate-500 block">Arcom</span><strong class="text-base text-slate-900">${c.arcom_temps_parole_min || 0} min</strong><span class="tooltip-box">Temps de parole cumulé relevé par l'Arcom à la TV et la radio.</span></div>
           </div>
         </div>
 
-        <!-- Programme (Points clés + Version complète) -->
+        <!-- Programme -->
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mt-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
@@ -1186,7 +1413,6 @@
             </div>
             <a href="${prog.source_url || '#'}" target="_blank" class="text-xs font-semibold text-blue-600 underline">Document officiel ↗</a>
           </div>
-
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-xs">
             <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4">
               <h4 class="font-bold text-blue-950 uppercase mb-2">Version Courte — Points Clés</h4>
@@ -1199,16 +1425,16 @@
           </div>
         </div>
 
-        <!-- Radar + Audit Budgétaire & Vérification face aux Hypothèses UE -->
+        <!-- Radar + Audit Budgétaire -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-            <h3 class="font-bold text-slate-800 mb-3">Profil Idéologique (5 Axes Clivants) <button onclick="ouvrirAide('double_codage')" class="info-btn">?</button></h3>
+            <h3 class="font-bold text-slate-800 mb-3">Profil Idéologique (5 Axes Clivants)</h3>
             <div class="h-64"><canvas id="chart-fiche-radar"></canvas></div>
           </div>
 
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4">
             <div class="flex justify-between items-center">
-              <h3 class="font-bold text-slate-800">Audit Budgétaire & Qualité Économique <button onclick="ouvrirAide('qualite_eco')" class="info-btn">?</button></h3>
+              <h3 class="font-bold text-slate-800">Audit Budgétaire & Qualité Économique</h3>
               ${badgeQualiteEcoHtml(c.id)}
             </div>
             <div class="grid grid-cols-2 gap-3 text-xs">
@@ -1218,56 +1444,30 @@
               <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><span class="text-slate-500 block">Dette / PIB 2032</span><strong class="text-base text-slate-900">${budg.dette_pib_2032_pct || 'ND'} %</strong></div>
             </div>
             <div class="p-3 rounded-lg bg-blue-50/60 border border-blue-200 text-xs space-y-1">
-              <div class="font-bold text-blue-950">Vérification des hypothèses vs Commission européenne :</div>
-              <div>Croissance candidat : <strong>${budg.hypothese_croissance_pct || 'ND'}%</strong> (Réf. UE : <strong>1.2%</strong> • Écart : <strong>${qual.ecart_croissance_vs_ue || 'ND'}</strong>) • Inflation : <strong>${budg.hypothese_inflation_pct || 'ND'}%</strong> (Cible BCE : 1.9%)</div>
+              <div class="font-bold text-blue-950">Vérification face aux prévisions de la Commission européenne :</div>
+              <div>Croissance candidat : <strong>${budg.hypothese_croissance_pct || 'ND'}%</strong> (Réf. UE : <strong>1.2%</strong> • Écart : <strong>${qual.ecart_croissance_vs_ue || 'ND'}</strong>)</div>
               <p class="text-slate-700 italic pt-1">${qual.verdict_audit || ''}</p>
             </div>
           </div>
         </div>
 
-        <!-- ÉQUIPE DE CAMPAGNE & SOUTIENS (DÉTAILLÉS) -->
+        <!-- Équipe & Soutiens -->
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mt-6">
           <h3 class="font-bold text-slate-800 mb-3">Équipe de Campagne, Référents & Soutiens Publics (${eqp.length})</h3>
-          ${eqp.length ? `
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-              ${eqp.map(e => `
-                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                  <div class="flex justify-between items-start gap-2">
-                    <span class="font-bold text-slate-900">${e.nom_personne}</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold shrink-0">${e.role}</span>
-                  </div>
-                  <p class="text-slate-600 mt-1">${e.fonction_origine || ''}</p>
-                  ${e.lien_interet_hatvp ? `<span class="text-[10px] text-slate-400 block mt-0.5">${e.lien_interet_hatvp}</span>` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            ${eqp.map(e => `
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="flex justify-between items-start gap-2">
+                  <span class="font-bold text-slate-900">${e.nom_personne}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold shrink-0">${e.role}</span>
                 </div>
-              `).join("")}
-            </div>
-          ` : `<p class="text-xs text-slate-500">Aucun membre renseigné.</p>`}
+                <p class="text-slate-600 mt-1">${e.fonction_origine || ''}</p>
+              </div>
+            `).join("")}
+          </div>
         </div>
 
-        <!-- Polémiques & Déclarations -->
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mt-6">
-          <h3 class="font-bold text-slate-800 mb-4">Polémiques & Déclarations Marquantes (Sourcées)</h3>
-          ${polemiques.length ? `
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${polemiques.map(pol => `
-                <div class="p-4 rounded-xl border ${pol.type === 'Polémique' ? 'bg-amber-50/50 border-amber-200' : 'bg-blue-50/50 border-blue-200'} text-xs space-y-1.5">
-                  <div class="flex justify-between items-center">
-                    <span class="font-bold uppercase px-2 py-0.5 rounded text-[11px] ${pol.type === 'Polémique' ? 'bg-amber-200 text-amber-900' : 'bg-blue-200 text-blue-900'}">${pol.type}</span>
-                    <span class="text-slate-500">${pol.date}</span>
-                  </div>
-                  <h4 class="font-bold text-sm text-slate-900 pt-1">${pol.titre}</h4>
-                  <p class="text-slate-700 leading-relaxed">${pol.description}</p>
-                  <div class="pt-1 flex justify-between items-center text-[11px] text-slate-500">
-                    <span>Contexte : ${pol.contexte_source}</span>
-                    <a href="${pol.source_url}" target="_blank" class="text-blue-600 underline">Source ↗</a>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          ` : `<p class="text-xs text-slate-500">Aucune polémique ou déclaration enregistrée.</p>`}
-        </div>
-
-        <!-- Propositions & Statut Judiciaire -->
+        <!-- Polémiques & Propositions -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-3 text-xs">
             <h3 class="font-bold text-sm text-slate-800">Stress-Test Juridique des Mesures Phares</h3>
@@ -1278,23 +1478,18 @@
                   <span class="px-2 py-0.5 rounded text-[11px] bg-amber-100 text-amber-900 shrink-0">${p.badge_juridique}</span>
                 </div>
                 <p class="text-slate-600 mt-1">${p.description}</p>
-                <p class="text-slate-500 italic mt-1">${p.explication_juridique}</p>
               </div>
             `).join("")}
           </div>
 
-          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4 text-xs">
-            <div>
-              <h3 class="font-bold text-sm text-slate-800 mb-2">Statut Judiciaire, Éthique & Comptes CNCCFP <button onclick="ouvrirAide('hatvp')" class="info-btn">?</button></h3>
-              ${jud.map(j => `<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 mb-2"><strong>[${j.type_info}] ${j.statut_exact} (${j.date_fait}) :</strong> ${j.resume_factuel}</div>`).join("")}
-              <a href="${c.hatvp_url}" target="_blank" class="text-blue-600 underline">Consulter la déclaration HATVP ↗</a>
-            </div>
-            ${chg.length ? `
-              <div>
-                <h3 class="font-bold text-sm text-slate-800 mb-1">Journal des Évolutions (Changelog)</h3>
-                ${chg.map(ch => `<div class="p-2.5 bg-indigo-50 text-indigo-900 rounded-lg border border-indigo-100"><strong>${ch.date_changement} (${ch.type_evolution}) :</strong> ${ch.ancienne_position} → ${ch.nouvelle_position}</div>`).join("")}
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-3 text-xs">
+            <h3 class="font-bold text-sm text-slate-800">Polémiques, Déclarations & Statut Judiciaire</h3>
+            ${polemiques.map(pol => `
+              <div class="p-3 rounded-lg bg-amber-50/50 border border-amber-200">
+                <strong>[${pol.type} - ${pol.date}] ${pol.titre} :</strong> ${pol.description}
               </div>
-            ` : ''}
+            `).join("")}
+            ${jud.map(j => `<div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><strong>[${j.type_info}] ${j.statut_exact} (${j.date_fait}) :</strong> ${j.resume_factuel}</div>`).join("")}
           </div>
         </div>
       `;
@@ -1311,9 +1506,9 @@
             datasets: [{
               label: c.nom,
               data: AXES_LISTE.map(axe => scoreMoyenCandidat(c.id, axe) ?? 0),
-              borderColor: "#2563eb",
-              backgroundColor: "rgba(37, 99, 235, 0.2)",
-              borderWidth: 2
+              borderColor: coul.hex,
+              backgroundColor: coul.bgSoft,
+              borderWidth: 2.5
             }]
           },
           options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: -2, max: 2, ticks: { stepSize: 1 } } } }
@@ -1322,17 +1517,37 @@
     }
 
     // =========================================================================
-    // PAGE 6 : COMPARATEUR FACE-À-FACE DE 2 CANDIDATS
+    // PAGE 6 : DUEL FACE-À-FACE (BOUTONS COULEURS PARTIS OU GRIS SI NON SÉLECTIONNÉ)
     // =========================================================================
+    function selectionnerDuel(slot, cid) {
+      if (slot === 1) duelCand1 = cid;
+      else duelCand2 = cid;
+      afficherPageDuel();
+    }
+
     function afficherPageDuel() {
-      const id1 = document.getElementById("duel-cand-1").value;
-      const id2 = document.getElementById("duel-cand-2").value;
-      const c1 = appData.candidats.find(c => c.id === id1);
-      const c2 = appData.candidats.find(c => c.id === id2);
+      const tries = [...appData.candidats].sort((a, b) => a.nom.localeCompare(b.nom));
+
+      const renderBoutons = (slot, actifId) => tries.map(c => {
+        const estActif = c.id === actifId;
+        const coul = getCouleurCandidat(c.id).hex;
+        const style = estActif
+          ? `background-color: ${coul}; color: #ffffff; border-color: ${coul};`
+          : `background-color: #e2e8f0; color: #475569; border-color: #cbd5e1;`;
+        return `<button onclick="selectionnerDuel(${slot}, '${c.id}')" style="${style}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition hover:opacity-90">${c.nom}</button>`;
+      }).join("");
+
+      document.getElementById("boutons-duel-1").innerHTML = renderBoutons(1, duelCand1);
+      document.getElementById("boutons-duel-2").innerHTML = renderBoutons(2, duelCand2);
+
+      const c1 = appData.candidats.find(c => c.id === duelCand1);
+      const c2 = appData.candidats.find(c => c.id === duelCand2);
       if (!c1 || !c2) return;
 
+      const coul1 = getCouleurCandidat(c1.id);
+      const coul2 = getCouleurCandidat(c2.id);
+
       const getInfos = c => ({
-        sond: appData.sondages.find(s => s.candidat_id === c.id) || {},
         budg: appData.audit_budgetaire.find(b => b.candidat_id === c.id) || {},
         qual: (appData.qualite_economique || []).find(q => q.candidat_id === c.id) || {},
         prog: (appData.programmes || []).find(p => p.candidat_id === c.id) || {},
@@ -1343,21 +1558,21 @@
       const d2 = getInfos(c2);
 
       document.getElementById("contenu-duel").innerHTML = `
-        <div class="grid grid-cols-2 gap-4 mb-6">
-          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center gap-3.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div style="border-left: 5px solid ${coul1.hex}; background-color: ${coul1.bgSoft};" class="p-4 rounded-xl border border-slate-200 flex items-center gap-3.5">
             ${avatarHtml(c1, "w-16 h-16")}
             <div>
               <h3 class="font-bold text-lg text-slate-900">${c1.nom}</h3>
               <div>${badgePartiHtml(c1)}</div>
-              <button onclick="ouvrirFicheComplete('${c1.id}')" class="text-[11px] text-blue-700 font-semibold underline mt-1">Voir fiche complète →</button>
+              <button onclick="ouvrirFicheComplete('${c1.id}')" class="text-[11px] font-bold underline mt-1">Voir fiche complète →</button>
             </div>
           </div>
-          <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 flex items-center gap-3.5">
+          <div style="border-left: 5px solid ${coul2.hex}; background-color: ${coul2.bgSoft};" class="p-4 rounded-xl border border-slate-200 flex items-center gap-3.5">
             ${avatarHtml(c2, "w-16 h-16")}
             <div>
               <h3 class="font-bold text-lg text-slate-900">${c2.nom}</h3>
               <div>${badgePartiHtml(c2)}</div>
-              <button onclick="ouvrirFicheComplete('${c2.id}')" class="text-[11px] text-rose-700 font-semibold underline mt-1">Voir fiche complète →</button>
+              <button onclick="ouvrirFicheComplete('${c2.id}')" class="text-[11px] font-bold underline mt-1">Voir fiche complète →</button>
             </div>
           </div>
         </div>
@@ -1371,8 +1586,8 @@
             <thead>
               <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
                 <th class="p-3 w-1/5">Critère</th>
-                <th class="p-3 w-2/5 text-blue-900">${c1.nom}</th>
-                <th class="p-3 w-2/5 text-rose-900">${c2.nom}</th>
+                <th style="color:${coul1.hex};" class="p-3 w-2/5 font-bold">${c1.nom}</th>
+                <th style="color:${coul2.hex};" class="p-3 w-2/5 font-bold">${c2.nom}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200">
@@ -1395,8 +1610,8 @@
           data: {
             labels: AXES_LISTE.map(a => AXES_LABELS[a]),
             datasets: [
-              { label: c1.nom, data: AXES_LISTE.map(axe => scoreMoyenCandidat(c1.id, axe) ?? 0), borderColor: "#2563eb", backgroundColor: "rgba(37, 99, 235, 0.18)", borderWidth: 2 },
-              { label: c2.nom, data: AXES_LISTE.map(axe => scoreMoyenCandidat(c2.id, axe) ?? 0), borderColor: "#e11d48", backgroundColor: "rgba(225, 29, 72, 0.18)", borderWidth: 2 }
+              { label: c1.nom, data: AXES_LISTE.map(axe => scoreMoyenCandidat(c1.id, axe) ?? 0), borderColor: coul1.hex, backgroundColor: coul1.bgSoft, borderWidth: 2.5 },
+              { label: c2.nom, data: AXES_LISTE.map(axe => scoreMoyenCandidat(c2.id, axe) ?? 0), borderColor: coul2.hex, backgroundColor: coul2.bgSoft, borderWidth: 2.5 }
             ]
           },
           options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: -2, max: 2, ticks: { stepSize: 1 } } } }
@@ -1405,15 +1620,219 @@
     }
 
     // =========================================================================
-    // PAGE 7 : LEXIQUE COMPLET
+    // PAGE 7 : TEST D'AFFINITÉ POLITIQUE (12 QUESTIONS CLÉS)
+    // =========================================================================
+    function construireTestAffinite() {
+      document.getElementById("liste-questions-affinite").innerHTML = QUESTIONS_AFFINITE.map((q, idx) => {
+        const rep = reponsesAffinite[q.id];
+        const btnStyle = val => rep === val
+          ? (val === 1 ? "bg-emerald-600 text-white border-emerald-600" : val === -1 ? "bg-rose-600 text-white border-rose-600" : "bg-slate-700 text-white border-slate-700")
+          : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800">Q${idx + 1} • ${q.theme}</span>
+              <p class="text-xs font-semibold text-slate-900 leading-relaxed">${q.texte}</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0 text-xs font-semibold">
+              <button onclick="repondreAffinite('${q.id}', 1)" class="px-3 py-1.5 rounded-lg border transition ${btnStyle(1)}">Pour</button>
+              <button onclick="repondreAffinite('${q.id}', 0)" class="px-3 py-1.5 rounded-lg border transition ${btnStyle(0)}">Neutre</button>
+              <button onclick="repondreAffinite('${q.id}', -1)" class="px-3 py-1.5 rounded-lg border transition ${btnStyle(-1)}">Contre</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      calculerResultatsAffinite();
+    }
+
+    function repondreAffinite(qid, val) {
+      if (reponsesAffinite[qid] === val) delete reponsesAffinite[qid];
+      else reponsesAffinite[qid] = val;
+      construireTestAffinite();
+    }
+
+    function reinitialiserTestAffinite() {
+      reponsesAffinite = {};
+      construireTestAffinite();
+    }
+
+    function calculerResultatsAffinite() {
+      const qIds = Object.keys(reponsesAffinite);
+      const zone = document.getElementById("resultats-affinite");
+
+      if (qIds.length === 0) {
+        zone.innerHTML = `<div class="p-4 rounded-lg bg-white border border-slate-200 text-xs text-slate-500 text-center">Répondez à au moins une question à gauche pour voir apparaître le classement d'affinité.</div>`;
+        return;
+      }
+
+      const scores = appData.candidats
+        .filter(c => candidatsVisibles.has(c.id))
+        .map(c => {
+          let points = 0;
+          let maxPoints = qIds.length * 2;
+          qIds.forEach(qid => {
+            const qObj = QUESTIONS_AFFINITE.find(x => x.id === qid);
+            const posCand = qObj.positions[c.id] ?? 0;
+            const posUser = reponsesAffinite[qid];
+            const dist = Math.abs(posCand - posUser); // 0, 1 ou 2
+            points += (2 - dist);
+          });
+          const pct = Math.round((points / maxPoints) * 100);
+          return { c, pct };
+        })
+        .sort((a, b) => b.pct - a.pct);
+
+      zone.innerHTML = `
+        <div class="text-[11px] font-semibold text-slate-600 mb-2">Basé sur <strong>${qIds.length} / ${QUESTIONS_AFFINITE.length}</strong> question(s) :</div>
+        ${scores.map(item => {
+          const coul = getCouleurCandidat(item.c.id).hex;
+          return `
+            <div onclick="ouvrirMenuCandidat('${item.c.id}')" class="bg-white p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:border-blue-400">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <div class="flex items-center gap-2">
+                  ${avatarHtml(item.c, "w-7 h-7")}
+                  <span class="font-bold text-slate-900">${item.c.nom}</span>
+                </div>
+                <span style="color:${coul};" class="font-extrabold text-sm">${item.pct}%</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2">
+                <div style="width:${item.pct}%; background-color:${coul};" class="h-2 rounded-full transition-all"></div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 8 : LEXIQUE & DEMANDES DE FONCTIONNALITÉS (CITOYEN + ADMIN)
     // =========================================================================
     function afficherLexiqueComplet() {
-      document.getElementById("liste-lexique-complet").innerHTML = Object.values(LEXIQUE_AIDE).map(item => `
-        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+      document.getElementById("liste-lexique-complet").innerHTML = LEXIQUE_COMPLET.map(item => `
+        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
           <h4 class="font-bold text-slate-900 mb-1">${item.titre}</h4>
           <p class="text-slate-600 leading-relaxed">${item.texte}</p>
         </div>
       `).join("");
+    }
+
+    function basculerModeAdmin() {
+      if (adminConnecte) {
+        adminConnecte = false;
+        codeAdminSaisi = "";
+        document.getElementById("btn-mode-admin").textContent = "🔒 Espace Administrateur";
+        document.getElementById("panneau-login-admin").classList.add("hidden");
+        afficherDemandesFeatures();
+      } else {
+        document.getElementById("panneau-login-admin").classList.toggle("hidden");
+      }
+    }
+
+    function validerCodeAdmin() {
+      const code = document.getElementById("input-code-admin").value.trim();
+      if (!code) return;
+      adminConnecte = true;
+      codeAdminSaisi = code;
+      document.getElementById("panneau-login-admin").classList.add("hidden");
+      document.getElementById("btn-mode-admin").textContent = "🔓 Mode Admin Actif (Déconnexion)";
+      afficherDemandesFeatures();
+    }
+
+    function soumettreDemandeFeature(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btn-submit-feat");
+      const msg = document.getElementById("msg-submit-feat");
+      btn.disabled = true;
+      btn.textContent = "Envoi en cours...";
+
+      const params = new URLSearchParams({
+        action: "add_feature",
+        categorie: document.getElementById("feat-categorie").value,
+        titre: document.getElementById("feat-titre").value,
+        description: document.getElementById("feat-desc").value,
+        email: document.getElementById("feat-email").value,
+        callback: "cbFeat_" + Date.now()
+      });
+
+      window[params.get("callback")] = function(res) {
+        btn.disabled = false;
+        btn.textContent = "Envoyer la demande";
+        msg.textContent = "✓ Merci ! Votre demande a bien été ajoutée au suivi.";
+        msg.className = "text-center font-semibold text-emerald-700 mt-2";
+        msg.classList.remove("hidden");
+        document.getElementById("feat-titre").value = "";
+        document.getElementById("feat-desc").value = "";
+        chargerDonnees();
+      };
+
+      const s = document.createElement("script");
+      s.src = URL_FLUX_JSON + "?" + params.toString();
+      document.body.appendChild(s);
+    }
+
+    function mettreAJourFeatureAdmin(idDemande) {
+      const statut = document.getElementById("statut-" + idDemande).value;
+      const reponse = document.getElementById("rep-" + idDemande).value;
+      const cb = "cbUpd_" + Date.now();
+
+      window[cb] = function(res) {
+        if (!res.ok) alert(res.message || "Erreur de code administrateur");
+        else chargerDonnees();
+      };
+
+      const params = new URLSearchParams({
+        action: "update_feature",
+        code: codeAdminSaisi,
+        id: idDemande,
+        statut: statut,
+        reponse: reponse,
+        callback: cb
+      });
+      const s = document.createElement("script");
+      s.src = URL_FLUX_JSON + "?" + params.toString();
+      document.body.appendChild(s);
+    }
+
+    function afficherDemandesFeatures() {
+      const liste = (appData.demandes_features || []).slice().reverse();
+      const zone = document.getElementById("liste-demandes-features");
+
+      if (!liste.length) {
+        zone.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-500">Aucune demande enregistrée pour le moment.</div>`;
+        return;
+      }
+
+      zone.innerHTML = liste.map(f => {
+        const badgeCoul = f.statut === "Validé" ? "bg-emerald-100 text-emerald-800" : f.statut === "Refusé" ? "bg-rose-100 text-rose-800" : f.statut === "Déployé" ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800";
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] text-slate-400">${f.id_demande}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-slate-200">${f.categorie}</span>
+                <strong class="text-slate-900">${f.titre}</strong>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full font-bold text-[11px] ${badgeCoul}">${f.statut}</span>
+            </div>
+            <p class="text-slate-700">${f.description}</p>
+            ${f.reponse_admin ? `<div class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700"><strong>Réponse de l'équipe :</strong> ${f.reponse_admin}</div>` : ''}
+
+            ${adminConnecte ? `
+              <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-2">
+                <select id="statut-${f.id_demande}" class="border border-slate-300 rounded px-2 py-1 bg-white">
+                  <option value="En attente" ${f.statut==='En attente'?'selected':''}>En attente</option>
+                  <option value="Validé" ${f.statut==='Validé'?'selected':''}>Validé</option>
+                  <option value="Déployé" ${f.statut==='Déployé'?'selected':''}>Déployé</option>
+                  <option value="Refusé" ${f.statut==='Refusé'?'selected':''}>Refusé</option>
+                </select>
+                <input type="text" id="rep-${f.id_demande}" value="${f.reponse_admin || ''}" placeholder="Réponse administrateur..." class="flex-1 border border-slate-300 rounded px-2 py-1 bg-white">
+                <button onclick="mettreAJourFeatureAdmin('${f.id_demande}')" class="bg-emerald-600 text-white px-3 py-1 rounded font-semibold hover:bg-emerald-700">Enregistrer</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
     }
 
     chargerDonnees();
