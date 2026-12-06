@@ -1,1 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatoire Analytique — Présidentielle 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
+  <script>
+    // REMPLACEZ UNIQUEMENT CETTE URL PAR CELLE GÉNÉRÉE PAR APPS SCRIPT :
+    const URL_FLUX_JSON = "https://drive.google.com/uc?export=download&id=1PYkHsH7qe9xBNs7V01lPio4Wtmj6pJtK";
+  </script>
+
+  <!-- En-tête -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-blue-400 font-semibold">Open Data • Droit • Macroéconomie</span>
+        <h1 class="text-2xl font-bold mt-1">Observatoire Présidentielle 2027</h1>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <span id="badge-maj" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-300">Chargement...</span>
+        <span id="badge-silence" class="hidden bg-amber-600 text-white font-semibold px-3 py-1.5 rounded-full">Mode Silence Électoral Actif</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bandeau légal Silence Électoral (affiché uniquement si actif) -->
+  <div id="alerte-silence" class="hidden bg-amber-50 border-b border-amber-300 text-amber-900 px-4 py-3 text-sm text-center font-medium"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 space-y-10">
+
+    <!-- VUE A : MATRICE DES CLIVAGES -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-800">Matrice Comparative des Clivages (-2 à +2)</h2>
+          <p class="text-sm text-slate-500">Sélectionnez deux axes d'analyse et filtrez les candidatures selon leur statut officiel.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Axe Horizontal (X)</label>
+            <select id="select-axe-x" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="Europe">Europe (Souverainisme ↔ Fédéralisme)</option>
+              <option value="Economie">Économie (Interventionnisme ↔ Libéralisme)</option>
+              <option value="Social">Social (Protection ↔ Flexibilité)</option>
+              <option value="Ecologie">Énergie & Écologie (Productivisme ↔ Sobriété)</option>
+              <option value="Regalien">Régalien (Ouverture ↔ Fermeté)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Axe Vertical (Y)</label>
+            <select id="select-axe-y" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="Economie" selected>Économie (Interventionnisme ↔ Libéralisme)</option>
+              <option value="Europe">Europe (Souverainisme ↔ Fédéralisme)</option>
+              <option value="Social">Social (Protection ↔ Flexibilité)</option>
+              <option value="Ecologie">Énergie & Écologie (Productivisme ↔ Sobriété)</option>
+              <option value="Regalien">Régalien (Ouverture ↔ Fermeté)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Statut Candidature</label>
+            <select id="filtre-statut" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="TOUS">Tous les profils suivis</option>
+              <option value="Officiel">Officiels (≥ 500 parrainages)</option>
+              <option value="Déclaré">Déclarés</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+        <div class="lg:col-span-2 bg-slate-50 rounded-lg p-4 border border-slate-200 h-96">
+          <canvas id="chart-matrice"></canvas>
+        </div>
+        <div id="legende-axes" class="space-y-4 text-sm bg-slate-50 p-5 rounded-lg border border-slate-200">
+          <h3 class="font-bold text-slate-800">Méthodologie de Double Codage</h3>
+          <p class="text-slate-600">Chaque score est la moyenne pondérée de 4 marqueurs factuels validés par deux analystes indépendants à partir des programmes chiffrés et votes parlementaires.</p>
+          <div class="text-xs text-slate-500 space-y-1 border-t border-slate-200 pt-3">
+            <div><strong>-2 :</strong> Rupture radicale vers le pôle A</div>
+            <div><strong>0 :</strong> Position médiane ou mixte</div>
+            <div><strong>+2 :</strong> Rupture radicale vers le pôle B</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE B : FICHES CANDIDATS MODULAIRES (10 WIDGETS) -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-slate-800">Dossiers d'Audit par Candidat</h2>
+        <span class="text-xs text-slate-500">Ordre d'affichage aléatoire par défaut</span>
+      </div>
+      <div id="grille-candidats" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- RÉFÉRENTIEL TRANSPARENCE DES THINK TANKS -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-3">Transparence Méthodologique des Instituts Référencés</h2>
+      <div id="liste-think-tanks" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Jeu de secours local si l'URL Google Drive n'est pas encore collée
+    const DONNEES_DEMO = {
+      meta: { derniere_mise_a_jour: new Date().toISOString(), silence_electoral_actif: false, message_legal: "" },
+      candidats: [
+        { id: "cand_01", nom: "Candidat Exemple A", parti: "Mouvement A", statut_candidature: "Officiel", age: 52, formation: "Sciences Po Paris / ENA", metier_origine: "Haut fonctionnaire", mandats_cles: "Député (2017-2027), Ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 84, arcom_temps_parole_min: 420 },
+        { id: "cand_02", nom: "Candidat Exemple B", parti: "Alliance B", statut_candidature: "Déclaré", age: 48, formation: "Master Économie (Paris-Dauphine)", metier_origine: "Économiste / Secteur privé", mandats_cles: "Député européen (2019-2027)", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 91, arcom_temps_parole_min: 385 }
+      ],
+      axes_marqueurs: [
+        { candidat_id: "cand_01", axe: "Europe", score_valide: 1.25 },
+        { candidat_id: "cand_01", axe: "Economie", score_valide: 1.0 },
+        { candidat_id: "cand_02", axe: "Europe", score_valide: -1.75 },
+        { candidat_id: "cand_02", axe: "Economie", score_valide: -1.5 }
+      ],
+      propositions: [
+        { candidat_id: "cand_01", theme: "Économie", titre_mesure: "Exonération charges PME", description: "Baisse de 5 points des cotisations patronales sous 2 SMIC", badge_juridique: "Voie législative", source_url: "https://exemple.fr" },
+        { candidat_id: "cand_02", theme: "Europe", titre_mesure: "Moratoire règles budgétaires UE", description: "Suspension unilatérale de la règle des 3 % de déficit", badge_juridique: "Incompatibilité européenne", source_url: "https://exemple.fr" }
+      ],
+      audit_budgetaire: [
+        { candidat_id: "cand_01", depenses_nouvelles_md_an: 28.5, recettes_fiscales_md_an: 8.0, economies_documentees_md_an: 16.5, gains_hypothetiques_md_an: 6.0, solde_net_annuel_md: "+2.0", dette_pib_2032_pct: 111.5, hypothese_croissance_pct: 1.6, source_chiffrage_url: "https://www.institutmontaigne.org" },
+        { candidat_id: "cand_02", depenses_nouvelles_md_an: 65.0, recettes_fiscales_md_an: 48.0, economies_documentees_md_an: 7.0, gains_hypothetiques_md_an: 15.0, solde_net_annuel_md: "+5.0", dette_pib_2032_pct: 114.2, hypothese_croissance_pct: 1.8, source_chiffrage_url: "https://www.ofce.sciences-po.fr" }
+      ],
+      parrainages: [
+        { candidat_id: "cand_01", parrainages_valides_cc: 542, nb_departements_couverts: 48, statut_seuil_500: "Validé (>= 500)" },
+        { candidat_id: "cand_02", parrainages_valides_cc: 310, nb_departements_couverts: 29, statut_seuil_500: "En cours" }
+      ],
+      sondages: [
+        { candidat_id: "cand_01", institut: "Ifop-Fiducial", intention_tour_1_pct: 22.5, marge_erreur_pct: 2.1, certitude_choix_pct: 68 },
+        { candidat_id: "cand_02", institut: "Ifop-Fiducial", intention_tour_1_pct: 19.0, marge_erreur_pct: 2.0, certitude_choix_pct: 74 }
+      ],
+      judiciaire_cnccfp: [
+        { candidat_id: "cand_01", type_info: "CNCCFP", statut_exact: "Comptes validés (2022)", resume_factuel: "Compte de campagne approuvé sans réformation majeure", ineligibilite: "Non" },
+        { candidat_id: "cand_02", type_info: "Judiciaire", statut_exact: "Information judiciaire en cours", resume_factuel: "Enquête préliminaire (présomption d'innocence)", ineligibilite: "Non" }
+      ],
+      changelog: [
+        { candidat_id: "cand_02", date_changement: "2026-11-28", axe_concerne: "Social", type_evolution: "Inflexion", ancienne_position: "Retraite à 60 ans immédiate", nouvelle_position: "Transition progressive sur 5 ans" }
+      ],
+      think_tanks: [
+        { nom: "Institut Montaigne", modele_macro: "Modèle néo-keynésien d'offre", financement: "Cotisations entreprises adhérentes", orientation_reconnue: "Libéral-réformateur", site_url: "https://www.institutmontaigne.org" },
+        { nom: "OFCE (Sciences Po)", modele_macro: "Modèle macroéconométrique e-mod.fr", financement: "Dotation publique (FNSP / État)", orientation_reconnue: "Keynésien / Académique", site_url: "https://www.ofce.sciences-po.fr" }
+      ]
+    };
+
+    let appData = null;
+    let chartInstance = null;
+
+    async function chargerDonnees() {
+      try {
+        if (URL_FLUX_JSON && URL_FLUX_JSON.startsWith("http")) {
+          // Utilisation d'un proxy CORS public léger pour lire le fichier Google Drive côté client
+          const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_FLUX_JSON);
+          const rep = await fetch(proxyUrl);
+          if (!rep.ok) throw new Error("Erreur réseau");
+          appData = await rep.json();
+        } else {
+          appData = DONNEES_DEMO;
+        }
+      } catch (e) {
+        console.warn("Basculé sur le jeu de démonstration :", e);
+        appData = DONNEES_DEMO;
+      }
+
+      // Mélange aléatoire initial des candidats (Règle de neutralité V3)
+      appData.candidats.sort(() => Math.random() - 0.5);
+      initialiserInterface();
+    }
+
+    function initialiserInterface() {
+      document.getElementById("badge-maj").textContent = "MAJ : " + new Date(appData.meta.derniere_mise_a_jour).toLocaleDateString("fr-FR");
+
+      if (appData.meta.silence_electoral_actif) {
+        document.getElementById("badge-silence").classList.remove("hidden");
+        const alerte = document.getElementById("alerte-silence");
+        alerte.textContent = appData.meta.message_legal;
+        alerte.classList.remove("hidden");
+      }
+
+      document.getElementById("select-axe-x").addEventListener("change", rafraichirVues);
+      document.getElementById("select-axe-y").addEventListener("change", rafraichirVues);
+      document.getElementById("filtre-statut").addEventListener("change", rafraichirVues);
+
+      afficherThinkTanks();
+      rafraichirVues();
+    }
+
+    function scoreMoyenCandidat(candidatId, axe) {
+      const notes = appData.axes_marqueurs.filter(m => m.candidat_id === candidatId && m.axe === axe && m.score_valide !== "ND");
+      if (!notes.length) return null;
+      const somme = notes.reduce((acc, n) => acc + parseFloat(n.score_valide), 0);
+      return Number((somme / notes.length).toFixed(2));
+    }
+
+    function rafraichirVues() {
+      const axeX = document.getElementById("select-axe-x").value;
+      const axeY = document.getElementById("select-axe-y").value;
+      const statut = document.getElementById("filtre-statut").value;
+
+      const filtres = appData.candidats.filter(c => statut === "TOUS" || c.statut_candidature === statut);
+
+      // Mise à jour Graphique 2D
+      const points = filtres.map(c => ({
+        x: scoreMoyenCandidat(c.id, axeX) ?? 0,
+        y: scoreMoyenCandidat(c.id, axeY) ?? 0,
+        label: c.nom
+      }));
+
+      if (chartInstance) chartInstance.destroy();
+      const ctx = document.getElementById("chart-matrice").getContext("2d");
+      chartInstance = new Chart(ctx, {
+        type: "scatter",
+        data: {
+          datasets: [{
+            label: "Candidats",
+            data: points,
+            backgroundColor: "#2563eb",
+            pointRadius: 8,
+            pointHoverRadius: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: -2.2, max: 2.2, title: { display: true, text: axeX + " (-2 à +2)" }, grid: { color: ctx => ctx.tick.value === 0 ? "#0f172a" : "#e2e8f0" } },
+            y: { min: -2.2, max: 2.2, title: { display: true, text: axeY + " (-2 à +2)" }, grid: { color: ctx => ctx.tick.value === 0 ? "#0f172a" : "#e2e8f0" } }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.raw.label} (${axeX}: ${ctx.raw.x}, ${axeY}: ${ctx.raw.y})`
+              }
+            }
+          }
+        }
+      });
+
+      // Mise à jour des Fiches Candidats
+      const conteneur = document.getElementById("grille-candidats");
+      conteneur.innerHTML = filtres.map(c => {
+        const parr = appData.parrainages.find(p => p.candidat_id === c.id) || {};
+        const budg = appData.audit_budgetaire.find(b => b.candidat_id === c.id) || {};
+        const sond = appData.sondages.find(s => s.candidat_id === c.id);
+        const props = appData.propositions.filter(p => p.candidat_id === c.id);
+        const jud = appData.judiciaire_cnccfp.filter(j => j.candidat_id === c.id);
+        const chg = appData.changelog.filter(ch => ch.candidat_id === c.id);
+
+        const pctParr = Math.min(100, Math.round(((parr.parrainages_valides_cc || 0) / 500) * 100));
+
+        return `
+          <article class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between">
+            <div class="p-6 space-y-5">
+              <!-- Widget 1 : Identité & Parcours -->
+              <div class="flex justify-between items-start border-b border-slate-100 pb-4">
+                <div>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${c.statut_candidature === 'Officiel' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${c.statut_candidature}</span>
+                  <h3 class="text-lg font-bold text-slate-900 mt-1">${c.nom}</h3>
+                  <p class="text-xs text-slate-500">${c.parti} • ${c.age} ans • ${c.formation}</p>
+                  <p class="text-xs text-slate-600 mt-0.5">Métier : ${c.metier_origine} | Mandats : ${c.mandats_cles}</p>
+                </div>
+                <div class="text-right text-xs">
+                  <div class="font-semibold text-slate-700">Assiduité : ${c.assiduite_parlement_pct || 'ND'}%</div>
+                  <div class="text-slate-500">Arcom : ${c.arcom_temps_parole_min || 0} min</div>
+                  <a href="${c.hatvp_url}" target="_blank" class="text-blue-600 underline mt-1 inline-block">Déclaration HATVP ↗</a>
+                </div>
+              </div>
+
+              <!-- Widget 2 & 3 : Parrainages & Sondages -->
+              <div class="grid grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-lg border border-slate-100 text-xs">
+                <div>
+                  <div class="font-semibold text-slate-700 mb-1">Parrainages CC : ${parr.parrainages_valides_cc || 0} / 500</div>
+                  <div class="w-full bg-slate-200 rounded-full h-2 mb-1">
+                    <div class="bg-blue-600 h-2 rounded-full" style="width: ${pctParr}%"></div>
+                  </div>
+                  <div class="text-slate-500">${parr.nb_departements_couverts || 0} / 30 départements min.</div>
+                </div>
+                <div>
+                  <div class="font-semibold text-slate-700 mb-1">Intentions 1er Tour</div>
+                  ${appData.meta.silence_electoral_actif
+                    ? `<div class="text-amber-700 font-medium">Masqué (Silence électoral)</div>`
+                    : sond
+                      ? `<div class="text-base font-bold text-slate-900">${sond.intention_tour_1_pct}% <span class="text-xs font-normal text-slate-500">(±${sond.marge_erreur_pct}%)</span></div>
+                         <div class="text-slate-500">${sond.institut} • Sûrs : ${sond.certitude_choix_pct}%</div>`
+                      : `<div class="text-slate-400">Non testé</div>`
+                  }
+                </div>
+              </div>
+
+              <!-- Widget 7 : Audit Budgétaire -->
+              <div class="border border-slate-200 rounded-lg p-3.5 text-xs">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="font-bold text-slate-800 uppercase">Audit Budgétaire & Macro</span>
+                  <a href="${budg.source_chiffrage_url || '#'}" target="_blank" class="text-blue-600 underline">Source chiffrage ↗</a>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 p-2 rounded">
+                  <div><div class="text-slate-500">Dépenses/an</div><div class="font-bold text-rose-700">${budg.depenses_nouvelles_md_an || 0} Md€</div></div>
+                  <div><div class="text-slate-500">Solde net</div><div class="font-bold text-slate-900">${budg.solde_net_annuel_md || 'ND'} Md€</div></div>
+                  <div><div class="text-slate-500">Dette 2032</div><div class="font-bold text-slate-900">${budg.dette_pib_2032_pct || 'ND'}% PIB</div></div>
+                </div>
+              </div>
+
+              <!-- Widget 5 & 8 : Propositions & Stress-Test Juridique -->
+              <div class="space-y-2 text-xs">
+                <div class="font-bold text-slate-800 uppercase">Mesures Phares & Stress-Test Juridique</div>
+                ${props.map(p => `
+                  <div class="p-2.5 rounded border border-slate-100 bg-slate-50">
+                    <div class="flex justify-between gap-2">
+                      <span class="font-semibold text-slate-800">${p.titre_mesure}</span>
+                      <span class="px-2 py-0.5 rounded text-[11px] font-medium ${p.badge_juridique.includes('Incompatibilité') ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">${p.badge_juridique}</span>
+                    </div>
+                    <p class="text-slate-600 mt-1">${p.description}</p>
+                  </div>
+                `).join("")}
+              </div>
+
+              <!-- Widget 10 & Changelog : Judiciaire / CNCCFP / Évolutions -->
+              <div class="border-t border-slate-100 pt-3 text-xs space-y-1.5">
+                ${jud.map(j => `<div><span class="font-semibold">[${j.type_info}] ${j.statut_exact} :</span> <span class="text-slate-600">${j.resume_factuel}</span></div>`).join("")}
+                ${chg.map(ch => `<div class="text-indigo-700 bg-indigo-50 p-2 rounded"><strong>Changelog (${ch.date_changement}) :</strong> ${ch.ancienne_position} → ${ch.nouvelle_position}</div>`).join("")}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function afficherThinkTanks() {
+      document.getElementById("liste-think-tanks").innerHTML = appData.think_tanks.map(tt => `
+        <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50">
+          <div class="font-bold text-slate-800">${tt.nom}</div>
+          <div class="text-xs text-slate-600 mt-1"><strong>Modèle :</strong> ${tt.modele_macro}</div>
+          <div class="text-xs text-slate-600"><strong>Financement :</strong> ${tt.financement}</div>
+          <div class="text-xs text-blue-700 font-medium mt-1">Orientation : ${tt.orientation_reconnue}</div>
+        </div>
+      `).join("");
+    }
+
+    chargerDonnees();
+  </script>
+</body>
+</html>
