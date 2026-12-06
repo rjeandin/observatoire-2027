@@ -10,7 +10,6 @@
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
   <script>
-    // URL de votre flux JSON public Google Drive déjà configurée :
     const URL_FLUX_JSON = "https://drive.google.com/uc?export=download&id=1PYkHsH7qe9xBNs7V01lPio4Wtmj6pJtK";
   </script>
 
@@ -28,61 +27,103 @@
     </div>
   </header>
 
-  <!-- Bandeau légal Silence Électoral (affiché uniquement si actif) -->
+  <!-- Bandeau légal Silence Électoral -->
   <div id="alerte-silence" class="hidden bg-amber-50 border-b border-amber-300 text-amber-900 px-4 py-3 text-sm text-center font-medium"></div>
 
   <main class="max-w-7xl mx-auto px-4 py-8 space-y-10">
 
-    <!-- VUE A : MATRICE DES CLIVAGES -->
-    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+    <!-- VUE A : EXPLORATEUR DE CLIVAGES (MATRICE 2D + RADAR 5 AXES + PONDÉRATION) -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
-          <h2 class="text-xl font-bold text-slate-800">Matrice Comparative des Clivages (-2 à +2)</h2>
-          <p class="text-sm text-slate-500">Sélectionnez deux axes d'analyse et filtrez les candidatures selon leur statut officiel.</p>
+          <h2 class="text-xl font-bold text-slate-800">Explorateur Comparatif des Clivages (-2 à +2)</h2>
+          <p class="text-sm text-slate-500">Basculez entre la Matrice 2D et le Radar multi-axes, ou ajustez vos propres pondérations.</p>
         </div>
-        <div class="flex flex-wrap gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Axe Horizontal (X)</label>
-            <select id="select-axe-x" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-              <option value="Europe">Europe (Souverainisme ↔ Fédéralisme)</option>
-              <option value="Economie">Économie (Interventionnisme ↔ Libéralisme)</option>
-              <option value="Social">Social (Protection ↔ Flexibilité)</option>
-              <option value="Ecologie">Énergie & Écologie (Productivisme ↔ Sobriété)</option>
-              <option value="Regalien">Régalien (Ouverture ↔ Fermeté)</option>
-            </select>
+
+        <!-- Onglets de visualisation & Filtre statut -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-1 text-xs font-semibold">
+            <button id="btn-mode-2d" class="px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm">Matrice 2D</button>
+            <button id="btn-mode-radar" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900">Radar 5 Axes</button>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Axe Vertical (Y)</label>
-            <select id="select-axe-y" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-              <option value="Economie" selected>Économie (Interventionnisme ↔ Libéralisme)</option>
-              <option value="Europe">Europe (Souverainisme ↔ Fédéralisme)</option>
-              <option value="Social">Social (Protection ↔ Flexibilité)</option>
-              <option value="Ecologie">Énergie & Écologie (Productivisme ↔ Sobriété)</option>
-              <option value="Regalien">Régalien (Ouverture ↔ Fermeté)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Statut Candidature</label>
-            <select id="filtre-statut" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
-              <option value="TOUS">Tous les profils suivis</option>
-              <option value="Officiel">Officiels (≥ 500 parrainages)</option>
-              <option value="Déclaré">Déclarés</option>
-            </select>
-          </div>
+
+          <select id="filtre-statut" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
+            <option value="TOUS">Tous les candidats suivis (10)</option>
+            <option value="Officiel">Officiels (≥ 500 parrainages)</option>
+            <option value="Déclaré">Déclarés</option>
+          </select>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-        <div class="lg:col-span-2 bg-slate-50 rounded-lg p-4 border border-slate-200 h-96">
-          <canvas id="chart-matrice"></canvas>
+      <!-- Barre de contrôles spécifiques au mode actif -->
+      <div id="controles-2d" class="flex flex-wrap gap-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Axe Horizontal (X)</label>
+          <select id="select-axe-x" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="Europe">Europe (Souverainisme ↔ Fédéralisme)</option>
+            <option value="Economie">Économie (Interventionnisme ↔ Libéralisme)</option>
+            <option value="Social">Social (Protection ↔ Flexibilité)</option>
+            <option value="Ecologie">Énergie & Écologie (Productivisme ↔ Sobriété)</option>
+            <option value="Regalien">Régalien (Ouverture ↔ Fermeté)</option>
+          </select>
         </div>
-        <div id="legende-axes" class="space-y-4 text-sm bg-slate-50 p-5 rounded-lg border border-slate-200">
-          <h3 class="font-bold text-slate-800">Méthodologie de Double Codage</h3>
-          <p class="text-slate-600">Chaque score est la moyenne pondérée de 4 marqueurs factuels validés par deux analystes indépendants à partir des programmes chiffrés et votes parlementaires.</p>
-          <div class="text-xs text-slate-500 space-y-1 border-t border-slate-200 pt-3">
-            <div><strong>-2 :</strong> Rupture radicale vers le pôle A</div>
-            <div><strong>0 :</strong> Position médiane ou mixte</div>
-            <div><strong>+2 :</strong> Rupture radicale vers le pôle B</div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Axe Vertical (Y)</label>
+          <select id="select-axe-y" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="Economie" selected>Économie (Interventionnisme ↔ Libéralisme)</option>
+            <option value="Europe">Europe (Souverainisme ↔ Fédéralisme)</option>
+            <option value="Social">Social (Protection ↔ Flexibilité)</option>
+            <option value="Ecologie">Énergie & Écologie (Productivisme ↔ Sobriété)</option>
+            <option value="Regalien">Régalien (Ouverture ↔ Fermeté)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="controles-radar" class="hidden bg-slate-50 p-4 rounded-lg border border-slate-200">
+        <div class="text-xs font-semibold text-slate-600 uppercase mb-2">Sélectionnez jusqu'à 4 candidats à superposer sur le Radar :</div>
+        <div id="selecteurs-radar" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Zone Graphique + Panneau de Pondération Personnalisée -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div class="lg:col-span-2 bg-slate-50 rounded-lg p-4 border border-slate-200 h-[430px]">
+          <canvas id="chart-principal"></canvas>
+        </div>
+
+        <!-- Sélecteur de Pondération Personnalisée -->
+        <div class="bg-slate-50 p-5 rounded-lg border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-sm text-slate-800 uppercase">Pondération Personnalisée</h3>
+            <button id="btn-reset-poids" class="text-xs text-blue-600 hover:underline">Réinitialiser</button>
+          </div>
+          <p class="text-xs text-slate-500">Ajustez l'importance de chaque axe dans votre lecture (modifie l'échelle du Radar et le score global pondéré de chaque fiche).</p>
+
+          <div class="space-y-3 text-xs" id="sliders-ponderation">
+            <div>
+              <div class="flex justify-between font-medium"><span>1. Europe</span><span id="val-poids-Europe">100%</span></div>
+              <input type="range" min="0" max="200" step="25" value="100" data-axe="Europe" class="w-full accent-blue-600 slider-poids">
+            </div>
+            <div>
+              <div class="flex justify-between font-medium"><span>2. Économie & Fiscalité</span><span id="val-poids-Economie">100%</span></div>
+              <input type="range" min="0" max="200" step="25" value="100" data-axe="Economie" class="w-full accent-blue-600 slider-poids">
+            </div>
+            <div>
+              <div class="flex justify-between font-medium"><span>3. Social & Travail</span><span id="val-poids-Social">100%</span></div>
+              <input type="range" min="0" max="200" step="25" value="100" data-axe="Social" class="w-full accent-blue-600 slider-poids">
+            </div>
+            <div>
+              <div class="flex justify-between font-medium"><span>4. Énergie & Écologie</span><span id="val-poids-Ecologie">100%</span></div>
+              <input type="range" min="0" max="200" step="25" value="100" data-axe="Ecologie" class="w-full accent-blue-600 slider-poids">
+            </div>
+            <div>
+              <div class="flex justify-between font-medium"><span>5. Régalien & Institutions</span><span id="val-poids-Regalien">100%</span></div>
+              <input type="range" min="0" max="200" step="25" value="100" data-axe="Regalien" class="w-full accent-blue-600 slider-poids">
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-500 border-t border-slate-200 pt-2">
+            <strong>-2 :</strong> Pôle Souverainiste / Interventionniste / Protecteur / Productiviste / Ouvert<br>
+            <strong>+2 :</strong> Pôle Fédéraliste / Libéral / Flexible / Sobriété / Fermeté
           </div>
         </div>
       </div>
@@ -90,9 +131,16 @@
 
     <!-- VUE B : FICHES CANDIDATS MODULAIRES -->
     <section>
-      <div class="flex items-center justify-between mb-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <h2 class="text-xl font-bold text-slate-800">Dossiers d'Audit par Candidat</h2>
-        <span class="text-xs text-slate-500">Ordre d'affichage aléatoire par défaut</span>
+        <div class="flex items-center gap-3 text-xs">
+          <span class="text-slate-500">Trier par :</span>
+          <select id="tri-candidats" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+            <option value="aleatoire">Ordre aléatoire (Neutre)</option>
+            <option value="sondages">Intentions de vote (décroissant)</option>
+            <option value="score_pondere">Score pondéré personnalisé</option>
+          </select>
+        </div>
       </div>
       <div id="grille-candidats" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
@@ -106,14 +154,32 @@
   </main>
 
   <script>
+    const AXES_LISTE = ["Europe", "Economie", "Social", "Ecologie", "Regalien"];
+    const AXES_LABELS = {
+      Europe: "Europe",
+      Economie: "Économie",
+      Social: "Social",
+      Ecologie: "Écologie",
+      Regalien: "Régalien"
+    };
+    const COULEURS_RADAR = [
+      { border: "#2563eb", bg: "rgba(37, 99, 235, 0.15)" },
+      { border: "#dc2626", bg: "rgba(220, 38, 38, 0.15)" },
+      { border: "#059669", bg: "rgba(5, 150, 105, 0.15)" },
+      { border: "#d97706", bg: "rgba(217, 119, 6, 0.15)" }
+    ];
+
     let appData = null;
     let chartInstance = null;
+    let modeGraphique = "2D"; // "2D" ou "RADAR"
+    let candidatsRadarSelectionnes = [];
+    let poidsAxes = { Europe: 1, Economie: 1, Social: 1, Ecologie: 1, Regalien: 1 };
 
     async function chargerDonnees() {
       try {
         const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_FLUX_JSON);
         const rep = await fetch(proxyUrl);
-        if (!rep.ok) throw new Error("Erreur de chargement du flux Drive");
+        if (!rep.ok) throw new Error("Erreur réseau");
         appData = await rep.json();
       } catch (e) {
         document.getElementById("badge-maj").textContent = "Erreur de synchronisation";
@@ -121,8 +187,11 @@
         return;
       }
 
-      // Mélange aléatoire initial des candidats (Règle de neutralité V3)
+      // Mélange aléatoire initial (Neutralité V3)
       appData.candidats.sort(() => Math.random() - 0.5);
+      // Sélection par défaut des 3 premiers candidats pour le Radar
+      candidatsRadarSelectionnes = appData.candidats.slice(0, 3).map(c => c.id);
+
       initialiserInterface();
     }
 
@@ -136,12 +205,84 @@
         alerte.classList.remove("hidden");
       }
 
+      // Boutons bascule 2D / Radar
+      document.getElementById("btn-mode-2d").addEventListener("click", () => basculerMode("2D"));
+      document.getElementById("btn-mode-radar").addEventListener("click", () => basculerMode("RADAR"));
+
+      // Filtres et Tris
       document.getElementById("select-axe-x").addEventListener("change", rafraichirVues);
       document.getElementById("select-axe-y").addEventListener("change", rafraichirVues);
       document.getElementById("filtre-statut").addEventListener("change", rafraichirVues);
+      document.getElementById("tri-candidats").addEventListener("change", rafraichirVues);
 
+      // Sliders de pondération personnalisée
+      document.querySelectorAll(".slider-poids").forEach(slider => {
+        slider.addEventListener("input", e => {
+          const axe = e.target.dataset.axe;
+          const pct = parseInt(e.target.value, 10);
+          poidsAxes[axe] = pct / 100;
+          document.getElementById("val-poids-" + axe).textContent = pct + "%";
+          rafraichirVues();
+        });
+      });
+
+      document.getElementById("btn-reset-poids").addEventListener("click", () => {
+        AXES_LISTE.forEach(axe => {
+          poidsAxes[axe] = 1;
+          document.getElementById("val-poids-" + axe).textContent = "100%";
+        });
+        document.querySelectorAll(".slider-poids").forEach(s => s.value = 100);
+        rafraichirVues();
+      });
+
+      construireSelecteursRadar();
       afficherThinkTanks();
       rafraichirVues();
+    }
+
+    function basculerMode(nouveauMode) {
+      modeGraphique = nouveauMode;
+      const btn2d = document.getElementById("btn-mode-2d");
+      const btnRadar = document.getElementById("btn-mode-radar");
+
+      if (nouveauMode === "2D") {
+        btn2d.className = "px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm";
+        btnRadar.className = "px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900";
+        document.getElementById("controles-2d").classList.remove("hidden");
+        document.getElementById("controles-radar").classList.add("hidden");
+      } else {
+        btnRadar.className = "px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm";
+        btn2d.className = "px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900";
+        document.getElementById("controles-radar").classList.remove("hidden");
+        document.getElementById("controles-2d").classList.add("hidden");
+      }
+      rafraichirVues();
+    }
+
+    function construireSelecteursRadar() {
+      const zone = document.getElementById("selecteurs-radar");
+      zone.innerHTML = appData.candidats.map(c => {
+        const actif = candidatsRadarSelectionnes.includes(c.id);
+        return `
+          <button data-cid="${c.id}" class="btn-cand-radar px-3 py-1 rounded-full text-xs font-medium border transition ${actif ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
+            ${c.nom}
+          </button>
+        `;
+      }).join("");
+
+      zone.querySelectorAll(".btn-cand-radar").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.cid;
+          if (candidatsRadarSelectionnes.includes(cid)) {
+            candidatsRadarSelectionnes = candidatsRadarSelectionnes.filter(id => id !== cid);
+          } else {
+            if (candidatsRadarSelectionnes.length >= 4) candidatsRadarSelectionnes.shift();
+            candidatsRadarSelectionnes.push(cid);
+          }
+          construireSelecteursRadar();
+          if (modeGraphique === "RADAR") rafraichirVues();
+        });
+      });
     }
 
     function scoreMoyenCandidat(candidatId, axe) {
@@ -151,51 +292,114 @@
       return Number((somme / notes.length).toFixed(2));
     }
 
+    function calculerScoreGlobalPondere(candidatId) {
+      let sommePonderee = 0;
+      let sommePoids = 0;
+      AXES_LISTE.forEach(axe => {
+        const s = scoreMoyenCandidat(candidatId, axe);
+        const p = poidsAxes[axe];
+        if (s !== null && p > 0) {
+          sommePonderee += s * p;
+          sommePoids += p;
+        }
+      });
+      if (sommePoids === 0) return 0;
+      return Number((sommePonderee / sommePoids).toFixed(2));
+    }
+
     function rafraichirVues() {
-      const axeX = document.getElementById("select-axe-x").value;
-      const axeY = document.getElementById("select-axe-y").value;
       const statut = document.getElementById("filtre-statut").value;
+      const tri = document.getElementById("tri-candidats").value;
 
-      const filtres = appData.candidats.filter(c => statut === "TOUS" || c.statut_candidature === statut);
+      let filtres = appData.candidats.filter(c => statut === "TOUS" || c.statut_candidature === statut);
 
-      // Graphique 2D
-      const points = filtres.map(c => ({
-        x: scoreMoyenCandidat(c.id, axeX) ?? 0,
-        y: scoreMoyenCandidat(c.id, axeY) ?? 0,
-        label: c.nom
-      }));
+      if (tri === "sondages" && !appData.meta.silence_electoral_actif) {
+        filtres.sort((a, b) => {
+          const sa = (appData.sondages.find(s => s.candidat_id === a.id) || {}).intention_tour_1_pct || 0;
+          const sb = (appData.sondages.find(s => s.candidat_id === b.id) || {}).intention_tour_1_pct || 0;
+          return sb - sa;
+        });
+      } else if (tri === "score_pondere") {
+        filtres.sort((a, b) => calculerScoreGlobalPondere(b.id) - calculerScoreGlobalPondere(a.id));
+      }
 
       if (chartInstance) chartInstance.destroy();
-      const ctx = document.getElementById("chart-matrice").getContext("2d");
-      chartInstance = new Chart(ctx, {
-        type: "scatter",
-        data: {
-          datasets: [{
-            label: "Candidats",
-            data: points,
-            backgroundColor: "#2563eb",
-            pointRadius: 8,
-            pointHoverRadius: 10
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { min: -2.2, max: 2.2, title: { display: true, text: axeX + " (-2 à +2)" }, grid: { color: ctx => ctx.tick.value === 0 ? "#0f172a" : "#e2e8f0" } },
-            y: { min: -2.2, max: 2.2, title: { display: true, text: axeY + " (-2 à +2)" }, grid: { color: ctx => ctx.tick.value === 0 ? "#0f172a" : "#e2e8f0" } }
+      const ctx = document.getElementById("chart-principal").getContext("2d");
+
+      if (modeGraphique === "2D") {
+        const axeX = document.getElementById("select-axe-x").value;
+        const axeY = document.getElementById("select-axe-y").value;
+
+        const points = filtres.map(c => ({
+          x: Number(((scoreMoyenCandidat(c.id, axeX) ?? 0) * poidsAxes[axeX]).toFixed(2)),
+          y: Number(((scoreMoyenCandidat(c.id, axeY) ?? 0) * poidsAxes[axeY]).toFixed(2)),
+          label: c.nom
+        }));
+
+        chartInstance = new Chart(ctx, {
+          type: "scatter",
+          data: {
+            datasets: [{
+              label: "Candidats",
+              data: points,
+              backgroundColor: "#2563eb",
+              pointRadius: 8,
+              pointHoverRadius: 11
+            }]
           },
-          plugins: {
-            tooltip: {
-              callbacks: {
-                label: ctx => `${ctx.raw.label} (${axeX}: ${ctx.raw.x}, ${axeY}: ${ctx.raw.y})`
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { min: -2.5, max: 2.5, title: { display: true, text: AXES_LABELS[axeX] + " (pondéré)" }, grid: { color: c => c.tick.value === 0 ? "#0f172a" : "#e2e8f0" } },
+              y: { min: -2.5, max: 2.5, title: { display: true, text: AXES_LABELS[axeY] + " (pondéré)" }, grid: { color: c => c.tick.value === 0 ? "#0f172a" : "#e2e8f0" } }
+            },
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  label: c => `${c.raw.label} (${AXES_LABELS[axeX]}: ${c.raw.x}, ${AXES_LABELS[axeY]}: ${c.raw.y})`
+                }
               }
             }
           }
-        }
-      });
+        });
+      } else {
+        // MODE RADAR 5 AXES
+        const datasets = candidatsRadarSelectionnes.map((cid, idx) => {
+          const cand = appData.candidats.find(c => c.id === cid);
+          if (!cand) return null;
+          const coul = COULEURS_RADAR[idx % COULEURS_RADAR.length];
+          return {
+            label: cand.nom,
+            data: AXES_LISTE.map(axe => Number(((scoreMoyenCandidat(cid, axe) ?? 0) * poidsAxes[axe]).toFixed(2))),
+            borderColor: coul.border,
+            backgroundColor: coul.bg,
+            borderWidth: 2,
+            pointRadius: 4
+          };
+        }).filter(Boolean);
 
-      // Fiches Candidats
+        chartInstance = new Chart(ctx, {
+          type: "radar",
+          data: {
+            labels: AXES_LISTE.map(a => AXES_LABELS[a]),
+            datasets: datasets
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              r: {
+                min: -2.5,
+                max: 2.5,
+                ticks: { stepSize: 1 }
+              }
+            }
+          }
+        });
+      }
+
+      // Rendu des Fiches Candidats
       const conteneur = document.getElementById("grille-candidats");
       conteneur.innerHTML = filtres.map(c => {
         const parr = appData.parrainages.find(p => p.candidat_id === c.id) || {};
@@ -207,6 +411,7 @@
         const eqp = appData.equipe_campagne.filter(e => e.candidat_id === c.id);
 
         const pctParr = Math.min(100, Math.round(((parr.parrainages_valides_cc || 0) / 500) * 100));
+        const scorePondere = calculerScoreGlobalPondere(c.id);
 
         return `
           <article class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between">
@@ -214,15 +419,18 @@
               <!-- Widget 1 : Identité & Parcours -->
               <div class="flex justify-between items-start border-b border-slate-100 pb-4">
                 <div>
-                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${c.statut_candidature === 'Officiel' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${c.statut_candidature}</span>
-                  <h3 class="text-lg font-bold text-slate-900 mt-1">${c.nom}</h3>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${c.statut_candidature === 'Officiel' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${c.statut_candidature}</span>
+                    <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-mono">Score pondéré : ${scorePondere > 0 ? '+' + scorePondere : scorePondere}</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-slate-900 mt-1.5">${c.nom}</h3>
                   <p class="text-xs text-slate-500">${c.parti} • ${c.age} ans • ${c.formation}</p>
                   <p class="text-xs text-slate-600 mt-0.5">Métier : ${c.metier_origine} | Mandats : ${c.mandats_cles}</p>
                 </div>
-                <div class="text-right text-xs">
+                <div class="text-right text-xs shrink-0">
                   <div class="font-semibold text-slate-700">Assiduité : ${c.assiduite_parlement_pct || 'ND'}%</div>
                   <div class="text-slate-500">Arcom : ${c.arcom_temps_parole_min || 0} min</div>
-                  <a href="${c.hatvp_url}" target="_blank" class="text-blue-600 underline mt-1 inline-block">Déclaration HATVP ↗</a>
+                  <a href="${c.hatvp_url}" target="_blank" class="text-blue-600 underline mt-1 inline-block">HATVP ↗</a>
                 </div>
               </div>
 
@@ -233,7 +441,7 @@
                   <div class="w-full bg-slate-200 rounded-full h-2 mb-1">
                     <div class="bg-blue-600 h-2 rounded-full" style="width: ${pctParr}%"></div>
                   </div>
-                  <div class="text-slate-500">${parr.nb_departements_couverts || 0} / 30 départements min.</div>
+                  <div class="text-slate-500">${parr.statut_seuil_500 || 'En attente'} (Revendiqués : ${parr.parrainages_revendiques || 0})</div>
                 </div>
                 <div>
                   <div class="font-semibold text-slate-700 mb-1">Intentions 1er Tour</div>
@@ -262,19 +470,19 @@
 
               <!-- Widget 5 & 8 : Propositions & Stress-Test Juridique -->
               <div class="space-y-2 text-xs">
-                <div class="font-bold text-slate-800 uppercase">Mesures Phares & Stress-Test Juridique</div>
+                <div class="font-bold text-slate-800 uppercase">Mesure Phare & Stress-Test Juridique</div>
                 ${props.map(p => `
                   <div class="p-2.5 rounded border border-slate-100 bg-slate-50">
                     <div class="flex justify-between gap-2">
                       <span class="font-semibold text-slate-800">${p.titre_mesure}</span>
-                      <span class="px-2 py-0.5 rounded text-[11px] font-medium ${p.badge_juridique.includes('Incompatibilité') ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">${p.badge_juridique}</span>
+                      <span class="px-2 py-0.5 rounded text-[11px] font-medium shrink-0 ${p.badge_juridique.includes('Incompatibilité') || p.badge_juridique.includes('Révision') ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">${p.badge_juridique}</span>
                     </div>
                     <p class="text-slate-600 mt-1">${p.description}</p>
                   </div>
                 `).join("")}
               </div>
 
-              <!-- Widget 4, 10 & Changelog : Équipe / Judiciaire / CNCCFP / Évolutions -->
+              <!-- Widget 4, 10 & Changelog -->
               <div class="border-t border-slate-100 pt-3 text-xs space-y-1.5">
                 ${eqp.length ? `<div><span class="font-semibold text-slate-700">Équipe :</span> <span class="text-slate-600">${eqp.map(e => `${e.nom_personne} (${e.role})`).join(', ')}</span></div>` : ''}
                 ${jud.map(j => `<div><span class="font-semibold">[${j.type_info}] ${j.statut_exact} :</span> <span class="text-slate-600">${j.resume_factuel}</span></div>`).join("")}
