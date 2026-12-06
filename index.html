@@ -12,200 +12,185 @@
     .tab-inactive:hover { color: #e2e8f0; }
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { background-color: #e2e8f0; }
-
     .has-tooltip { position: relative; display: inline-flex; align-items: center; }
     .has-tooltip .tooltip-box {
-      visibility: hidden; opacity: 0;
-      position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
-      width: 270px; background-color: #0f172a; color: #f8fafc;
-      text-align: left; font-size: 11px; line-height: 1.45; font-weight: 400;
-      padding: 10px 12px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.28);
-      z-index: 60; transition: opacity 0.15s ease; pointer-events: none;
-      white-space: normal;
+      display: none; position: absolute; bottom: 130%; left: 50%; transform: translateX(-50%);
+      width: 260px; background-color: #0f172a; color: #f8fafc;
+      text-align: left; font-size: 11px; line-height: 1.4; font-weight: 400;
+      padding: 9px 11px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+      z-index: 60; pointer-events: none; white-space: normal;
     }
-    .has-tooltip:hover .tooltip-box { visibility: visible; opacity: 1; }
-    .info-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 15px; height: 15px; border-radius: 9999px;
-      background-color: #e2e8f0; color: #334155; font-size: 10px; font-weight: 700;
-      margin-left: 4px; cursor: help;
-    }
+    .has-tooltip:hover .tooltip-box { display: block; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
   <script>
     const URL_FLUX_JSON = "https://script.google.com/macros/s/AKfycbw3sFGlK-jzK7BztFXPl8QtmJ2Pm_rDwo7bF6XdTRw3swlLSs2hVqCh9pZyX3WB_oj8Dw/exec";
+    if (window.Chart) {
+      Chart.defaults.animation = false;
+      Chart.defaults.animations = false;
+      Chart.defaults.responsiveAnimationDuration = 0;
+    }
   </script>
 
-  <!-- EN-TÊTE + DÉCOMPTE ÉLECTIONS + NAVIGATION MULTI-PAGES -->
+  <!-- EN-TÊTE -->
   <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 pt-3.5 pb-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 pt-3 pb-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
       <a href="#accueil" class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-lg">27</div>
+        <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-base">27</div>
         <div>
-          <span class="text-[11px] uppercase tracking-widest text-blue-400 font-semibold block">Open Data • Droit • Macroéconomie</span>
-          <h1 class="text-xl font-bold leading-tight">Observatoire Présidentielle 2027</h1>
+          <span class="text-[10px] uppercase tracking-widest text-blue-400 font-semibold block">Open Data • Droit • Macroéconomie</span>
+          <h1 class="text-lg font-bold leading-tight">Observatoire Présidentielle 2027</h1>
         </div>
       </a>
 
-      <div class="flex flex-wrap items-center gap-2.5 text-xs">
-        <div class="bg-blue-950/90 border border-blue-700/60 px-3.5 py-1.5 rounded-lg flex items-center gap-2">
-          <span class="text-blue-300 font-bold" id="texte-decompte">Calcul du décompte...</span>
-          <span class="text-slate-300" id="texte-dates-scrutin">(1er tour : 18/04/2027 • 2nd tour : 02/05/2027)</span>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="bg-blue-950/90 border border-blue-700/60 px-3 py-1 rounded-lg flex items-center gap-2">
+          <span class="text-blue-300 font-bold" id="texte-decompte">Décompte...</span>
+          <span class="text-slate-300 hidden sm:inline" id="texte-dates-scrutin">(1er tour : 18/04/2027)</span>
         </div>
-        <button onclick="forcerSynchronisation()" title="Vider le cache et recharger depuis Google Sheets" id="badge-maj" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-full text-slate-300 transition">↻ Actualiser</button>
-        <span id="badge-silence" class="hidden bg-amber-600 text-white font-semibold px-3 py-1.5 rounded-full">Silence Électoral Actif</span>
+        <button onclick="forcerSynchronisation()" id="badge-maj" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1 rounded-full text-slate-300">↻ Actualiser</button>
+        <span id="badge-silence" class="hidden bg-amber-600 text-white font-semibold px-3 py-1 rounded-full">Silence Électoral</span>
       </div>
     </div>
 
-    <nav class="max-w-7xl mx-auto px-4 flex gap-4 overflow-x-auto text-xs sm:text-sm mt-1.5 border-t border-slate-800 pt-2">
-      <a href="#accueil" id="nav-accueil" class="pb-2.5 whitespace-nowrap tab-active">1. Vue d'ensemble</a>
-      <a href="#clivages" id="nav-clivages" class="pb-2.5 whitespace-nowrap tab-inactive">2. Clivages & Radar</a>
-      <a href="#scopes" id="nav-scopes" class="pb-2.5 whitespace-nowrap tab-inactive">3. Économie & Thèmes</a>
-      <a href="#sondages" id="nav-sondages" class="pb-2.5 whitespace-nowrap tab-inactive">4. Sondages & Parrainages</a>
-      <a href="#fiche" id="nav-fiche" class="pb-2.5 whitespace-nowrap tab-inactive">5. Fiche Candidat</a>
-      <a href="#duel" id="nav-duel" class="pb-2.5 whitespace-nowrap tab-inactive">6. Comparer 2 Candidats</a>
-      <a href="#affinite" id="nav-affinite" class="pb-2.5 whitespace-nowrap tab-inactive">7. Test d'Affinité</a>
-      <a href="#aide" id="nav-aide" class="pb-2.5 whitespace-nowrap tab-inactive">8. Méthodologie, Indices UE & Admin</a>
+    <nav class="max-w-7xl mx-auto px-4 flex gap-4 overflow-x-auto text-xs sm:text-sm mt-1 border-t border-slate-800 pt-2">
+      <a href="#accueil" id="nav-accueil" class="pb-2 whitespace-nowrap tab-active">1. Vue d'ensemble</a>
+      <a href="#clivages" id="nav-clivages" class="pb-2 whitespace-nowrap tab-inactive">2. Clivages & Radar</a>
+      <a href="#scopes" id="nav-scopes" class="pb-2 whitespace-nowrap tab-inactive">3. Économie & Thèmes</a>
+      <a href="#sondages" id="nav-sondages" class="pb-2 whitespace-nowrap tab-inactive">4. Sondages & Parrainages</a>
+      <a href="#fiche" id="nav-fiche" class="pb-2 whitespace-nowrap tab-inactive">5. Fiche Candidat</a>
+      <a href="#duel" id="nav-duel" class="pb-2 whitespace-nowrap tab-inactive">6. Comparer 2 Candidats</a>
+      <a href="#affinite" id="nav-affinite" class="pb-2 whitespace-nowrap tab-inactive">7. Test d'Affinité</a>
+      <a href="#aide" id="nav-aide" class="pb-2 whitespace-nowrap tab-inactive">8. Méthodologie & Admin</a>
     </nav>
   </header>
 
-  <!-- BARRE GLOBALE DE FILTRAGE MULTI-CHOIX DES CANDIDATS -->
-  <div class="bg-white border-b border-slate-200 shadow-2xs">
-    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2">
+  <!-- BARRE DE FILTRAGE -->
+  <div class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2">
       <div class="flex items-center gap-2 shrink-0 text-xs">
-        <span class="font-bold text-slate-700 uppercase tracking-wide">Candidats affichés (<span id="compteur-visibles">0</span>) :</span>
+        <span class="font-bold text-slate-700 uppercase">Affichés (<span id="compteur-visibles">0</span>) :</span>
         <button onclick="selectionnerTousCandidats(true)" class="text-blue-600 hover:underline font-medium">Tous</button>
         <span class="text-slate-300">|</span>
         <button onclick="selectionnerTousCandidats(false)" class="text-slate-500 hover:underline">Aucun</button>
       </div>
-      <div id="barre-pills-candidats" class="flex flex-wrap gap-1.5"></div>
+      <div id="barre-pills-candidats" class="flex flex-wrap gap-1"></div>
     </div>
   </div>
 
-  <div id="alerte-silence" class="hidden bg-amber-50 border-b border-amber-300 text-amber-900 px-4 py-3 text-sm text-center font-medium"></div>
+  <div id="alerte-silence" class="hidden bg-amber-50 border-b border-amber-300 text-amber-900 px-4 py-2.5 text-xs text-center font-medium"></div>
 
-  <main class="max-w-7xl mx-auto px-4 py-7">
+  <main class="max-w-7xl mx-auto px-4 py-6">
 
-    <!-- ===================================================================== -->
-    <!-- PAGE 1 : VUE D'ENSEMBLE + WIDGET AXES PRINCIPAUX                      -->
-    <!-- ===================================================================== -->
-    <section id="page-accueil" class="space-y-6">
-
-      <!-- WIDGET INTERACTIF : AXES PRINCIPAUX (9 AXES STRUCTURÉS) -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+    <!-- PAGE 1 : VUE D'ENSEMBLE -->
+    <section id="page-accueil" class="space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Widget Thématique Interactif</span>
-            <h2 class="text-lg font-bold text-slate-900">Positionnement des Candidats sur les 9 Axes Principaux</h2>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Widget Thématique Interactif</span>
+            <h2 class="text-base font-bold text-slate-900">Positionnement sur les 9 Axes Principaux</h2>
           </div>
-          <span class="text-xs text-slate-500">Cliquez sur un thème pour comparer le positionnement (-2 à +2) de tous les candidats</span>
+          <span class="text-xs text-slate-500">Sélectionnez un axe pour comparer les scores (-2 à +2)</span>
         </div>
-
         <div id="widget-boutons-axes" class="flex flex-wrap gap-1.5"></div>
-        <div id="widget-contenu-axe" class="bg-slate-50 rounded-xl border border-slate-200 p-4"></div>
+        <div id="widget-contenu-axe" class="bg-slate-50 rounded-xl border border-slate-200 p-3.5"></div>
       </div>
 
-      <!-- FILTRES & TRI DES CARTES CANDIDATS -->
-      <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2 flex-1">
-          <input type="text" id="recherche-accueil" placeholder="Rechercher par nom, parti ou mot-clé programme..." class="border border-slate-300 rounded-lg px-3 py-2 text-xs w-full sm:w-64">
-          <select id="filtre-statut-accueil" class="border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white">
+          <input type="text" id="recherche-accueil" placeholder="Rechercher nom, parti, mesure..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs w-full sm:w-60">
+          <select id="filtre-statut-accueil" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white">
             <option value="TOUS">Tous les statuts</option>
-            <option value="Officiel">Officiels (≥ 500 parrainages)</option>
+            <option value="Officiel">Officiels (≥ 500)</option>
             <option value="Déclaré">Déclarés</option>
           </select>
           <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-lg cursor-pointer">
             <input type="checkbox" id="filtre-justice-accueil" class="accent-rose-600">
-            <span>⚖️ Uniquement avec procédure judiciaire</span>
+            <span>⚖️ Procédure judiciaire en cours</span>
           </label>
         </div>
         <div class="flex items-center gap-2 text-xs">
-          <span class="text-slate-500">Trier par :</span>
-          <select id="tri-accueil" class="border border-slate-300 rounded-lg px-3 py-2 bg-white">
-            <option value="aleatoire">Ordre aléatoire (Neutre)</option>
+          <span class="text-slate-500">Trier :</span>
+          <select id="tri-accueil" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
+            <option value="aleatoire">Ordre aléatoire</option>
             <option value="nom">Nom (A → Z)</option>
-            <option value="qualite">Indice Qualité Économique (/10)</option>
-            <option value="sondages">Intentions de vote (décroissant)</option>
-            <option value="budget">Solde budgétaire (décroissant)</option>
+            <option value="qualite">Qualité Éco (/10)</option>
+            <option value="sondages">Intentions T1</option>
+            <option value="budget">Solde budgétaire</option>
           </select>
         </div>
       </div>
 
-      <div id="grille-cartes-courtes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="grille-cartes-courtes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PAGE 2 : CLIVAGES & RADAR (9 AXES DISPONIBLES)                        -->
-    <!-- ===================================================================== -->
+    <!-- PAGE 2 : CLIVAGES & RADAR -->
     <section id="page-clivages" class="hidden space-y-6">
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
-            <h2 class="text-xl font-bold text-slate-800">Positionnement sur les 9 Axes Clivants (-2 à +2)</h2>
-            <p class="text-sm text-slate-500">Comparez les candidats sélectionnés sur deux axes (Matrice 2D) ou sur l'ensemble des 9 axes (Radar).</p>
+            <h2 class="text-lg font-bold text-slate-800">Positionnement sur les 9 Axes (-2 à +2)</h2>
+            <p class="text-xs text-slate-500">Matrice 2D interactive ou Radar comparatif sur 9 axes.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <select id="filtre-statut-clivages" class="border border-slate-300 rounded-lg px-3 py-2 text-xs bg-white">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filtre-statut-clivages" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white">
               <option value="TOUS">Tous les statuts</option>
-              <option value="Officiel">Officiels uniquement</option>
-              <option value="Déclaré">Déclarés uniquement</option>
+              <option value="Officiel">Officiels</option>
+              <option value="Déclaré">Déclarés</option>
             </select>
-            <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-1 text-xs font-semibold">
-              <button id="btn-mode-2d" class="px-4 py-1.5 rounded-md bg-white text-slate-900 shadow-sm">Matrice 2D</button>
-              <button id="btn-mode-radar" class="px-4 py-1.5 rounded-md text-slate-600 hover:text-slate-900">Radar 9 Axes</button>
+            <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-xs font-semibold">
+              <button id="btn-mode-2d" class="px-3 py-1 rounded-md bg-white text-slate-900 shadow-2xs">Matrice 2D</button>
+              <button id="btn-mode-radar" class="px-3 py-1 rounded-md text-slate-600">Radar 9 Axes</button>
             </div>
           </div>
         </div>
 
-        <div id="controles-2d" class="flex flex-wrap gap-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+        <div id="controles-2d" class="flex flex-wrap gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
           <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Axe Horizontal (X)</label>
-            <select id="select-axe-x" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+            <label class="block font-semibold text-slate-500 uppercase mb-1">Axe X</label>
+            <select id="select-axe-x" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white"></select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Axe Vertical (Y)</label>
-            <select id="select-axe-y" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+            <label class="block font-semibold text-slate-500 uppercase mb-1">Axe Y</label>
+            <select id="select-axe-y" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white"></select>
           </div>
         </div>
 
-        <div id="controles-radar" class="hidden bg-slate-50 p-4 rounded-lg border border-slate-200">
-          <div class="text-xs font-semibold text-slate-600 uppercase mb-2">Sélectionnez jusqu'à 4 candidats à superposer sur le Radar :</div>
-          <div id="selecteurs-radar" class="flex flex-wrap gap-2"></div>
+        <div id="controles-radar" class="hidden bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs">
+          <div class="font-semibold text-slate-600 uppercase mb-2">Jusqu'à 4 candidats sur le Radar :</div>
+          <div id="selecteurs-radar" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
           <div class="lg:col-span-2 space-y-3">
-            <div class="bg-slate-50 rounded-lg p-4 border border-slate-200 h-[440px]">
+            <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 h-[400px]">
               <canvas id="chart-principal"></canvas>
             </div>
-            <div id="legende-partis-clivages" class="flex flex-wrap gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs"></div>
+            <div id="legende-partis-clivages" class="flex flex-wrap gap-1.5 bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-xs"></div>
           </div>
-
-          <div class="bg-slate-50 p-5 rounded-lg border border-slate-200 space-y-3">
+          <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="font-bold text-sm text-slate-800 uppercase">Pondération (9 Axes)</h3>
+              <h3 class="font-bold text-xs text-slate-800 uppercase">Pondération</h3>
               <button id="btn-reset-poids" class="text-xs text-blue-600 hover:underline">Réinitialiser</button>
             </div>
-            <div id="liste-sliders-poids" class="space-y-2.5 text-xs"></div>
+            <div id="liste-sliders-poids" class="space-y-2 text-xs"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PAGE 3 : ÉCONOMIE & THÈMES                                            -->
-    <!-- ===================================================================== -->
+    <!-- PAGE 3 : ÉCONOMIE & THÈMES -->
     <section id="page-scopes" class="hidden space-y-6">
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <div class="bg-white rounded-xl border border-slate-200 p-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="text-xl font-bold text-slate-800">Comparateur Thématique & Chiffrage Budgétaire</h2>
-            <p class="text-xs text-slate-500">Convention budgétaire : <strong>Dépenses nouvelles en négatif (-)</strong>, <strong>Recettes & économies en positif (+)</strong>, <strong>Solde net = Recettes - Dépenses</strong>.</p>
+            <h2 class="text-lg font-bold text-slate-800">Comparateur Thématique & Audit Budgétaire</h2>
+            <p class="text-xs text-slate-500">Dépenses nouvelles (- Md€), Recettes & économies (+ Md€), Solde net annuel.</p>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <input type="text" id="filtre-texte-scope" placeholder="Rechercher un candidat..." class="border border-slate-300 rounded-lg px-3 py-1.5">
+            <input type="text" id="filtre-texte-scope" placeholder="Rechercher..." class="border border-slate-300 rounded-lg px-3 py-1.5">
             <select id="filtre-statut-scope" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
               <option value="TOUS">Tous les statuts</option>
               <option value="Officiel">Officiels</option>
@@ -213,76 +198,61 @@
             </select>
           </div>
         </div>
-
-        <div id="boutons-scopes-page3" class="flex flex-wrap gap-1.5 border-b border-slate-200 pb-4 mb-6"></div>
+        <div id="boutons-scopes-page3" class="flex flex-wrap gap-1.5 border-b border-slate-200 pb-3 mb-5"></div>
         <div id="contenu-scope"></div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PAGE 4 : SONDAGES & PARRAINAGES                                       -->
-    <!-- ===================================================================== -->
-    <section id="page-sondages" class="hidden space-y-6">
-      <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+    <!-- PAGE 4 : SONDAGES & PARRAINAGES -->
+    <section id="page-sondages" class="hidden space-y-5">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap gap-2">
-          <input type="text" id="filtre-texte-sondages" placeholder="Filtrer un candidat ou un parti..." class="border border-slate-300 rounded-lg px-3 py-1.5">
+          <input type="text" id="filtre-texte-sondages" placeholder="Filtrer candidat ou parti..." class="border border-slate-300 rounded-lg px-3 py-1.5">
           <select id="filtre-statut-sondages" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
             <option value="TOUS">Tous les statuts</option>
             <option value="Officiel">Officiels</option>
             <option value="Déclaré">Déclarés</option>
           </select>
         </div>
-        <span class="text-slate-500">Cliquez sur les en-têtes de colonnes (⇅) pour trier.</span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-          <h2 class="text-lg font-bold text-slate-800 mb-1">Intentions de Vote (1er Tour)</h2>
-          <p class="text-xs text-slate-500 mb-4">Intentions de vote et certitude du choix en premières colonnes, suivies du candidat.</p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <h2 class="text-base font-bold text-slate-800 mb-3">Intentions de Vote (1er Tour)</h2>
           <div id="contenu-page-sondages"></div>
         </div>
-
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-          <h2 class="text-lg font-bold text-slate-800 mb-1">Suivi des 500 Parrainages (Conseil Constitutionnel)</h2>
-          <p class="text-xs text-slate-500 mb-4">Seuil légal : 500 élus issus d'au moins 30 départements/collectivités.</p>
+        <div class="bg-white rounded-xl border border-slate-200 p-5">
+          <h2 class="text-base font-bold text-slate-800 mb-3">Suivi des 500 Parrainages</h2>
           <div id="contenu-page-parrainages"></div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PAGE 5 : FICHE COMPLÈTE D'UN CANDIDAT                                 -->
-    <!-- ===================================================================== -->
-    <section id="page-fiche" class="hidden space-y-6">
-      <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <a href="#accueil" class="text-xs font-semibold text-blue-600 hover:underline">
-          ← Retour à la vue d'ensemble
-        </a>
+    <!-- PAGE 5 : FICHE COMPLÈTE -->
+    <section id="page-fiche" class="hidden space-y-5">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <a href="#accueil" class="text-xs font-semibold text-blue-600 hover:underline">← Retour à la vue d'ensemble</a>
         <div class="flex items-center gap-2 text-xs">
-          <label for="selecteur-fiche-candidat" class="font-bold text-slate-700">Changer de candidat :</label>
-          <select id="selecteur-fiche-candidat" onchange="ouvrirFicheComplete(this.value)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold bg-slate-50 text-slate-900"></select>
+          <label for="selecteur-fiche-candidat" class="font-bold text-slate-700">Candidat :</label>
+          <select id="selecteur-fiche-candidat" onchange="ouvrirFicheComplete(this.value)" class="border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-semibold bg-slate-50"></select>
         </div>
       </div>
       <div id="contenu-fiche-complete"></div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PAGE 6 : COMPARATEUR FACE-À-FACE                                      -->
-    <!-- ===================================================================== -->
-    <section id="page-duel" class="hidden space-y-6">
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="border-b border-slate-100 pb-4 mb-6">
-          <h2 class="text-xl font-bold text-slate-800">Comparateur Face-à-Face (2 Candidats)</h2>
-          <p class="text-xs text-slate-500">Cliquez sur un candidat dans chaque colonne : le bouton prend la couleur officielle de son parti (gris si non sélectionné).</p>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+    <!-- PAGE 6 : DUEL -->
+    <section id="page-duel" class="hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="border-b border-slate-100 pb-4 mb-5">
+          <h2 class="text-lg font-bold text-slate-800">Comparateur Face-à-Face</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-bold uppercase text-slate-500 mb-2">Candidat A :</div>
-              <div id="boutons-duel-1" class="flex flex-wrap gap-1.5"></div>
+              <div class="text-[10px] font-bold uppercase text-slate-500 mb-1.5">Candidat A :</div>
+              <div id="boutons-duel-1" class="flex flex-wrap gap-1"></div>
             </div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-bold uppercase text-slate-500 mb-2">Candidat B :</div>
-              <div id="boutons-duel-2" class="flex flex-wrap gap-1.5"></div>
+              <div class="text-[10px] font-bold uppercase text-slate-500 mb-1.5">Candidat B :</div>
+              <div id="boutons-duel-2" class="flex flex-wrap gap-1"></div>
             </div>
           </div>
         </div>
@@ -290,229 +260,106 @@
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PAGE 7 : TEST D'AFFINITÉ                                              -->
-    <!-- ===================================================================== -->
-    <section id="page-affinite" class="hidden space-y-6">
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+    <!-- PAGE 7 : TEST D'AFFINITÉ -->
+    <section id="page-affinite" class="hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Boussole Citoyenne Déontologique</span>
-            <h2 class="text-2xl font-bold text-slate-900 mt-1">Test d'Affinité sur 13 Propositions Factuelles</h2>
-            <p class="text-xs text-slate-500 mt-1">Survolez une option de réponse pour voir <strong>quels candidats défendent cette position</strong>, et cochez « Prioritaire (×2) » sur vos enjeux majeurs.</p>
+            <h2 class="text-lg font-bold text-slate-900">Test d'Affinité sur 13 Propositions</h2>
+            <p class="text-xs text-slate-500">Survolez une réponse pour voir les candidats alignés.</p>
           </div>
-          <button onclick="reinitialiserTestAffinite()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50 w-fit">
-            Réinitialiser mes réponses
-          </button>
+          <button onclick="reinitialiserTestAffinite()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50">Réinitialiser</button>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          <div id="liste-questions-affinite" class="lg:col-span-2 space-y-3.5"></div>
-
-          <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 sticky top-28 space-y-4">
-            <h3 class="font-bold text-sm uppercase text-slate-800">Votre Proximité par Candidat</h3>
-            <p class="text-[11px] text-slate-500">Calculée à partir des positions publiques documentées de chaque candidat.</p>
-            <div id="resultats-affinite" class="space-y-3"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div id="liste-questions-affinite" class="lg:col-span-2 space-y-3"></div>
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 sticky top-24 space-y-3">
+            <h3 class="font-bold text-xs uppercase text-slate-800">Proximité par Candidat</h3>
+            <div id="resultats-affinite" class="space-y-2.5"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- PAGE 8 : MÉTHODOLOGIE, INDICES UE, THINK TANKS & LOGIN ADMIN PAR MAIL -->
-    <!-- ===================================================================== -->
-    <section id="page-aide" class="hidden space-y-6">
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
-        <div class="border-b border-slate-100 pb-4">
-          <span class="text-xs uppercase tracking-widest text-blue-600 font-bold">Charte Éthique & Référentiels</span>
-          <h2 class="text-2xl font-bold text-slate-900 mt-1">Garanties de Neutralité & Lexique des Indicateurs</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
-            <h3 class="font-bold text-sm text-blue-950 mb-1">1. Ordre aléatoire par défaut</h3>
-            <p class="text-slate-700 leading-relaxed">À chaque chargement de la page d'accueil, les candidats sont mélangés aléatoirement afin qu'aucun parti ne bénéficie d'un avantage d'exposition.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
-            <h3 class="font-bold text-sm text-emerald-950 mb-1">2. Formulations neutres & double codage</h3>
-            <p class="text-slate-700 leading-relaxed">Les propositions du test d'affinité sont rédigées de manière factuelle sans jugement de valeur, selon les standards académiques des boussoles électorales.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
-            <h3 class="font-bold text-sm text-amber-950 mb-1">3. Étalons européens & mondiaux officiels</h3>
-            <p class="text-slate-700 leading-relaxed">Les hypothèses économiques des candidats sont comparées aux prévisions de la Commission européenne (AMECO), de la BCE et du HCFP.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-200">
-            <h3 class="font-bold text-sm text-purple-950 mb-1">4. Silence électoral légal automatique</h3>
-            <p class="text-slate-700 leading-relaxed">Conformément à l'art. L.52-2 du Code électoral, les sondages sont automatiquement masqués avant chaque tour de scrutin.</p>
-          </div>
-        </div>
-
-        <div id="liste-lexique-complet" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-2"></div>
+    <!-- PAGE 8 : MÉTHODOLOGIE & ADMIN -->
+    <section id="page-aide" class="hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <h2 class="text-lg font-bold text-slate-900">Méthodologie & Référentiels</h2>
+        <div id="liste-lexique-complet" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
       </div>
 
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <div class="mb-4">
-          <h3 class="text-base font-bold text-slate-800">Référentiel Officiel : Prévisions Européennes & Indices Mondiaux</h3>
-          <p class="text-xs text-slate-500">Étalons officiels utilisés pour vérifier le réalisme des hypothèses économiques des candidats.</p>
-        </div>
+      <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <h3 class="text-base font-bold text-slate-800 mb-3">Prévisions Européennes & Indices Mondiaux</h3>
         <div id="grille-benchmarks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs"></div>
       </div>
 
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <h3 class="text-base font-bold text-slate-800 mb-3">Transparence Méthodologique des Instituts de Chiffrage</h3>
-        <div id="liste-think-tanks" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm"></div>
-      </div>
-
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div>
-            <span class="text-xs uppercase tracking-widest text-emerald-600 font-bold">Évolution Continue</span>
-            <h2 class="text-xl font-bold text-slate-900 mt-1">Proposer une Fonctionnalité & Administration</h2>
-          </div>
-          <button onclick="basculerPanneauAdmin()" id="btn-mode-admin" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 w-fit">
-            🔒 Connexion Administrateur
-          </button>
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-slate-900">Proposer une Fonctionnalité & Administration</h2>
+          <button onclick="basculerPanneauAdmin()" id="btn-mode-admin" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">🔒 Connexion Admin</button>
         </div>
 
-        <div id="panneau-login-admin" class="hidden p-5 rounded-xl bg-slate-900 text-white space-y-4 text-xs">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
-            <div>
-              <span class="text-blue-400 font-bold uppercase tracking-wider text-[10px]">Authentification sécurisée par code à usage unique</span>
-              <h3 class="text-base font-bold">Accès à l'espace administrateur</h3>
-            </div>
-            <span class="text-slate-400">Code temporaire envoyé uniquement par e-mail</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white/10 p-4 rounded-lg space-y-2">
-              <label class="block font-semibold text-slate-200">1. Adresse e-mail administrateur :</label>
+        <div id="panneau-login-admin" class="hidden p-4 rounded-xl bg-slate-900 text-white space-y-3 text-xs">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-white/10 p-3 rounded-lg space-y-2">
+              <label class="block font-semibold">1. E-mail administrateur :</label>
               <div class="flex gap-2">
-                <input type="email" id="admin-email-input" placeholder="Saisissez votre e-mail..." class="flex-1 rounded-lg px-3 py-2 text-slate-900 bg-white">
-                <button onclick="demanderCodeOtp()" id="btn-send-otp" class="bg-blue-600 hover:bg-blue-500 px-3.5 py-2 rounded-lg font-semibold whitespace-nowrap">
-                  Recevoir le code
-                </button>
+                <input type="email" id="admin-email-input" placeholder="votre@email.fr" class="flex-1 rounded px-2.5 py-1.5 text-slate-900 bg-white">
+                <button onclick="demanderCodeOtp()" class="bg-blue-600 px-3 py-1.5 rounded font-semibold">Envoyer code</button>
               </div>
               <div id="msg-otp-step1" class="text-[11px] text-blue-300"></div>
             </div>
-
-            <div class="bg-white/10 p-4 rounded-lg space-y-2">
-              <label class="block font-semibold text-slate-200">2. Code à 6 chiffres reçu par e-mail :</label>
+            <div class="bg-white/10 p-3 rounded-lg space-y-2">
+              <label class="block font-semibold">2. Code reçu par e-mail :</label>
               <div class="flex gap-2">
-                <input type="text" id="admin-otp-input" maxlength="6" placeholder="Ex: 482910" class="flex-1 rounded-lg px-3 py-2 text-slate-900 bg-white font-mono tracking-widest">
-                <button onclick="verifierCodeOtp()" id="btn-verify-otp" class="bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 rounded-lg font-semibold whitespace-nowrap">
-                  Valider l'accès
-                </button>
+                <input type="text" id="admin-otp-input" maxlength="6" placeholder="123456" class="flex-1 rounded px-2.5 py-1.5 text-slate-900 bg-white font-mono">
+                <button onclick="verifierCodeOtp()" class="bg-emerald-600 px-3 py-1.5 rounded font-semibold">Valider</button>
               </div>
               <div id="msg-otp-step2" class="text-[11px] text-emerald-300"></div>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <form onsubmit="soumettreDemandeFeature(event)" class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3 text-xs">
-            <h3 class="font-bold text-sm text-slate-800">Soumettre une idée d'amélioration</h3>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">Catégorie</label>
-              <select id="feat-categorie" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white">
-                <option value="Graphiques & Données">Graphiques & Données</option>
-                <option value="Test d'Affinité">Test d'Affinité</option>
-                <option value="Programmes & Sources">Programmes & Sources</option>
-                <option value="Ergonomie & Mobile">Ergonomie & Mobile</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">Titre de la fonctionnalité *</label>
-              <input type="text" id="feat-titre" required placeholder="Ex: Ajouter un simulateur fiscal..." class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white">
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">Description détaillée *</label>
-              <textarea id="feat-desc" rows="3" required placeholder="Décrivez votre besoin..." class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white"></textarea>
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-1">Votre e-mail (optionnel)</label>
-              <input type="email" id="feat-email" placeholder="nom@exemple.fr" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white">
-            </div>
-            <button type="submit" id="btn-submit-feat" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition">
-              Envoyer la demande
-            </button>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <form onsubmit="soumettreDemandeFeature(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5 text-xs">
+            <h3 class="font-bold text-slate-800">Soumettre une idée</h3>
+            <select id="feat-categorie" class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white">
+              <option value="Graphiques & Données">Graphiques & Données</option>
+              <option value="Test d'Affinité">Test d'Affinité</option>
+              <option value="Programmes & Sources">Programmes & Sources</option>
+            </select>
+            <input type="text" id="feat-titre" required placeholder="Titre..." class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white">
+            <textarea id="feat-desc" rows="3" required placeholder="Description..." class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white"></textarea>
+            <input type="email" id="feat-email" placeholder="E-mail (optionnel)" class="w-full border border-slate-300 rounded px-2.5 py-1.5 bg-white">
+            <button type="submit" id="btn-submit-feat" class="w-full bg-blue-600 text-white font-semibold py-2 rounded">Envoyer</button>
             <div id="msg-submit-feat" class="text-center font-medium hidden"></div>
           </form>
-
-          <div class="lg:col-span-2 space-y-3 text-xs" id="liste-demandes-features"></div>
+          <div class="lg:col-span-2 space-y-2.5 text-xs" id="liste-demandes-features"></div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- MODALE CONTEXTUELLE CANDIDAT -->
-  <div id="modal-candidat" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4" onclick="fermerModal(event)">
+  <!-- MODALE CANDIDAT -->
+  <div id="modal-candidat" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4" onclick="fermerModal(event)">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden" onclick="event.stopPropagation()">
       <div id="modal-contenu"></div>
     </div>
   </div>
 
   <script>
-    // 9 AXES PRINCIPAUX STRUCTURÉS (Économie, Écologie, Sécurité, Europe, Immigration, Social, Retraites, Institutions, Santé & Éducation)
     const AXES_LISTE = ["Economie", "Ecologie", "Securite", "Europe", "Immigration", "Social", "Retraites", "Institutions", "Sante_Education"];
     const AXES_CONFIG = {
-      Economie: {
-        label: "Économie & Fiscalité",
-        poleNeg: "Interventionnisme / Planification (-2)",
-        polePos: "Libéralisme / Baisse des charges (+2)",
-        desc: "Niveau de dépense publique, fiscalité des entreprises et du patrimoine, rôle de l'État stratège."
-      },
-      Ecologie: {
-        label: "Écologie & Énergie",
-        poleNeg: "Productivisme / Tout-nucléaire (-2)",
-        polePos: "Sobriété / Planification écologique (+2)",
-        desc: "Mix nucléaire vs énergies renouvelables, normes environnementales (ZFE, pesticides) et investissements verts."
-      },
-      Securite: {
-        label: "Sécurité & Justice",
-        poleNeg: "Prévention / Peines alternatives (-2)",
-        polePos: "Fermeté pénale / Peines planchers (+2)",
-        desc: "Politique pénale, places de prison, moyens policiers et doctrine du maintien de l'ordre."
-      },
-      Europe: {
-        label: "Europe & Souveraineté",
-        poleNeg: "Frexit / Primauté droit national (-2)",
-        polePos: "Intégration & Défense européenne (+2)",
-        desc: "Rapport aux traités européens, budget commun, marchés de l'énergie et autonomie stratégique."
-      },
-      Immigration: {
-        label: "Immigration & Nationalité",
-        poleNeg: "Régularisation / Accueil ouvert (-2)",
-        polePos: "Quotas stricts / Priorité nationale (+2)",
-        desc: "Régulation des flux migratoires, droit du sol, regroupement familial et conditions d'accès aux aides."
-      },
-      Social: {
-        label: "Social & Travail",
-        poleNeg: "Hausses SMIC / Protection étendue (-2)",
-        polePos: "Flexibilité / Conditionnalité RSA (+2)",
-        desc: "Partage de la valeur, temps de travail (35h), indemnisation chômage et contreparties aux aides."
-      },
-      Retraites: {
-        label: "Retraites & Âge légal",
-        poleNeg: "Retour à 60-62 ans / Répartition (-2)",
-        polePos: "Maintien 64 ans / Capitalisation (+2)",
-        desc: "Âge légal de départ, durée de cotisation, prise en compte de la pénibilité et épargne retraite."
-      },
-      Institutions: {
-        label: "Institutions & Démocratie",
-        poleNeg: "VIe République / RIC / Révocabilité (-2)",
-        polePos: "Stabilité de la Ve République (+2)",
-        desc: "Réforme constitutionnelle, proportionnelle intégrale, référendum d'initiative citoyenne et décentralisation."
-      },
-      Sante_Education: {
-        label: "Santé & Éducation",
-        poleNeg: "Service public unifié / Recrutements (-2)",
-        polePos: "Autonomie établissements / Mérite (+2)",
-        desc: "Financement de l'hôpital public, déserts médicaux, autonomie des écoles et revalorisation enseignante."
-      }
+      Economie: { label: "Économie & Fiscalité", poleNeg: "Interventionnisme (-2)", polePos: "Libéralisme (+2)", desc: "Dépense publique, fiscalité des entreprises et du patrimoine." },
+      Ecologie: { label: "Écologie & Énergie", poleNeg: "Tout-nucléaire (-2)", polePos: "Sobriété / Renouvelables (+2)", desc: "Mix énergétique, normes environnementales et transition verte." },
+      Securite: { label: "Sécurité & Justice", poleNeg: "Prévention (-2)", polePos: "Fermeté pénale (+2)", desc: "Politique pénale, places de prison et moyens de police." },
+      Europe: { label: "Europe & Souveraineté", poleNeg: "Frexit / Primauté nationale (-2)", polePos: "Intégration européenne (+2)", desc: "Rapport aux traités européens et défense commune." },
+      Immigration: { label: "Immigration", poleNeg: "Régularisation / Accueil (-2)", polePos: "Quotas / Priorité nationale (+2)", desc: "Maîtrise des flux, droit du sol et accès aux aides." },
+      Social: { label: "Social & Travail", poleNeg: "Hausses SMIC / Protection (-2)", polePos: "Flexibilité / Conditionnalité (+2)", desc: "Temps de travail, salaires et contreparties au RSA." },
+      Retraites: { label: "Retraites", poleNeg: "Retour 60-62 ans (-2)", polePos: "64 ans / Capitalisation (+2)", desc: "Âge légal de départ, pénibilité et financement." },
+      Institutions: { label: "Institutions", poleNeg: "VIe République / RIC (-2)", polePos: "Stabilité Ve République (+2)", desc: "Proportionnelle, RIC et décentralisation." },
+      Sante_Education: { label: "Santé & Éducation", poleNeg: "Service public unifié (-2)", polePos: "Autonomie / Mérite (+2)", desc: "Hôpital public, déserts médicaux et autonomie scolaire." }
     };
 
-    // Matrice complète des 9 axes pour les 21 candidats (secours immédiat si onglet non encore exposé par Code.gs)
     const AXES_ETENDUS_FALLBACK = {
       cand_01: { Economie: -0.5, Ecologie: -1.5, Securite: 2, Europe: -2, Immigration: 2, Social: -0.5, Retraites: -1, Institutions: 0.5, Sante_Education: 0 },
       cand_02: { Economie: -2, Ecologie: 2, Securite: -1.5, Europe: -1.5, Immigration: -2, Social: -2, Retraites: -2, Institutions: -2, Sante_Education: -2 },
@@ -538,160 +385,58 @@
     };
 
     const COULEURS_PARTIS = {
-      cand_01: { hex: "#1e3a8a", bgSoft: "rgba(30, 58, 138, 0.16)" },
-      cand_02: { hex: "#dc2626", bgSoft: "rgba(220, 38, 38, 0.16)" },
-      cand_03: { hex: "#0284c7", bgSoft: "rgba(2, 132, 199, 0.16)" },
-      cand_04: { hex: "#e11d48", bgSoft: "rgba(225, 29, 72, 0.16)" },
-      cand_05: { hex: "#1d4ed8", bgSoft: "rgba(29, 78, 216, 0.16)" },
-      cand_06: { hex: "#4f46e5", bgSoft: "rgba(79, 70, 229, 0.16)" },
-      cand_07: { hex: "#2563eb", bgSoft: "rgba(37, 99, 235, 0.16)" },
-      cand_08: { hex: "#0f172a", bgSoft: "rgba(15, 23, 42, 0.16)" },
-      cand_09: { hex: "#b91c1c", bgSoft: "rgba(185, 28, 28, 0.16)" },
-      cand_10: { hex: "#475569", bgSoft: "rgba(71, 85, 105, 0.16)" },
-      cand_11: { hex: "#0d9488", bgSoft: "rgba(13, 148, 136, 0.16)" },
-      cand_12: { hex: "#16a34a", bgSoft: "rgba(22, 163, 74, 0.16)" },
-      cand_13: { hex: "#1e40af", bgSoft: "rgba(30, 64, 175, 0.16)" },
-      cand_14: { hex: "#be123c", bgSoft: "rgba(190, 18, 60, 0.16)" },
-      cand_15: { hex: "#0369a1", bgSoft: "rgba(3, 105, 161, 0.16)" },
-      cand_16: { hex: "#3730a3", bgSoft: "rgba(55, 48, 163, 0.16)" },
-      cand_17: { hex: "#991b1b", bgSoft: "rgba(153, 27, 27, 0.16)" },
-      cand_18: { hex: "#6d28d9", bgSoft: "rgba(109, 40, 217, 0.16)" },
-      cand_19: { hex: "#15803d", bgSoft: "rgba(21, 128, 61, 0.16)" },
-      cand_20: { hex: "#1e293b", bgSoft: "rgba(30, 41, 59, 0.16)" },
-      cand_21: { hex: "#4338ca", bgSoft: "rgba(67, 56, 202, 0.16)" }
+      cand_01: { hex: "#1e3a8a", bgSoft: "rgba(30, 58, 138, 0.14)" },
+      cand_02: { hex: "#dc2626", bgSoft: "rgba(220, 38, 38, 0.14)" },
+      cand_03: { hex: "#0284c7", bgSoft: "rgba(2, 132, 199, 0.14)" },
+      cand_04: { hex: "#e11d48", bgSoft: "rgba(225, 29, 72, 0.14)" },
+      cand_05: { hex: "#1d4ed8", bgSoft: "rgba(29, 78, 216, 0.14)" },
+      cand_06: { hex: "#4f46e5", bgSoft: "rgba(79, 70, 229, 0.14)" },
+      cand_07: { hex: "#2563eb", bgSoft: "rgba(37, 99, 235, 0.14)" },
+      cand_08: { hex: "#0f172a", bgSoft: "rgba(15, 23, 42, 0.14)" },
+      cand_09: { hex: "#b91c1c", bgSoft: "rgba(185, 28, 28, 0.14)" },
+      cand_10: { hex: "#475569", bgSoft: "rgba(71, 85, 105, 0.14)" },
+      cand_11: { hex: "#0d9488", bgSoft: "rgba(13, 148, 136, 0.14)" },
+      cand_12: { hex: "#16a34a", bgSoft: "rgba(22, 163, 74, 0.14)" },
+      cand_13: { hex: "#1e40af", bgSoft: "rgba(30, 64, 175, 0.14)" },
+      cand_14: { hex: "#be123c", bgSoft: "rgba(190, 18, 60, 0.14)" },
+      cand_15: { hex: "#0369a1", bgSoft: "rgba(3, 105, 161, 0.14)" },
+      cand_16: { hex: "#3730a3", bgSoft: "rgba(55, 48, 163, 0.14)" },
+      cand_17: { hex: "#991b1b", bgSoft: "rgba(153, 27, 27, 0.14)" },
+      cand_18: { hex: "#6d28d9", bgSoft: "rgba(109, 40, 217, 0.14)" },
+      cand_19: { hex: "#15803d", bgSoft: "rgba(21, 128, 61, 0.14)" },
+      cand_20: { hex: "#1e293b", bgSoft: "rgba(30, 41, 59, 0.14)" },
+      cand_21: { hex: "#4338ca", bgSoft: "rgba(67, 56, 202, 0.14)" }
     };
 
-    function getCouleurCandidat(cid) {
-      return COULEURS_PARTIS[cid] || { hex: "#3b82f6", bgSoft: "rgba(59, 130, 246, 0.16)" };
-    }
-
-    function extraireNomFamille(nomComplet) {
-      const s = String(nomComplet || "").trim();
-      if (!s) return "";
-      const particules = ["Le Pen", "de Villepin", "De Villepin", "Dupont-Aignan"];
-      for (const p of particules) {
-        const idx = s.indexOf(p);
-        if (idx >= 0) return s.slice(idx);
-      }
-      const parts = s.split(" ");
-      return parts.slice(1).join(" ") || parts[0];
-    }
-
-    // Détection stricte d'une affaire judiciaire / contentieux actif (affiché en ROUGE)
-    function aUneAffaireActive(candidatId) {
-      const juds = (appData.judiciaire_cnccfp || []).filter(j => j.candidat_id === candidatId);
-      if (!juds.length) return null;
-      for (const j of juds) {
-        const st = String(j.statut_exact || "").toLowerCase();
-        const res = String(j.resume_factuel || "").toLowerCase();
-        const estActif =
-          st.includes("condamnation en appel") ||
-          st.includes("pourvoi en cassation") ||
-          st.includes("enquête préliminaire") ||
-          st.includes("information judiciaire") ||
-          st.includes("témoin assisté") ||
-          st.includes("contentieux fiscal") ||
-          st.includes("mise en examen") ||
-          res.includes("provocation à la haine");
-        if (estActif) return j;
-      }
-      return null;
-    }
-
     const QUESTIONS_AFFINITE = [
-      {
-        id: "q_retraite_64",
-        theme: "Retraites",
-        enonce: "Maintenir l'âge légal de départ à la retraite à 64 ans (ou le relever progressivement) pour équilibrer le système par répartition.",
-        positions: { cand_01: -2, cand_02: -2, cand_03: 1, cand_04: -1, cand_05: 2, cand_06: 1, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: 0, cand_11: 0, cand_12: -2, cand_13: 2, cand_14: -2, cand_15: 1, cand_16: -1, cand_17: -2, cand_18: -1, cand_19: -2, cand_20: -1, cand_21: -2 }
-      },
-      {
-        id: "q_impots_entreprises",
-        theme: "Économie & Emploi",
-        enonce: "Baisser les impôts de production et les cotisations sur les entreprises afin de renforcer leur compétitivité.",
-        positions: { cand_01: 0, cand_02: -2, cand_03: 2, cand_04: -1, cand_05: 2, cand_06: 2, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: 0, cand_11: 1, cand_12: -1, cand_13: 2, cand_14: -2, cand_15: 1, cand_16: 1, cand_17: -2, cand_18: 0, cand_19: -1, cand_20: 1, cand_21: 0 }
-      },
-      {
-        id: "q_depenses_publiques",
-        theme: "Finances publiques",
-        enonce: "Réduire durablement le niveau des dépenses publiques afin de limiter l'endettement de l'État sans augmenter les impôts.",
-        positions: { cand_01: -1, cand_02: -2, cand_03: 2, cand_04: -1, cand_05: 2, cand_06: 1, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: 0, cand_11: 1, cand_12: -1, cand_13: 2, cand_14: -2, cand_15: 1, cand_16: 0, cand_17: -2, cand_18: 0, cand_19: -1, cand_20: 0, cand_21: -1 }
-      },
-      {
-        id: "q_taxation_patrimoine",
-        theme: "Fiscalité",
-        enonce: "Instaurer un impôt renforcé sur les hauts patrimoines financiers et les superprofits pour financer les services publics.",
-        positions: { cand_01: 0, cand_02: 2, cand_03: -2, cand_04: 2, cand_05: -2, cand_06: -1, cand_07: -2, cand_08: -2, cand_09: 2, cand_10: 1, cand_11: 0, cand_12: 2, cand_13: -2, cand_14: 2, cand_15: -1, cand_16: 1, cand_17: 2, cand_18: 1, cand_19: 2, cand_20: 0, cand_21: 1 }
-      },
-      {
-        id: "q_integration_ue",
-        theme: "Union européenne",
-        enonce: "Approfondir l'intégration européenne avec une défense commune et des capacités d'emprunt budgétaire européennes.",
-        positions: { cand_01: -2, cand_02: -1, cand_03: 2, cand_04: 2, cand_05: 0, cand_06: 2, cand_07: -1, cand_08: -2, cand_09: -2, cand_10: -1, cand_11: 0, cand_12: 2, cand_13: -1, cand_14: -1, cand_15: 0, cand_16: -2, cand_17: -2, cand_18: -1, cand_19: 1, cand_20: -2, cand_21: -2 }
-      },
-      {
-        id: "q_primaute_droit_fr",
-        theme: "Souveraineté",
-        enonce: "Affirmer la primauté du droit national français sur les directives européennes en matière d'immigration et d'économie.",
-        positions: { cand_01: 2, cand_02: 1, cand_03: -2, cand_04: -2, cand_05: 1, cand_06: -2, cand_07: 2, cand_08: 2, cand_09: 1, cand_10: 1, cand_11: 0, cand_12: -2, cand_13: 2, cand_14: 1, cand_15: 1, cand_16: 2, cand_17: 1, cand_18: 2, cand_19: -1, cand_20: 2, cand_21: 2 }
-      },
-      {
-        id: "q_ukraine_defense",
-        theme: "Politique étrangère",
-        enonce: "Poursuivre et amplifier le soutien militaire et financier de la France à l'Ukraine face à la Russie.",
-        positions: { cand_01: -1, cand_02: -1, cand_03: 2, cand_04: 2, cand_05: 2, cand_06: 2, cand_07: 2, cand_08: -2, cand_09: -1, cand_10: 0, cand_11: 0, cand_12: 2, cand_13: 2, cand_14: 0, cand_15: 2, cand_16: -2, cand_17: -2, cand_18: 0, cand_19: 1, cand_20: -2, cand_21: -2 }
-      },
-      {
-        id: "q_immigration_quotas",
-        theme: "Immigration",
-        enonce: "Réduire fortement l'immigration légale par des plafonds annuels votés au Parlement et durcir les conditions d'accès aux aides sociales.",
-        positions: { cand_01: 2, cand_02: -2, cand_03: 0, cand_04: -2, cand_05: 2, cand_06: 0, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: -1, cand_11: 0, cand_12: -2, cand_13: 2, cand_14: -1, cand_15: 2, cand_16: 2, cand_17: -2, cand_18: 2, cand_19: -2, cand_20: 2, cand_21: 1 }
-      },
-      {
-        id: "q_nucleaire_epr",
-        theme: "Énergie Nucléaire",
-        enonce: "Relancer un programme massif de nouveaux réacteurs nucléaires (EPR2) et prolonger les centrales existantes.",
-        positions: { cand_01: 2, cand_02: -2, cand_03: 2, cand_04: 0, cand_05: 2, cand_06: 2, cand_07: 2, cand_08: 2, cand_09: 2, cand_10: 1, cand_11: 1, cand_12: -2, cand_13: 2, cand_14: -1, cand_15: 2, cand_16: 2, cand_17: 0, cand_18: 2, cand_19: -2, cand_20: 2, cand_21: 2 }
-      },
-      {
-        id: "q_renouvelables",
-        theme: "Énergies Renouvelables",
-        enonce: "Accélérer fortement le déploiement des énergies renouvelables (parcs éoliens terrestres/en mer et solaire) avec subventions publiques.",
-        positions: { cand_01: -2, cand_02: 2, cand_03: 1, cand_04: 2, cand_05: -2, cand_06: 1, cand_07: -1, cand_08: -2, cand_09: 1, cand_10: 0, cand_11: 0, cand_12: 2, cand_13: -1, cand_14: 2, cand_15: 0, cand_16: -2, cand_17: 0, cand_18: 0, cand_19: 2, cand_20: -2, cand_21: 0 }
-      },
-      {
-        id: "q_transition_ecolo",
-        theme: "Normes Écologiques",
-        enonce: "Renforcer les obligations environnementales (rénovation thermique, zones à faibles émissions) même si cela pèse sur les coûts à court terme.",
-        positions: { cand_01: -2, cand_02: 2, cand_03: 0, cand_04: 2, cand_05: -2, cand_06: 0, cand_07: -2, cand_08: -2, cand_09: 0, cand_10: 0, cand_11: 0, cand_12: 2, cand_13: -2, cand_14: 1, cand_15: -1, cand_16: -2, cand_17: 0, cand_18: 0, cand_19: 2, cand_20: -2, cand_21: 0 }
-      },
-      {
-        id: "q_conditionnalite_aides",
-        theme: "Travail & Solidarité",
-        enonce: "Conditionner le versement du RSA à une obligation effective d'heures d'activité, de formation ou d'insertion.",
-        positions: { cand_01: 1, cand_02: -2, cand_03: 2, cand_04: -2, cand_05: 2, cand_06: 2, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: 0, cand_11: 0, cand_12: -2, cand_13: 2, cand_14: -2, cand_15: 2, cand_16: 1, cand_17: -2, cand_18: 0, cand_19: -2, cand_20: 1, cand_21: -1 }
-      },
-      {
-        id: "q_ric_institutions",
-        theme: "Institutions",
-        enonce: "Instaurer le Référendum d'Initiative Citoyenne (RIC) et la proportionnelle intégrale aux élections législatives.",
-        positions: { cand_01: 1, cand_02: 2, cand_03: -1, cand_04: 1, cand_05: -1, cand_06: -1, cand_07: -2, cand_08: 0, cand_09: 2, cand_10: 0, cand_11: 0, cand_12: 2, cand_13: -2, cand_14: 2, cand_15: -1, cand_16: 2, cand_17: 2, cand_18: 2, cand_19: 1, cand_20: 2, cand_21: 2 }
-      }
+      { id: "q_retraite_64", theme: "Retraites", enonce: "Maintenir l'âge légal de départ à la retraite à 64 ans.", positions: { cand_01: -2, cand_02: -2, cand_03: 1, cand_04: -1, cand_05: 2, cand_06: 1, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: 0, cand_11: 0, cand_12: -2, cand_13: 2, cand_14: -2, cand_15: 1, cand_16: -1, cand_17: -2, cand_18: -1, cand_19: -2, cand_20: -1, cand_21: -2 } },
+      { id: "q_impots_entreprises", theme: "Économie", enonce: "Baisser les impôts de production et les cotisations sur les entreprises.", positions: { cand_01: 0, cand_02: -2, cand_03: 2, cand_04: -1, cand_05: 2, cand_06: 2, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: 0, cand_11: 1, cand_12: -1, cand_13: 2, cand_14: -2, cand_15: 1, cand_16: 1, cand_17: -2, cand_18: 0, cand_19: -1, cand_20: 1, cand_21: 0 } },
+      { id: "q_depenses_publiques", theme: "Finances publiques", enonce: "Réduire durablement le niveau des dépenses publiques sans augmenter les impôts.", positions: { cand_01: -1, cand_02: -2, cand_03: 2, cand_04: -1, cand_05: 2, cand_06: 1, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: 0, cand_11: 1, cand_12: -1, cand_13: 2, cand_14: -2, cand_15: 1, cand_16: 0, cand_17: -2, cand_18: 0, cand_19: -1, cand_20: 0, cand_21: -1 } },
+      { id: "q_taxation_patrimoine", theme: "Fiscalité", enonce: "Instaurer un impôt renforcé sur les hauts patrimoines financiers et les superprofits.", positions: { cand_01: 0, cand_02: 2, cand_03: -2, cand_04: 2, cand_05: -2, cand_06: -1, cand_07: -2, cand_08: -2, cand_09: 2, cand_10: 1, cand_11: 0, cand_12: 2, cand_13: -2, cand_14: 2, cand_15: -1, cand_16: 1, cand_17: 2, cand_18: 1, cand_19: 2, cand_20: 0, cand_21: 1 } },
+      { id: "q_integration_ue", theme: "Union européenne", enonce: "Approfondir l'intégration européenne avec une défense commune et des emprunts européens.", positions: { cand_01: -2, cand_02: -1, cand_03: 2, cand_04: 2, cand_05: 0, cand_06: 2, cand_07: -1, cand_08: -2, cand_09: -2, cand_10: -1, cand_11: 0, cand_12: 2, cand_13: -1, cand_14: -1, cand_15: 0, cand_16: -2, cand_17: -2, cand_18: -1, cand_19: 1, cand_20: -2, cand_21: -2 } },
+      { id: "q_primaute_droit_fr", theme: "Souveraineté", enonce: "Affirmer la primauté du droit national français sur les directives européennes.", positions: { cand_01: 2, cand_02: 1, cand_03: -2, cand_04: -2, cand_05: 1, cand_06: -2, cand_07: 2, cand_08: 2, cand_09: 1, cand_10: 1, cand_11: 0, cand_12: -2, cand_13: 2, cand_14: 1, cand_15: 1, cand_16: 2, cand_17: 1, cand_18: 2, cand_19: -1, cand_20: 2, cand_21: 2 } },
+      { id: "q_ukraine_defense", theme: "Politique étrangère", enonce: "Poursuivre et amplifier le soutien militaire et financier de la France à l'Ukraine.", positions: { cand_01: -1, cand_02: -1, cand_03: 2, cand_04: 2, cand_05: 2, cand_06: 2, cand_07: 2, cand_08: -2, cand_09: -1, cand_10: 0, cand_11: 0, cand_12: 2, cand_13: 2, cand_14: 0, cand_15: 2, cand_16: -2, cand_17: -2, cand_18: 0, cand_19: 1, cand_20: -2, cand_21: -2 } },
+      { id: "q_immigration_quotas", theme: "Immigration", enonce: "Réduire l'immigration par des plafonds annuels et durcir l'accès aux aides sociales.", positions: { cand_01: 2, cand_02: -2, cand_03: 0, cand_04: -2, cand_05: 2, cand_06: 0, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: -1, cand_11: 0, cand_12: -2, cand_13: 2, cand_14: -1, cand_15: 2, cand_16: 2, cand_17: -2, cand_18: 2, cand_19: -2, cand_20: 2, cand_21: 1 } },
+      { id: "q_nucleaire_epr", theme: "Énergie Nucléaire", enonce: "Relancer un programme massif de nouveaux réacteurs nucléaires (EPR2).", positions: { cand_01: 2, cand_02: -2, cand_03: 2, cand_04: 0, cand_05: 2, cand_06: 2, cand_07: 2, cand_08: 2, cand_09: 2, cand_10: 1, cand_11: 1, cand_12: -2, cand_13: 2, cand_14: -1, cand_15: 2, cand_16: 2, cand_17: 0, cand_18: 2, cand_19: -2, cand_20: 2, cand_21: 2 } },
+      { id: "q_renouvelables", theme: "Énergies Renouvelables", enonce: "Accélérer fortement le déploiement de l'éolien et du solaire avec subventions publiques.", positions: { cand_01: -2, cand_02: 2, cand_03: 1, cand_04: 2, cand_05: -2, cand_06: 1, cand_07: -1, cand_08: -2, cand_09: 1, cand_10: 0, cand_11: 0, cand_12: 2, cand_13: -1, cand_14: 2, cand_15: 0, cand_16: -2, cand_17: 0, cand_18: 0, cand_19: 2, cand_20: -2, cand_21: 0 } },
+      { id: "q_transition_ecolo", theme: "Normes Écologiques", enonce: "Renforcer les obligations environnementales (rénovation thermique, ZFE).", positions: { cand_01: -2, cand_02: 2, cand_03: 0, cand_04: 2, cand_05: -2, cand_06: 0, cand_07: -2, cand_08: -2, cand_09: 0, cand_10: 0, cand_11: 0, cand_12: 2, cand_13: -2, cand_14: 1, cand_15: -1, cand_16: -2, cand_17: 0, cand_18: 0, cand_19: 2, cand_20: -2, cand_21: 0 } },
+      { id: "q_conditionnalite_aides", theme: "Travail & Solidarité", enonce: "Conditionner le RSA à une obligation d'heures d'activité ou d'insertion.", positions: { cand_01: 1, cand_02: -2, cand_03: 2, cand_04: -2, cand_05: 2, cand_06: 2, cand_07: 2, cand_08: 2, cand_09: -2, cand_10: 0, cand_11: 0, cand_12: -2, cand_13: 2, cand_14: -2, cand_15: 2, cand_16: 1, cand_17: -2, cand_18: 0, cand_19: -2, cand_20: 1, cand_21: -1 } },
+      { id: "q_ric_institutions", theme: "Institutions", enonce: "Instaurer le Référendum d'Initiative Citoyenne (RIC) et la proportionnelle intégrale.", positions: { cand_01: 1, cand_02: 2, cand_03: -1, cand_04: 1, cand_05: -1, cand_06: -1, cand_07: -2, cand_08: 0, cand_09: 2, cand_10: 0, cand_11: 0, cand_12: 2, cand_13: -2, cand_14: 2, cand_15: -1, cand_16: 2, cand_17: 2, cand_18: 2, cand_19: 1, cand_20: 2, cand_21: 2 } }
     ];
 
     const OPTIONS_ECHELLE_5 = [
       { val: 2, label: "Tout à fait d'accord", clsActif: "bg-emerald-600 text-white border-emerald-600" },
       { val: 1, label: "Plutôt d'accord", clsActif: "bg-emerald-500 text-white border-emerald-500" },
-      { val: 0, label: "Neutre / Sans avis", clsActif: "bg-slate-600 text-white border-slate-600" },
+      { val: 0, label: "Neutre", clsActif: "bg-slate-600 text-white border-slate-600" },
       { val: -1, label: "Plutôt pas d'accord", clsActif: "bg-rose-500 text-white border-rose-500" },
       { val: -2, label: "Pas du tout d'accord", clsActif: "bg-rose-600 text-white border-rose-600" }
     ];
 
     const LEXIQUE_COMPLET = [
-      { titre: "Grille des 9 Axes Principaux (-2 à +2)", texte: "Économie, Écologie, Sécurité, Europe, Immigration, Social, Retraites, Institutions, Santé & Éducation. Chaque axe est codé de -2 à +2 sur la base des programmes publiés et votes parlementaires." },
-      { titre: "Alertes Procédures Judiciaires (Rouge)", texte: "Les affaires pénales, mises en examen, statuts de témoin assisté, pourvois en cassation ou contentieux fiscaux confirmés sont mis en évidence en rouge avec rappel systématique de la présomption d'innocence." },
-      { titre: "Convention budgétaire (- Dépenses / + Recettes)", texte: "Les dépenses nouvelles sont affichées en négatif (- Md€), les recettes et économies documentées en positif (+ Md€). Le solde net est leur somme algébrique." },
-      { titre: "Indice de Qualité & Crédibilité Économique (/10)", texte: "Évalue le réalisme des hypothèses de croissance face aux prévisions de la Commission européenne (1,2 %), la soutenabilité de la dette à 2032 et la documentation des recettes." }
+      { titre: "Grille des 9 Axes Principaux (-2 à +2)", texte: "Économie, Écologie, Sécurité, Europe, Immigration, Social, Retraites, Institutions, Santé & Éducation." },
+      { titre: "Alertes Procédures Judiciaires (Rouge)", texte: "Les affaires pénales, mises en examen, statuts de témoin assisté, pourvois en cassation ou contentieux fiscaux confirmés sont mis en évidence en rouge." },
+      { titre: "Convention budgétaire (- Dépenses / + Recettes)", texte: "Dépenses nouvelles en négatif (- Md€), recettes et économies en positif (+ Md€)." },
+      { titre: "Indice de Qualité Économique (/10)", texte: "Évalue le réalisme face aux prévisions de la Commission européenne (1,2 %) et la soutenabilité de la dette à 2032." }
     ];
 
     let appData = null;
@@ -719,42 +464,94 @@
     let triSond = { col: "pct", asc: false };
     let triParr = { col: "valides", asc: false };
 
-    function chargerDonnees(forcerReseau = false) {
-      const cacheStr = sessionStorage.getItem("obs27_cache_v4");
-      const cacheTs = Number(sessionStorage.getItem("obs27_cache_ts_v4") || 0);
-      const cacheValide = cacheStr && (Date.now() - cacheTs < 5 * 60 * 1000);
+    function getCouleurCandidat(cid) {
+      return COULEURS_PARTIS[cid] || { hex: "#3b82f6", bgSoft: "rgba(59, 130, 246, 0.14)" };
+    }
 
-      if (!forcerReseau && cacheValide) {
+    function extraireNomFamille(nomComplet) {
+      const s = String(nomComplet || "").trim();
+      if (!s) return "";
+      const particules = ["Le Pen", "de Villepin", "De Villepin", "Dupont-Aignan"];
+      for (const p of particules) {
+        const idx = s.indexOf(p);
+        if (idx >= 0) return s.slice(idx);
+      }
+      const parts = s.split(" ");
+      return parts.slice(1).join(" ") || parts[0];
+    }
+
+    function getInitiales(nom) {
+      return String(nom || "?").trim().split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase();
+    }
+
+    // Avatar 100% local instantané (0 requête réseau externe = aucun gel navigateur)
+    function avatarHtml(cand, tailleClasses = "w-12 h-12") {
+      const coul = getCouleurCandidat(cand.id).hex;
+      return `<div style="background-color:${coul};" class="${tailleClasses} rounded-full text-white font-bold flex items-center justify-center shrink-0 shadow-2xs select-none text-xs sm:text-sm">${getInitiales(cand.nom)}</div>`;
+    }
+
+    function badgePartiHtml(cand) {
+      const coul = getCouleurCandidat(cand.id).hex;
+      return `<span class="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium max-w-full">
+                <span style="background-color:${coul};" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
+                <span class="truncate">${cand.parti}</span>
+              </span>`;
+    }
+
+    function aUneAffaireActive(candidatId) {
+      const juds = (appData.judiciaire_cnccfp || []).filter(j => j.candidat_id === candidatId);
+      for (const j of juds) {
+        const st = String(j.statut_exact || "").toLowerCase();
+        const res = String(j.resume_factuel || "").toLowerCase();
+        if (
+          st.includes("condamnation en appel") || st.includes("pourvoi en cassation") ||
+          st.includes("enquête préliminaire") || st.includes("information judiciaire") ||
+          st.includes("témoin assisté") || st.includes("contentieux fiscal") ||
+          st.includes("mise en examen") || res.includes("provocation à la haine")
+        ) return j;
+      }
+      return null;
+    }
+
+    // Chargement instantané via localStorage + mise à jour asynchrone en arrière-plan
+    function chargerDonnees(forcerReseau = false) {
+      const cacheStr = localStorage.getItem("obs27_local_v5");
+      if (cacheStr) {
         try {
           appData = JSON.parse(cacheStr);
           initialiserApresChargement();
-          return;
         } catch (e) {}
       }
 
-      document.getElementById("badge-maj").textContent = "Synchronisation...";
-      const nomCallback = "callbackObservatoire_" + Date.now();
+      const cacheTs = Number(localStorage.getItem("obs27_local_ts_v5") || 0);
+      if (!forcerReseau && appData && (Date.now() - cacheTs < 15 * 60 * 1000)) {
+        return;
+      }
+
+      document.getElementById("badge-maj").textContent = "↻ Synchro...";
+      const nomCallback = "cbObs27_" + Date.now();
       window[nomCallback] = function(data) {
         delete window[nomCallback];
         appData = data;
         appData.candidats.sort(() => Math.random() - 0.5);
         try {
-          sessionStorage.setItem("obs27_cache_v4", JSON.stringify(appData));
-          sessionStorage.setItem("obs27_cache_ts_v4", String(Date.now()));
+          localStorage.setItem("obs27_local_v5", JSON.stringify(appData));
+          localStorage.setItem("obs27_local_ts_v5", String(Date.now()));
         } catch (e) {}
         initialiserApresChargement();
       };
 
       const script = document.createElement("script");
       script.src = URL_FLUX_JSON + "?callback=" + nomCallback;
+      script.async = true;
       script.onerror = function() {
-        document.getElementById("badge-maj").textContent = "Erreur réseau";
+        document.getElementById("badge-maj").textContent = "Hors-ligne";
       };
       document.body.appendChild(script);
     }
 
     function forcerSynchronisation() {
-      sessionStorage.removeItem("obs27_cache_v4");
+      localStorage.removeItem("obs27_local_ts_v5");
       chargerDonnees(true);
     }
 
@@ -762,7 +559,9 @@
       if (candidatsVisibles.size === 0) {
         appData.candidats.forEach(c => candidatsVisibles.add(c.id));
       }
-      candidatsRadarSelectionnes = appData.candidats.slice(0, 3).map(c => c.id);
+      if (candidatsRadarSelectionnes.length === 0) {
+        candidatsRadarSelectionnes = appData.candidats.slice(0, 3).map(c => c.id);
+      }
       const tries = [...appData.candidats].sort((a, b) => a.nom.localeCompare(b.nom));
       if (!duelCand1 && tries.length > 0) duelCand1 = tries[0].id;
       if (!duelCand2 && tries.length > 1) duelCand2 = tries[1].id;
@@ -799,21 +598,24 @@
       if (cible === "accueil") {
         afficherWidgetAxesPrincipaux();
         afficherPageAccueil();
-      }
-      if (cible === "clivages") afficherPageClivages();
-      if (cible === "scopes") changerScope(scopeActif);
-      if (cible === "sondages") afficherPageSondages();
-      if (cible === "fiche") {
+      } else if (cible === "clivages") {
+        afficherPageClivages();
+      } else if (cible === "scopes") {
+        changerScope(scopeActif);
+      } else if (cible === "sondages") {
+        afficherPageSondages();
+      } else if (cible === "fiche") {
         const params = new URLSearchParams(queryStr || "");
         const cid = params.get("id") || document.getElementById("selecteur-fiche-candidat").value;
         if (cid) ouvrirFicheComplete(cid, false);
-      }
-      if (cible === "duel") afficherPageDuel();
-      if (cible === "affinite") { construireTestAffinite(); calculerResultatsAffinite(); }
-      if (cible === "aide") {
+      } else if (cible === "duel") {
+        afficherPageDuel();
+      } else if (cible === "affinite") {
+        construireTestAffinite();
+        calculerResultatsAffinite();
+      } else if (cible === "aide") {
         afficherLexiqueComplet();
         afficherBenchmarks();
-        afficherThinkTanks();
         afficherDemandesFeatures();
       }
     }
@@ -831,18 +633,8 @@
 
     function calculerDecompteElections() {
       const d1Iso = extraireDatePropre(appData?.meta?.date_tour_1, "2027-04-18");
-      const d2Iso = extraireDatePropre(appData?.meta?.date_tour_2, "2027-05-02");
-      const maintenant = new Date();
-      const diffJours1 = Math.ceil((new Date(d1Iso + "T08:00:00") - maintenant) / 86400000);
-      const diffJours2 = Math.ceil((new Date(d2Iso + "T08:00:00") - maintenant) / 86400000);
-      const formatFr = iso => { const [y, m, d] = iso.split("-"); return `${d}/${m}/${y}`; };
-
-      const elDecompte = document.getElementById("texte-decompte");
-      if (diffJours1 > 0) elDecompte.textContent = `J-${diffJours1} avant le 1er tour`;
-      else if (diffJours2 > 0) elDecompte.textContent = `J-${diffJours2} avant le 2nd tour`;
-      else elDecompte.textContent = `Scrutin 2027 clôturé`;
-
-      document.getElementById("texte-dates-scrutin").textContent = `(1er tour : ${formatFr(d1Iso)} • 2nd tour : ${formatFr(d2Iso)})`;
+      const diffJours1 = Math.ceil((new Date(d1Iso + "T08:00:00") - new Date()) / 86400000);
+      document.getElementById("texte-decompte").textContent = diffJours1 > 0 ? `J-${diffJours1} avant le 1er tour` : `Scrutin 2027`;
     }
 
     function initialiserInterface() {
@@ -857,7 +649,7 @@
       }
 
       if (adminTokenSession) {
-        document.getElementById("btn-mode-admin").textContent = "🔓 Mode Admin Actif (Déconnexion)";
+        document.getElementById("btn-mode-admin").textContent = "🔓 Mode Admin Actif";
       }
 
       construireBarrePillsCandidats();
@@ -925,29 +717,21 @@
       });
 
       document.getElementById("boutons-scopes-page3").innerHTML = AXES_LISTE.map(axe => `
-        <button onclick="changerScope('${axe}')" id="scope-btn-${axe}" class="scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+        <button onclick="changerScope('${axe}')" id="scope-btn-${axe}" class="scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
           ${AXES_CONFIG[axe].label}
         </button>
       `).join("");
     }
 
     function getScoreAxe9(candidatId, axe) {
-      // Cherche d'abord dans l'onglet Sheets `axes_etendus` s'il est exposé par Code.gs
       if (Array.isArray(appData?.axes_etendus)) {
         const row = appData.axes_etendus.find(r => r.candidat_id === candidatId);
-        if (row && row[axe] !== undefined && row[axe] !== "") {
-          return parseFloat(row[axe]);
-        }
+        if (row && row[axe] !== undefined && row[axe] !== "") return parseFloat(row[axe]);
       }
-      // Sinon utilise la matrice complète intégrée des 21 candidats
-      const fb = AXES_ETENDUS_FALLBACK[candidatId];
-      if (fb && fb[axe] !== undefined) return fb[axe];
-      return 0;
+      return (AXES_ETENDUS_FALLBACK[candidatId] && AXES_ETENDUS_FALLBACK[candidatId][axe] !== undefined)
+        ? AXES_ETENDUS_FALLBACK[candidatId][axe] : 0;
     }
 
-    // =========================================================================
-    // WIDGET INTERACTIF AXES PRINCIPAUX (PAGE 1)
-    // =========================================================================
     function selectionnerAxeWidget(axe) {
       axeWidgetActif = axe;
       afficherWidgetAxesPrincipaux();
@@ -956,10 +740,8 @@
     function afficherWidgetAxesPrincipaux() {
       document.getElementById("widget-boutons-axes").innerHTML = AXES_LISTE.map(axe => {
         const actif = axe === axeWidgetActif;
-        const cls = actif
-          ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
-          : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
-        return `<button onclick="selectionnerAxeWidget('${axe}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${cls}">${AXES_CONFIG[axe].label}</button>`;
+        const cls = actif ? "bg-blue-600 text-white border-blue-600" : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        return `<button onclick="selectionnerAxeWidget('${axe}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${cls}">${AXES_CONFIG[axe].label}</button>`;
       }).join("");
 
       const cfg = AXES_CONFIG[axeWidgetActif];
@@ -970,32 +752,24 @@
 
       document.getElementById("widget-contenu-axe").innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 text-xs">
-          <div>
-            <strong class="text-slate-900 text-sm">${cfg.label}</strong>
-            <p class="text-slate-600 mt-0.5">${cfg.desc}</p>
-          </div>
-          <div class="flex items-center gap-3 text-[11px] font-semibold shrink-0">
-            <span class="px-2.5 py-1 rounded bg-indigo-100 text-indigo-900">${cfg.poleNeg}</span>
-            <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-900">${cfg.polePos}</span>
+          <div><strong class="text-slate-900">${cfg.label}</strong> — <span class="text-slate-600">${cfg.desc}</span></div>
+          <div class="flex items-center gap-2 text-[11px] font-semibold shrink-0">
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">${cfg.poleNeg}</span>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900">${cfg.polePos}</span>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs">
           ${visibles.map(item => {
             const coul = getCouleurCandidat(item.c.id).hex;
             const pctBarre = Math.round(((item.score + 2) / 4) * 100);
             const affaire = aUneAffaireActive(item.c.id);
             return `
-              <div onclick="ouvrirMenuCandidat('${item.c.id}')" class="bg-white p-2.5 rounded-lg border ${affaire ? 'border-rose-300' : 'border-slate-200'} hover:border-blue-400 cursor-pointer transition">
-                <div class="flex items-center justify-between gap-1.5 mb-1.5">
-                  <div class="flex items-center gap-1.5 min-w-0">
-                    ${avatarHtml(item.c, "w-6 h-6")}
-                    <span class="font-bold text-slate-900 truncate">${item.c.nom}</span>
-                    ${affaire ? '<span title="Procédure judiciaire en cours" class="text-rose-600 font-bold">⚖️</span>' : ''}
-                  </div>
+              <div onclick="ouvrirMenuCandidat('${item.c.id}')" class="bg-white p-2 rounded-lg border ${affaire ? 'border-rose-400' : 'border-slate-200'} hover:border-blue-400 cursor-pointer">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="font-bold text-slate-900 truncate">${item.c.nom}</span>
                   <span style="color:${coul};" class="font-mono font-extrabold shrink-0">${item.score > 0 ? '+' + item.score : item.score}</span>
                 </div>
-                <div class="w-full bg-slate-100 rounded-full h-1.5 relative">
+                <div class="w-full bg-slate-100 rounded-full h-1.5">
                   <div style="width:${pctBarre}%; background-color:${coul};" class="h-1.5 rounded-full"></div>
                 </div>
               </div>
@@ -1012,14 +786,9 @@
         const actif = candidatsVisibles.has(c.id);
         const coul = getCouleurCandidat(c.id).hex;
         const styleBtn = actif
-          ? `background-color: ${coul}; color: #ffffff; border-color: ${coul};`
-          : `background-color: #f1f5f9; color: #64748b; border-color: #cbd5e1;`;
-        return `
-          <button onclick="basculerVisibiliteCandidat('${c.id}')" style="${styleBtn}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition flex items-center gap-1.5">
-            <span>${actif ? '✓' : '✕'}</span>
-            <span>${extraireNomFamille(c.nom)}</span>
-          </button>
-        `;
+          ? `background-color:${coul}; color:#fff; border-color:${coul};`
+          : `background-color:#f1f5f9; color:#64748b; border-color:#cbd5e1;`;
+        return `<button onclick="basculerVisibiliteCandidat('${c.id}')" style="${styleBtn}" class="px-2 py-0.5 rounded-full text-[11px] font-semibold border">${extraireNomFamille(c.nom)}</button>`;
       }).join("");
     }
 
@@ -1037,39 +806,12 @@
       gererNavigationHash();
     }
 
-    function avatarHtml(cand, tailleClasses = "w-14 h-14") {
-      const coul = getCouleurCandidat(cand.id).hex;
-      const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(cand.nom)}&background=${coul.replace('#','')}&color=fff&size=200`;
-      const src = cand.photo_url || fallbackAvatar;
-      return `<img src="${src}" alt="${cand.nom}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackAvatar}';" style="border-color: ${coul};" class="${tailleClasses} rounded-full object-cover object-top border-2 shrink-0 bg-slate-100">`;
-    }
-
-    function badgePartiHtml(cand) {
-      const coul = getCouleurCandidat(cand.id).hex;
-      return `<span class="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium max-w-full">
-                <span style="background-color:${coul};" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
-                ${cand.logo_parti_url ? `<img src="${cand.logo_parti_url}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-5 h-5 object-contain shrink-0 bg-white rounded-xs p-0.5 border border-slate-200">` : ''}
-                <span class="truncate">${cand.parti}</span>
-              </span>`;
-    }
-
     function badgeQualiteEcoHtml(candidatId) {
       const q = (appData.qualite_economique || []).find(x => x.candidat_id === candidatId);
       if (!q) return `<span class="text-slate-400 text-[11px]">ND</span>`;
       const note = parseFloat(q.indice_global_qualite);
       const coul = note >= 7 ? "bg-emerald-100 text-emerald-800 border-emerald-200" : note >= 5.5 ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-rose-100 text-rose-800 border-rose-200";
-      return `
-        <span class="has-tooltip">
-          <span class="px-2 py-0.5 rounded-full border font-bold text-[11px] cursor-help ${coul}">
-            Qualité éco : ${note}/10
-          </span>
-          <span class="tooltip-box">
-            <strong class="block text-blue-300 mb-1">Indice de Qualité Économique (${note}/10)</strong>
-            Crédibilité macro : ${q.score_credibilite_macro}/10 • Soutenabilité dette : ${q.score_soutenable_dette}/10 • Réalisme recettes : ${q.score_realisme_recettes}/10.<br>
-            <em class="text-slate-300 block mt-1">${q.verdict_audit || ''}</em>
-          </span>
-        </span>
-      `;
+      return `<span class="px-2 py-0.5 rounded-full border font-bold text-[11px] ${coul}">Éco : ${note}/10</span>`;
     }
 
     function calculerBudgetNormalise(b) {
@@ -1082,32 +824,21 @@
     }
 
     function formatSoldeSigne(val) {
-      if (val > 0) return `+${val} Md€`;
-      return `${val} Md€`;
+      return val > 0 ? `+${val} Md€` : `${val} Md€`;
     }
 
-    // Découpe un texte de programme numéroté (1. ..., 2. ...) en chapitres structurés
     function formaterChapitresProgramme(texteComplet) {
       if (!texteComplet) return `<p class="text-slate-500">Programme détaillé en cours de saisie.</p>`;
       const morceaux = String(texteComplet).split(/(?=\b\d+\.\s+[A-ZÉÈÊÎÔÛÀÇ])/);
-      if (morceaux.length <= 1) {
-        return `<p class="text-slate-700 leading-relaxed whitespace-pre-line">${texteComplet}</p>`;
-      }
+      if (morceaux.length <= 1) return `<p class="text-slate-700 leading-relaxed whitespace-pre-line">${texteComplet}</p>`;
       return `
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           ${morceaux.map(bloc => {
-            const idxDeuxPoints = bloc.indexOf(":");
-            if (idxDeuxPoints > 0 && idxDeuxPoints < 55) {
-              const titre = bloc.slice(0, idxDeuxPoints).trim();
-              const corps = bloc.slice(idxDeuxPoints + 1).trim();
-              return `
-                <div class="p-3.5 rounded-lg bg-white border border-slate-200 shadow-2xs">
-                  <div class="font-bold text-slate-900 text-xs mb-1 text-blue-900">${titre}</div>
-                  <p class="text-slate-700 text-xs leading-relaxed">${corps}</p>
-                </div>
-              `;
+            const idx = bloc.indexOf(":");
+            if (idx > 0 && idx < 55) {
+              return `<div class="p-3 rounded-lg bg-white border border-slate-200"><div class="font-bold text-blue-900 text-xs mb-1">${bloc.slice(0, idx).trim()}</div><p class="text-slate-700 text-xs leading-relaxed">${bloc.slice(idx + 1).trim()}</p></div>`;
             }
-            return `<div class="p-3.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">${bloc}</div>`;
+            return `<div class="p-3 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">${bloc}</div>`;
           }).join("")}
         </div>
       `;
@@ -1126,51 +857,41 @@
       const affaire = aUneAffaireActive(c.id);
 
       document.getElementById("modal-contenu").innerHTML = `
-        <div style="border-top: 6px solid ${coul};" class="bg-slate-900 text-white p-5 flex items-center justify-between">
-          <div class="flex items-center gap-3.5">
-            ${avatarHtml(c, "w-16 h-16")}
+        <div style="border-top: 5px solid ${coul};" class="bg-slate-900 text-white p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            ${avatarHtml(c, "w-12 h-12")}
             <div>
-              <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/15 font-semibold">${c.statut_candidature}</span>
-              <h3 class="text-lg font-bold mt-1">${c.nom}</h3>
-              <div class="flex items-center gap-1.5 text-xs text-slate-300 mt-0.5">
-                ${c.logo_parti_url ? `<img src="${c.logo_parti_url}" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-4 h-4 object-contain bg-white rounded-xs p-0.5">` : ''}
-                <span>${c.parti} • ${c.age} ans</span>
-              </div>
+              <span class="text-[10px] uppercase px-2 py-0.5 rounded bg-white/15 font-semibold">${c.statut_candidature}</span>
+              <h3 class="text-base font-bold mt-0.5">${c.nom}</h3>
+              <div class="text-xs text-slate-300">${c.parti} • ${c.age} ans</div>
             </div>
           </div>
-          <button onclick="fermerModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">✕</button>
+          <button onclick="fermerModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
         </div>
 
-        <div class="p-5 space-y-4 text-xs">
+        <div class="p-4 space-y-3 text-xs">
           ${affaire ? `
             <div class="p-3 rounded-lg bg-rose-50 border-2 border-rose-500 text-rose-950">
               <div class="font-extrabold uppercase text-[11px] text-rose-700">⚖️ Procédure judiciaire / contentieux en cours</div>
               <div class="font-bold mt-0.5">${affaire.statut_exact} (${affaire.date_fait})</div>
-              <p class="mt-1 text-rose-900">${affaire.resume_factuel}</p>
+              <p class="mt-1">${affaire.resume_factuel}</p>
             </div>
           ` : ''}
 
-          <div class="grid grid-cols-4 gap-2 text-center bg-slate-50 p-3 rounded-lg border border-slate-200">
-            <div><span class="text-slate-500 block">Sondages</span><strong class="text-sm text-slate-900">${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</strong></div>
-            <div><span class="text-slate-500 block">Parrainages</span><strong class="text-sm text-slate-900">${parr.parrainages_valides_cc || 0}/500</strong></div>
-            <div><span class="text-slate-500 block">Solde net/an</span><strong class="text-sm ${bNorm.soldeNet < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(bNorm.soldeNet)}</strong></div>
-            <div><span class="text-slate-500 block">Qualité Éco</span><strong class="text-sm text-blue-700">${qual.indice_global_qualite || 'ND'}/10</strong></div>
+          <div class="grid grid-cols-4 gap-2 text-center bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+            <div><span class="text-slate-500 block">Sondages</span><strong>${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</strong></div>
+            <div><span class="text-slate-500 block">Parrainages</span><strong>${parr.parrainages_valides_cc || 0}/500</strong></div>
+            <div><span class="text-slate-500 block">Solde/an</span><strong class="${bNorm.soldeNet < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(bNorm.soldeNet)}</strong></div>
+            <div><span class="text-slate-500 block">Qualité Éco</span><strong class="text-blue-700">${qual.indice_global_qualite || 'ND'}/10</strong></div>
           </div>
 
-          <div>
-            <div class="font-bold text-slate-700 uppercase mb-1">Programme — Points clés (${prog.titre_programme || 'Projet 2027'})</div>
-            <div class="bg-blue-50/60 p-3 rounded-lg border border-blue-100 text-slate-800 leading-relaxed">
-              ${prog.points_cles_court || 'Synthèse en cours de saisie.'}
-            </div>
+          <div class="bg-blue-50/60 p-3 rounded-lg border border-blue-100 text-slate-800 leading-relaxed">
+            ${prog.points_cles_court || 'Synthèse en cours de saisie.'}
           </div>
 
-          <div class="pt-1 flex gap-3">
-            <a href="#fiche?id=${c.id}" onclick="fermerModal()" style="background-color:${coul};" class="flex-1 text-center text-white font-semibold py-2.5 px-4 rounded-lg text-sm transition hover:opacity-90">
-              Ouvrir le programme complet & déclarations →
-            </a>
-            <button onclick="fermerModal()" class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">
-              Fermer
-            </button>
+          <div class="flex gap-2">
+            <a href="#fiche?id=${c.id}" onclick="fermerModal()" style="background-color:${coul};" class="flex-1 text-center text-white font-semibold py-2 px-3 rounded-lg text-xs">Programme complet & déclarations →</a>
+            <button onclick="fermerModal()" class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700">Fermer</button>
           </div>
         </div>
       `;
@@ -1178,12 +899,9 @@
     }
 
     function fermerModal(e) {
-      if (!e || e.target.id === "modal-candidat") {
-        document.getElementById("modal-candidat").classList.add("hidden");
-      }
+      if (!e || e.target.id === "modal-candidat") document.getElementById("modal-candidat").classList.add("hidden");
     }
 
-    // PAGE 1 : VUE D'ENSEMBLE
     function afficherPageAccueil() {
       const q = document.getElementById("recherche-accueil").value.toLowerCase().trim();
       const statut = document.getElementById("filtre-statut-accueil").value;
@@ -1200,13 +918,9 @@
       });
 
       if (tri === "nom") liste.sort((a, b) => a.nom.localeCompare(b.nom));
-      else if (tri === "qualite") {
-        liste.sort((a, b) => parseFloat(((appData.qualite_economique || []).find(x => x.candidat_id === b.id) || {}).indice_global_qualite || 0) - parseFloat(((appData.qualite_economique || []).find(x => x.candidat_id === a.id) || {}).indice_global_qualite || 0));
-      } else if (tri === "sondages" && !appData.meta.silence_electoral_actif) {
-        liste.sort((a, b) => ((appData.sondages.find(s => s.candidat_id === b.id) || {}).intention_tour_1_pct || 0) - ((appData.sondages.find(s => s.candidat_id === a.id) || {}).intention_tour_1_pct || 0));
-      } else if (tri === "budget") {
-        liste.sort((a, b) => calculerBudgetNormalise(appData.audit_budgetaire.find(x => x.candidat_id === b.id)).soldeNet - calculerBudgetNormalise(appData.audit_budgetaire.find(x => x.candidat_id === a.id)).soldeNet);
-      }
+      else if (tri === "qualite") liste.sort((a, b) => parseFloat(((appData.qualite_economique || []).find(x => x.candidat_id === b.id) || {}).indice_global_qualite || 0) - parseFloat(((appData.qualite_economique || []).find(x => x.candidat_id === a.id) || {}).indice_global_qualite || 0));
+      else if (tri === "sondages" && !appData.meta.silence_electoral_actif) liste.sort((a, b) => ((appData.sondages.find(s => s.candidat_id === b.id) || {}).intention_tour_1_pct || 0) - ((appData.sondages.find(s => s.candidat_id === a.id) || {}).intention_tour_1_pct || 0));
+      else if (tri === "budget") liste.sort((a, b) => calculerBudgetNormalise(appData.audit_budgetaire.find(x => x.candidat_id === b.id)).soldeNet - calculerBudgetNormalise(appData.audit_budgetaire.find(x => x.candidat_id === a.id)).soldeNet);
 
       document.getElementById("grille-cartes-courtes").innerHTML = liste.map(c => {
         const coul = getCouleurCandidat(c.id).hex;
@@ -1217,47 +931,41 @@
         const affaire = aUneAffaireActive(c.id);
 
         return `
-          <div onclick="ouvrirMenuCandidat('${c.id}')" style="border-top: 4px solid ${affaire ? '#e11d48' : coul};" class="bg-white rounded-xl border ${affaire ? 'border-rose-300 ring-1 ring-rose-200' : 'border-slate-200'} p-5 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between">
+          <div onclick="ouvrirMenuCandidat('${c.id}')" style="border-top: 4px solid ${affaire ? '#e11d48' : coul};" class="bg-white rounded-xl border ${affaire ? 'border-rose-300' : 'border-slate-200'} p-4 hover:shadow-md transition cursor-pointer flex flex-col justify-between">
             <div>
-              <div class="flex items-start gap-3.5">
-                ${avatarHtml(c, "w-16 h-16")}
+              <div class="flex items-start gap-3">
+                ${avatarHtml(c, "w-11 h-11")}
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center justify-between gap-1">
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${c.statut_candidature === 'Officiel' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">${c.statut_candidature}</span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${c.statut_candidature}</span>
                     ${badgeQualiteEcoHtml(c.id)}
                   </div>
-                  <h3 class="font-bold text-base text-slate-900 mt-1.5 leading-snug">${c.nom}</h3>
+                  <h3 class="font-bold text-sm text-slate-900 mt-1 leading-snug">${c.nom}</h3>
                   <div class="mt-0.5">${badgePartiHtml(c)}</div>
                 </div>
               </div>
 
-              ${affaire ? `
-                <div class="mt-3 px-3 py-2 rounded-lg bg-rose-600 text-white text-[11px] font-bold flex items-start gap-1.5 shadow-2xs">
-                  <span>⚖️</span>
-                  <span>${affaire.statut_exact}</span>
-                </div>
-              ` : ''}
+              ${affaire ? `<div class="mt-2.5 px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold">⚖️ ${affaire.statut_exact}</div>` : ''}
 
-              <div class="text-xs text-slate-600 mt-3 bg-slate-50 p-3 rounded-lg border border-slate-100 leading-relaxed">
-                ${prog.points_cles_court || 'Synthèse du programme en cours de publication.'}
+              <div class="text-xs text-slate-600 mt-2.5 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">
+                ${prog.points_cles_court || 'Synthèse en cours.'}
               </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center text-xs">
-              <div><span class="text-slate-400 block text-[11px]">Sondages</span><span class="font-bold text-slate-800">${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</span></div>
-              <div><span class="text-slate-400 block text-[11px]">Croiss. hyp.</span><span class="font-bold text-slate-800">${budg.hypothese_croissance_pct || 'ND'}%</span></div>
-              <div><span class="text-slate-400 block text-[11px]">Solde net/an</span><span class="font-bold ${bNorm.soldeNet < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(bNorm.soldeNet)}</span></div>
+            <div class="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-100 text-center text-xs">
+              <div><span class="text-slate-400 block text-[10px]">Sondages</span><span class="font-bold">${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</span></div>
+              <div><span class="text-slate-400 block text-[10px]">Croiss.</span><span class="font-bold">${budg.hypothese_croissance_pct || 'ND'}%</span></div>
+              <div><span class="text-slate-400 block text-[10px]">Solde/an</span><span class="font-bold ${bNorm.soldeNet < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(bNorm.soldeNet)}</span></div>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    // PAGE 2 : CLIVAGES & RADAR (9 AXES)
     function basculerModeGraphique(mode) {
       modeGraphique = mode;
-      document.getElementById("btn-mode-2d").className = mode === "2D" ? "px-4 py-1.5 rounded-md bg-white text-slate-900 shadow-sm" : "px-4 py-1.5 rounded-md text-slate-600 hover:text-slate-900";
-      document.getElementById("btn-mode-radar").className = mode === "RADAR" ? "px-4 py-1.5 rounded-md bg-white text-slate-900 shadow-sm" : "px-4 py-1.5 rounded-md text-slate-600 hover:text-slate-900";
+      document.getElementById("btn-mode-2d").className = mode === "2D" ? "px-3 py-1 rounded-md bg-white text-slate-900 shadow-2xs" : "px-3 py-1 rounded-md text-slate-600";
+      document.getElementById("btn-mode-radar").className = mode === "RADAR" ? "px-3 py-1 rounded-md bg-white text-slate-900 shadow-2xs" : "px-3 py-1 rounded-md text-slate-600";
       document.getElementById("controles-2d").classList.toggle("hidden", mode !== "2D");
       document.getElementById("controles-radar").classList.toggle("hidden", mode !== "RADAR");
       afficherPageClivages();
@@ -1269,11 +977,11 @@
         const actif = candidatsRadarSelectionnes.includes(c.id);
         const coul = getCouleurCandidat(c.id).hex;
         const styleBtn = actif ? `background-color:${coul}; color:#fff; border-color:${coul};` : `background-color:#fff; color:#334155; border-color:#cbd5e1;`;
-        return `<button data-cid="${c.id}" style="${styleBtn}" class="btn-cand-radar px-3 py-1 rounded-full text-xs font-medium border transition">${c.nom}</button>`;
+        return `<button data-cid="${c.id}" style="${styleBtn}" class="btn-cand-radar px-2.5 py-1 rounded-full text-xs font-medium border">${c.nom}</button>`;
       }).join("");
 
       zone.querySelectorAll(".btn-cand-radar").forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.onclick = () => {
           const cid = btn.dataset.cid;
           if (candidatsRadarSelectionnes.includes(cid)) candidatsRadarSelectionnes = candidatsRadarSelectionnes.filter(id => id !== cid);
           else {
@@ -1282,7 +990,7 @@
           }
           construireSelecteursRadar();
           afficherPageClivages();
-        });
+        };
       });
     }
 
@@ -1292,12 +1000,7 @@
 
       document.getElementById("legende-partis-clivages").innerHTML = filtres.map(c => {
         const coul = getCouleurCandidat(c.id).hex;
-        return `
-          <span onclick="ouvrirMenuCandidat('${c.id}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 cursor-pointer hover:border-slate-400">
-            <span style="background-color:${coul};" class="w-3 h-3 rounded-full shrink-0"></span>
-            <strong class="text-slate-800">${c.nom}</strong>
-          </span>
-        `;
+        return `<span onclick="ouvrirMenuCandidat('${c.id}')" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white border border-slate-200 cursor-pointer"><span style="background-color:${coul};" class="w-2.5 h-2.5 rounded-full"></span><strong>${c.nom}</strong></span>`;
       }).join("");
 
       if (chartInstance) chartInstance.destroy();
@@ -1309,37 +1012,20 @@
         const points = filtres.map(c => ({
           x: Number((getScoreAxe9(c.id, axeX) * poidsAxes[axeX]).toFixed(2)),
           y: Number((getScoreAxe9(c.id, axeY) * poidsAxes[axeY]).toFixed(2)),
-          label: c.nom,
-          parti: c.parti,
-          cid: c.id,
-          color: getCouleurCandidat(c.id).hex
+          label: c.nom, parti: c.parti, cid: c.id, color: getCouleurCandidat(c.id).hex
         }));
 
         chartInstance = new Chart(ctx, {
           type: "scatter",
-          data: {
-            datasets: [{
-              label: "Candidats",
-              data: points,
-              backgroundColor: points.map(p => p.color),
-              borderColor: "#ffffff",
-              borderWidth: 2,
-              pointRadius: 10,
-              pointHoverRadius: 13
-            }]
-          },
+          data: { datasets: [{ data: points, backgroundColor: points.map(p => p.color), borderColor: "#fff", borderWidth: 2, pointRadius: 9 }] },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            animation: false, responsive: true, maintainAspectRatio: false,
             onClick: (_, el) => { if (el.length) ouvrirMenuCandidat(points[el[0].index].cid); },
             scales: {
-              x: { min: -2.5, max: 2.5, title: { display: true, text: AXES_CONFIG[axeX].label }, grid: { color: c => c.tick.value === 0 ? "#0f172a" : "#e2e8f0" } },
-              y: { min: -2.5, max: 2.5, title: { display: true, text: AXES_CONFIG[axeY].label }, grid: { color: c => c.tick.value === 0 ? "#0f172a" : "#e2e8f0" } }
+              x: { min: -2.5, max: 2.5, title: { display: true, text: AXES_CONFIG[axeX].label } },
+              y: { min: -2.5, max: 2.5, title: { display: true, text: AXES_CONFIG[axeY].label } }
             },
-            plugins: {
-              legend: { display: false },
-              tooltip: { callbacks: { label: c => `${c.raw.label} [${c.raw.parti}] : X=${c.raw.x} / Y=${c.raw.y}` } }
-            }
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.raw.label} : X=${c.raw.x} / Y=${c.raw.y}` } } }
           }
         });
       } else {
@@ -1350,23 +1036,18 @@
           return {
             label: cand.nom,
             data: AXES_LISTE.map(axe => Number((getScoreAxe9(cid, axe) * poidsAxes[axe]).toFixed(2))),
-            borderColor: coul.hex,
-            backgroundColor: coul.bgSoft,
-            borderWidth: 2.5,
-            pointBackgroundColor: coul.hex,
-            pointRadius: 4
+            borderColor: coul.hex, backgroundColor: coul.bgSoft, borderWidth: 2
           };
         }).filter(Boolean);
 
         chartInstance = new Chart(ctx, {
           type: "radar",
           data: { labels: AXES_LISTE.map(a => AXES_CONFIG[a].label), datasets },
-          options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: -2.5, max: 2.5, ticks: { stepSize: 1 } } } }
+          options: { animation: false, responsive: true, maintainAspectRatio: false, scales: { r: { min: -2.5, max: 2.5, ticks: { stepSize: 1 } } } }
         });
       }
     }
 
-    // PAGE 3 : ÉCONOMIE & THÈMES
     function trierParColonneScope(col) {
       if (triScope.col === col) triScope.asc = !triScope.asc;
       else { triScope.col = col; triScope.asc = true; }
@@ -1375,11 +1056,9 @@
 
     function changerScope(scope) {
       scopeActif = scope;
-      document.querySelectorAll(".scope-btn").forEach(b => {
-        b.className = "scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
-      });
+      document.querySelectorAll(".scope-btn").forEach(b => b.className = "scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700");
       const actif = document.getElementById("scope-btn-" + scope);
-      if (actif) actif.className = "scope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white";
+      if (actif) actif.className = "scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white";
 
       const q = document.getElementById("filtre-texte-scope").value.toLowerCase().trim();
       const statut = document.getElementById("filtre-statut-scope").value;
@@ -1390,29 +1069,20 @@
           const b = appData.audit_budgetaire.find(x => x.candidat_id === c.id) || {};
           const bNorm = calculerBudgetNormalise(b);
           const qual = (appData.qualite_economique || []).find(x => x.candidat_id === c.id) || {};
-          const sc = getScoreAxe9(c.id, scope);
           const prog = (appData.programmes || []).find(x => x.candidat_id === c.id) || {};
-          const p = appData.propositions.find(x => x.candidat_id === c.id) || {};
           return {
-            c, nom: c.nom,
-            score: sc,
-            qualite: parseFloat(qual.indice_global_qualite || 0),
-            qualObj: qual,
+            c, nom: c.nom, score: getScoreAxe9(c.id, scope),
+            qualite: parseFloat(qual.indice_global_qualite || 0), qualObj: qual,
             croiss: parseFloat(b.hypothese_croissance_pct || 0),
-            depenses: bNorm.depNeg,
-            recettes: bNorm.recNet,
-            solde: bNorm.soldeNet,
-            dette: parseFloat(b.dette_pib_2032_pct || 0),
-            resumeTheme: prog.points_cles_court || "Voir programme complet",
-            prop: p
+            depenses: bNorm.depNeg, recettes: bNorm.recNet, solde: bNorm.soldeNet,
+            dette: parseFloat(b.dette_pib_2032_pct || 0), resumeTheme: prog.points_cles_court || "Voir fiche"
           };
         })
         .filter(item => !q || item.nom.toLowerCase().includes(q) || item.c.parti.toLowerCase().includes(q));
 
       lignes.sort((a, b) => {
         let va = a[triScope.col], vb = b[triScope.col];
-        if (typeof va === "string") return triScope.asc ? va.localeCompare(vb) : vb.localeCompare(va);
-        return triScope.asc ? va - vb : vb - va;
+        return typeof va === "string" ? (triScope.asc ? va.localeCompare(vb) : vb.localeCompare(va)) : (triScope.asc ? va - vb : vb - va);
       });
 
       const conteneur = document.getElementById("contenu-scope");
@@ -1420,155 +1090,105 @@
 
       if (scope === "Economie") {
         conteneur.innerHTML = `
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-              <h3 class="font-bold text-xs uppercase text-slate-700 mb-2">Comparatif Budgétaire : Dépenses (-), Recettes (+) & Solde Net (Md€/an)</h3>
-              <div class="h-64"><canvas id="chart-budget-global"></canvas></div>
-            </div>
-            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-              <div class="flex justify-between items-center mb-2">
-                <h3 class="font-bold text-xs uppercase text-slate-700">Hypothèses Croissance (%) vs Référence UE (1.2%)</h3>
-                <span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-semibold">Ligne bleue = Réf. UE/HCFP</span>
-              </div>
-              <div class="h-64"><canvas id="chart-hypotheses-ue"></canvas></div>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                  <th onclick="trierParColonneScope('nom')" class="p-3 sortable">Candidat${fleche('nom')}</th>
-                  <th onclick="trierParColonneScope('qualite')" class="p-3 text-center sortable">Qualité Éco${fleche('qualite')}</th>
-                  <th onclick="trierParColonneScope('croiss')" class="p-3 text-center sortable">Hyp. Croiss. (vs UE 1.2%)${fleche('croiss')}</th>
-                  <th onclick="trierParColonneScope('depenses')" class="p-3 text-right sortable">Dépenses (-)${fleche('depenses')}</th>
-                  <th onclick="trierParColonneScope('recettes')" class="p-3 text-right sortable">Recettes & Éco. (+)${fleche('recettes')}</th>
-                  <th onclick="trierParColonneScope('solde')" class="p-3 text-right sortable">Solde net${fleche('solde')}</th>
-                  <th onclick="trierParColonneScope('dette')" class="p-3 text-right sortable">Dette 2032${fleche('dette')}</th>
-                  <th class="p-3">Diagnostic d'audit</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${lignes.map(item => {
-                  const ecart = (item.croiss - 1.2).toFixed(1);
-                  const alerteHyp = item.croiss > 1.7 ? `<span class="block text-[10px] text-rose-700 font-semibold">⚠ +${ecart} pt vs UE</span>` : `<span class="block text-[10px] text-emerald-700">✓ Proche UE (${ecart >= 0 ? '+' + ecart : ecart})</span>`;
-                  return `
-                    <tr onclick="ouvrirMenuCandidat('${item.c.id}')" class="hover:bg-blue-50/60 cursor-pointer transition">
-                      <td class="p-3 font-semibold text-slate-900 flex items-center gap-2.5">${avatarHtml(item.c, "w-9 h-9")}<div>${item.nom}<div class="mt-0.5">${badgePartiHtml(item.c)}</div></div></td>
-                      <td class="p-3 text-center">${badgeQualiteEcoHtml(item.c.id)}</td>
-                      <td class="p-3 text-center font-mono"><strong>${item.croiss}%</strong>${alerteHyp}</td>
-                      <td class="p-3 text-right text-rose-700 font-semibold">${item.depenses} Md€</td>
-                      <td class="p-3 text-right text-emerald-700 font-semibold">+${item.recettes} Md€</td>
-                      <td class="p-3 text-right font-bold ${item.solde < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(item.solde)}</td>
-                      <td class="p-3 text-right font-semibold">${item.dette} %</td>
-                      <td class="p-3 text-slate-600 max-w-xs">${item.qualObj.verdict_audit || ''}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
-
-        setTimeout(() => {
-          if (chartBudgetGlobal) chartBudgetGlobal.destroy();
-          const ctxB = document.getElementById("chart-budget-global").getContext("2d");
-          chartBudgetGlobal = new Chart(ctxB, {
-            type: "bar",
-            data: {
-              labels: lignes.map(l => extraireNomFamille(l.nom)),
-              datasets: [
-                { label: "Dépenses nouvelles (-)", data: lignes.map(l => l.depenses), backgroundColor: "#e11d48" },
-                { label: "Recettes & Économies (+)", data: lignes.map(l => l.recettes), backgroundColor: "#10b981" },
-                { label: "Solde net (Recettes - Dépenses)", data: lignes.map(l => l.solde), backgroundColor: "#334155" }
-              ]
-            },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } } }
-          });
-
-          if (chartHypothesesUE) chartHypothesesUE.destroy();
-          const ctxH = document.getElementById("chart-hypotheses-ue").getContext("2d");
-          chartHypothesesUE = new Chart(ctxH, {
-            type: "bar",
-            data: {
-              labels: lignes.map(l => extraireNomFamille(l.nom)),
-              datasets: [
-                {
-                  type: "line",
-                  label: "Référence Officielle UE / HCFP (1.2%)",
-                  data: lignes.map(() => 1.2),
-                  borderColor: "#2563eb",
-                  borderWidth: 2,
-                  borderDash: [5, 5],
-                  pointRadius: 0
-                },
-                {
-                  type: "bar",
-                  label: "Hypothèse croissance candidat (%)",
-                  data: lignes.map(l => l.croiss),
-                  backgroundColor: lignes.map(l => getCouleurCandidat(l.c.id).hex)
-                }
-              ]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              scales: { y: { beginAtZero: true, max: 3 } },
-              plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } }
-            }
-          });
-        }, 40);
-      } else {
-        const cfg = AXES_CONFIG[scope];
-        conteneur.innerHTML = `
-          <div class="mb-4 p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div><strong class="text-blue-950">${cfg.label} :</strong> ${cfg.desc}</div>
-            <div class="text-[11px] font-semibold shrink-0">${cfg.poleNeg} ↔ ${cfg.polePos}</div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 h-60"><canvas id="chart-budget-global"></canvas></div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 h-60"><canvas id="chart-hypotheses-ue"></canvas></div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                  <th onclick="trierParColonneScope('nom')" class="p-3 sortable">Candidat${fleche('nom')}</th>
-                  <th onclick="trierParColonneScope('score')" class="p-3 text-center sortable">Score ${cfg.label}${fleche('score')}</th>
-                  <th class="p-3">Synthèse programmatique</th>
-                  <th class="p-3">Mesure phare & Stress-test</th>
+                  <th onclick="trierParColonneScope('nom')" class="p-2.5 sortable">Candidat${fleche('nom')}</th>
+                  <th onclick="trierParColonneScope('qualite')" class="p-2.5 text-center sortable">Qualité${fleche('qualite')}</th>
+                  <th onclick="trierParColonneScope('croiss')" class="p-2.5 text-center sortable">Croiss.${fleche('croiss')}</th>
+                  <th onclick="trierParColonneScope('depenses')" class="p-2.5 text-right sortable">Dépenses${fleche('depenses')}</th>
+                  <th onclick="trierParColonneScope('recettes')" class="p-2.5 text-right sortable">Recettes${fleche('recettes')}</th>
+                  <th onclick="trierParColonneScope('solde')" class="p-2.5 text-right sortable">Solde${fleche('solde')}</th>
+                  <th onclick="trierParColonneScope('dette')" class="p-2.5 text-right sortable">Dette 2032${fleche('dette')}</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
                 ${lignes.map(item => `
-                  <tr onclick="ouvrirMenuCandidat('${item.c.id}')" class="hover:bg-blue-50/60 cursor-pointer transition">
-                    <td class="p-3 font-semibold text-slate-900 flex items-center gap-2.5">${avatarHtml(item.c, "w-9 h-9")}<div>${item.nom}<div class="mt-0.5">${badgePartiHtml(item.c)}</div></div></td>
-                    <td class="p-3 text-center font-mono font-bold text-sm">${item.score > 0 ? '+' + item.score : item.score}</td>
-                    <td class="p-3 text-slate-700 max-w-sm">${item.resumeTheme}</td>
-                    <td class="p-3">${item.prop.titre_mesure ? `<div class="font-semibold text-slate-800">${item.prop.titre_mesure}</div><span class="text-[11px] text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">${item.prop.badge_juridique}</span>` : '—'}</td>
+                  <tr onclick="ouvrirMenuCandidat('${item.c.id}')" class="hover:bg-blue-50/60 cursor-pointer">
+                    <td class="p-2.5 font-semibold">${item.nom}</td>
+                    <td class="p-2.5 text-center">${badgeQualiteEcoHtml(item.c.id)}</td>
+                    <td class="p-2.5 text-center font-mono">${item.croiss}%</td>
+                    <td class="p-2.5 text-right text-rose-700">${item.depenses} Md€</td>
+                    <td class="p-2.5 text-right text-emerald-700">+${item.recettes} Md€</td>
+                    <td class="p-2.5 text-right font-bold ${item.solde < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(item.solde)}</td>
+                    <td class="p-2.5 text-right">${item.dette}%</td>
                   </tr>
                 `).join("")}
               </tbody>
             </table>
           </div>
         `;
+
+        if (chartBudgetGlobal) chartBudgetGlobal.destroy();
+        chartBudgetGlobal = new Chart(document.getElementById("chart-budget-global").getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: lignes.map(l => extraireNomFamille(l.nom)),
+            datasets: [
+              { label: "Dépenses (-)", data: lignes.map(l => l.depenses), backgroundColor: "#e11d48" },
+              { label: "Recettes (+)", data: lignes.map(l => l.recettes), backgroundColor: "#10b981" },
+              { label: "Solde net", data: lignes.map(l => l.solde), backgroundColor: "#334155" }
+            ]
+          },
+          options: { animation: false, responsive: true, maintainAspectRatio: false }
+        });
+
+        if (chartHypothesesUE) chartHypothesesUE.destroy();
+        chartHypothesesUE = new Chart(document.getElementById("chart-hypotheses-ue").getContext("2d"), {
+          type: "bar",
+          data: {
+            labels: lignes.map(l => extraireNomFamille(l.nom)),
+            datasets: [
+              { type: "line", label: "Réf. UE (1.2%)", data: lignes.map(() => 1.2), borderColor: "#2563eb", borderDash: [5, 5], pointRadius: 0 },
+              { type: "bar", label: "Croissance (%)", data: lignes.map(l => l.croiss), backgroundColor: lignes.map(l => getCouleurCandidat(l.c.id).hex) }
+            ]
+          },
+          options: { animation: false, responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 3 } } }
+        });
+      } else {
+        const cfg = AXES_CONFIG[scope];
+        conteneur.innerHTML = `
+          <div class="mb-3 p-3 rounded-lg bg-blue-50/70 border border-blue-200 text-xs">
+            <strong>${cfg.label} :</strong> ${cfg.desc} (${cfg.poleNeg} ↔ ${cfg.polePos})
+          </div>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th onclick="trierParColonneScope('nom')" class="p-2.5 sortable">Candidat${fleche('nom')}</th>
+                <th onclick="trierParColonneScope('score')" class="p-2.5 text-center sortable">Score${fleche('score')}</th>
+                <th class="p-2.5">Priorités programmatiques</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${lignes.map(item => `
+                <tr onclick="ouvrirMenuCandidat('${item.c.id}')" class="hover:bg-blue-50/60 cursor-pointer">
+                  <td class="p-2.5 font-semibold">${item.nom}</td>
+                  <td class="p-2.5 text-center font-mono font-bold">${item.score > 0 ? '+' + item.score : item.score}</td>
+                  <td class="p-2.5 text-slate-700">${item.resumeTheme}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
       }
     }
 
-    // PAGE 4 : SONDAGES & PARRAINAGES
     function trierSond(col) { if (triSond.col === col) triSond.asc = !triSond.asc; else { triSond.col = col; triSond.asc = false; } afficherPageSondages(); }
     function trierParr(col) { if (triParr.col === col) triParr.asc = !triParr.asc; else { triParr.col = col; triParr.asc = false; } afficherPageSondages(); }
 
     function afficherPageSondages() {
       const q = document.getElementById("filtre-texte-sondages").value.toLowerCase().trim();
       const statut = document.getElementById("filtre-statut-sondages").value;
-
-      const candidatsFiltres = appData.candidats.filter(c => {
-        if (!candidatsVisibles.has(c.id)) return false;
-        if (statut !== "TOUS" && c.statut_candidature !== statut) return false;
-        if (!q) return true;
-        return c.nom.toLowerCase().includes(q) || c.parti.toLowerCase().includes(q);
-      });
+      const candidatsFiltres = appData.candidats.filter(c => candidatsVisibles.has(c.id) && (statut === "TOUS" || c.statut_candidature === statut) && (!q || c.nom.toLowerCase().includes(q) || c.parti.toLowerCase().includes(q)));
 
       const zoneSond = document.getElementById("contenu-page-sondages");
       if (appData.meta.silence_electoral_actif) {
-        zoneSond.innerHTML = `<div class="p-4 bg-amber-50 border border-amber-300 rounded-lg text-amber-900 text-xs font-medium">${appData.meta.message_legal}</div>`;
+        zoneSond.innerHTML = `<div class="p-3 bg-amber-50 border border-amber-300 rounded text-amber-900 text-xs">${appData.meta.message_legal}</div>`;
       } else {
         const flecheS = col => triSond.col === col ? (triSond.asc ? " ▲" : " ▼") : " ⇅";
         const lignesSond = candidatsFiltres.map(c => {
@@ -1577,65 +1197,31 @@
         }).sort((a, b) => typeof a[triSond.col] === "string" ? (triSond.asc ? a[triSond.col].localeCompare(b[triSond.col]) : b[triSond.col].localeCompare(a[triSond.col])) : (triSond.asc ? a[triSond.col] - b[triSond.col] : b[triSond.col] - a[triSond.col]));
 
         zoneSond.innerHTML = `
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                  <th onclick="trierSond('pct')" class="p-2.5 sortable">Intentions T1${flecheS('pct')}</th>
-                  <th onclick="trierSond('certitude')" class="p-2.5 sortable">Certitude${flecheS('certitude')}</th>
-                  <th onclick="trierSond('nom')" class="p-2.5 sortable">Candidat${flecheS('nom')}</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${lignesSond.map(item => `
-                  <tr onclick="ouvrirMenuCandidat('${item.c.id}')" class="hover:bg-blue-50/60 cursor-pointer">
-                    <td class="p-2.5 font-bold text-slate-900 text-sm whitespace-nowrap">${item.pct}% <span class="font-normal text-xs text-slate-400">(±${item.marge}%)</span></td>
-                    <td class="p-2.5 font-semibold text-slate-700 whitespace-nowrap">${item.certitude}%</td>
-                    <td class="p-2.5 font-semibold flex items-center gap-2">${avatarHtml(item.c, "w-8 h-8")}<div>${item.nom}<div class="mt-0.5">${badgePartiHtml(item.c)}</div></div></td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead><tr class="bg-slate-100 border-b"><th onclick="trierSond('pct')" class="p-2 sortable">Intentions${flecheS('pct')}</th><th onclick="trierSond('certitude')" class="p-2 sortable">Certitude${flecheS('certitude')}</th><th onclick="trierSond('nom')" class="p-2 sortable">Candidat${flecheS('nom')}</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">
+              ${lignesSond.map(i => `<tr onclick="ouvrirMenuCandidat('${i.c.id}')" class="hover:bg-blue-50/60 cursor-pointer"><td class="p-2 font-bold">${i.pct}% <span class="text-slate-400 font-normal">(±${i.marge}%)</span></td><td class="p-2">${i.certitude}%</td><td class="p-2 font-semibold">${i.nom}</td></tr>`).join("")}
+            </tbody>
+          </table>
         `;
       }
 
-      const zoneParr = document.getElementById("contenu-page-parrainages");
       const flecheP = col => triParr.col === col ? (triParr.asc ? " ▲" : " ▼") : " ⇅";
       const lignesParr = candidatsFiltres.map(c => {
         const p = appData.parrainages.find(x => x.candidat_id === c.id) || {};
-        return { c, nom: c.nom, valides: parseInt(p.parrainages_valides_cc || 0, 10), revendiques: parseInt(p.parrainages_revendiques || 0, 10), depts: parseInt(p.nb_departements_couverts || 0, 10) };
+        return { c, nom: c.nom, valides: parseInt(p.parrainages_valides_cc || 0, 10), revendiques: parseInt(p.parrainages_revendiques || 0, 10) };
       }).sort((a, b) => typeof a[triParr.col] === "string" ? (triParr.asc ? a[triParr.col].localeCompare(b[triParr.col]) : b[triParr.col].localeCompare(a[triParr.col])) : (triParr.asc ? a[triParr.col] - b[triParr.col] : b[triParr.col] - a[triParr.col]));
 
-      zoneParr.innerHTML = `
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                <th onclick="trierParr('nom')" class="p-2.5 sortable">Candidat${flecheP('nom')}</th>
-                <th onclick="trierParr('valides')" class="p-2.5 text-right sortable">Validés CC${flecheP('valides')}</th>
-                <th onclick="trierParr('revendiques')" class="p-2.5 text-right sortable">Revendiqués${flecheP('revendiques')}</th>
-                <th onclick="trierParr('depts')" class="p-2.5 text-right sortable">Dépts (/30)${flecheP('depts')}</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-              ${lignesParr.map(item => `
-                <tr onclick="ouvrirMenuCandidat('${item.c.id}')" class="hover:bg-blue-50/60 cursor-pointer">
-                  <td class="p-2.5 font-semibold flex items-center gap-2">${avatarHtml(item.c, "w-8 h-8")}<span>${item.nom}</span></td>
-                  <td class="p-2.5 text-right font-bold text-emerald-700">${item.valides} / 500</td>
-                  <td class="p-2.5 text-right text-slate-600">${item.revendiques}</td>
-                  <td class="p-2.5 text-right text-slate-600">${item.depts}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
+      document.getElementById("contenu-page-parrainages").innerHTML = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead><tr class="bg-slate-100 border-b"><th onclick="trierParr('nom')" class="p-2 sortable">Candidat${flecheP('nom')}</th><th onclick="trierParr('valides')" class="p-2 text-right sortable">Validés CC${flecheP('valides')}</th><th onclick="trierParr('revendiques')" class="p-2 text-right sortable">Revendiqués${flecheP('revendiques')}</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            ${lignesParr.map(i => `<tr onclick="ouvrirMenuCandidat('${i.c.id}')" class="hover:bg-blue-50/60 cursor-pointer"><td class="p-2 font-semibold">${i.nom}</td><td class="p-2 text-right font-bold text-emerald-700">${i.valides}/500</td><td class="p-2 text-right">${i.revendiques}</td></tr>`).join("")}
+          </tbody>
+        </table>
       `;
     }
 
-    // =========================================================================
-    // PAGE 5 : FICHE COMPLÈTE (PROGRAMME CHAPITRÉ, JUSTICE EN ROUGE, DÉCLARATIONS DATÉES)
-    // =========================================================================
     function filtrerDeclarationsFiche(candidatId, typeChoisi) {
       filtreTypeDeclFiche = typeChoisi;
       ouvrirFicheComplete(candidatId, false);
@@ -1646,227 +1232,131 @@
       const c = appData.candidats.find(x => x.id === candidatId);
       if (!c) return;
       const coul = getCouleurCandidat(c.id);
-
       document.getElementById("selecteur-fiche-candidat").value = candidatId;
-      if (changerHash) {
-        window.location.hash = "fiche?id=" + candidatId;
-        return;
-      }
+      if (changerHash) { window.location.hash = "fiche?id=" + candidatId; return; }
 
       const budg = appData.audit_budgetaire.find(b => b.candidat_id === c.id) || {};
       const bNorm = calculerBudgetNormalise(budg);
       const qual = (appData.qualite_economique || []).find(q => q.candidat_id === c.id) || {};
       const sond = appData.sondages.find(s => s.candidat_id === c.id);
       const prog = (appData.programmes || []).find(p => p.candidat_id === c.id) || {};
-      const props = appData.propositions.filter(p => p.candidat_id === c.id);
       const jud = appData.judiciaire_cnccfp.filter(j => j.candidat_id === c.id);
-      const eqp = appData.equipe_campagne.filter(e => e.candidat_id === c.id);
       const affaireActive = aUneAffaireActive(c.id);
 
-      // Tri chronologique décroissant (date par date) des déclarations & polémiques
       const toutesDecl = (appData.polemiques_declarations || [])
         .filter(p => p.candidat_id === c.id)
         .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-
       const declFiltrees = toutesDecl.filter(d => filtreTypeDeclFiche === "TOUS" || d.type === filtreTypeDeclFiche);
-
-      // Résumé automatique des prises de parole
       const resumeDeclarations = toutesDecl.length
-        ? `Sur la période 2025-2026 (${toutesDecl.length} prises de parole et séquences répertoriées), ${c.nom} concentre son discours sur : ${toutesDecl.map(d => d.titre.replace(/[«»]/g, "")).join(" ; ")}.`
-        : "Aucune déclaration datée enregistrée pour le moment.";
+        ? `Sur ${toutesDecl.length} séquence(s) répertoriée(s), ${c.nom} met l'accent sur : ${toutesDecl.map(d => d.titre.replace(/[«»]/g, "")).join(" ; ")}.`
+        : "Aucune déclaration datée enregistrée.";
 
       document.getElementById("contenu-fiche-complete").innerHTML = `
-        <div style="border-top: 5px solid ${coul.hex};" class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div class="flex items-center gap-5">
-            ${avatarHtml(c, "w-24 h-24")}
+        <div style="border-top: 5px solid ${coul.hex};" class="bg-white rounded-xl border border-slate-200 p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            ${avatarHtml(c, "w-16 h-16")}
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800">${c.statut_candidature}</span>
-                ${badgePartiHtml(c)}
-                <span class="text-xs text-slate-400">• ${c.age} ans</span>
-              </div>
-              <h2 class="text-2xl font-bold text-slate-900 mt-1">${c.nom}</h2>
-              <p class="text-sm text-slate-600 mt-1"><strong>Formation :</strong> ${c.formation} • <strong>Profession :</strong> ${c.metier_origine}</p>
-              <p class="text-xs text-slate-500 mt-0.5"><strong>Mandats :</strong> ${c.mandats_cles}</p>
+              <div class="flex items-center gap-2"><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100">${c.statut_candidature}</span>${badgePartiHtml(c)}</div>
+              <h2 class="text-xl font-bold text-slate-900 mt-1">${c.nom}</h2>
+              <p class="text-xs text-slate-600 mt-0.5">${c.formation} • ${c.metier_origine} • ${c.mandats_cles}</p>
             </div>
           </div>
-
-          <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-center text-xs w-full md:w-auto">
-            <div><span class="text-slate-500 block">Intentions T1</span><strong class="text-base text-slate-900">${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</strong></div>
-            <div><span class="text-slate-500 block">Assiduité</span><strong class="text-base text-slate-900">${c.assiduite_parlement_pct || 'ND'}%</strong></div>
-            <div><span class="text-slate-500 block">Arcom</span><strong class="text-base text-slate-900">${c.arcom_temps_parole_min || 0} min</strong></div>
+          <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-center text-xs">
+            <div><span class="text-slate-500 block">Sondages</span><strong>${appData.meta.silence_electoral_actif ? 'Masqué' : (sond ? sond.intention_tour_1_pct + '%' : 'ND')}</strong></div>
+            <div><span class="text-slate-500 block">Assiduité</span><strong>${c.assiduite_parlement_pct || 'ND'}%</strong></div>
+            <div><span class="text-slate-500 block">Arcom</span><strong>${c.arcom_temps_parole_min || 0}m</strong></div>
           </div>
         </div>
 
-        <!-- ENCART JUDICIAIRE EN ROUGE SI AFFAIRE ACTIVE -->
         ${jud.length ? `
-          <div class="mt-6 space-y-2">
+          <div class="mt-4 space-y-2">
             ${jud.map(j => {
               const estRouge = !!affaireActive;
               return `
-                <div class="p-4 rounded-xl border-2 ${estRouge ? 'bg-rose-50 border-rose-500 text-rose-950' : 'bg-emerald-50/70 border-emerald-300 text-emerald-950'} text-xs">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-extrabold uppercase tracking-wider ${estRouge ? 'text-rose-700' : 'text-emerald-800'}">
-                      ${estRouge ? '⚖️ AFFAIRE JUDICIAIRE / CONTENTIEUX EN COURS' : '✓ SITUATION JUDICIAIRE & COMPTES CNCCFP'}
-                    </span>
-                    <span class="font-mono text-[11px] opacity-80">Date : ${j.date_fait} • Inéligibilité : <strong>${j.ineligibilite}</strong></span>
+                <div class="p-3.5 rounded-xl border-2 ${estRouge ? 'bg-rose-50 border-rose-500 text-rose-950' : 'bg-emerald-50/70 border-emerald-300 text-emerald-950'} text-xs">
+                  <div class="flex justify-between font-bold">
+                    <span class="${estRouge ? 'text-rose-700' : 'text-emerald-800'}">${estRouge ? '⚖️ AFFAIRE JUDICIAIRE / CONTENTIEUX EN COURS' : '✓ SITUATION JUDICIAIRE & COMPTES CNCCFP'}</span>
+                    <span>${j.date_fait} • Inéligibilité : ${j.ineligibilite}</span>
                   </div>
-                  <div class="font-bold text-sm mt-1">${j.statut_exact}</div>
-                  <p class="mt-1 leading-relaxed">${j.resume_factuel}</p>
+                  <div class="font-bold mt-1">${j.statut_exact}</div>
+                  <p class="mt-0.5">${j.resume_factuel}</p>
                 </div>
               `;
             }).join("")}
           </div>
         ` : ''}
 
-        <!-- PROGRAMME COMPLET PAR GRANDS CHAPITRES -->
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mt-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <span class="text-[11px] uppercase tracking-wider font-bold text-blue-600">Projet Présidentiel 2027 — Architecture Complète</span>
-              <h3 class="text-lg font-bold text-slate-900">${prog.titre_programme || 'Programme en cours d\'élaboration'}</h3>
-            </div>
-            <a href="${prog.source_url || '#'}" target="_blank" class="text-xs font-semibold text-blue-600 underline">Site / Document officiel ↗</a>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 mt-4 space-y-3">
+          <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+            <h3 class="text-base font-bold text-slate-900">${prog.titre_programme || 'Programme 2027'}</h3>
+            <a href="${prog.source_url || '#'}" target="_blank" class="text-xs font-semibold text-blue-600 underline">Source ↗</a>
           </div>
-
-          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs">
-            <h4 class="font-bold text-blue-950 uppercase mb-1.5">Synthèse des priorités phares</h4>
-            <p class="text-slate-800 leading-relaxed whitespace-pre-line">${prog.points_cles_court || 'Non renseigné'}</p>
-          </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-            <h4 class="font-bold text-slate-900 uppercase text-xs mb-3">Programme détaillé par volet thématique</h4>
-            ${formaterChapitresProgramme(prog.programme_complet)}
-          </div>
+          <div class="bg-blue-50/70 border border-blue-200 rounded-lg p-3 text-xs text-slate-800">${prog.points_cles_court || ''}</div>
+          ${formaterChapitresProgramme(prog.programme_complet)}
         </div>
 
-        <!-- CHRONOLOGIE DES DÉCLARATIONS DATÉES & RÉSUMÉ -->
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mt-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
-            <div>
-              <span class="text-[11px] uppercase tracking-wider font-bold text-purple-600">Suivi Chronologique des Prises de Parole</span>
-              <h3 class="text-lg font-bold text-slate-900">Déclarations Datées & Résumé de Campagne</h3>
-            </div>
-            <div class="flex gap-1.5 text-xs">
-              <button onclick="filtrerDeclarationsFiche('${c.id}', 'TOUS')" class="px-3 py-1 rounded-lg font-semibold ${filtreTypeDeclFiche==='TOUS'?'bg-slate-900 text-white':'bg-slate-100 text-slate-700'}">Tout (${toutesDecl.length})</button>
-              <button onclick="filtrerDeclarationsFiche('${c.id}', 'Déclaration')" class="px-3 py-1 rounded-lg font-semibold ${filtreTypeDeclFiche==='Déclaration'?'bg-blue-600 text-white':'bg-slate-100 text-slate-700'}">Déclarations</button>
-              <button onclick="filtrerDeclarationsFiche('${c.id}', 'Polémique')" class="px-3 py-1 rounded-lg font-semibold ${filtreTypeDeclFiche==='Polémique'?'bg-amber-600 text-white':'bg-slate-100 text-slate-700'}">Polémiques</button>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 mt-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <h3 class="text-base font-bold text-slate-900">Déclarations Datées & Résumé</h3>
+            <div class="flex gap-1 text-xs">
+              <button onclick="filtrerDeclarationsFiche('${c.id}', 'TOUS')" class="px-2.5 py-1 rounded font-semibold ${filtreTypeDeclFiche==='TOUS'?'bg-slate-900 text-white':'bg-slate-100'}">Tout (${toutesDecl.length})</button>
+              <button onclick="filtrerDeclarationsFiche('${c.id}', 'Déclaration')" class="px-2.5 py-1 rounded font-semibold ${filtreTypeDeclFiche==='Déclaration'?'bg-blue-600 text-white':'bg-slate-100'}">Déclarations</button>
+              <button onclick="filtrerDeclarationsFiche('${c.id}', 'Polémique')" class="px-2.5 py-1 rounded font-semibold ${filtreTypeDeclFiche==='Polémique'?'bg-amber-600 text-white':'bg-slate-100'}">Polémiques</button>
             </div>
           </div>
-
-          <div class="p-4 rounded-xl bg-purple-50/70 border border-purple-200 text-xs text-slate-800 leading-relaxed">
-            <strong class="text-purple-950 block mb-1">📋 Résumé analytique des déclarations :</strong>
-            ${resumeDeclarations}
-          </div>
-
-          <div class="relative border-l-2 border-slate-200 ml-3 pl-5 space-y-4 text-xs">
-            ${declFiltrees.map(d => {
-              const estPol = d.type === "Polémique";
-              return `
-                <div class="relative bg-slate-50 p-4 rounded-xl border ${estPol ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200'}">
-                  <span class="absolute -left-[27px] top-4 w-3 h-3 rounded-full ${estPol ? 'bg-amber-500' : 'bg-blue-600'} ring-4 ring-white"></span>
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <span class="font-mono font-bold text-slate-700 bg-white px-2 py-0.5 rounded border border-slate-200">📅 ${d.date}</span>
-                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${estPol ? 'bg-amber-200 text-amber-900' : 'bg-blue-100 text-blue-800'}">${d.type} • ${d.contexte_source || ''}</span>
-                  </div>
-                  <div class="font-bold text-sm text-slate-900 mt-1">${d.titre}</div>
-                  <p class="text-slate-700 mt-1 leading-relaxed">${d.description}</p>
+          <div class="p-3 rounded-lg bg-purple-50/70 border border-purple-200 text-xs"><strong>📋 Résumé :</strong> ${resumeDeclarations}</div>
+          <div class="space-y-2.5 text-xs">
+            ${declFiltrees.map(d => `
+              <div class="p-3 rounded-lg border ${d.type === 'Polémique' ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50'}">
+                <div class="flex justify-between text-[11px] font-semibold mb-1">
+                  <span>📅 ${d.date}</span>
+                  <span>${d.type} • ${d.contexte_source || ''}</span>
                 </div>
-              `;
-            }).join("")}
+                <div class="font-bold text-slate-900">${d.titre}</div>
+                <p class="text-slate-700 mt-0.5">${d.description}</p>
+              </div>
+            `).join("")}
           </div>
         </div>
 
-        <!-- PROFIL 9 AXES & AUDIT BUDGÉTAIRE -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-            <h3 class="font-bold text-slate-800 mb-3">Profil sur les 9 Axes Principaux</h3>
-            <div class="h-72"><canvas id="chart-fiche-radar"></canvas></div>
-          </div>
-
-          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-4">
-            <div class="flex justify-between items-center">
-              <h3 class="font-bold text-slate-800">Audit Budgétaire & Qualité Économique</h3>
-              ${badgeQualiteEcoHtml(c.id)}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 h-72"><canvas id="chart-fiche-radar"></canvas></div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3 text-xs">
+            <div class="flex justify-between items-center"><h3 class="font-bold">Audit Budgétaire</h3>${badgeQualiteEcoHtml(c.id)}</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 bg-rose-50 rounded">Dépenses : <strong>${bNorm.depNeg} Md€</strong></div>
+              <div class="p-2.5 bg-emerald-50 rounded">Recettes : <strong>+${bNorm.recNet} Md€</strong></div>
+              <div class="p-2.5 bg-slate-50 rounded">Solde net : <strong>${formatSoldeSigne(bNorm.soldeNet)}</strong></div>
+              <div class="p-2.5 bg-slate-50 rounded">Dette 2032 : <strong>${budg.dette_pib_2032_pct || 'ND'}%</strong></div>
             </div>
-            <div class="grid grid-cols-2 gap-3 text-xs">
-              <div class="p-3 bg-rose-50 rounded-lg border border-rose-100"><span class="text-rose-700 block">Dépenses nouvelles / an</span><strong class="text-lg text-rose-900">${bNorm.depNeg} Md€</strong></div>
-              <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-100"><span class="text-emerald-700 block">Recettes & Économies</span><strong class="text-lg text-emerald-900">+${bNorm.recNet} Md€</strong></div>
-              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><span class="text-slate-500 block">Solde net annuel</span><strong class="text-base ${bNorm.soldeNet < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(bNorm.soldeNet)}</strong></div>
-              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><span class="text-slate-500 block">Dette / PIB 2032</span><strong class="text-base text-slate-900">${budg.dette_pib_2032_pct || 'ND'} %</strong></div>
-            </div>
-            <div class="p-3 rounded-lg bg-blue-50/60 border border-blue-200 text-xs space-y-1">
-              <div class="font-bold text-blue-950">Vérification face aux prévisions de la Commission européenne :</div>
-              <div>Croissance candidat : <strong>${budg.hypothese_croissance_pct || 'ND'}%</strong> (Réf. UE : <strong>1.2%</strong> • Écart : <strong>${qual.ecart_croissance_vs_ue || 'ND'}</strong>)</div>
-              <p class="text-slate-700 italic pt-1">${qual.verdict_audit || ''}</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ÉQUIPE & STRESS TEST JURIDIQUE -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-3 text-xs">
-            <h3 class="font-bold text-sm text-slate-800">Stress-Test Juridique des Mesures Phares</h3>
-            ${props.length ? props.map(p => `
-              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <div class="flex justify-between gap-2 font-bold text-slate-900">
-                  <span>${p.titre_mesure}</span>
-                  <span class="px-2 py-0.5 rounded text-[11px] bg-amber-100 text-amber-900 shrink-0">${p.badge_juridique}</span>
-                </div>
-                <p class="text-slate-600 mt-1">${p.description}</p>
-              </div>
-            `).join("") : '<p class="text-slate-500">Mesures phares détaillées dans le programme ci-dessus.</p>'}
-          </div>
-
-          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-3 text-xs">
-            <h3 class="font-bold text-sm text-slate-800">Équipe de Campagne & Soutiens (${eqp.length})</h3>
-            ${eqp.length ? eqp.map(e => `
-              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex justify-between items-center">
-                <div><strong>${e.nom_personne}</strong><span class="text-slate-500 block">${e.fonction_origine || ''}</span></div>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">${e.role}</span>
-              </div>
-            `).join("") : '<p class="text-slate-500">Organigramme de campagne en cours de constitution.</p>'}
+            <p class="text-slate-600 italic">${qual.verdict_audit || ''}</p>
           </div>
         </div>
       `;
 
-      setTimeout(() => {
-        if (chartFicheRadar) chartFicheRadar.destroy();
-        const ctxR = document.getElementById("chart-fiche-radar").getContext("2d");
-        chartFicheRadar = new Chart(ctxR, {
-          type: "radar",
-          data: {
-            labels: AXES_LISTE.map(a => AXES_CONFIG[a].label),
-            datasets: [{
-              label: c.nom,
-              data: AXES_LISTE.map(axe => getScoreAxe9(c.id, axe)),
-              borderColor: coul.hex,
-              backgroundColor: coul.bgSoft,
-              borderWidth: 2.5
-            }]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: -2, max: 2, ticks: { stepSize: 1 } } } }
-        });
-      }, 50);
+      if (chartFicheRadar) chartFicheRadar.destroy();
+      chartFicheRadar = new Chart(document.getElementById("chart-fiche-radar").getContext("2d"), {
+        type: "radar",
+        data: {
+          labels: AXES_LISTE.map(a => AXES_CONFIG[a].label),
+          datasets: [{ label: c.nom, data: AXES_LISTE.map(axe => getScoreAxe9(c.id, axe)), borderColor: coul.hex, backgroundColor: coul.bgSoft, borderWidth: 2 }]
+        },
+        options: { animation: false, responsive: true, maintainAspectRatio: false, scales: { r: { min: -2, max: 2, ticks: { stepSize: 1 } } } }
+      });
     }
 
-    // PAGE 6 : DUEL FACE-À-FACE
     function selectionnerDuel(slot, cid) {
-      if (slot === 1) duelCand1 = cid;
-      else duelCand2 = cid;
+      if (slot === 1) duelCand1 = cid; else duelCand2 = cid;
       afficherPageDuel();
     }
 
     function afficherPageDuel() {
       const tries = [...appData.candidats].sort((a, b) => a.nom.localeCompare(b.nom));
-
       const renderBoutons = (slot, actifId) => tries.map(c => {
         const estActif = c.id === actifId;
         const coul = getCouleurCandidat(c.id).hex;
-        const style = estActif
-          ? `background-color: ${coul}; color: #ffffff; border-color: ${coul};`
-          : `background-color: #e2e8f0; color: #475569; border-color: #cbd5e1;`;
-        return `<button onclick="selectionnerDuel(${slot}, '${c.id}')" style="${style}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition hover:opacity-90">${c.nom}</button>`;
+        const style = estActif ? `background-color:${coul}; color:#fff; border-color:${coul};` : `background-color:#e2e8f0; color:#475569; border-color:#cbd5e1;`;
+        return `<button onclick="selectionnerDuel(${slot}, '${c.id}')" style="${style}" class="px-2 py-1 rounded text-[11px] font-semibold border">${c.nom}</button>`;
       }).join("");
 
       document.getElementById("boutons-duel-1").innerHTML = renderBoutons(1, duelCand1);
@@ -1878,128 +1368,59 @@
 
       const coul1 = getCouleurCandidat(c1.id);
       const coul2 = getCouleurCandidat(c2.id);
-
       const getInfos = c => {
         const budg = appData.audit_budgetaire.find(b => b.candidat_id === c.id) || {};
-        return {
-          budg,
-          bNorm: calculerBudgetNormalise(budg),
-          qual: (appData.qualite_economique || []).find(q => q.candidat_id === c.id) || {},
-          prog: (appData.programmes || []).find(p => p.candidat_id === c.id) || {},
-          affaire: aUneAffaireActive(c.id),
-          jud: appData.judiciaire_cnccfp.find(j => j.candidat_id === c.id) || {}
-        };
+        return { budg, bNorm: calculerBudgetNormalise(budg), qual: (appData.qualite_economique || []).find(q => q.candidat_id === c.id) || {}, prog: (appData.programmes || []).find(p => p.candidat_id === c.id) || {}, affaire: aUneAffaireActive(c.id), jud: appData.judiciaire_cnccfp.find(j => j.candidat_id === c.id) || {} };
       };
-
-      const d1 = getInfos(c1);
-      const d2 = getInfos(c2);
+      const d1 = getInfos(c1), d2 = getInfos(c2);
 
       document.getElementById("contenu-duel").innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          <div style="border-left: 5px solid ${coul1.hex}; background-color: ${coul1.bgSoft};" class="p-4 rounded-xl border border-slate-200 flex items-center gap-3.5">
-            ${avatarHtml(c1, "w-16 h-16")}
-            <div>
-              <h3 class="font-bold text-lg text-slate-900">${c1.nom}</h3>
-              <div>${badgePartiHtml(c1)}</div>
-              <a href="#fiche?id=${c1.id}" class="text-[11px] font-bold underline mt-1 inline-block">Voir fiche complète →</a>
-            </div>
-          </div>
-          <div style="border-left: 5px solid ${coul2.hex}; background-color: ${coul2.bgSoft};" class="p-4 rounded-xl border border-slate-200 flex items-center gap-3.5">
-            ${avatarHtml(c2, "w-16 h-16")}
-            <div>
-              <h3 class="font-bold text-lg text-slate-900">${c2.nom}</h3>
-              <div>${badgePartiHtml(c2)}</div>
-              <a href="#fiche?id=${c2.id}" class="text-[11px] font-bold underline mt-1 inline-block">Voir fiche complète →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-6 h-80">
-          <canvas id="chart-duel-radar"></canvas>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
-                <th class="p-3 w-1/5">Critère</th>
-                <th style="color:${coul1.hex};" class="p-3 w-2/5 font-bold">${c1.nom}</th>
-                <th style="color:${coul2.hex};" class="p-3 w-2/5 font-bold">${c2.nom}</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr>
-                <td class="p-3 font-bold bg-slate-50">Situation Judiciaire / CNCCFP</td>
-                <td class="p-3 ${d1.affaire ? 'bg-rose-50 text-rose-800 font-bold' : ''}">${d1.affaire ? '⚖️ ' + d1.affaire.statut_exact : (d1.jud.statut_exact || 'Aucune procédure')}</td>
-                <td class="p-3 ${d2.affaire ? 'bg-rose-50 text-rose-800 font-bold' : ''}">${d2.affaire ? '⚖️ ' + d2.affaire.statut_exact : (d2.jud.statut_exact || 'Aucune procédure')}</td>
-              </tr>
-              <tr><td class="p-3 font-bold bg-slate-50">Qualité & Crédibilité Éco</td><td class="p-3">${badgeQualiteEcoHtml(c1.id)} <span class="text-slate-500 ml-1">${d1.qual.verdict_audit || ''}</span></td><td class="p-3">${badgeQualiteEcoHtml(c2.id)} <span class="text-slate-500 ml-1">${d2.qual.verdict_audit || ''}</span></td></tr>
-              <tr><td class="p-3 font-bold bg-slate-50">Hypothèse Croissance (vs UE 1.2%)</td><td class="p-3 font-bold">${d1.budg.hypothese_croissance_pct || 'ND'}% (${d1.qual.ecart_croissance_vs_ue || ''})</td><td class="p-3 font-bold">${d2.budg.hypothese_croissance_pct || 'ND'}% (${d2.qual.ecart_croissance_vs_ue || ''})</td></tr>
-              <tr><td class="p-3 font-bold bg-slate-50">Programme (Points clés)</td><td class="p-3 whitespace-pre-line">${d1.prog.points_cles_court || 'ND'}</td><td class="p-3 whitespace-pre-line">${d2.prog.points_cles_court || 'ND'}</td></tr>
-              <tr><td class="p-3 font-bold bg-slate-50">Dépenses / Recettes / Solde net</td><td class="p-3"><span class="text-rose-700">${d1.bNorm.depNeg}</span> / <span class="text-emerald-700">+${d1.bNorm.recNet}</span> • Solde : <strong>${formatSoldeSigne(d1.bNorm.soldeNet)}</strong></td><td class="p-3"><span class="text-rose-700">${d2.bNorm.depNeg}</span> / <span class="text-emerald-700">+${d2.bNorm.recNet}</span> • Solde : <strong>${formatSoldeSigne(d2.bNorm.soldeNet)}</strong></td></tr>
-              <tr><td class="p-3 font-bold bg-slate-50">Dette / PIB 2032</td><td class="p-3 font-bold">${d1.budg.dette_pib_2032_pct || 'ND'} %</td><td class="p-3 font-bold">${d2.budg.dette_pib_2032_pct || 'ND'} %</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 mb-4 h-72"><canvas id="chart-duel-radar"></canvas></div>
+        <table class="w-full text-xs border-collapse">
+          <thead><tr class="bg-slate-100 border-b"><th class="p-2.5 w-1/5">Critère</th><th style="color:${coul1.hex};" class="p-2.5 w-2/5">${c1.nom}</th><th style="color:${coul2.hex};" class="p-2.5 w-2/5">${c2.nom}</th></tr></thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr><td class="p-2.5 font-bold bg-slate-50">Situation Judiciaire</td><td class="p-2.5 ${d1.affaire ? 'bg-rose-50 text-rose-800 font-bold' : ''}">${d1.affaire ? '⚖️ ' + d1.affaire.statut_exact : (d1.jud.statut_exact || 'Aucune')}</td><td class="p-2.5 ${d2.affaire ? 'bg-rose-50 text-rose-800 font-bold' : ''}">${d2.affaire ? '⚖️ ' + d2.affaire.statut_exact : (d2.jud.statut_exact || 'Aucune')}</td></tr>
+            <tr><td class="p-2.5 font-bold bg-slate-50">Qualité Éco</td><td class="p-2.5">${badgeQualiteEcoHtml(c1.id)}</td><td class="p-2.5">${badgeQualiteEcoHtml(c2.id)}</td></tr>
+            <tr><td class="p-2.5 font-bold bg-slate-50">Programme</td><td class="p-2.5">${d1.prog.points_cles_court || 'ND'}</td><td class="p-2.5">${d2.prog.points_cles_court || 'ND'}</td></tr>
+            <tr><td class="p-2.5 font-bold bg-slate-50">Solde budgétaire</td><td class="p-2.5 font-bold">${formatSoldeSigne(d1.bNorm.soldeNet)}</td><td class="p-2.5 font-bold">${formatSoldeSigne(d2.bNorm.soldeNet)}</td></tr>
+          </tbody>
+        </table>
       `;
 
-      setTimeout(() => {
-        if (chartDuelRadar) chartDuelRadar.destroy();
-        const ctxD = document.getElementById("chart-duel-radar").getContext("2d");
-        chartDuelRadar = new Chart(ctxD, {
-          type: "radar",
-          data: {
-            labels: AXES_LISTE.map(a => AXES_CONFIG[a].label),
-            datasets: [
-              { label: c1.nom, data: AXES_LISTE.map(axe => getScoreAxe9(c1.id, axe)), borderColor: coul1.hex, backgroundColor: coul1.bgSoft, borderWidth: 2.5 },
-              { label: c2.nom, data: AXES_LISTE.map(axe => getScoreAxe9(c2.id, axe)), borderColor: coul2.hex, backgroundColor: coul2.bgSoft, borderWidth: 2.5 }
-            ]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: -2, max: 2, ticks: { stepSize: 1 } } } }
-        });
-      }, 50);
+      if (chartDuelRadar) chartDuelRadar.destroy();
+      chartDuelRadar = new Chart(document.getElementById("chart-duel-radar").getContext("2d"), {
+        type: "radar",
+        data: {
+          labels: AXES_LISTE.map(a => AXES_CONFIG[a].label),
+          datasets: [
+            { label: c1.nom, data: AXES_LISTE.map(axe => getScoreAxe9(c1.id, axe)), borderColor: coul1.hex, backgroundColor: coul1.bgSoft, borderWidth: 2 },
+            { label: c2.nom, data: AXES_LISTE.map(axe => getScoreAxe9(c2.id, axe)), borderColor: coul2.hex, backgroundColor: coul2.bgSoft, borderWidth: 2 }
+          ]
+        },
+        options: { animation: false, responsive: true, maintainAspectRatio: false, scales: { r: { min: -2, max: 2, ticks: { stepSize: 1 } } } }
+      });
     }
 
-    // PAGE 7 : TEST D'AFFINITÉ AVEC POP-UP DES CANDIDATS
     function construireTestAffinite() {
       document.getElementById("liste-questions-affinite").innerHTML = QUESTIONS_AFFINITE.map((q, idx) => {
         const rep = reponsesAffinite[q.id];
         const estPrio = !!prioritesAffinite[q.id];
-
         return `
-          <div class="p-4 rounded-xl border ${estPrio ? 'border-blue-400 bg-blue-50/30' : 'border-slate-200 bg-slate-50/70'} space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800">${idx + 1}. ${q.theme}</span>
-              <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
-                <input type="checkbox" ${estPrio ? 'checked' : ''} onchange="basculerPrioriteAffinite('${q.id}')" class="accent-blue-600 rounded">
-                <span>Enjeu prioritaire (×2)</span>
-              </label>
+          <div class="p-3.5 rounded-xl border ${estPrio ? 'border-blue-400 bg-blue-50/30' : 'border-slate-200 bg-slate-50/70'} space-y-2">
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800">${idx + 1}. ${q.theme}</span>
+              <label class="inline-flex items-center gap-1 font-semibold cursor-pointer"><input type="checkbox" ${estPrio ? 'checked' : ''} onchange="basculerPrioriteAffinite('${q.id}')"> Prioritaire (×2)</label>
             </div>
-            <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">${q.enonce}</p>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[11px] font-semibold pt-1">
+            <p class="text-xs font-semibold text-slate-900">${q.enonce}</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-[11px] font-semibold">
               ${OPTIONS_ECHELLE_5.map(opt => {
                 const actif = rep === opt.val;
-                const style = actif
-                  ? `${opt.clsActif} shadow-2xs`
-                  : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
-
-                const candsAlignes = appData.candidats
-                  .filter(c => candidatsVisibles.has(c.id) && (q.positions[c.id] ?? 0) === opt.val)
-                  .map(c => c.nom);
-
-                const textePopup = candsAlignes.length > 0
-                  ? candsAlignes.join(", ")
-                  : "Aucun candidat positionné exactement sur ce cran";
-
+                const style = actif ? opt.clsActif : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+                const candsAlignes = appData.candidats.filter(c => candidatsVisibles.has(c.id) && (q.positions[c.id] ?? 0) === opt.val).map(c => c.nom);
                 return `
                   <div class="has-tooltip w-full">
-                    <button onclick="repondreAffinite('${q.id}', ${opt.val})" class="w-full px-2 py-2 rounded-lg border text-center transition leading-tight ${style}">
-                      ${opt.label}
-                    </button>
-                    <span class="tooltip-box">
-                      <strong class="block text-blue-300 mb-1">Candidats sur « ${opt.label} » :</strong>
-                      ${textePopup}
-                    </span>
+                    <button onclick="repondreAffinite('${q.id}', ${opt.val})" class="w-full px-2 py-1.5 rounded border text-center ${style}">${opt.label}</button>
+                    <span class="tooltip-box"><strong class="block text-blue-300 mb-1">Alignés :</strong>${candsAlignes.join(", ") || "Aucun"}</span>
                   </div>
                 `;
               }).join("")}
@@ -2010,122 +1431,58 @@
     }
 
     function repondreAffinite(qid, val) {
-      if (reponsesAffinite[qid] === val) delete reponsesAffinite[qid];
-      else reponsesAffinite[qid] = val;
-      construireTestAffinite();
-      calculerResultatsAffinite();
+      if (reponsesAffinite[qid] === val) delete reponsesAffinite[qid]; else reponsesAffinite[qid] = val;
+      construireTestAffinite(); calculerResultatsAffinite();
     }
-
-    function basculerPrioriteAffinite(qid) {
-      prioritesAffinite[qid] = !prioritesAffinite[qid];
-      construireTestAffinite();
-      calculerResultatsAffinite();
-    }
-
-    function reinitialiserTestAffinite() {
-      reponsesAffinite = {};
-      prioritesAffinite = {};
-      construireTestAffinite();
-      calculerResultatsAffinite();
-    }
+    function basculerPrioriteAffinite(qid) { prioritesAffinite[qid] = !prioritesAffinite[qid]; construireTestAffinite(); calculerResultatsAffinite(); }
+    function reinitialiserTestAffinite() { reponsesAffinite = {}; prioritesAffinite = {}; construireTestAffinite(); calculerResultatsAffinite(); }
 
     function calculerResultatsAffinite() {
       const qIds = Object.keys(reponsesAffinite);
       const zone = document.getElementById("resultats-affinite");
+      if (qIds.length === 0) { zone.innerHTML = `<div class="p-3 rounded bg-white border text-xs text-slate-500 text-center">Répondez à au moins une proposition.</div>`; return; }
 
-      if (qIds.length === 0) {
-        zone.innerHTML = `<div class="p-4 rounded-lg bg-white border border-slate-200 text-xs text-slate-500 text-center">Sélectionnez votre degré d'accord sur au moins une proposition pour calculer votre proximité avec chaque candidat.</div>`;
-        return;
-      }
+      const scores = appData.candidats.filter(c => candidatsVisibles.has(c.id)).map(c => {
+        let points = 0, maxPoints = 0;
+        qIds.forEach(qid => {
+          const qObj = QUESTIONS_AFFINITE.find(x => x.id === qid);
+          const poids = prioritesAffinite[qid] ? 2 : 1;
+          points += (4 - Math.abs((qObj.positions[c.id] ?? 0) - reponsesAffinite[qid])) * poids;
+          maxPoints += 4 * poids;
+        });
+        return { c, pct: Math.round((points / maxPoints) * 100) };
+      }).sort((a, b) => b.pct - a.pct);
 
-      const scores = appData.candidats
-        .filter(c => candidatsVisibles.has(c.id))
-        .map(c => {
-          let points = 0;
-          let maxPoints = 0;
-          qIds.forEach(qid => {
-            const qObj = QUESTIONS_AFFINITE.find(x => x.id === qid);
-            const poids = prioritesAffinite[qid] ? 2 : 1;
-            const posCand = qObj.positions[c.id] ?? 0;
-            const posUser = reponsesAffinite[qid];
-            const dist = Math.abs(posCand - posUser);
-            points += (4 - dist) * poids;
-            maxPoints += 4 * poids;
-          });
-          const pct = Math.round((points / maxPoints) * 100);
-          return { c, pct };
-        })
-        .sort((a, b) => b.pct - a.pct);
-
-      zone.innerHTML = `
-        <div class="text-[11px] font-semibold text-slate-600 mb-2">Calculé sur <strong>${qIds.length} / ${QUESTIONS_AFFINITE.length}</strong> proposition(s) :</div>
-        ${scores.map(item => {
-          const coul = getCouleurCandidat(item.c.id).hex;
-          return `
-            <div onclick="ouvrirMenuCandidat('${item.c.id}')" class="bg-white p-2.5 rounded-lg border border-slate-200 cursor-pointer hover:border-blue-400">
-              <div class="flex items-center justify-between text-xs mb-1.5">
-                <div class="flex items-center gap-2">
-                  ${avatarHtml(item.c, "w-7 h-7")}
-                  <span class="font-bold text-slate-900">${item.c.nom}</span>
-                </div>
-                <span style="color:${coul};" class="font-extrabold text-sm">${item.pct}%</span>
-              </div>
-              <div class="w-full bg-slate-100 rounded-full h-2">
-                <div style="width:${item.pct}%; background-color:${coul};" class="h-2 rounded-full transition-all"></div>
-              </div>
-            </div>
-          `;
-        }).join("")}
-      `;
+      zone.innerHTML = scores.map(item => {
+        const coul = getCouleurCandidat(item.c.id).hex;
+        return `
+          <div onclick="ouvrirMenuCandidat('${item.c.id}')" class="bg-white p-2 rounded border border-slate-200 cursor-pointer">
+            <div class="flex justify-between text-xs mb-1"><span class="font-bold">${item.c.nom}</span><span style="color:${coul};" class="font-extrabold">${item.pct}%</span></div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5"><div style="width:${item.pct}%; background-color:${coul};" class="h-1.5 rounded-full"></div></div>
+          </div>
+        `;
+      }).join("");
     }
 
-    // PAGE 8 : LEXIQUE, BENCHMARKS UE, THINK TANKS & LOGIN ADMIN PAR E-MAIL
     function afficherLexiqueComplet() {
-      document.getElementById("liste-lexique-complet").innerHTML = LEXIQUE_COMPLET.map(item => `
-        <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
-          <h4 class="font-bold text-slate-900 mb-1">${item.titre}</h4>
-          <p class="text-slate-600 leading-relaxed">${item.texte}</p>
-        </div>
-      `).join("");
+      document.getElementById("liste-lexique-complet").innerHTML = LEXIQUE_COMPLET.map(i => `<div class="p-3 rounded-lg border bg-slate-50"><h4 class="font-bold mb-1">${i.titre}</h4><p class="text-slate-600">${i.texte}</p></div>`).join("");
     }
 
     function afficherBenchmarks() {
-      const liste = appData.benchmarks_macros || [];
-      document.getElementById("grille-benchmarks").innerHTML = liste.map(b => `
-        <div class="has-tooltip p-3 rounded-lg border border-slate-200 bg-slate-50 flex flex-col justify-between cursor-help">
-          <div>
-            <span class="text-[10px] font-bold uppercase text-blue-700">${b.categorie}</span>
-            <div class="font-bold text-slate-900 mt-0.5">${b.indicateur}</div>
-            <div class="text-lg font-extrabold text-slate-900 my-1">${b.valeur_reference} <span class="text-xs font-normal text-slate-500">${b.unite}</span></div>
-          </div>
-          <div class="mt-2 pt-2 border-t border-slate-200 flex justify-between items-center text-[10px] text-slate-500">
-            <span>${b.organisme_source}</span>
-            <a href="${b.source_url}" target="_blank" onclick="event.stopPropagation()" class="text-blue-600 underline">Source ↗</a>
-          </div>
-          <span class="tooltip-box">
-            <strong class="block text-blue-300 mb-1">${b.indicateur} (${b.horizon})</strong>
-            ${b.explication_aide}
-          </span>
-        </div>
-      `).join("");
-    }
-
-    function afficherThinkTanks() {
-      document.getElementById("liste-think-tanks").innerHTML = (appData.think_tanks || []).map(tt => `
-        <div class="p-3.5 rounded-lg border border-slate-200 bg-slate-50">
-          <div class="font-bold text-slate-800">${tt.nom}</div>
-          <div class="text-xs text-slate-600 mt-1"><strong>Modèle :</strong> ${tt.modele_macro}</div>
-          <div class="text-xs text-slate-600"><strong>Financement :</strong> ${tt.financement}</div>
-          <div class="text-xs text-blue-700 font-medium mt-1">Orientation : ${tt.orientation_reconnue}</div>
+      document.getElementById("grille-benchmarks").innerHTML = (appData.benchmarks_macros || []).map(b => `
+        <div class="p-3 rounded-lg border bg-slate-50">
+          <span class="text-[10px] font-bold uppercase text-blue-700">${b.categorie}</span>
+          <div class="font-bold mt-0.5">${b.indicateur}</div>
+          <div class="text-base font-extrabold my-1">${b.valeur_reference} <span class="text-xs font-normal">${b.unite}</span></div>
+          <div class="text-[10px] text-slate-500">${b.organisme_source}</div>
         </div>
       `).join("");
     }
 
     function basculerPanneauAdmin() {
       if (adminTokenSession) {
-        adminTokenSession = "";
-        sessionStorage.removeItem("obs27_admin_token");
-        document.getElementById("btn-mode-admin").textContent = "🔒 Connexion Administrateur";
+        adminTokenSession = ""; sessionStorage.removeItem("obs27_admin_token");
+        document.getElementById("btn-mode-admin").textContent = "🔒 Connexion Admin";
         document.getElementById("panneau-login-admin").classList.add("hidden");
         afficherDemandesFeatures();
       } else {
@@ -2136,18 +1493,12 @@
     function demanderCodeOtp() {
       const email = document.getElementById("admin-email-input").value.trim();
       const msg1 = document.getElementById("msg-otp-step1");
-      if (!email) { msg1.textContent = "Veuillez saisir votre adresse e-mail."; return; }
-
-      msg1.textContent = "Envoi du code de vérification en cours...";
+      if (!email) return;
+      msg1.textContent = "Envoi...";
       const cb = "cbOtpReq_" + Date.now();
-      window[cb] = function(res) {
-        delete window[cb];
-        msg1.textContent = res.message || (res.ok ? "Code envoyé !" : "Accès refusé.");
-      };
-
-      const params = new URLSearchParams({ action: "request_admin_otp", email: email, callback: cb });
+      window[cb] = res => { delete window[cb]; msg1.textContent = res.message || "Envoyé"; };
       const s = document.createElement("script");
-      s.src = URL_FLUX_JSON + "?" + params.toString();
+      s.src = URL_FLUX_JSON + "?" + new URLSearchParams({ action: "request_admin_otp", email, callback: cb });
       document.body.appendChild(s);
     }
 
@@ -2155,38 +1506,27 @@
       const email = document.getElementById("admin-email-input").value.trim();
       const otp = document.getElementById("admin-otp-input").value.trim();
       const msg2 = document.getElementById("msg-otp-step2");
-      if (!email || !otp) { msg2.textContent = "Renseignez votre e-mail et le code reçu."; return; }
-
-      msg2.textContent = "Vérification en cours...";
       const cb = "cbOtpVer_" + Date.now();
-      window[cb] = function(res) {
+      window[cb] = res => {
         delete window[cb];
         if (res.ok && res.token) {
-          adminTokenSession = res.token;
-          sessionStorage.setItem("obs27_admin_token", res.token);
+          adminTokenSession = res.token; sessionStorage.setItem("obs27_admin_token", res.token);
           document.getElementById("panneau-login-admin").classList.add("hidden");
-          document.getElementById("btn-mode-admin").textContent = "🔓 Mode Admin Actif (Déconnexion)";
+          document.getElementById("btn-mode-admin").textContent = "🔓 Mode Admin Actif";
           afficherDemandesFeatures();
-        } else {
-          msg2.textContent = res.message || "Code invalide.";
-        }
+        } else msg2.textContent = res.message || "Code invalide";
       };
-
-      const params = new URLSearchParams({ action: "verify_admin_otp", email: email, otp: otp, callback: cb });
       const s = document.createElement("script");
-      s.src = URL_FLUX_JSON + "?" + params.toString();
+      s.src = URL_FLUX_JSON + "?" + new URLSearchParams({ action: "verify_admin_otp", email, otp, callback: cb });
       document.body.appendChild(s);
     }
 
     function soumettreDemandeFeature(e) {
       e.preventDefault();
-      const btn = document.getElementById("btn-submit-feat");
-      const msg = document.getElementById("msg-submit-feat");
-      btn.disabled = true;
-      btn.textContent = "Envoi en cours...";
-
       const cb = "cbFeat_" + Date.now();
-      const params = new URLSearchParams({
+      window[cb] = () => { delete window[cb]; forcerSynchronisation(); };
+      const s = document.createElement("script");
+      s.src = URL_FLUX_JSON + "?" + new URLSearchParams({
         action: "add_feature",
         categorie: document.getElementById("feat-categorie").value,
         titre: document.getElementById("feat-titre").value,
@@ -2194,87 +1534,41 @@
         email: document.getElementById("feat-email").value,
         callback: cb
       });
-
-      window[cb] = function() {
-        delete window[cb];
-        btn.disabled = false;
-        btn.textContent = "Envoyer la demande";
-        msg.textContent = "✓ Merci ! Votre demande a bien été ajoutée au suivi.";
-        msg.className = "text-center font-semibold text-emerald-700 mt-2";
-        msg.classList.remove("hidden");
-        document.getElementById("feat-titre").value = "";
-        document.getElementById("feat-desc").value = "";
-        forcerSynchronisation();
-      };
-
-      const s = document.createElement("script");
-      s.src = URL_FLUX_JSON + "?" + params.toString();
       document.body.appendChild(s);
     }
 
     function mettreAJourFeatureAdmin(idDemande) {
-      const statut = document.getElementById("statut-" + idDemande).value;
-      const reponse = document.getElementById("rep-" + idDemande).value;
       const cb = "cbUpd_" + Date.now();
-
-      window[cb] = function(res) {
-        delete window[cb];
-        if (!res.ok) alert(res.message || "Session expirée. Veuillez vous reconnecter par e-mail.");
-        else forcerSynchronisation();
-      };
-
-      const params = new URLSearchParams({
-        action: "update_feature",
-        token: adminTokenSession,
-        id: idDemande,
-        statut: statut,
-        reponse: reponse,
-        callback: cb
-      });
+      window[cb] = res => { delete window[cb]; if (res.ok) forcerSynchronisation(); };
       const s = document.createElement("script");
-      s.src = URL_FLUX_JSON + "?" + params.toString();
+      s.src = URL_FLUX_JSON + "?" + new URLSearchParams({
+        action: "update_feature", token: adminTokenSession, id: idDemande,
+        statut: document.getElementById("statut-" + idDemande).value,
+        reponse: document.getElementById("rep-" + idDemande).value, callback: cb
+      });
       document.body.appendChild(s);
     }
 
     function afficherDemandesFeatures() {
       const liste = (appData.demandes_features || []).slice().reverse();
-      const zone = document.getElementById("liste-demandes-features");
-
-      if (!liste.length) {
-        zone.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-500">Aucune demande enregistrée pour le moment.</div>`;
-        return;
-      }
-
-      zone.innerHTML = liste.map(f => {
-        const badgeCoul = f.statut === "Validé" ? "bg-emerald-100 text-emerald-800" : f.statut === "Refusé" ? "bg-rose-100 text-rose-800" : f.statut === "Déployé" ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800";
-        return `
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[11px] text-slate-400">${f.id_demande}</span>
-                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-slate-200">${f.categorie}</span>
-                <strong class="text-slate-900">${f.titre}</strong>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full font-bold text-[11px] ${badgeCoul}">${f.statut}</span>
+      document.getElementById("liste-demandes-features").innerHTML = liste.map(f => `
+        <div class="p-3 rounded-lg border bg-slate-50 space-y-1.5">
+          <div class="flex justify-between font-bold"><span>[${f.categorie}] ${f.titre}</span><span>${f.statut}</span></div>
+          <p class="text-slate-700">${f.description}</p>
+          ${adminTokenSession ? `
+            <div class="flex gap-2 pt-1">
+              <select id="statut-${f.id_demande}" class="border rounded px-2 py-1 bg-white">
+                <option value="En attente" ${f.statut==='En attente'?'selected':''}>En attente</option>
+                <option value="Validé" ${f.statut==='Validé'?'selected':''}>Validé</option>
+                <option value="Déployé" ${f.statut==='Déployé'?'selected':''}>Déployé</option>
+                <option value="Refusé" ${f.statut==='Refusé'?'selected':''}>Refusé</option>
+              </select>
+              <input type="text" id="rep-${f.id_demande}" value="${f.reponse_admin || ''}" class="flex-1 border rounded px-2 py-1 bg-white">
+              <button onclick="mettreAJourFeatureAdmin('${f.id_demande}')" class="bg-emerald-600 text-white px-2.5 py-1 rounded">OK</button>
             </div>
-            <p class="text-slate-700">${f.description}</p>
-            ${f.reponse_admin ? `<div class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700"><strong>Réponse de l'équipe :</strong> ${f.reponse_admin}</div>` : ''}
-
-            ${adminTokenSession ? `
-              <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center gap-2">
-                <select id="statut-${f.id_demande}" class="border border-slate-300 rounded px-2 py-1 bg-white">
-                  <option value="En attente" ${f.statut==='En attente'?'selected':''}>En attente</option>
-                  <option value="Validé" ${f.statut==='Validé'?'selected':''}>Validé</option>
-                  <option value="Déployé" ${f.statut==='Déployé'?'selected':''}>Déployé</option>
-                  <option value="Refusé" ${f.statut==='Refusé'?'selected':''}>Refusé</option>
-                </select>
-                <input type="text" id="rep-${f.id_demande}" value="${f.reponse_admin || ''}" placeholder="Réponse administrateur..." class="flex-1 border border-slate-300 rounded px-2 py-1 bg-white">
-                <button onclick="mettreAJourFeatureAdmin('${f.id_demande}')" class="bg-emerald-600 text-white px-3 py-1 rounded font-semibold hover:bg-emerald-700">Enregistrer</button>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join("");
+          ` : ''}
+        </div>
+      `).join("");
     }
 
     chargerDonnees();
