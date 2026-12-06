@@ -10,7 +10,8 @@
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
   <script>
-    const URL_FLUX_JSON = "https://drive.google.com/uc?export=download&id=1PYkHsH7qe9xBNs7V01lPio4Wtmj6pJtK";
+    // URL native de votre Application Web Google Apps Script :
+    const URL_FLUX_JSON = "https://script.google.com/macros/s/AKfycbw3sFGlK-jzK7BztFXPl8QtmJ2Pm_rDwo7bF6XdTRw3swlLSs2hVqCh9pZyX3WB_oj8Dw/exec";
   </script>
 
   <!-- En-tête -->
@@ -21,7 +22,7 @@
         <h1 class="text-2xl font-bold mt-1">Observatoire Présidentielle 2027</h1>
       </div>
       <div class="flex items-center gap-3 text-xs">
-        <span id="badge-maj" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-300">Chargement...</span>
+        <span id="badge-maj" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-slate-300">Synchronisation...</span>
         <span id="badge-silence" class="hidden bg-amber-600 text-white font-semibold px-3 py-1.5 rounded-full">Mode Silence Électoral Actif</span>
       </div>
     </div>
@@ -48,7 +49,7 @@
           </div>
 
           <select id="filtre-statut" class="border border-slate-300 rounded-lg px-3 py-2 text-xs font-medium bg-white">
-            <option value="TOUS">Tous les candidats suivis (10)</option>
+            <option value="TOUS">Tous les candidats suivis</option>
             <option value="Officiel">Officiels (≥ 500 parrainages)</option>
             <option value="Déclaré">Déclarés</option>
           </select>
@@ -171,25 +172,23 @@
 
     let appData = null;
     let chartInstance = null;
-    let modeGraphique = "2D"; // "2D" ou "RADAR"
+    let modeGraphique = "2D";
     let candidatsRadarSelectionnes = [];
     let poidsAxes = { Europe: 1, Economie: 1, Social: 1, Ecologie: 1, Regalien: 1 };
 
     async function chargerDonnees() {
       try {
-        const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_FLUX_JSON);
-        const rep = await fetch(proxyUrl);
-        if (!rep.ok) throw new Error("Erreur réseau");
+        const rep = await fetch(URL_FLUX_JSON);
+        if (!rep.ok) throw new Error("Erreur HTTP " + rep.status);
         appData = await rep.json();
       } catch (e) {
         document.getElementById("badge-maj").textContent = "Erreur de synchronisation";
-        console.error(e);
+        console.error("Détail de l'erreur :", e);
         return;
       }
 
       // Mélange aléatoire initial (Neutralité V3)
       appData.candidats.sort(() => Math.random() - 0.5);
-      // Sélection par défaut des 3 premiers candidats pour le Radar
       candidatsRadarSelectionnes = appData.candidats.slice(0, 3).map(c => c.id);
 
       initialiserInterface();
@@ -205,17 +204,14 @@
         alerte.classList.remove("hidden");
       }
 
-      // Boutons bascule 2D / Radar
       document.getElementById("btn-mode-2d").addEventListener("click", () => basculerMode("2D"));
       document.getElementById("btn-mode-radar").addEventListener("click", () => basculerMode("RADAR"));
 
-      // Filtres et Tris
       document.getElementById("select-axe-x").addEventListener("change", rafraichirVues);
       document.getElementById("select-axe-y").addEventListener("change", rafraichirVues);
       document.getElementById("filtre-statut").addEventListener("change", rafraichirVues);
       document.getElementById("tri-candidats").addEventListener("change", rafraichirVues);
 
-      // Sliders de pondération personnalisée
       document.querySelectorAll(".slider-poids").forEach(slider => {
         slider.addEventListener("input", e => {
           const axe = e.target.dataset.axe;
