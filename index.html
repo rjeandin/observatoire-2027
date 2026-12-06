@@ -501,14 +501,34 @@
     function aUneAffaireActive(candidatId) {
       const juds = (appData.judiciaire_cnccfp || []).filter(j => j.candidat_id === candidatId);
       for (const j of juds) {
-        const st = String(j.statut_exact || "").toLowerCase();
-        const res = String(j.resume_factuel || "").toLowerCase();
+        const st = String(j.statut_exact || "").toLowerCase().trim();
+        const res = String(j.resume_factuel || "").toLowerCase().trim();
+
+        // Ignorer immédiatement les mentions vierges / négatives
         if (
-          st.includes("condamnation en appel") || st.includes("pourvoi en cassation") ||
-          st.includes("enquête préliminaire") || st.includes("information judiciaire") ||
-          st.includes("témoin assisté") || st.includes("contentieux fiscal") ||
-          st.includes("mise en examen") || res.includes("provocation à la haine")
-        ) return j;
+          st.startsWith("aucune") ||
+          st.startsWith("aucun") ||
+          st.startsWith("néant") ||
+          st.startsWith("ras") ||
+          st.includes("aucune condamnation") ||
+          st.includes("aucune affaire") ||
+          st.includes("aucune procédure")
+        ) {
+          continue;
+        }
+
+        if (
+          st.includes("condamnation") ||
+          st.includes("pourvoi en cassation") ||
+          st.includes("enquête préliminaire") ||
+          st.includes("information judiciaire") ||
+          st.includes("témoin assisté") ||
+          st.includes("contentieux fiscal") ||
+          st.includes("mise en examen") ||
+          (res.includes("provocation à la haine") && !res.includes("aucune"))
+        ) {
+          return j;
+        }
       }
       return null;
     }
