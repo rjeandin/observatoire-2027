@@ -73,7 +73,7 @@
     </nav>
   </header>
 
-  <!-- BARRE GLOBALE DE FILTRAGE MULTI-CHOIX DES CANDIDATS (ACTIF SUR TOUTES LES PAGES) -->
+  <!-- BARRE GLOBALE DE FILTRAGE MULTI-CHOIX DES CANDIDATS -->
   <div class="bg-white border-b border-slate-200 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-2">
       <div class="flex items-center gap-2 shrink-0 text-xs">
@@ -116,12 +116,11 @@
           </div>
           <div class="bg-white/10 rounded-lg p-3 cursor-pointer hover:bg-white/15" onclick="naviguerVers('affinite')">
             <span class="text-purple-400 font-bold block mb-1">④ Test d'Affinité Citoyen →</span>
-            Répondez à 12 questions clés (économie, Europe, Ukraine, racisme...) pour voir votre proximité.
+            Positionnez-vous sur 10 enjeux simples (retraites, Europe, économie, Ukraine...) pour voir votre proximité.
           </div>
         </div>
       </section>
 
-      <!-- Barre de recherche, filtre statut et tri -->
       <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2 flex-1">
           <input type="text" id="recherche-accueil" placeholder="Rechercher par nom, parti ou mot-clé programme..." class="border border-slate-300 rounded-lg px-3 py-2 text-xs w-full sm:w-64">
@@ -206,7 +205,6 @@
             <div class="bg-slate-50 rounded-lg p-4 border border-slate-200 h-[430px]">
               <canvas id="chart-principal"></canvas>
             </div>
-            <!-- Légende nominative aux couleurs des partis -->
             <div id="legende-partis-clivages" class="flex flex-wrap gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs"></div>
           </div>
 
@@ -259,7 +257,6 @@
         <div id="contenu-scope"></div>
       </div>
 
-      <!-- Panneau des Benchmarks Européens & Indices Mondiaux -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
         <div class="mb-4">
           <h3 class="text-base font-bold text-slate-800">Référentiel Officiel : Prévisions Européennes & Indices Mondiaux
@@ -270,7 +267,6 @@
         <div id="grille-benchmarks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs"></div>
       </section>
 
-      <!-- Transparence des Think Tanks -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
         <h3 class="text-base font-bold text-slate-800 mb-3">Transparence Méthodologique des Instituts de Chiffrage</h3>
         <div id="liste-think-tanks" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm"></div>
@@ -353,29 +349,27 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PAGE 7 : TEST D'AFFINITÉ POLITIQUE & PROXIMITÉ PROGRAMMATIQUE         -->
+    <!-- PAGE 7 : TEST D'AFFINITÉ POLITIQUE (QUESTIONS SIMPLES À 1 SEUL SUJET) -->
     <!-- ===================================================================== -->
     <div id="page-affinite" class="hidden space-y-6">
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Outil interactif citoyen (type Smartvote / Wahl-O-Mat)</span>
-            <h2 class="text-2xl font-bold text-slate-900 mt-1">Test d'Affinité sur 12 Questions Clés</h2>
-            <p class="text-xs text-slate-500 mt-1">Donnez votre avis (Pour / Neutre / Contre) sur les grands enjeux de 2027 pour mesurer objectivement votre proximité avec les propositions de chaque candidat.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Boussole Citoyenne • 1 Enjeu par Question</span>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">Test d'Affinité sur 10 Orientations Clés</h2>
+            <p class="text-xs text-slate-500 mt-1">Choisissez votre orientation sur chaque thème ci-dessous : le score de proximité avec chaque candidat se met à jour instantanément.</p>
           </div>
           <button onclick="reinitialiserTestAffinite()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50 w-fit">
-            Réinitialiser mes réponses
+            Réinitialiser mes choix
           </button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          <!-- Colonne des 12 questions -->
           <div id="liste-questions-affinite" class="lg:col-span-2 space-y-3"></div>
 
-          <!-- Colonne des résultats en temps réel -->
           <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 sticky top-28 space-y-4">
             <h3 class="font-bold text-sm uppercase text-slate-800">Votre Proximité par Candidat</h3>
-            <p class="text-[11px] text-slate-500">Calculée en temps réel selon vos réponses aux questions renseignées.</p>
+            <p class="text-[11px] text-slate-500">Calculée sur les thèmes auxquels vous avez répondu.</p>
             <div id="resultats-affinite" class="space-y-3"></div>
           </div>
         </div>
@@ -386,7 +380,6 @@
     <!-- PAGE 8 : AIDE, NEUTRALITÉ, DEMANDES DE FEATURES & GESTION ADMIN       -->
     <!-- ===================================================================== -->
     <div id="page-aide" class="hidden space-y-6">
-      <!-- Section Neutralité & Lexique -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
         <div class="border-b border-slate-100 pb-4">
           <span class="text-xs uppercase tracking-widest text-blue-600 font-bold">Charte Éthique & Méthodologie</span>
@@ -415,7 +408,6 @@
         <div id="liste-lexique-complet" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-2"></div>
       </div>
 
-      <!-- Section Demandes de Fonctionnalités & Gestion Admin -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
@@ -428,7 +420,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Formulaire de demande citoyenne -->
           <form onsubmit="soumettreDemandeFeature(event)" class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3 text-xs">
             <h3 class="font-bold text-sm text-slate-800">Soumettre une idée d'amélioration</h3>
             <div>
@@ -458,11 +449,10 @@
             <div id="msg-submit-feat" class="text-center font-medium hidden"></div>
           </form>
 
-          <!-- Liste des demandes + Panneau Admin -->
           <div class="lg:col-span-2 space-y-4">
             <div id="panneau-login-admin" class="hidden p-4 rounded-xl bg-amber-50 border border-amber-300 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div>
-                <strong>Connexion Administrateur :</strong> Saisissez votre code pour modifier les statuts et répondre aux demandes (code par défaut : <code class="bg-white px-1.5 py-0.5 rounded">ADMIN2027</code>).
+                <strong>Connexion Administrateur :</strong> Saisissez votre code pour modifier les statuts et répondre aux demandes (code : <code class="bg-white px-1.5 py-0.5 rounded">ADMIN2027</code>).
               </div>
               <div class="flex gap-2">
                 <input type="password" id="input-code-admin" placeholder="Code admin..." class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
@@ -495,38 +485,135 @@
       Regalien: "Régalien & Institutions"
     };
 
-    // Palette officielle homogène par candidat / parti sur TOUS les onglets
     const COULEURS_PARTIS = {
-      cand_01: { hex: "#1e3a8a", bgSoft: "rgba(30, 58, 138, 0.16)", label: "Bleu marine RN" },
-      cand_02: { hex: "#dc2626", bgSoft: "rgba(220, 38, 38, 0.16)", label: "Rouge LFI" },
-      cand_03: { hex: "#0284c7", bgSoft: "rgba(2, 132, 199, 0.16)", label: "Bleu Horizons" },
-      cand_04: { hex: "#e11d48", bgSoft: "rgba(225, 29, 72, 0.16)", label: "Rose Place Publique" },
-      cand_05: { hex: "#1d4ed8", bgSoft: "rgba(29, 78, 216, 0.16)", label: "Bleu Nouvelle Énergie" },
-      cand_06: { hex: "#4f46e5", bgSoft: "rgba(79, 70, 229, 0.16)", label: "Indigo Renaissance" },
-      cand_07: { hex: "#2563eb", bgSoft: "rgba(37, 99, 235, 0.16)", label: "Bleu LR" },
-      cand_08: { hex: "#0f172a", bgSoft: "rgba(15, 23, 42, 0.16)", label: "Bleu nuit Reconquête" },
-      cand_09: { hex: "#b91c1c", bgSoft: "rgba(185, 28, 28, 0.16)", label: "Rouge PCF" },
-      cand_10: { hex: "#475569", bgSoft: "rgba(71, 85, 105, 0.16)", label: "Ardoise France Humaniste" }
+      cand_01: { hex: "#1e3a8a", bgSoft: "rgba(30, 58, 138, 0.16)" },
+      cand_02: { hex: "#dc2626", bgSoft: "rgba(220, 38, 38, 0.16)" },
+      cand_03: { hex: "#0284c7", bgSoft: "rgba(2, 132, 199, 0.16)" },
+      cand_04: { hex: "#e11d48", bgSoft: "rgba(225, 29, 72, 0.16)" },
+      cand_05: { hex: "#1d4ed8", bgSoft: "rgba(29, 78, 216, 0.16)" },
+      cand_06: { hex: "#4f46e5", bgSoft: "rgba(79, 70, 229, 0.16)" },
+      cand_07: { hex: "#2563eb", bgSoft: "rgba(37, 99, 235, 0.16)" },
+      cand_08: { hex: "#0f172a", bgSoft: "rgba(15, 23, 42, 0.16)" },
+      cand_09: { hex: "#b91c1c", bgSoft: "rgba(185, 28, 28, 0.16)" },
+      cand_10: { hex: "#475569", bgSoft: "rgba(71, 85, 105, 0.16)" }
     };
 
     function getCouleurCandidat(cid) {
       return COULEURS_PARTIS[cid] || { hex: "#3b82f6", bgSoft: "rgba(59, 130, 246, 0.16)" };
     }
 
-    // 12 Questions clés pour le Test d'Affinité Citoyen (Page 7)
+    // 10 Questions simples à 1 seul sujet clair (choix gradués -1 / 0 / +1)
     const QUESTIONS_AFFINITE = [
-      { id: "q1", theme: "Retraites & Travail", texte: "Faut-il abroger la réforme des retraites à 64 ans et revenir à un départ à 60 ou 62 ans ?", positions: { cand_01: 1, cand_02: 1, cand_03: -1, cand_04: 1, cand_05: -1, cand_06: -1, cand_07: -1, cand_08: -1, cand_09: 1, cand_10: 0 } },
-      { id: "q2", theme: "Économie & Fiscalité", texte: "Faut-il instaurer un impôt renforcé sur la fortune (ISF climatique ou taxation européenne des ultra-riches) ?", positions: { cand_01: 0, cand_02: 1, cand_03: -1, cand_04: 1, cand_05: -1, cand_06: -1, cand_07: -1, cand_08: -1, cand_09: 1, cand_10: 0 } },
-      { id: "q3", theme: "Dépenses Publiques", texte: "Faut-il réduire massivement la dépense publique et le nombre de fonctionnaires pour baisser les impôts ?", positions: { cand_01: 0, cand_02: -1, cand_03: 1, cand_04: -1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 } },
-      { id: "q4", theme: "Pouvoir d'achat", texte: "Faut-il augmenter fortement le SMIC par décret (autour de 1 600 € nets) et bloquer les prix de première nécessité ?", positions: { cand_01: 0, cand_02: 1, cand_03: -1, cand_04: 0, cand_05: -1, cand_06: -1, cand_07: -1, cand_08: -1, cand_09: 1, cand_10: -1 } },
-      { id: "q5", theme: "Europe & Souveraineté", texte: "Le droit national français doit-il primer sur les directives européennes et les arrêts de la CJUE ?", positions: { cand_01: 1, cand_02: 1, cand_03: -1, cand_04: -1, cand_05: 0, cand_06: -1, cand_07: 1, cand_08: 1, cand_09: 1, cand_10: 1 } },
-      { id: "q6", theme: "Guerre en Ukraine & Défense", texte: "Faut-il poursuivre et amplifier le soutien militaire et financier à l'Ukraine face à la Russie, y compris par un emprunt européen ?", positions: { cand_01: -1, cand_02: -1, cand_03: 1, cand_04: 1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: -1, cand_09: -1, cand_10: 0 } },
-      { id: "q7", theme: "Immigration & Régalien", texte: "Faut-il instaurer la priorité nationale pour les aides sociales et le logement, et réduire drastiquement l'immigration ?", positions: { cand_01: 1, cand_02: -1, cand_03: 0, cand_04: -1, cand_05: 1, cand_06: 0, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 } },
-      { id: "q8", theme: "Lutte contre le racisme & Discriminations", texte: "Faut-il renforcer les moyens publics contre le racisme, l'antisémitisme et les discriminations (testing systématique à l'embauche, récépissé de contrôle) ?", positions: { cand_01: -1, cand_02: 1, cand_03: 0, cand_04: 1, cand_05: 0, cand_06: 0, cand_07: -1, cand_08: -1, cand_09: 1, cand_10: 1 } },
-      { id: "q9", theme: "Énergie & Nucléaire", texte: "Faut-il relancer massivement la construction de nouveaux réacteurs nucléaires (EPR2) plutôt que sortir du nucléaire ?", positions: { cand_01: 1, cand_02: -1, cand_03: 1, cand_04: 0, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: 1, cand_10: 1 } },
-      { id: "q10", theme: "Institutions & Démocratie", texte: "Faut-il instaurer le Référendum d'Initiative Citoyenne (RIC) et la proportionnelle intégrale aux législatives ?", positions: { cand_01: 1, cand_02: 1, cand_03: -1, cand_04: 1, cand_05: 0, cand_06: -1, cand_07: -1, cand_08: 0, cand_09: 1, cand_10: 0 } },
-      { id: "q11", theme: "Sécurité & Justice", texte: "Faut-il instaurer des peines planchers automatiques, abaisser la majorité pénale et construire de nouvelles places de prison ?", positions: { cand_01: 1, cand_02: -1, cand_03: 1, cand_04: -1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 } },
-      { id: "q12", theme: "Écologie & Transition", texte: "Faut-il accélérer la planification écologique et interdire rapidement les véhicules thermiques et pesticides de synthèse ?", positions: { cand_01: -1, cand_02: 1, cand_03: 0, cand_04: 1, cand_05: -1, cand_06: 0, cand_07: -1, cand_08: -1, cand_09: 0, cand_10: 0 } }
+      {
+        id: "q_retraite",
+        theme: "Retraites",
+        question: "Âge légal de départ à la retraite :",
+        options: [
+          { val: -1, label: "Réduire (60 à 62 ans)" },
+          { val: 0, label: "Maintenir à 64 ans" },
+          { val: 1, label: "Augmenter (65 ans et +)" }
+        ],
+        positions: { cand_01: -1, cand_02: -1, cand_03: 0, cand_04: -1, cand_05: 1, cand_06: 0, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 }
+      },
+      {
+        id: "q_eco_social",
+        theme: "Modèle économique",
+        question: "Priorité de la politique économique :",
+        options: [
+          { val: -1, label: "Redistribution & hausse des aides sociales" },
+          { val: 0, label: "Équilibre budget / social" },
+          { val: 1, label: "Dynamiser l'offre & baisser les impôts" }
+        ],
+        positions: { cand_01: -1, cand_02: -1, cand_03: 1, cand_04: -1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 }
+      },
+      {
+        id: "q_europe",
+        theme: "Union européenne",
+        question: "Position vis-à-vis de l'Union européenne :",
+        options: [
+          { val: -1, label: "Souveraineté nationale (primauté du droit français)" },
+          { val: 0, label: "Maintien des traités actuels" },
+          { val: 1, label: "Plus d'intégration européenne (budget & défense communs)" }
+        ],
+        positions: { cand_01: -1, cand_02: -1, cand_03: 1, cand_04: 1, cand_05: 0, cand_06: 1, cand_07: -1, cand_08: -1, cand_09: -1, cand_10: -1 }
+      },
+      {
+        id: "q_depenses",
+        theme: "Dépenses publiques",
+        question: "Évolution de la dépense publique et de la fonction publique :",
+        options: [
+          { val: -1, label: "Augmenter les moyens & recrutements publics" },
+          { val: 0, label: "Stabiliser les dépenses" },
+          { val: 1, label: "Réduire fortement les dépenses publiques" }
+        ],
+        positions: { cand_01: 0, cand_02: -1, cand_03: 1, cand_04: -1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 }
+      },
+      {
+        id: "q_fiscalite",
+        theme: "Fiscalité du patrimoine",
+        question: "Impôts sur les hauts patrimoines et le capital :",
+        options: [
+          { val: -1, label: "Augmenter fortement (ISF / taxe ultra-riches)" },
+          { val: 0, label: "Maintenir la fiscalité actuelle" },
+          { val: 1, label: "Alléger (successions, impôts de production)" }
+        ],
+        positions: { cand_01: 0, cand_02: -1, cand_03: 1, cand_04: -1, cand_05: 1, cand_06: 0, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 }
+      },
+      {
+        id: "q_ukraine",
+        theme: "Guerre en Ukraine",
+        question: "Aide militaire et financière de la France à l'Ukraine :",
+        options: [
+          { val: -1, label: "Réduire l'aide & privilégier une négociation rapide" },
+          { val: 0, label: "Maintenir le soutien actuel" },
+          { val: 1, label: "Amplifier l'aide militaire & la défense européenne" }
+        ],
+        positions: { cand_01: -1, cand_02: -1, cand_03: 1, cand_04: 1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: -1, cand_09: -1, cand_10: 0 }
+      },
+      {
+        id: "q_immigration",
+        theme: "Immigration",
+        question: "Politique migratoire de la France :",
+        options: [
+          { val: -1, label: "Politique d'accueil plus ouverte & régularisations" },
+          { val: 0, label: "Contrôle maîtrisé dans le cadre européen" },
+          { val: 1, label: "Réduction drastique & priorité nationale" }
+        ],
+        positions: { cand_01: 1, cand_02: -1, cand_03: 0, cand_04: -1, cand_05: 1, cand_06: 0, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 0 }
+      },
+      {
+        id: "q_racisme",
+        theme: "Lutte contre le racisme",
+        question: "Lutte contre le racisme et les discriminations :",
+        options: [
+          { val: -1, label: "Renforcer les contrôles (testing, récépissé)" },
+          { val: 0, label: "Appliquer fermement les lois existantes" },
+          { val: 1, label: "Priorité à l'assimilation & refus des quotas/testing" }
+        ],
+        positions: { cand_01: 1, cand_02: -1, cand_03: 0, cand_04: -1, cand_05: 0, cand_06: 0, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: -1 }
+      },
+      {
+        id: "q_nucleaire",
+        theme: "Énergie & Nucléaire",
+        question: "Place du nucléaire dans la production électrique :",
+        options: [
+          { val: -1, label: "Sortir du nucléaire (100% renouvelables)" },
+          { val: 0, label: "Mix équilibré nucléaire + renouvelables" },
+          { val: 1, label: "Relance massive de nouveaux réacteurs EPR" }
+        ],
+        positions: { cand_01: 1, cand_02: -1, cand_03: 1, cand_04: 0, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: 1, cand_10: 1 }
+      },
+      {
+        id: "q_institutions",
+        theme: "Institutions",
+        question: "Organisation des institutions françaises :",
+        options: [
+          { val: -1, label: "Passer à une VIe République & instaurer le RIC" },
+          { val: 0, label: "Introduire la proportionnelle aux législatives" },
+          { val: 1, label: "Conserver les institutions de la Ve République" }
+        ],
+        positions: { cand_01: 0, cand_02: -1, cand_03: 1, cand_04: -1, cand_05: 1, cand_06: 1, cand_07: 1, cand_08: 1, cand_09: -1, cand_10: 1 }
+      }
     ];
 
     const LEXIQUE_COMPLET = [
@@ -584,7 +671,6 @@
       document.body.appendChild(script);
     }
 
-    // Normalisation robuste des dates (corrige l'affichage ISO 2027-04-17T22:00:00.000Z)
     function extraireDatePropre(val, defaut) {
       if (!val) return defaut;
       const s = String(val).trim();
@@ -684,7 +770,6 @@
       afficherDemandesFeatures();
     }
 
-    // Barre globale multi-choix pour afficher/masquer des candidats sur TOUT le site
     function construireBarrePillsCandidats() {
       const tries = [...appData.candidats].sort((a, b) => a.nom.localeCompare(b.nom));
       document.getElementById("barre-pills-candidats").innerHTML = tries.map(c => {
@@ -757,7 +842,6 @@
       if (page === "aide") afficherDemandesFeatures();
     }
 
-    // Portrait réel du candidat avec bordure couleur parti et fallback propre
     function avatarHtml(cand, tailleClasses = "w-14 h-14") {
       const coul = getCouleurCandidat(cand.id).hex;
       const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(cand.nom)}&background=${coul.replace('#','')}&color=fff&size=200`;
@@ -765,17 +849,15 @@
       return `<img src="${src}" alt="${cand.nom}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${fallbackAvatar}';" style="border-color: ${coul};" class="${tailleClasses} rounded-full object-cover object-top border-2 shrink-0 bg-slate-100">`;
     }
 
-    // Badge Parti avec pastille couleur + logo officiel
     function badgePartiHtml(cand) {
       const coul = getCouleurCandidat(cand.id).hex;
       return `<span class="inline-flex items-center gap-1.5 text-xs text-slate-600 font-medium max-w-full">
                 <span style="background-color:${coul};" class="w-2.5 h-2.5 rounded-full shrink-0"></span>
-                ${cand.logo_parti_url ? `<img src="${cand.logo_parti_url}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-4 h-4 object-contain shrink-0">` : ''}
+                ${cand.logo_parti_url ? `<img src="${cand.logo_parti_url}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-5 h-5 object-contain shrink-0 bg-white rounded-xs p-0.5 border border-slate-200">` : ''}
                 <span class="truncate">${cand.parti}</span>
               </span>`;
     }
 
-    // Badge Indice de Qualité Économique avec POPUP AU SURVOL (HOVER)
     function badgeQualiteEcoHtml(candidatId) {
       const q = (appData.qualite_economique || []).find(x => x.candidat_id === candidatId);
       if (!q) return `<span class="text-slate-400 text-[11px]">ND</span>`;
@@ -823,6 +905,7 @@
               <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/15 font-semibold">${c.statut_candidature}</span>
               <h3 class="text-lg font-bold mt-1">${c.nom}</h3>
               <div class="flex items-center gap-1.5 text-xs text-slate-300 mt-0.5">
+                ${c.logo_parti_url ? `<img src="${c.logo_parti_url}" referrerpolicy="no-referrer" onerror="this.style.display='none'" class="w-4 h-4 object-contain bg-white rounded-xs p-0.5">` : ''}
                 <span>${c.parti} • ${c.age} ans</span>
               </div>
             </div>
@@ -870,7 +953,7 @@
     }
 
     // =========================================================================
-    // PAGE 1 : VUE D'ENSEMBLE (TEXTE WIDGETS CORRIGÉ + HOVER INDICES)
+    // PAGE 1 : VUE D'ENSEMBLE
     // =========================================================================
     function afficherPageAccueil() {
       const q = document.getElementById("recherche-accueil").value.toLowerCase().trim();
@@ -942,7 +1025,7 @@
     }
 
     // =========================================================================
-    // PAGE 2 : CLIVAGES & RADAR (COULEURS DES PARTIS + LÉGENDE NOMINATIVE)
+    // PAGE 2 : CLIVAGES & RADAR
     // =========================================================================
     function basculerModeGraphique(mode) {
       modeGraphique = mode;
@@ -980,7 +1063,6 @@
       const statut = document.getElementById("filtre-statut-clivages").value;
       const filtres = appData.candidats.filter(c => candidatsVisibles.has(c.id) && (statut === "TOUS" || c.statut_candidature === statut));
 
-      // Légende nominative aux couleurs des partis
       document.getElementById("legende-partis-clivages").innerHTML = filtres.map(c => {
         const coul = getCouleurCandidat(c.id).hex;
         return `
@@ -1011,7 +1093,7 @@
           type: "scatter",
           data: {
             datasets: [{
-              label: "Candidats (Survolez ou cliquez un point)",
+              label: "Candidats",
               data: points,
               backgroundColor: points.map(p => p.color),
               borderColor: "#ffffff",
@@ -1059,7 +1141,7 @@
     }
 
     // =========================================================================
-    // PAGE 3 : ÉCONOMIE (FILTRE GLOBAL + GRAPHES + BENCHMARKS UE)
+    // PAGE 3 : ÉCONOMIE, SCOPES & BENCHMARKS UE
     // =========================================================================
     function trierParColonneScope(col) {
       if (triScope.col === col) triScope.asc = !triScope.asc;
@@ -1404,7 +1486,6 @@
           </div>
         </div>
 
-        <!-- Programme -->
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mt-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
@@ -1425,7 +1506,6 @@
           </div>
         </div>
 
-        <!-- Radar + Audit Budgétaire -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
             <h3 class="font-bold text-slate-800 mb-3">Profil Idéologique (5 Axes Clivants)</h3>
@@ -1451,7 +1531,6 @@
           </div>
         </div>
 
-        <!-- Équipe & Soutiens -->
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mt-6">
           <h3 class="font-bold text-slate-800 mb-3">Équipe de Campagne, Référents & Soutiens Publics (${eqp.length})</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -1467,7 +1546,6 @@
           </div>
         </div>
 
-        <!-- Polémiques & Propositions -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 space-y-3 text-xs">
             <h3 class="font-bold text-sm text-slate-800">Stress-Test Juridique des Mesures Phares</h3>
@@ -1517,7 +1595,7 @@
     }
 
     // =========================================================================
-    // PAGE 6 : DUEL FACE-À-FACE (BOUTONS COULEURS PARTIS OU GRIS SI NON SÉLECTIONNÉ)
+    // PAGE 6 : DUEL FACE-À-FACE
     // =========================================================================
     function selectionnerDuel(slot, cid) {
       if (slot === 1) duelCand1 = cid;
@@ -1620,25 +1698,29 @@
     }
 
     // =========================================================================
-    // PAGE 7 : TEST D'AFFINITÉ POLITIQUE (12 QUESTIONS CLÉS)
+    // PAGE 7 : TEST D'AFFINITÉ POLITIQUE (1 ENJEU SIMPLE PAR QUESTION)
     // =========================================================================
     function construireTestAffinite() {
       document.getElementById("liste-questions-affinite").innerHTML = QUESTIONS_AFFINITE.map((q, idx) => {
         const rep = reponsesAffinite[q.id];
-        const btnStyle = val => rep === val
-          ? (val === 1 ? "bg-emerald-600 text-white border-emerald-600" : val === -1 ? "bg-rose-600 text-white border-rose-600" : "bg-slate-700 text-white border-slate-700")
-          : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
-
         return `
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1">
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800">Q${idx + 1} • ${q.theme}</span>
-              <p class="text-xs font-semibold text-slate-900 leading-relaxed">${q.texte}</p>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-blue-800">${idx + 1}. ${q.theme}</span>
+              <span class="text-xs font-bold text-slate-900">${q.question}</span>
             </div>
-            <div class="flex gap-1.5 shrink-0 text-xs font-semibold">
-              <button onclick="repondreAffinite('${q.id}', 1)" class="px-3 py-1.5 rounded-lg border transition ${btnStyle(1)}">Pour</button>
-              <button onclick="repondreAffinite('${q.id}', 0)" class="px-3 py-1.5 rounded-lg border transition ${btnStyle(0)}">Neutre</button>
-              <button onclick="repondreAffinite('${q.id}', -1)" class="px-3 py-1.5 rounded-lg border transition ${btnStyle(-1)}">Contre</button>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold">
+              ${q.options.map(opt => {
+                const actif = rep === opt.val;
+                const style = actif
+                  ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
+                  : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100";
+                return `
+                  <button onclick="repondreAffinite('${q.id}', ${opt.val})" class="px-3 py-2 rounded-lg border text-left transition ${style}">
+                    ${opt.label}
+                  </button>
+                `;
+              }).join("")}
             </div>
           </div>
         `;
@@ -1662,7 +1744,7 @@
       const zone = document.getElementById("resultats-affinite");
 
       if (qIds.length === 0) {
-        zone.innerHTML = `<div class="p-4 rounded-lg bg-white border border-slate-200 text-xs text-slate-500 text-center">Répondez à au moins une question à gauche pour voir apparaître le classement d'affinité.</div>`;
+        zone.innerHTML = `<div class="p-4 rounded-lg bg-white border border-slate-200 text-xs text-slate-500 text-center">Sélectionnez votre position sur au moins un thème à gauche pour voir apparaître votre proximité avec les candidats.</div>`;
         return;
       }
 
@@ -1675,7 +1757,7 @@
             const qObj = QUESTIONS_AFFINITE.find(x => x.id === qid);
             const posCand = qObj.positions[c.id] ?? 0;
             const posUser = reponsesAffinite[qid];
-            const dist = Math.abs(posCand - posUser); // 0, 1 ou 2
+            const dist = Math.abs(posCand - posUser);
             points += (2 - dist);
           });
           const pct = Math.round((points / maxPoints) * 100);
@@ -1684,7 +1766,7 @@
         .sort((a, b) => b.pct - a.pct);
 
       zone.innerHTML = `
-        <div class="text-[11px] font-semibold text-slate-600 mb-2">Basé sur <strong>${qIds.length} / ${QUESTIONS_AFFINITE.length}</strong> question(s) :</div>
+        <div class="text-[11px] font-semibold text-slate-600 mb-2">Calculé sur <strong>${qIds.length} / ${QUESTIONS_AFFINITE.length}</strong> thème(s) :</div>
         ${scores.map(item => {
           const coul = getCouleurCandidat(item.c.id).hex;
           return `
@@ -1706,7 +1788,7 @@
     }
 
     // =========================================================================
-    // PAGE 8 : LEXIQUE & DEMANDES DE FONCTIONNALITÉS (CITOYEN + ADMIN)
+    // PAGE 8 : LEXIQUE & DEMANDES DE FONCTIONNALITÉS
     // =========================================================================
     function afficherLexiqueComplet() {
       document.getElementById("liste-lexique-complet").innerHTML = LEXIQUE_COMPLET.map(item => `
@@ -1755,7 +1837,7 @@
         callback: "cbFeat_" + Date.now()
       });
 
-      window[params.get("callback")] = function(res) {
+      window[params.get("callback")] = function() {
         btn.disabled = false;
         btn.textContent = "Envoyer la demande";
         msg.textContent = "✓ Merci ! Votre demande a bien été ajoutée au suivi.";
