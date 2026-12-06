@@ -10,7 +10,7 @@
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
   <script>
-    // REMPLACEZ UNIQUEMENT CETTE URL PAR CELLE GÉNÉRÉE PAR APPS SCRIPT :
+    // URL de votre flux JSON public Google Drive déjà configurée :
     const URL_FLUX_JSON = "https://drive.google.com/uc?export=download&id=1PYkHsH7qe9xBNs7V01lPio4Wtmj6pJtK";
   </script>
 
@@ -88,7 +88,7 @@
       </div>
     </section>
 
-    <!-- VUE B : FICHES CANDIDATS MODULAIRES (10 WIDGETS) -->
+    <!-- VUE B : FICHES CANDIDATS MODULAIRES -->
     <section>
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-xl font-bold text-slate-800">Dossiers d'Audit par Candidat</h2>
@@ -106,65 +106,19 @@
   </main>
 
   <script>
-    // Jeu de secours local si l'URL Google Drive n'est pas encore collée
-    const DONNEES_DEMO = {
-      meta: { derniere_mise_a_jour: new Date().toISOString(), silence_electoral_actif: false, message_legal: "" },
-      candidats: [
-        { id: "cand_01", nom: "Candidat Exemple A", parti: "Mouvement A", statut_candidature: "Officiel", age: 52, formation: "Sciences Po Paris / ENA", metier_origine: "Haut fonctionnaire", mandats_cles: "Député (2017-2027), Ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 84, arcom_temps_parole_min: 420 },
-        { id: "cand_02", nom: "Candidat Exemple B", parti: "Alliance B", statut_candidature: "Déclaré", age: 48, formation: "Master Économie (Paris-Dauphine)", metier_origine: "Économiste / Secteur privé", mandats_cles: "Député européen (2019-2027)", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 91, arcom_temps_parole_min: 385 }
-      ],
-      axes_marqueurs: [
-        { candidat_id: "cand_01", axe: "Europe", score_valide: 1.25 },
-        { candidat_id: "cand_01", axe: "Economie", score_valide: 1.0 },
-        { candidat_id: "cand_02", axe: "Europe", score_valide: -1.75 },
-        { candidat_id: "cand_02", axe: "Economie", score_valide: -1.5 }
-      ],
-      propositions: [
-        { candidat_id: "cand_01", theme: "Économie", titre_mesure: "Exonération charges PME", description: "Baisse de 5 points des cotisations patronales sous 2 SMIC", badge_juridique: "Voie législative", source_url: "https://exemple.fr" },
-        { candidat_id: "cand_02", theme: "Europe", titre_mesure: "Moratoire règles budgétaires UE", description: "Suspension unilatérale de la règle des 3 % de déficit", badge_juridique: "Incompatibilité européenne", source_url: "https://exemple.fr" }
-      ],
-      audit_budgetaire: [
-        { candidat_id: "cand_01", depenses_nouvelles_md_an: 28.5, recettes_fiscales_md_an: 8.0, economies_documentees_md_an: 16.5, gains_hypothetiques_md_an: 6.0, solde_net_annuel_md: "+2.0", dette_pib_2032_pct: 111.5, hypothese_croissance_pct: 1.6, source_chiffrage_url: "https://www.institutmontaigne.org" },
-        { candidat_id: "cand_02", depenses_nouvelles_md_an: 65.0, recettes_fiscales_md_an: 48.0, economies_documentees_md_an: 7.0, gains_hypothetiques_md_an: 15.0, solde_net_annuel_md: "+5.0", dette_pib_2032_pct: 114.2, hypothese_croissance_pct: 1.8, source_chiffrage_url: "https://www.ofce.sciences-po.fr" }
-      ],
-      parrainages: [
-        { candidat_id: "cand_01", parrainages_valides_cc: 542, nb_departements_couverts: 48, statut_seuil_500: "Validé (>= 500)" },
-        { candidat_id: "cand_02", parrainages_valides_cc: 310, nb_departements_couverts: 29, statut_seuil_500: "En cours" }
-      ],
-      sondages: [
-        { candidat_id: "cand_01", institut: "Ifop-Fiducial", intention_tour_1_pct: 22.5, marge_erreur_pct: 2.1, certitude_choix_pct: 68 },
-        { candidat_id: "cand_02", institut: "Ifop-Fiducial", intention_tour_1_pct: 19.0, marge_erreur_pct: 2.0, certitude_choix_pct: 74 }
-      ],
-      judiciaire_cnccfp: [
-        { candidat_id: "cand_01", type_info: "CNCCFP", statut_exact: "Comptes validés (2022)", resume_factuel: "Compte de campagne approuvé sans réformation majeure", ineligibilite: "Non" },
-        { candidat_id: "cand_02", type_info: "Judiciaire", statut_exact: "Information judiciaire en cours", resume_factuel: "Enquête préliminaire (présomption d'innocence)", ineligibilite: "Non" }
-      ],
-      changelog: [
-        { candidat_id: "cand_02", date_changement: "2026-11-28", axe_concerne: "Social", type_evolution: "Inflexion", ancienne_position: "Retraite à 60 ans immédiate", nouvelle_position: "Transition progressive sur 5 ans" }
-      ],
-      think_tanks: [
-        { nom: "Institut Montaigne", modele_macro: "Modèle néo-keynésien d'offre", financement: "Cotisations entreprises adhérentes", orientation_reconnue: "Libéral-réformateur", site_url: "https://www.institutmontaigne.org" },
-        { nom: "OFCE (Sciences Po)", modele_macro: "Modèle macroéconométrique e-mod.fr", financement: "Dotation publique (FNSP / État)", orientation_reconnue: "Keynésien / Académique", site_url: "https://www.ofce.sciences-po.fr" }
-      ]
-    };
-
     let appData = null;
     let chartInstance = null;
 
     async function chargerDonnees() {
       try {
-        if (URL_FLUX_JSON && URL_FLUX_JSON.startsWith("http")) {
-          // Utilisation d'un proxy CORS public léger pour lire le fichier Google Drive côté client
-          const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_FLUX_JSON);
-          const rep = await fetch(proxyUrl);
-          if (!rep.ok) throw new Error("Erreur réseau");
-          appData = await rep.json();
-        } else {
-          appData = DONNEES_DEMO;
-        }
+        const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(URL_FLUX_JSON);
+        const rep = await fetch(proxyUrl);
+        if (!rep.ok) throw new Error("Erreur de chargement du flux Drive");
+        appData = await rep.json();
       } catch (e) {
-        console.warn("Basculé sur le jeu de démonstration :", e);
-        appData = DONNEES_DEMO;
+        document.getElementById("badge-maj").textContent = "Erreur de synchronisation";
+        console.error(e);
+        return;
       }
 
       // Mélange aléatoire initial des candidats (Règle de neutralité V3)
@@ -204,7 +158,7 @@
 
       const filtres = appData.candidats.filter(c => statut === "TOUS" || c.statut_candidature === statut);
 
-      // Mise à jour Graphique 2D
+      // Graphique 2D
       const points = filtres.map(c => ({
         x: scoreMoyenCandidat(c.id, axeX) ?? 0,
         y: scoreMoyenCandidat(c.id, axeY) ?? 0,
@@ -241,7 +195,7 @@
         }
       });
 
-      // Mise à jour des Fiches Candidats
+      // Fiches Candidats
       const conteneur = document.getElementById("grille-candidats");
       conteneur.innerHTML = filtres.map(c => {
         const parr = appData.parrainages.find(p => p.candidat_id === c.id) || {};
@@ -250,6 +204,7 @@
         const props = appData.propositions.filter(p => p.candidat_id === c.id);
         const jud = appData.judiciaire_cnccfp.filter(j => j.candidat_id === c.id);
         const chg = appData.changelog.filter(ch => ch.candidat_id === c.id);
+        const eqp = appData.equipe_campagne.filter(e => e.candidat_id === c.id);
 
         const pctParr = Math.min(100, Math.round(((parr.parrainages_valides_cc || 0) / 500) * 100));
 
@@ -319,8 +274,9 @@
                 `).join("")}
               </div>
 
-              <!-- Widget 10 & Changelog : Judiciaire / CNCCFP / Évolutions -->
+              <!-- Widget 4, 10 & Changelog : Équipe / Judiciaire / CNCCFP / Évolutions -->
               <div class="border-t border-slate-100 pt-3 text-xs space-y-1.5">
+                ${eqp.length ? `<div><span class="font-semibold text-slate-700">Équipe :</span> <span class="text-slate-600">${eqp.map(e => `${e.nom_personne} (${e.role})`).join(', ')}</span></div>` : ''}
                 ${jud.map(j => `<div><span class="font-semibold">[${j.type_info}] ${j.statut_exact} :</span> <span class="text-slate-600">${j.resume_factuel}</span></div>`).join("")}
                 ${chg.map(ch => `<div class="text-indigo-700 bg-indigo-50 p-2 rounded"><strong>Changelog (${ch.date_changement}) :</strong> ${ch.ancienne_position} → ${ch.nouvelle_position}</div>`).join("")}
               </div>
