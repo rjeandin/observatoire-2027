@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observatoire Présidentielle 2027</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <title>Observatoire Présidentielle 2027 — Benchmark, Comparateur &amp; Parcours Citoyen</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -13,75 +13,127 @@
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --primary: #1d4ed8;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
       --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
       --success: #15803d;
-      --success-soft: #f0fdf4;
       --warning: #b45309;
-      --warning-soft: #fffbeb;
       --danger: #b91c1c;
-      --danger-soft: #fef2f2;
       --radius: 12px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* HEADER */
     .app-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
     .header-top {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-block { display: flex; align-items: center; gap: 12px; }
 
-    .status-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
-    .status-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: var(--success-soft);
-      color: var(--success);
-      border: 1px solid #bbf7d0;
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--primary);
     }
-    .status-badge.silence { background: var(--warning-soft); color: var(--warning); border-color: #fde68a; }
-    .status-badge.error { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
 
-    .sync-progress-wrap {
-      display: none;
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 11.5px;
-      color: var(--muted);
+      font-size: 12px;
     }
-    .sync-progress-wrap.active { display: inline-flex; }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: #ecfdf5;
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-badge.silence {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .status-badge.error {
+      background: #fffbeb;
+      color: var(--warning);
+      border-color: #fde68a;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 4px 9px; font-size: 11.5px; }
+
+    /* BARRE DE PROGRESSION SYNCHRO */
+    .sync-progress-wrap {
+      display: none;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 18px 8px;
+    }
+    .sync-progress-wrap.active { display: block; }
     .sync-progress-bar {
-      width: 90px;
-      height: 7px;
+      height: 5px;
+      width: 100%;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
@@ -92,154 +144,262 @@
       background: linear-gradient(90deg, var(--primary), #0ea5e9);
       transition: width 0.25s ease;
     }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+    .sync-progress-text {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
     }
-    .btn:hover { background: var(--surface-alt); border-color: #cbd5e1; }
-    .btn.active, .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-primary:hover { background: #1e40af; }
 
+    /* NAVIGATION */
     .nav-bar {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 0 16px 10px;
+      padding: 0 18px 10px;
       display: flex;
-      flex-wrap: wrap;
       gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
     }
+
     .nav-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .nav-btn:hover { color: var(--text); background: var(--surface-alt); }
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+
+    /* PARCOURS UTILISATEUR */
+    .journey-bar {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 7px 18px 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fbfdff;
+      font-size: 12px;
+    }
+
+    .journey-modes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .journey-steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--muted); }
+
+    .journey-step-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
     }
-    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
-    .nav-btn.active { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
 
-    .selection-bar {
-      max-width: 1320px;
-      margin: 12px auto 0;
-      padding: 0 16px;
-      position: relative;
+    .journey-step-btn.current {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
-    .selection-summary-card {
+
+    /* BARRE DE SÉLECTION */
+    .selection-bar {
+      position: relative;
+      max-width: 1360px;
+      margin: 12px auto 0;
+      padding: 10px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px 14px;
       box-shadow: var(--shadow);
+    }
+
+    .selection-compact-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .selection-chips-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1; }
+
+    .selection-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      min-width: 240px;
+    }
+
+    .selection-counter {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .selected-chips-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
 
     .cand-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      background: var(--cand-pastel, var(--primary-soft));
-      border: 1px solid var(--cand-border, #bfdbfe);
+      background: var(--cand-pastel, #f1f5f9);
+      border: 1px solid var(--cand-border, #cbd5e1);
       color: var(--text);
     }
-    .pill-label { cursor: pointer; }
-    .pill-label:hover { text-decoration: underline; }
-    .pill-remove {
+
+    .cand-pill .pill-label { cursor: pointer; }
+    .cand-pill .pill-label:hover { text-decoration: underline; }
+
+    .cand-pill .pill-remove {
       border: none;
-      background: rgba(15, 23, 42, 0.08);
+      background: rgba(15, 23, 42, 0.12);
       color: var(--text);
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .pill-remove:hover { background: rgba(185, 28, 28, 0.18); color: var(--danger); }
+    .cand-pill .pill-remove:hover { background: rgba(185, 28, 28, 0.2); color: var(--danger); }
 
-    .cand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-      border: 1px solid rgba(15, 23, 42, 0.2);
-    }
+    .selection-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
     .selection-drawer {
       display: none;
-      margin-top: 8px;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 55;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid #cbd5e1;
       border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-lg);
+      max-height: 68vh;
+      overflow-y: auto;
     }
     .selection-drawer.open { display: block; }
-    .drawer-toolbar {
+
+    .selection-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
       padding-bottom: 10px;
+      margin-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
+
     .candidates-checkbox-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 8px;
     }
+
     .cand-check-item {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       font-size: 12.5px;
-      font-weight: 500;
       cursor: pointer;
+      user-select: none;
     }
+
     .cand-check-item.selected {
       background: var(--cand-pastel, var(--primary-soft));
       border-color: var(--cand-color, var(--primary));
       font-weight: 600;
     }
 
-    .main-container { max-width: 1320px; margin: 14px auto 40px; padding: 0 16px; }
+    .cand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .cand-cell { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+
+    .party-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      max-width: 240px;
+    }
+
+    .party-logo {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+      border-radius: 3px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    /* CONTENEUR PRINCIPAL */
+    .main-container {
+      max-width: 1360px;
+      margin: 14px auto 48px;
+      padding: 0 18px;
+    }
+
     .page-section { display: none; }
     .page-section.active { display: block; }
-    .page-header { margin-bottom: 14px; }
-    .page-title { font-size: 21px; font-weight: 800; }
-    .page-subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 900px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
+
+    .page-title { font-size: 21px; font-weight: 800; letter-spacing: -0.015em; }
+    .page-subtitle { font-size: 13px; color: var(--muted); }
 
     .card {
       background: var(--surface);
@@ -249,258 +409,417 @@
       box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
-    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
-    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    th { background: var(--surface-alt); font-weight: 700; font-size: 12px; color: var(--muted); }
-    tr:last-child td { border-bottom: none; }
-
-    .cand-cell { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
-    .party-badge {
-      display: inline-flex;
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* JAUGES VISUELLES */
+    .meter-wrap { display: flex; align-items: center; gap: 8px; min-width: 115px; }
+    .meter-track {
+      flex: 1 1 auto;
+      height: 8px;
+      background: #e2e8f0;
       border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+      overflow: hidden;
+      min-width: 58px;
     }
-    .party-logo { width: 16px; height: 16px; object-fit: contain; border-radius: 3px; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+    .meter-val { font-size: 12px; font-weight: 700; white-space: nowrap; color: var(--text); }
 
-    .meter-wrap { display: flex; align-items: center; gap: 8px; min-width: 110px; }
-    .meter-track { flex: 1; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
-    .meter-val { font-size: 12px; font-weight: 700; white-space: nowrap; }
-
-    /* Infobulles au survol (hover) */
-    [data-tooltip] {
-      position: relative;
-      cursor: help;
-    }
-    [data-tooltip]:hover::after {
-      content: attr(data-tooltip);
-      position: fixed;
-      z-index: 999;
-      max-width: 320px;
-      background: #0f172a;
-      color: #f8fafc;
-      font-size: 11.5px;
-      font-weight: 500;
-      line-height: 1.4;
-      padding: 8px 10px;
-      border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
-      pointer-events: none;
-      bottom: 18px;
-      right: 18px;
-    }
-
-    /* Hémicycle + Mini-fiche flottante au survol */
-    .hemicycle-stage {
-      position: relative;
-    }
-    .hemicycle-svg { width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto; }
-    .hemi-seat { cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease; }
+    /* HÉMICYCLE */
+    .hemicycle-wrap { position: relative; width: 100%; max-width: 720px; margin: 0 auto; }
+    svg#hemicycleSvg { width: 100%; height: auto; display: block; }
+    .hemi-seat { cursor: pointer; transition: opacity 0.15s ease; }
     .hemi-seat:hover { opacity: 1 !important; }
-    .hemicycle-legend { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; font-size: 12px; }
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 
-    .hemi-hover-card {
-      display: none;
+    .hemicycle-hover-card {
       position: fixed;
       z-index: 80;
-      width: 270px;
+      width: 275px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid #cbd5e1;
       border-left: 4px solid var(--primary);
       border-radius: 10px;
-      padding: 11px 12px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-lg);
       pointer-events: none;
+      display: none;
       font-size: 12px;
     }
-    .hemi-hover-card.visible { display: block; }
-    .hemi-hover-head { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
-    .hemi-hover-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); }
-    .hemi-hover-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; background: var(--surface-alt); padding: 7px; border-radius: 7px; }
+    .hemicycle-hover-card.visible { display: block; }
 
-    .chart-box { position: relative; height: 350px; width: 100%; }
-
-    /* Pondération des axes */
-    .weights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 10px;
-    }
-    .weight-item {
-      background: var(--surface-alt);
+    .hemi-hover-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+    .hemi-hover-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
+      background: #f1f5f9;
+      flex-shrink: 0;
     }
-    .weight-item-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+    .hemi-hover-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 11.5px; }
 
-    /* Sélecteur candidat sous forme de boutons colorés dans la Fiche */
-    .fiche-pills-bar {
+    .hemicycle-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 12px;
     }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* TABLEAUX */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #fafbfd; }
+
+    /* FICHE CANDIDAT & DUEL 1 VS 1 */
+    .fiche-selector-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
     .fiche-cand-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 11px;
+      gap: 6px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
+      background: var(--surface-alt);
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
+
     .fiche-cand-btn.active {
       background: var(--cand-pastel, var(--primary-soft));
       border-color: var(--cand-color, var(--primary));
-      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+      box-shadow: 0 0 0 1px var(--cand-color, var(--primary));
     }
 
     .candidate-hero-banner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 14px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       border-radius: 10px;
       background: var(--cand-pastel, var(--surface-alt));
       border: 1px solid var(--cand-border, var(--border));
       border-left: 5px solid var(--cand-color, var(--primary));
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .candidate-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.12); background: #e2e8f0; }
-    .kpi-mini-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
-    @media (max-width: 700px) { .kpi-mini-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-mini { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+
+    .candidate-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      box-shadow: var(--shadow);
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    @media (max-width: 720px) { .kpi-mini-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .kpi-mini {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
     .kpi-mini-label { font-size: 11px; color: var(--muted); }
-    .kpi-mini-val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+    .kpi-mini-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
 
-    .axes-mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    @media (max-width: 700px) { .axes-mini-grid { grid-template-columns: 1fr; } }
-    .axis-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .axes-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 720px) { .axes-mini-grid { grid-template-columns: 1fr; } }
 
-    .legal-card { border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: var(--surface-alt); }
-    .legal-card.warn { border-left-color: var(--danger); background: #fffafa; }
+    .axis-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: help;
+    }
+
+    .weights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 820px) { .weights-grid { grid-template-columns: 1fr; } }
+
+    .weight-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .weight-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .legal-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+    }
+    .legal-card.warn { border-left-color: var(--warning); background: #fffbeb; }
     .legal-meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: 11.5px; }
 
-    .pill-status { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
-    .st-pending { background: var(--warning-soft); color: var(--warning); }
-    .st-approved { background: var(--success-soft); color: var(--success); }
-    .st-progress { background: var(--primary-soft); color: var(--primary); }
-    .st-rejected { background: var(--danger-soft); color: var(--danger); }
+    .chart-box { position: relative; height: 320px; width: 100%; }
 
     .form-row { margin-bottom: 10px; }
-    .form-row label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
-    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-family: inherit; background: var(--surface); color: var(--text); }
-    .quiz-option { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-    .quiz-option:hover { background: var(--surface-alt); }
+    label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      background: var(--surface);
+    }
     .quiz-option input { width: auto; }
 
-    .sim-bar-wrap { display: flex; height: 26px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0; }
-    .sim-bar-a, .sim-bar-b { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; transition: width 0.25s ease; }
+    .pill-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-approved { background: #dcfce7; color: #166534; }
+    .st-progress { background: #dbeafe; color: #1e40af; }
+    .st-rejected { background: #fee2e2; color: #991b1b; }
 
-    .alert-box { padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; }
-    .alert-warn { background: var(--warning-soft); border: 1px solid #fde68a; color: var(--warning); }
-    .alert-info { background: var(--primary-soft); border: 1px solid #bfdbfe; color: var(--primary); }
-    .filters-inline { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .filters-inline > * { flex: 1 1 180px; }
+    .alert-box {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+    .alert-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+
+    .sim-bar-wrap {
+      display: flex;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .sim-bar-a, .sim-bar-b {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.25s ease;
+      white-space: nowrap;
+      padding: 0 6px;
+    }
+
+    /* INFOBULLE UNIQUE HAUTE PERFORMANCE */
+    #globalTooltip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 310px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      font-size: 11.5px;
+      line-height: 1.4;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.08s ease;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    }
+    #globalTooltip.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div id="hemicycleHoverCard" class="hemi-hover-card"></div>
+  <div id="globalTooltip" role="tooltip"></div>
 
   <header class="app-header">
     <div class="header-top">
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span class="brand-title">Observatoire Présidentielle 2027</span>
-        <span id="statusBadge" class="status-badge">Veille active</span>
-        <div id="syncProgressWrap" class="sync-progress-wrap">
-          <span id="syncProgressText">Synchronisation… 0%</span>
-          <div class="sync-progress-bar">
-            <div id="syncProgressFill" class="sync-progress-fill"></div>
-          </div>
+      <div class="brand-block">
+        <div>
+          <div class="brand-title">Observatoire Présidentielle 2027</div>
+          <div class="brand-sub">Benchmark UE/National • Parcours citoyen • Duel 1 vs 1 • Fiches intégrales</div>
         </div>
       </div>
-      <div class="status-group">
-        <span id="lastUpdateLabel">Dernière mise à jour : —</span>
-        <button id="btnForceSync" type="button" class="btn">↻ Sync</button>
+
+      <div class="header-meta">
+        <span id="statusBadge" class="status-badge">Veille active</span>
+        <span id="lastUpdateLabel" class="brand-sub">Dernière mise à jour : —</span>
+        <button id="btnForceSync" type="button" class="btn" title="Forcer la synchronisation avec le classeur">↻ Actualiser</button>
       </div>
     </div>
+
+    <div id="syncProgressWrap" class="sync-progress-wrap">
+      <div class="sync-progress-bar">
+        <div id="syncProgressFill" class="sync-progress-fill"></div>
+      </div>
+      <div id="syncProgressText" class="sync-progress-text">Synchronisation…</div>
+    </div>
+
     <nav class="nav-bar" aria-label="Navigation principale">
-      <button type="button" class="nav-btn active" data-page="hemicycle">Hémicycle</button>
-      <button type="button" class="nav-btn" data-page="radar">9 Axes &amp; 2 Axes</button>
-      <button type="button" class="nav-btn" data-page="comparateur">Comparateur</button>
-      <button type="button" class="nav-btn" data-page="fiche">Fiche candidat</button>
-      <button type="button" class="nav-btn" data-page="polemiques">Polémiques &amp; citations</button>
-      <button type="button" class="nav-btn" data-page="quiz">Quiz</button>
-      <button type="button" class="nav-btn" data-page="sondages">Sondages</button>
-      <button type="button" class="nav-btn" data-page="parrainages">Parrainages &amp; Idées</button>
-      <button type="button" class="nav-btn" data-page="methodo">Méthodologie</button>
+      <button type="button" class="nav-btn active" data-page="hemicycle">1. Hémicycle</button>
+      <button type="button" class="nav-btn" data-page="quiz">2. Quiz affinités</button>
+      <button type="button" class="nav-btn" data-page="radar">3. 9 Axes &amp; 2 Axes</button>
+      <button type="button" class="nav-btn" data-page="comparateur">4. Comparateur &amp; Repères</button>
+      <button type="button" class="nav-btn" data-page="duel1v1">5. Duel 1 vs 1</button>
+      <button type="button" class="nav-btn" data-page="fiche">6. Fiche candidat</button>
+      <button type="button" class="nav-btn" data-page="polemiques">7. Polémiques &amp; citations</button>
+      <button type="button" class="nav-btn" data-page="sondages">8. Sondages</button>
+      <button type="button" class="nav-btn" data-page="parrainages">9. Parrainages &amp; idées</button>
+      <button type="button" class="nav-btn" data-page="methodo">10. Méthodologie</button>
     </nav>
+
+    <div class="journey-bar" id="journeyBar">
+      <div class="journey-modes">
+        <strong style="font-size:11.5px; color:var(--muted);">Parcours :</strong>
+        <button type="button" id="btnJourneyUndecided" class="btn btn-sm active">Je cherche / j'hésite</button>
+        <button type="button" id="btnJourneyDecided" class="btn btn-sm">J'ai déjà une piste</button>
+      </div>
+      <div class="journey-steps" id="journeyStepsContainer"></div>
+    </div>
   </header>
 
-  <section class="selection-bar" id="selectionBar">
-    <div class="selection-summary-card">
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <strong id="selectionCounter" style="font-size:13px;">Sélection : 0 / 0</strong>
-        <div id="selectedChipsStrip" class="selection-chips-strip"></div>
+  <section id="selectionBar" class="selection-bar" aria-label="Sélection des candidats">
+    <div class="selection-compact-row">
+      <div class="selection-left">
+        <span id="selectionCounter" class="selection-counter">Sélection : 0 / 0</span>
+        <div id="selectedChipsStrip" class="selected-chips-strip"></div>
       </div>
-      <button id="btnToggleSelection" type="button" class="btn">Modifier / Déplier</button>
+
+      <div class="selection-actions">
+        <button type="button" id="btnSelectTop8" class="btn btn-sm">Top 8</button>
+        <button type="button" id="btnSelectAll" class="btn btn-sm">Tous</button>
+        <button type="button" id="btnSelectNone" class="btn btn-sm">Aucun</button>
+        <button type="button" class="btn btn-sm active" data-sort="spectre">Spectre</button>
+        <button type="button" class="btn btn-sm" data-sort="nom">A–Z</button>
+        <button type="button" class="btn btn-sm" data-sort="sondage">Sondages</button>
+        <button type="button" id="btnToggleSelection" class="btn btn-sm btn-primary">Modifier / Déplier</button>
+      </div>
     </div>
 
     <div id="selectionDrawer" class="selection-drawer">
-      <div class="drawer-toolbar">
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button id="btnSelectTop8" type="button" class="btn">Top 8</button>
-          <button id="btnSelectAll" type="button" class="btn">Tous</button>
-          <button id="btnSelectNone" type="button" class="btn">Aucun</button>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-          <span style="font-size:12px; color:var(--muted);">Tri :</span>
-          <button type="button" class="btn active" data-sort="spectre">Spectre politique</button>
-          <button type="button" class="btn" data-sort="nom">Ordre alphabétique</button>
-          <button type="button" class="btn" data-sort="sondage">Intentions 1er tour</button>
-        </div>
+      <div class="selection-toolbar">
+        <span class="page-subtitle">Cochez ou décochez les candidats inclus dans les graphiques et comparateurs (clic sur un nom = fiche candidat).</span>
       </div>
       <div id="candidatesCheckboxGrid" class="candidates-checkbox-grid"></div>
     </div>
   </section>
 
+  <div id="hemicycleHoverCard" class="hemicycle-hover-card" role="status" aria-live="polite"></div>
+
   <main class="main-container">
     <!-- 1. HÉMICYCLE -->
     <section id="page-hemicycle" class="page-section active">
       <div class="page-header">
-        <h1 class="page-title">Hémicycle politique 2027</h1>
-        <p class="page-subtitle">Taille des bulles proportionnelle aux intentions du 1er tour • Survolez pour la mini-fiche • Cliquez pour ouvrir la fiche complète.</p>
+        <div>
+          <h1 class="page-title">Hémicycle des candidatures &amp; positionnements</h1>
+          <p class="page-subtitle">Répartition du spectre politique, poids des intentions de 1er tour et conformité aux repères UE/France.</p>
+        </div>
       </div>
+
       <div class="card">
-        <div class="hemicycle-stage">
-          <svg id="hemicycleSvg" class="hemicycle-svg" viewBox="0 0 680 370" role="img" aria-label="Hémicycle des candidats"></svg>
+        <div class="card-title"><span>Hémicycle (survoler pour l'aperçu, cliquer pour ouvrir la fiche)</span></div>
+        <div class="hemicycle-wrap">
+          <svg id="hemicycleSvg" viewBox="0 0 680 365" role="img" aria-label="Hémicycle des candidats"></svg>
         </div>
         <div id="hemicycleLegend" class="hemicycle-legend"></div>
       </div>
+
       <div class="card">
         <div class="card-title"><span>Vue synthétique des candidats</span></div>
         <div class="table-wrap">
           <table id="hemicycleTable">
             <thead>
-              <tr><th>Candidat</th><th>Parti</th><th>Positionnement</th><th>Statut</th><th>1er tour</th></tr>
+              <tr>
+                <th>Candidat</th>
+                <th>Parti</th>
+                <th>Famille / Bloc</th>
+                <th>Statut</th>
+                <th>1er tour</th>
+                <th>Repères UE / FR</th>
+              </tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -508,33 +827,58 @@
       </div>
     </section>
 
-    <!-- 2. 9 AXES & 2 AXES + IMPORTANCE -->
+    <!-- 2. QUIZ AFFINITÉS -->
+    <section id="page-quiz" class="page-section">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quiz d'affinités thématiques</h1>
+          <p class="page-subtitle">Classement calculé en direct selon vos réponses et vos pondérations d'importance des 9 axes.</p>
+        </div>
+        <button id="btnResetQuiz" type="button" class="btn">Réinitialiser les réponses</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Vos réponses (9 axes)</span></div>
+          <div id="quizQuestionsContainer"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Classement d'affinité (temps réel)</span></div>
+          <div id="quizResultsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 9 AXES & 2 AXES + IMPORTANCE -->
     <section id="page-radar" class="page-section">
       <div class="page-header">
-        <h1 class="page-title">Profils thématiques (9 axes), graphe 2 axes &amp; importance</h1>
-        <p class="page-subtitle">Comparez les positions sur les 9 axes, croisez 2 axes sur un nuage de points et ajustez l'importance des thèmes.</p>
+        <div>
+          <h1 class="page-title">Analyse 9 Axes, 2 Axes &amp; importance</h1>
+          <p class="page-subtitle">Ajustez l'importance (0.5x à 2.0x) de chaque axe et croisez deux axes librement.</p>
+        </div>
+        <button id="btnResetWeights" type="button" class="btn">Pondérations égales (1.0x)</button>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>Importance / pondération des axes</span>
-          <button id="btnResetWeights" type="button" class="btn">Réinitialiser (1.0x)</button>
-        </div>
+        <div class="card-title"><span>Importance accordée à chacun des 9 axes (0.5x à 2.0x)</span></div>
         <div id="axisWeightsGrid" class="weights-grid"></div>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <div class="card-title"><span>Radar multi-axes (9 axes)</span></div>
+          <div class="card-title"><span>Radar multi-axes (pondéré)</span></div>
           <div class="chart-box"><canvas id="radarChart"></canvas></div>
         </div>
         <div class="card">
-          <div class="card-title">
-            <span>Carte croisée 2 axes</span>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <select id="twoAxisX" style="width:auto; padding:4px 8px; font-size:12px;"></select>
-              <span style="font-size:12px; color:var(--muted);">vs</span>
-              <select id="twoAxisY" style="width:auto; padding:4px 8px; font-size:12px;"></select>
+          <div class="card-title"><span>Cartographie 2 Axes personnalisable</span></div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label for="twoAxisX">Axe horizontal (X)</label>
+              <select id="twoAxisX"></select>
+            </div>
+            <div>
+              <label for="twoAxisY">Axe vertical (Y)</label>
+              <select id="twoAxisY"></select>
             </div>
           </div>
           <div class="chart-box"><canvas id="twoAxesChart"></canvas></div>
@@ -542,7 +886,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Synthèse des candidats sélectionnés (avec score pondéré)</span></div>
+        <div class="card-title"><span>Scores pondérés, assiduité &amp; temps de parole ARCOM</span></div>
         <div class="table-wrap">
           <table id="radarSummaryTable">
             <thead>
@@ -554,15 +898,37 @@
       </div>
     </section>
 
-    <!-- 3. COMPARATEUR -->
+    <!-- 4. COMPARATEUR MULTI-CANDIDATS & SYNTHÈSE BENCHMARK UE/NATIONAL -->
     <section id="page-comparateur" class="page-section">
       <div class="page-header">
-        <h1 class="page-title">Comparateur multi-critères, hypothèses &amp; repères européens</h1>
-        <p class="page-subtitle">Survolez chaque cellule pour voir l'explication détaillée et comparer les trajectoires aux repères européens.</p>
+        <div>
+          <h1 class="page-title">Comparateur multi-candidats &amp; benchmark officiel</h1>
+          <p class="page-subtitle">Synthèse comparative des programmes face aux repères européens et nationaux officiels, axes et audit budgétaire.</p>
+        </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Matrice comparative des candidats sélectionnés</span></div>
+        <div class="card-title"><span>Synthèse benchmark face aux indicateurs européens et nationaux officiels</span></div>
+        <div class="table-wrap">
+          <table id="euComparisonTable">
+            <thead>
+              <tr>
+                <th>Candidat</th>
+                <th>Alignement global</th>
+                <th>Déficit (≤ 3 % PIB UE)</th>
+                <th>Dette 2032 (repère 60 % UE)</th>
+                <th>Croissance (1,2–1,4 % FR)</th>
+                <th>Inflation (≈ 2 % BCE)</th>
+                <th>500 parrainages</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Tableau comparatif détaillé (axes &amp; indicateurs)</span></div>
         <div class="table-wrap">
           <table id="comparateurTable">
             <thead><tr><th>Critère / Axe</th></tr></thead>
@@ -572,36 +938,11 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Audit économique, hypothèses du programme &amp; qualité vs indicateurs européens</span></div>
+        <div class="card-title"><span>Audit économique &amp; trajectoire budgétaire</span></div>
         <div class="table-wrap">
           <table id="economicAuditTable">
             <thead>
-              <tr>
-                <th>Candidat</th>
-                <th>Qualité éco</th>
-                <th>Solde annuel</th>
-                <th>Dette / PIB 2032</th>
-                <th>Hypothèses (Croissance / Infl.)</th>
-                <th>Écart vs repères UE &amp; verdict</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>Comparaison détaillée face aux indicateurs européens &amp; nationaux</span></div>
-        <div class="table-wrap">
-          <table id="euComparisonTable">
-            <thead>
-              <tr>
-                <th>Candidat</th>
-                <th>Déficit estimé vs règle UE (≤ 3 % PIB)</th>
-                <th>Dette 2032 vs seuil UE (60 % PIB)</th>
-                <th>Croissance vs consensus (1,2–1,4 %)</th>
-                <th>Parrainages vs seuil (500)</th>
-              </tr>
+              <tr><th>Candidat</th><th>Qualité éco</th><th>Solde annuel</th><th>Dette / PIB 2032</th><th>Croissance / Infl.</th><th>Verdict d'audit</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -609,70 +950,147 @@
       </div>
     </section>
 
-    <!-- 4. FICHE CANDIDAT -->
+    <!-- 5. DUEL 1 VS 1 -->
+    <section id="page-duel1v1" class="page-section">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Comparateur face-à-face (1 vs 1)</h1>
+          <p class="page-subtitle">Confrontation axe par axe, benchmark UE/France et synthèse complète de deux candidats.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="duelSelectA">Candidat A</label>
+            <select id="duelSelectA"></select>
+          </div>
+          <div>
+            <label for="duelSelectB">Candidat B</label>
+            <select id="duelSelectB"></select>
+          </div>
+        </div>
+        <div id="duelCardsHeader" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span>Superposition radar des 9 axes</span></div>
+          <div class="chart-box"><canvas id="duelRadarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Convergences, divergences &amp; rapport de force</span></div>
+          <div id="duelSummaryBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Comparaison axe par axe (0 à 100)</span></div>
+        <div class="table-wrap">
+          <table id="duelAxesTable">
+            <thead><tr><th>Axe thématique</th><th>Candidat A</th><th>Écart</th><th>Candidat B</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Benchmark officiel UE &amp; France (1 vs 1)</span></div>
+        <div class="table-wrap">
+          <table id="duelBenchmarkTable">
+            <thead><tr><th>Indicateur officiel</th><th>Candidat A</th><th>Candidat B</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Toutes les informations comparées (parcours, budget, programme, équipe, juridique)</span></div>
+        <div class="table-wrap">
+          <table id="duelFullInfoTable">
+            <thead><tr><th>Rubrique</th><th>Candidat A</th><th>Candidat B</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FICHE CANDIDAT INTÉGRALE -->
     <section id="page-fiche" class="page-section">
       <div class="page-header">
-        <h1 class="page-title">Fiche candidat</h1>
-        <p class="page-subtitle">Sélectionnez un candidat via les boutons ci-dessous ; survolez les évaluations du programme pour plus de détails.</p>
+        <div>
+          <h1 class="page-title">Fiche candidat intégrale</h1>
+          <p class="page-subtitle">Parcours, benchmark officiel UE/France, programme complet, chiffrage budgétaire, situation juridique et déclarations.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <select id="ficheCandidateSelect" style="min-width:240px; width:auto;"></select>
+          <button type="button" id="btnFicheToDuel" class="btn btn-primary">Comparer en 1 vs 1 →</button>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="form-row" style="margin-bottom:6px;">
-          <label>Choisir un candidat</label>
-          <div id="ficheSelectorPills" class="fiche-pills-bar"></div>
-          <select id="ficheCandidateSelect" aria-label="Choisir un candidat" style="display:none;"></select>
-        </div>
+      <div id="ficheSelectorPills" class="fiche-selector-pills"></div>
 
+      <div class="card">
         <div id="ficheProfileContainer"></div>
+        <div id="ficheBenchmarkContainer"></div>
         <div id="ficheProgrammeContainer"></div>
         <div id="ficheEconomicContainer"></div>
-        <div id="ficheExtraContainer" style="margin-top:14px;"></div>
+        <div id="ficheExtraContainer" style="margin-top:12px;"></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Situation juridique, HATVP &amp; comptes de campagne (CNCCFP)</span></div>
+        <div class="card-title"><span>Situation juridique, éligibilité &amp; CNCCFP</span></div>
         <div id="ficheLegalContainer"></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Polémiques, déclarations &amp; citations du candidat</span></div>
-        <div class="filters-inline">
-          <select id="fichePolThemeFilter" aria-label="Filtrer par thème">
-            <option value="all">Tous les thèmes</option>
-            <option value="Polémique">Polémiques / affaires</option>
-            <option value="Déclaration">Déclarations / citations</option>
-            <option value="Économie">Économie / budget</option>
-            <option value="Sondage">Sondages / élection</option>
-            <option value="Justice">Justice / institutions</option>
-          </select>
-          <input id="fichePolSearchInput" type="search" placeholder="Rechercher un mot-clé, source ou date..." />
+        <div class="card-title"><span>Polémiques, citations &amp; déclarations du candidat</span></div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label for="fichePolThemeFilter">Filtrer par thème</label>
+            <select id="fichePolThemeFilter">
+              <option value="all">Tous les thèmes</option>
+              <option value="Polémique">Polémique</option>
+              <option value="Déclaration">Déclaration</option>
+              <option value="Économie">Économie</option>
+              <option value="Sondage">Sondage</option>
+              <option value="Justice">Justice / Institutions</option>
+            </select>
+          </div>
+          <div>
+            <label for="fichePolSearchInput">Recherche mot-clé</label>
+            <input id="fichePolSearchInput" type="search" placeholder="Rechercher dans les déclarations ou polémiques..." />
+          </div>
         </div>
         <div id="fichePolemiquesContainer"></div>
       </div>
     </section>
 
-    <!-- 5. POLÉMIQUES & CITATIONS -->
+    <!-- 7. POLÉMIQUES & CITATIONS -->
     <section id="page-polemiques" class="page-section">
       <div class="page-header">
-        <h1 class="page-title">Polémiques, déclarations &amp; citations</h1>
-        <p class="page-subtitle">Filtrage dynamique par sélection de candidats, thème et mot-clé.</p>
-      </div>
-      <div class="card">
-        <div class="filters-inline">
-          <select id="polThemeFilter" aria-label="Filtrer par thème">
-            <option value="all">Tous les thèmes</option>
-            <option value="Polémique">Polémiques / affaires</option>
-            <option value="Déclaration">Déclarations / citations</option>
-            <option value="Économie">Économie / budget</option>
-            <option value="Sondage">Sondages / élection</option>
-            <option value="Justice">Justice / institutions</option>
-          </select>
-          <input id="polSearchInput" type="search" placeholder="Rechercher un candidat, une citation, une source..." />
+        <div>
+          <h1 class="page-title">Polémiques, déclarations &amp; citations</h1>
+          <p class="page-subtitle">Flux filtrable par sélection de candidats, thème et mot-clé.</p>
         </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <select id="polThemeFilter" style="width:auto; min-width:170px;">
+            <option value="all">Tous les thèmes</option>
+            <option value="Polémique">Polémique</option>
+            <option value="Déclaration">Déclaration</option>
+            <option value="Économie">Économie</option>
+            <option value="Sondage">Sondage</option>
+            <option value="Justice">Justice / Institutions</option>
+          </select>
+          <input id="polSearchInput" type="search" placeholder="Filtrer par mot-clé ou candidat..." style="width:230px;" />
+        </div>
+      </div>
+
+      <div class="card">
         <div class="table-wrap">
           <table id="polemiquesTable">
             <thead>
-              <tr><th>Date</th><th>Candidat</th><th>Type &amp; sujet</th><th>Détails &amp; source</th></tr>
+              <tr><th>Date</th><th>Candidat</th><th>Sujet / Type</th><th>Détail &amp; source</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -680,50 +1098,34 @@
       </div>
     </section>
 
-    <!-- 6. QUIZ -->
-    <section id="page-quiz" class="page-section">
-      <div class="page-header">
-        <h1 class="page-title">Quiz de proximité thématique (temps réel)</h1>
-        <p class="page-subtitle">Le classement apparaît dès la 1re réponse et s'actualise à chaque clic, en tenant compte de l'importance des axes.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title"><span>Vos réponses (9 grands axes)</span></div>
-          <div id="quizQuestionsContainer"></div>
-          <button id="btnComputeQuiz" type="button" class="btn btn-primary" style="margin-top:8px;">Recalculer / Réinitialiser l'affichage</button>
-        </div>
-        <div class="card">
-          <div class="card-title"><span>Classement de proximité en direct</span></div>
-          <div id="quizResultsContainer"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. SONDAGES -->
+    <!-- 8. SONDAGES -->
     <section id="page-sondages" class="page-section">
       <div class="page-header">
-        <h1 class="page-title">Sondages &amp; simulateur de 2nd tour</h1>
-        <p class="page-subtitle">Intentions de vote 1er tour, duels de 2nd tour et simulation interactive avec report de voix.</p>
+        <div>
+          <h1 class="page-title">Sondages &amp; simulations</h1>
+          <p class="page-subtitle">Intentions de vote au 1er tour, simulateur de duel interactif et duels de 2nd tour.</p>
+        </div>
       </div>
+
       <div id="silenceBannerContainer"></div>
 
       <div class="card">
-        <div class="card-title"><span>Simulateur interactif de duel (2nd tour)</span></div>
-        <div class="grid-2">
-          <div class="form-row">
+        <div class="card-title"><span>Simulateur interactif de duel (1er tour / 2nd tour)</span></div>
+        <div class="grid-3">
+          <div>
             <label for="simCandA">Candidat A</label>
             <select id="simCandA"></select>
           </div>
-          <div class="form-row">
+          <div>
             <label for="simCandB">Candidat B</label>
             <select id="simCandB"></select>
           </div>
+          <div>
+            <label for="simTransfer">Report / ajustement vers Candidat A : <span id="simTransferLabel">0.0 pt</span></label>
+            <input id="simTransfer" type="range" min="-15" max="15" step="0.5" value="0" />
+          </div>
         </div>
-        <div class="form-row">
-          <label id="simTransferLabel" for="simTransfer">Ajustement : +0.0 pt</label>
-          <input id="simTransfer" type="range" min="-15" max="15" step="0.5" value="0" />
-        </div>
-        <div id="simResultBox"></div>
+        <div id="simResultBox" style="margin-top:10px;"></div>
       </div>
 
       <div class="grid-2">
@@ -732,7 +1134,7 @@
           <div class="chart-box"><canvas id="sondagesTour1Chart"></canvas></div>
         </div>
         <div class="card">
-          <div class="card-title"><span>Détail chiffré — 1er tour</span></div>
+          <div class="card-title"><span>Détail des sondages — 1er tour</span></div>
           <div class="table-wrap">
             <table id="sondagesTour1Table">
               <thead><tr><th>Candidat</th><th>Score</th><th>Institut / Marge</th><th>Date</th></tr></thead>
@@ -753,11 +1155,13 @@
       </div>
     </section>
 
-    <!-- 8. PARRAINAGES & IDÉES -->
+    <!-- 9. PARRAINAGES & IDÉES -->
     <section id="page-parrainages" class="page-section">
       <div class="page-header">
-        <h1 class="page-title">Parrainages &amp; boîte à idées</h1>
-        <p class="page-subtitle">Suivi du seuil des 500 parrainages et propositions d'améliorations.</p>
+        <div>
+          <h1 class="page-title">Parrainages &amp; boîte à idées</h1>
+          <p class="page-subtitle">Suivi du seuil légal des 500 parrainages et propositions d'améliorations.</p>
+        </div>
       </div>
 
       <div class="card">
@@ -826,18 +1230,20 @@
       </div>
     </section>
 
-    <!-- 9. MÉTHODOLOGIE -->
+    <!-- 10. MÉTHODOLOGIE & REPÈRES -->
     <section id="page-methodo" class="page-section">
       <div class="page-header">
-        <h1 class="page-title">Méthodologie &amp; indicateurs officiels</h1>
-        <p class="page-subtitle">Règles de calcul, transparence des sources et repères européens et nationaux officiels.</p>
+        <div>
+          <h1 class="page-title">Méthodologie &amp; indicateurs officiels</h1>
+          <p class="page-subtitle">Règles de calcul, transparence des sources et référentiel utilisé pour benchmarker les programmes.</p>
+        </div>
       </div>
       <div class="card">
         <div class="card-title"><span>Principes d'observation &amp; pondération</span></div>
         <ul style="padding-left:18px; font-size:13px; display:flex; flex-direction:column; gap:6px;">
           <li><strong>Neutralité &amp; traçabilité :</strong> les données proviennent du classeur de veille et des flux publics (Conseil constitutionnel, ARCOM, HATVP, CNCCFP, instituts de sondage).</li>
+          <li><strong>Benchmarking systématique :</strong> chaque programme est confronté aux seuils européens (Pacte de stabilité : déficit ≤ 3 % PIB, dette de référence 60 % PIB, cible d'inflation BCE 2 %) et nationaux (consensus croissance INSEE/BdF/HCFP 1,2–1,4 %, seuil de 500 parrainages).</li>
           <li><strong>Importance des axes :</strong> chaque axe (0 à 100) peut être pondéré de <code>0.5x</code> à <code>2.0x</code> dans l'onglet <em>9 Axes &amp; 2 Axes</em> pour adapter le score pondéré et le classement du <em>Quiz</em>.</li>
-          <li><strong>Période de réserve électorale :</strong> masquage automatique des sondages durant la fenêtre légale autour des tours de scrutin (ou via <code>silence_force</code>).</li>
         </ul>
       </div>
       <div class="card" id="benchmarksCard">
@@ -878,9 +1284,9 @@
 
     const OFFICIAL_EU_NATIONAL_INDICATORS = [
       { code: "UE-DEF-3", categorie: "Règle budgétaire UE", indicateur: "Plafond de déficit public (Pacte de stabilité)", valeur: "≤ 3,0 % du PIB", unite: "% du PIB", horizon: "Cadre UE", source: "Commission européenne / Traité UE", note: "Au-delà de 3 %, la France est exposée à une procédure de déficit excessif." },
-      { code: "UE-DET-60", categorie: "Règle budgétaire UE", indicateur: "Valeur de référence de dette publique", valeur: "≤ 60,0 % du PIB", unite: "% du PIB", horizon: "Cadre UE", source: "Eurostat / Commission européenne", note: "La dette française dépasse nettement 110 % du PIB ; l'UE exige une trajectoire de baisse durable." },
+      { code: "UE-DET-60", categorie: "Règle budgétaire UE", indicateur: "Valeur de référence de dette publique", valeur: "≤ 60,0 % du PIB", unite: "% du PIB", horizon: "Cadre UE", source: "Eurostat / Commission européenne", note: "La dette française dépasse 110 % du PIB ; l'UE exige une trajectoire de baisse durable." },
       { code: "FR-CRO-CONS", categorie: "Macroéconomie France", indicateur: "Croissance potentielle / consensus", valeur: "1,2 % – 1,4 %", unite: "% / an", horizon: "2026–2032", source: "INSEE / Banque de France / Haut Conseil des finances publiques", note: "Hypothèse de référence prudente ; une croissance > 1,6 % sans réforme structurelle est jugée optimiste." },
-      { code: "UE-INF-2", categorie: "Politique monétaire", indicateur: "Cible d'inflation de la zone euro", valeur: "≈ 2,0 %", unite: "% / an", horizon: "Moyen terme", source: "Banque centrale européenne (BCE) / Eurostat", note: "Anchor de stabilité des prix pour les hypothèses de recettes et dépenses." },
+      { code: "UE-INF-2", categorie: "Politique monétaire", indicateur: "Cible d'inflation de la zone euro", valeur: "≈ 2,0 %", unite: "% / an", horizon: "Moyen terme", source: "Banque centrale européenne (BCE) / Eurostat", note: "Repère de stabilité des prix pour les hypothèses de recettes et dépenses." },
       { code: "FR-PARR-500", categorie: "Droit électoral", indicateur: "Seuil de parrainages requis", valeur: "500 signatures", unite: "Élus habilités", source: "Conseil constitutionnel (30 dépts/collectivités max)", note: "Condition légale indispensable pour être candidat officiel au 1er tour." },
       { code: "FR-ARCOM-EQ", categorie: "Pluralisme médiatique", indicateur: "Suivi du temps de parole & d'antenne", valeur: "Équité / Notoriété", unite: "Minutes / %", source: "ARCOM", note: "Mesure la visibilité audiovisuelle des personnalités politiques et candidats." },
       { code: "FR-HATVP-CNCCFP", categorie: "Transparence & contrôle", indicateur: "Déclarations de patrimoine & comptes de campagne", valeur: "Obligatoire", unite: "Contrôle légal", source: "HATVP / CNCCFP", note: "Vérifie la probité déclarative et le respect du plafond légal de dépenses électorales." }
@@ -968,6 +1374,7 @@
     const state = {
       data: DEFAULT_DATA,
       activePage: "hemicycle",
+      journeyMode: "undecided",
       selectedIds: new Set(),
       sortMode: "spectre",
       isSelectionExpanded: false,
@@ -976,8 +1383,176 @@
       axisWeights: AXES_LABELS.map(() => 1.0),
       twoAxisX: 0,
       twoAxisY: 1,
+      dirtyPages: new Set(["hemicycle", "quiz", "radar", "comparateur", "duel1v1", "fiche", "polemiques", "sondages", "parrainages", "methodo"]),
       charts: {}
     };
+
+    function markAllPagesDirty() {
+      state.dirtyPages = new Set(["hemicycle", "quiz", "radar", "comparateur", "duel1v1", "fiche", "polemiques", "sondages", "parrainages", "methodo"]);
+    }
+
+    /* INFOBULLE UNIQUE HAUTE PERFORMANCE */
+    (function setupDelegatedTooltip() {
+      const tipEl = document.getElementById("globalTooltip");
+      let activeTarget = null;
+
+      function positionTip(e) {
+        if (!tipEl.classList.contains("visible")) return;
+        const pad = 12;
+        const rect = tipEl.getBoundingClientRect();
+        let left = e.clientX + pad;
+        let top = e.clientY + pad;
+        if (left + rect.width > window.innerWidth - 8) left = Math.max(8, e.clientX - rect.width - pad);
+        if (top + rect.height > window.innerHeight - 8) top = Math.max(8, e.clientY - rect.height - pad);
+        tipEl.style.left = `${left}px`;
+        tipEl.style.top = `${top}px`;
+      }
+
+      document.addEventListener("mouseover", (e) => {
+        const target = e.target.closest("[data-tip]");
+        if (!target) {
+          if (activeTarget) {
+            activeTarget = null;
+            tipEl.classList.remove("visible");
+          }
+          return;
+        }
+        const text = target.getAttribute("data-tip");
+        if (!text) return;
+        activeTarget = target;
+        tipEl.textContent = text;
+        tipEl.classList.add("visible");
+        positionTip(e);
+      }, { passive: true });
+
+      document.addEventListener("mousemove", (e) => {
+        if (activeTarget) positionTip(e);
+      }, { passive: true });
+    })();
+
+    /* PARCOURS UTILISATEUR */
+    const JOURNEY_PATHS = {
+      undecided: [
+        { page: "hemicycle", label: "1. Panorama Hémicycle" },
+        { page: "quiz", label: "2. Quiz d'affinités" },
+        { page: "radar", label: "3. 9 Axes & 2 Axes" },
+        { page: "duel1v1", label: "4. Duel 1 vs 1 final" }
+      ],
+      decided: [
+        { page: "fiche", label: "1. Fiche intégrale & Benchmark UE" },
+        { page: "comparateur", label: "2. Comparateur multi-candidats" },
+        { page: "duel1v1", label: "3. Duel 1 vs 1" },
+        { page: "polemiques", label: "4. Déclarations & Justice" }
+      ]
+    };
+
+    function renderJourneyBar() {
+      const container = document.getElementById("journeyStepsContainer");
+      if (!container) return;
+      const steps = JOURNEY_PATHS[state.journeyMode] || JOURNEY_PATHS.undecided;
+      container.innerHTML = steps.map((s, idx) => `
+        ${idx > 0 ? `<span>→</span>` : ""}
+        <button type="button" class="journey-step-btn ${state.activePage === s.page ? "current" : ""}" data-jpage="${s.page}">${escapeHtml(s.label)}</button>
+      `).join("");
+      container.querySelectorAll("[data-jpage]").forEach(btn => {
+        btn.addEventListener("click", () => setActivePage(btn.dataset.jpage));
+      });
+    }
+
+    document.getElementById("btnJourneyUndecided").addEventListener("click", () => {
+      state.journeyMode = "undecided";
+      document.getElementById("btnJourneyUndecided").classList.add("active");
+      document.getElementById("btnJourneyDecided").classList.remove("active");
+      renderJourneyBar();
+    });
+
+    document.getElementById("btnJourneyDecided").addEventListener("click", () => {
+      state.journeyMode = "decided";
+      document.getElementById("btnJourneyDecided").classList.add("active");
+      document.getElementById("btnJourneyUndecided").classList.remove("active");
+      renderJourneyBar();
+    });
+
+    /* BENCHMARK OFFICIEL UE / NATIONAL PAR CANDIDAT */
+    function computeOfficialBenchmarksForCandidate(cand) {
+      const solde = cand.solde != null ? Number(cand.solde) : null;
+      const detteNum = parseNumSafe(cand.dette2032);
+      const hypStr = String(cand.croissanceHyp || "");
+      const hypParts = hypStr.split("/");
+      const croissNum = parseNumSafe(hypParts[0]);
+      const inflNum = hypParts.length > 1 ? parseNumSafe(hypParts[1]) : null;
+      const parr = Number(cand.parrainages) || 0;
+      const legList = Array.isArray(cand.juridiqueList) ? cand.juridiqueList : [];
+      const hasInelig = legList.some(j => /oui|cassation|condamn/i.test(String(j.ineligibilite || "") + " " + String(j.statut_exact || "")));
+
+      const items = [
+        {
+          code: "UE-DEF-3",
+          label: "Déficit public vs Pacte de stabilité UE (≤ 3,0 % PIB)",
+          ref: "Plafond UE ≤ 3,0 % PIB (Commission européenne)",
+          candVal: solde != null ? `${solde > 0 ? "+" : ""}${solde} Md€ / an` : "Non chiffré",
+          status: solde == null ? "À documenter" : (solde >= -12 ? "Compatible effort UE" : (solde >= -25 ? "Tension vs discipline UE" : "Écart fort vs règle UE")),
+          badgeClass: solde == null ? "st-pending" : (solde >= -12 ? "st-approved" : (solde >= -25 ? "st-pending" : "st-rejected")),
+          points: solde == null ? 1 : (solde >= -12 ? 2 : (solde >= -25 ? 1 : 0)),
+          detail: cand.verdictAudit || "Évaluation de l'impact annuel du programme sur le solde public."
+        },
+        {
+          code: "UE-DET-60",
+          label: "Trajectoire dette 2032 vs référence UE (60 % PIB)",
+          ref: "Valeur de référence UE : 60,0 % PIB (Eurostat)",
+          candVal: cand.dette2032 || "Non chiffré",
+          status: detteNum == null ? "À documenter" : (detteNum <= 112 ? "Stabilisation relative" : (detteNum <= 118 ? "Dette élevée (>112%)" : "Dérive dette (>118%)")),
+          badgeClass: detteNum == null ? "st-pending" : (detteNum <= 112 ? "st-approved" : (detteNum <= 118 ? "st-pending" : "st-rejected")),
+          points: detteNum == null ? 1 : (detteNum <= 112 ? 2 : (detteNum <= 118 ? 1 : 0)),
+          detail: "La dette publique française dépassant 110 % du PIB, le cadre européen exige une trajectoire crédible de réduction."
+        },
+        {
+          code: "FR-CRO-CONS",
+          label: "Hypothèse croissance vs consensus (1,2 % – 1,4 %)",
+          ref: "Consensus INSEE / Banque de France / HCFP : 1,2 % – 1,4 %",
+          candVal: croissNum != null ? `${croissNum.toFixed(1)} % / an` : (hypStr || "Non précisé"),
+          status: croissNum == null ? "À documenter" : (croissNum <= 1.45 ? "Prudent / aligné consensus" : (croissNum <= 1.65 ? "Légèrement optimiste" : "Hypothèse optimiste (>1,6%)")),
+          badgeClass: croissNum == null ? "st-pending" : (croissNum <= 1.45 ? "st-approved" : (croissNum <= 1.65 ? "st-pending" : "st-rejected")),
+          points: croissNum == null ? 1 : (croissNum <= 1.45 ? 2 : (croissNum <= 1.65 ? 1 : 0)),
+          detail: "Une hypothèse de croissance supérieure au potentiel surévalue mécaniquement les recettes fiscales attendues."
+        },
+        {
+          code: "UE-INF-2",
+          label: "Hypothèse inflation vs cible BCE (≈ 2,0 %)",
+          ref: "Cible de stabilité des prix BCE : 2,0 % / an",
+          candVal: inflNum != null ? `${inflNum.toFixed(1)} % / an` : "Non isolée",
+          status: inflNum == null ? "Standard" : (Math.abs(inflNum - 2.0) <= 0.3 ? "Aligné cible BCE" : "Écart cible BCE"),
+          badgeClass: inflNum == null ? "st-progress" : (Math.abs(inflNum - 2.0) <= 0.3 ? "st-approved" : "st-pending"),
+          points: inflNum == null ? 1 : (Math.abs(inflNum - 2.0) <= 0.3 ? 2 : 1),
+          detail: "L'ancrage à 2 % conditionne le coût de la dette et l'indexation des prestations."
+        },
+        {
+          code: "FR-PARR-500",
+          label: "Qualification électorale vs seuil légal (500 parrainages)",
+          ref: "500 signatures sur ≥ 30 départements (Conseil constitutionnel)",
+          candVal: `${parr} / 500`,
+          status: parr >= 500 ? "Seuil atteint" : (parr >= 350 ? "En bonne voie" : "À consolider"),
+          badgeClass: parr >= 500 ? "st-approved" : (parr >= 350 ? "st-progress" : "st-pending"),
+          points: parr >= 500 ? 2 : (parr >= 350 ? 1 : 0),
+          detail: "Condition légale obligatoire pour figurer sur la liste officielle du 1er tour."
+        },
+        {
+          code: "FR-HATVP-CNCCFP",
+          label: "Conformité institutionnelle (HATVP / CNCCFP / Éligibilité)",
+          ref: "Transparence HATVP, plafond CNCCFP & éligibilité légale",
+          candVal: hasInelig ? "Procédure en cours" : "Conforme",
+          status: hasInelig ? "Point de vigilance" : "RAS / Conforme",
+          badgeClass: hasInelig ? "st-rejected" : "st-approved",
+          points: hasInelig ? 0 : 2,
+          detail: hasInelig ? "Une procédure judiciaire ou d'inéligibilité est mentionnée dans le suivi." : "Aucune restriction d'éligibilité ou anomalie CNCCFP signalée."
+        }
+      ];
+
+      const totalPts = items.reduce((s, x) => s + x.points, 0);
+      const maxPts = items.length * 2;
+      const scorePct = Math.round((totalPts / maxPts) * 100);
+      return { items, scorePct };
+    }
 
     function setSyncProgress(visible, pct, label) {
       const wrap = document.getElementById("syncProgressWrap");
@@ -1181,6 +1756,7 @@
     function appliquerDonneesChargees(raw, sourceLabel = "ok") {
       state.data = normaliserDonneesImportees(raw);
       state.syncStatus = sourceLabel;
+      markAllPagesDirty();
 
       const all = state.data.candidats || [];
       const validIds = new Set(all.map(c => c.id));
@@ -1219,7 +1795,7 @@
         state.syncStatus = "ok";
         renderHeaderStatus();
         setSyncProgress(true, 100, "À jour (100%)");
-        setTimeout(() => setSyncProgress(false), 900);
+        setTimeout(() => setSyncProgress(false), 800);
         return;
       }
 
@@ -1250,7 +1826,7 @@
         state.syncStatus = hasValidCache ? "cache" : "error";
         renderHeaderStatus();
         setSyncProgress(true, 100, hasValidCache ? "Cache utilisé" : "Hors-ligne");
-        setTimeout(() => setSyncProgress(false), 1800);
+        setTimeout(() => setSyncProgress(false), 1500);
       }, 12000);
 
       window[nomCallback] = function(data) {
@@ -1266,7 +1842,7 @@
             localStorage.setItem(cacheKeyTs, String(Date.now()));
           } catch (_) {}
           setSyncProgress(true, 100, "Synchronisé 100%");
-          setTimeout(() => setSyncProgress(false), 1200);
+          setTimeout(() => setSyncProgress(false), 1000);
         } catch (err) {
           console.error("Erreur normalisation JSONP :", err);
           state.syncStatus = hasValidCache ? "cache" : "error";
@@ -1286,7 +1862,7 @@
         state.syncStatus = hasValidCache ? "cache" : "error";
         renderHeaderStatus();
         setSyncProgress(true, 100, hasValidCache ? "Cache actif" : "Erreur réseau");
-        setTimeout(() => setSyncProgress(false), 1800);
+        setTimeout(() => setSyncProgress(false), 1500);
       };
       document.body.appendChild(script);
     }
@@ -1298,17 +1874,25 @@
 
     document.getElementById("btnForceSync").addEventListener("click", forcerSynchronisation);
 
+    /* NAVIGATION RAPIDE (SANS LATENCE) */
     function setActivePage(pageId) {
+      if (state.activePage === pageId && !state.dirtyPages.has(pageId)) return;
       state.activePage = pageId;
+
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.page === pageId);
       });
       document.querySelectorAll(".page-section").forEach(sec => {
         sec.classList.toggle("active", sec.id === `page-${pageId}`);
       });
+
       hideHemicycleHoverCard();
       setSelectionExpanded(false);
-      renderCurrentPage();
+      renderJourneyBar();
+
+      requestAnimationFrame(() => {
+        renderCurrentPage();
+      });
     }
 
     function setSelectionExpanded(expanded) {
@@ -1352,6 +1936,7 @@
     function toggleCandidateSelection(id) {
       if (state.selectedIds.has(id)) state.selectedIds.delete(id);
       else state.selectedIds.add(id);
+      markAllPagesDirty();
       renderSelectionBar();
       renderCurrentPage();
     }
@@ -1376,10 +1961,10 @@
       return `<span class="party-badge" ${bgStyle}>${logoHtml}<span>${escapeHtml(parti || "—")}</span></span>`;
     }
 
-    function renderMeter(val, max, color, suffix = "", tooltipText = "") {
+    function renderMeter(val, max, color, suffix = "", tipText = "") {
       const num = Number(val) || 0;
       const pct = Math.max(0, Math.min(100, (num / (max || 100)) * 100));
-      const tipAttr = tooltipText ? `data-tooltip="${escapeAttr(tooltipText)}"` : "";
+      const tipAttr = tipText ? `data-tip="${escapeAttr(tipText)}"` : "";
       return `
         <div class="meter-wrap" ${tipAttr}>
           <div class="meter-track">
@@ -1403,7 +1988,6 @@
         pill.className = "cand-pill";
         pill.style.setProperty("--cand-pastel", theme.pastel);
         pill.style.setProperty("--cand-border", theme.color + "66");
-        pill.title = `${c.nom} (${c.parti || theme.bloc}) — Cliquer sur le nom pour ouvrir la fiche, × pour retirer`;
         pill.innerHTML = `
           <span class="cand-dot" style="background:${theme.color};"></span>
           <span class="pill-label">${escapeHtml(c.nom)}</span>
@@ -1412,6 +1996,7 @@
         pill.querySelector(".pill-label").addEventListener("click", (e) => {
           e.stopPropagation();
           document.getElementById("ficheCandidateSelect").value = c.id;
+          state.dirtyPages.add("fiche");
           setActivePage("fiche");
         });
         pill.querySelector(".pill-remove").addEventListener("click", (e) => {
@@ -1446,18 +2031,21 @@
         .slice(0, 8)
         .map(c => c.id);
       state.selectedIds = new Set(top8);
+      markAllPagesDirty();
       renderSelectionBar();
       renderCurrentPage();
     });
 
     document.getElementById("btnSelectAll").addEventListener("click", () => {
       state.selectedIds = new Set((state.data.candidats || []).map(c => c.id));
+      markAllPagesDirty();
       renderSelectionBar();
       renderCurrentPage();
     });
 
     document.getElementById("btnSelectNone").addEventListener("click", () => {
       state.selectedIds = new Set();
+      markAllPagesDirty();
       renderSelectionBar();
       renderCurrentPage();
     });
@@ -1466,6 +2054,7 @@
       btn.addEventListener("click", () => {
         state.sortMode = btn.dataset.sort;
         document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("active", b === btn));
+        markAllPagesDirty();
         renderSelectionBar();
         renderCurrentPage();
       });
@@ -1499,7 +2088,7 @@
       document.getElementById("lastUpdateLabel").textContent = `Dernière mise à jour : ${majLabel}`;
     }
 
-    /* HÉMICYCLE : taille selon sondage + mini-fiche au survol + clic vers fiche */
+    /* 1. HÉMICYCLE */
     const hoverCardEl = document.getElementById("hemicycleHoverCard");
     function hideHemicycleHoverCard() {
       if (hoverCardEl) hoverCardEl.classList.remove("visible");
@@ -1508,6 +2097,7 @@
     function showHemicycleHoverCard(cand, evt) {
       if (!hoverCardEl || !cand) return;
       const theme = getCandidateTheme(cand);
+      const bm = computeOfficialBenchmarksForCandidate(cand);
       hoverCardEl.style.borderLeftColor = theme.color;
       hoverCardEl.innerHTML = `
         <div class="hemi-hover-head">
@@ -1521,7 +2111,7 @@
           <div><strong>1er tour :</strong> ${cand.sondage_t1 != null ? Number(cand.sondage_t1).toFixed(1) + "%" : "—"}</div>
           <div><strong>Parrainages :</strong> ${cand.parrainages ?? 0}</div>
           <div><strong>Score éco :</strong> ${cand.ecoScore != null ? cand.ecoScore + "/10" : "—"}</div>
-          <div><strong>Dette 2032 :</strong> ${escapeHtml(cand.dette2032 || "—")}</div>
+          <div><strong>Benchmark UE :</strong> ${bm.scorePct}%</div>
         </div>
         <div style="margin-top:6px; font-size:10.5px; color:var(--primary); font-weight:600;">Cliquer pour ouvrir la fiche complète →</div>
       `;
@@ -1532,12 +2122,10 @@
     function moveHemicycleHoverCard(evt) {
       if (!hoverCardEl || !hoverCardEl.classList.contains("visible") || !evt) return;
       const pad = 14;
-      const w = 275;
-      const h = 155;
       let left = evt.clientX + pad;
       let top = evt.clientY + pad;
-      if (left + w > window.innerWidth) left = Math.max(8, evt.clientX - w - pad);
-      if (top + h > window.innerHeight) top = Math.max(8, evt.clientY - h - pad);
+      if (left + 280 > window.innerWidth) left = Math.max(8, evt.clientX - 285);
+      if (top + 160 > window.innerHeight) top = Math.max(8, evt.clientY - 165);
       hoverCardEl.style.left = `${left}px`;
       hoverCardEl.style.top = `${top}px`;
     }
@@ -1577,7 +2165,6 @@
           const x = cx + r * Math.cos(angle);
           const y = cy - r * Math.sin(angle);
 
-          // Taille proportionnelle au % dans les sondages (entre 7px et 21px)
           const pollVal = Math.max(0, Number(c.sondage_t1) || 0);
           const seatRadius = 7 + Math.min(14, pollVal * 0.42);
           const opacity = isRetire ? 0.35 : (isSelected ? 1 : 0.75);
@@ -1601,6 +2188,7 @@
         el.addEventListener("click", () => {
           hideHemicycleHoverCard();
           document.getElementById("ficheCandidateSelect").value = el.dataset.cid;
+          state.dirtyPages.add("fiche");
           setActivePage("fiche");
         });
       });
@@ -1614,26 +2202,125 @@
 
       document.querySelector("#hemicycleTable tbody").innerHTML = allSorted.map(c => {
         const theme = getCandidateTheme(c);
+        const bm = computeOfficialBenchmarksForCandidate(c);
         return `
-          <tr style="cursor:pointer;" onclick="document.getElementById('ficheCandidateSelect').value='${escapeAttr(c.id)}'; setActivePage('fiche');">
+          <tr style="cursor:pointer;" onclick="document.getElementById('ficheCandidateSelect').value='${escapeAttr(c.id)}'; state.dirtyPages.add('fiche'); setActivePage('fiche');">
             <td><span class="cand-cell"><span class="cand-dot" style="background:${theme.color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
             <td>${renderPartyBadge(c.parti, c.logo_parti_url, theme.pastel)}</td>
             <td>${escapeHtml(theme.bloc)}</td>
             <td>${escapeHtml(c.statut_candidature || "—")}</td>
             <td><strong>${c.sondage_t1 != null ? Number(c.sondage_t1).toFixed(1) + " %" : "—"}</strong></td>
+            <td>${renderMeter(bm.scorePct, 100, "#0f766e", "%", "Conformité moyenne aux indicateurs européens et nationaux officiels")}</td>
           </tr>
         `;
       }).join("");
     }
 
-    /* 9 AXES + GRAPHE 2 AXES + IMPORTANCE */
+    /* 2. QUIZ AFFINITÉS */
+    const QUIZ_ITEMS = [
+      { id: "q1", axisIdx: 0, question: "Économie : priorité au redressement budgétaire ou au soutien du pouvoir d'achat ?", choices: ["Rigueur / baisse de la dépense d'abord", "Équilibre progressif", "Soutien du pouvoir d'achat / relance"], weights: [25, 55, 85] },
+      { id: "q2", axisIdx: 1, question: "Écologie : quel rythme pour la transition énergétique et climatique ?", choices: ["Accélération forte / planification verte", "Équilibre pragmatique (nucléaire + ENR)", "Priorité aux coûts et à la compétitivité"], weights: [85, 58, 25] },
+      { id: "q3", axisIdx: 2, question: "Sécurité : quelle approche sur l'ordre public, la police et la justice ?", choices: ["Approche préventive et sociale prioritaire", "Équilibre prévention / fermeté", "Fermeté renforcée et hausse des moyens"], weights: [25, 55, 88] },
+      { id: "q4", axisIdx: 3, question: "Europe : quelle place pour l'Union européenne dans les décisions françaises ?", choices: ["Souveraineté nationale / primauté du droit national", "Réforme de l'UE et coopération ciblée", "Intégration européenne renforcée"], weights: [20, 55, 90] },
+      { id: "q5", axisIdx: 4, question: "Immigration : quelle politique migratoire et d'intégration privilégier ?", choices: ["Accueil et régularisation / intégration large", "Régulation encadrée et maîtrise des flux", "Restriction stricte et contrôle renforcé"], weights: [20, 52, 92] },
+      { id: "q6", axisIdx: 5, question: "Social : quel niveau de redistribution, de protection sociale et d'aides ?", choices: ["Protection sociale ciblée et incitation au travail", "Maintien du modèle social actuel", "Renforcement net de la redistribution et des minima"], weights: [28, 55, 88] },
+      { id: "q7", axisIdx: 6, question: "Retraites : quelle orientation sur l'âge légal et la durée de cotisation ?", choices: ["Allongement / capitalisation / flexibilité", "Maintien du cadre réformé (64 ans)", "Abrogation / retour à un âge de départ plus bas"], weights: [25, 52, 88] },
+      { id: "q8", axisIdx: 7, question: "Institutions : comment faire évoluer la Ve République et la démocratie ?", choices: ["Renforcement de l'exécutif / stabilité", "Ajustements parlementaires et décentralisation", "Référendum d'initiative citoyenne / VIe République"], weights: [30, 58, 88] },
+      { id: "q9", axisIdx: 8, question: "Santé & Éducation : quelle priorité pour l'hôpital public et l'école ?", choices: ["Autonomie, concurrence et gestion décentralisée", "Investissements ciblés et réformes structurelles", "Service public renforcé et moyens massifs"], weights: [28, 55, 88] }
+    ];
+
+    function computeAndRenderQuizRanking() {
+      const answers = QUIZ_ITEMS.map(q => {
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        if (!checked) return null;
+        return {
+          axisIdx: q.axisIdx,
+          target: q.weights[Number(checked.value)],
+          weight: Number(state.axisWeights[q.axisIdx]) || 1.0
+        };
+      }).filter(Boolean);
+
+      const list = getSelectedCandidates().length ? getSelectedCandidates() : (state.data.candidats || []).slice(0, 8);
+      const scored = list.map((c, idx) => {
+        const theme = getCandidateTheme(c);
+        const axesArr = Array.isArray(c.axes) && c.axes.length === 9 ? c.axes : buildFallbackAxes(c.nom, theme.spectre);
+        let score;
+        if (answers.length > 0) {
+          let weightedDiffSum = 0;
+          let totalW = 0;
+          answers.forEach(a => {
+            const diff = Math.abs((Number(axesArr[a.axisIdx]) || 50) - a.target);
+            weightedDiffSum += diff * a.weight;
+            totalW += a.weight;
+          });
+          const avgDiff = totalW > 0 ? weightedDiffSum / totalW : 0;
+          score = Math.round(Math.max(15, Math.min(98, 100 - avgDiff)));
+        } else {
+          score = Math.max(35, Math.min(92, 65 + ((idx * 11) % 26) - 10));
+        }
+        return { id: c.id, nom: c.nom, color: theme.color, score };
+      }).sort((a, b) => b.score - a.score);
+
+      if (scored.length >= 2) {
+        const selA = document.getElementById("duelSelectA");
+        const selB = document.getElementById("duelSelectB");
+        if (selA && selB && !selA.dataset.userChanged) {
+          selA.value = scored[0].id;
+          selB.value = scored[1].id;
+          state.dirtyPages.add("duel1v1");
+        }
+      }
+
+      document.getElementById("quizResultsContainer").innerHTML =
+        `<p class="page-subtitle" style="margin-bottom:10px;">${answers.length === 0 ? "Classement initial (cochez une 1re réponse pour lancer le calcul en direct)" : `${answers.length} / ${QUIZ_ITEMS.length} réponse(s) prise(s) en compte en direct`}</p>` +
+        scored.map((item, rank) => `
+          <div style="margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
+              <span class="cand-cell" style="cursor:pointer;" onclick="document.getElementById('ficheCandidateSelect').value='${escapeAttr(item.id)}'; state.dirtyPages.add('fiche'); setActivePage('fiche');">
+                <strong>#${rank + 1}</strong><span class="cand-dot" style="background:${item.color};"></span><span>${escapeHtml(item.nom)}</span>
+              </span>
+              <strong>${item.score} %</strong>
+            </div>
+            ${renderMeter(item.score, 100, item.color, "")}
+          </div>
+        `).join("");
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizQuestionsContainer");
+      if (!container.dataset.rendered) {
+        container.innerHTML = QUIZ_ITEMS.map((q, i) => `
+          <div class="form-row">
+            <label>${i + 1}. ${escapeHtml(q.question)}</label>
+            ${q.choices.map((ch, idx) => `
+              <label class="quiz-option">
+                <input type="radio" name="${q.id}" value="${idx}" />
+                <span>${escapeHtml(ch)}</span>
+              </label>
+            `).join("")}
+          </div>
+        `).join("");
+        container.dataset.rendered = "1";
+        container.querySelectorAll("input[type='radio']").forEach(radio => {
+          radio.addEventListener("change", computeAndRenderQuizRanking);
+        });
+      }
+      computeAndRenderQuizRanking();
+    }
+
+    document.getElementById("btnResetQuiz").addEventListener("click", () => {
+      document.querySelectorAll("#quizQuestionsContainer input[type='radio']:checked").forEach(r => { r.checked = false; });
+      computeAndRenderQuizRanking();
+    });
+
+    /* 3. 9 AXES & 2 AXES + IMPORTANCE */
     function renderAxisWeightsControls() {
       const grid = document.getElementById("axisWeightsGrid");
       if (!grid) return;
       grid.innerHTML = AXES_LABELS.map((lbl, idx) => {
         const w = state.axisWeights[idx] ?? 1.0;
         return `
-          <div class="weight-item" data-tooltip="${escapeAttr(AXIS_DESCRIPTIONS[lbl] || lbl)}">
+          <div class="weight-item" data-tip="${escapeAttr(AXIS_DESCRIPTIONS[lbl] || lbl)}">
             <div class="weight-item-top">
               <span>${escapeHtml(lbl)}</span>
               <span id="weightVal_${idx}">${Number(w).toFixed(1)}x</span>
@@ -1648,10 +2335,8 @@
           const i = Number(sl.dataset.widx);
           state.axisWeights[i] = Number(sl.value);
           document.getElementById(`weightVal_${i}`).textContent = `${state.axisWeights[i].toFixed(1)}x`;
+          state.dirtyPages.add("quiz");
           renderRadar();
-          if (document.getElementById("quizResultsContainer").innerHTML) {
-            document.getElementById("btnComputeQuiz").click();
-          }
         });
       });
 
@@ -1701,82 +2386,72 @@
 
       const ctxRadar = document.getElementById("radarChart");
       if (ctxRadar && typeof Chart !== "undefined") {
-        if (state.charts.radar) {
-          try { state.charts.radar.destroy(); } catch (_) {}
-        }
-        try {
-          state.charts.radar = new Chart(ctxRadar, {
-            type: "radar",
-            data: {
-              labels: AXES_LABELS.map((l, i) => `${l} (${(state.axisWeights[i] || 1).toFixed(1)}x)`),
-              datasets: selected.slice(0, 8).map(c => {
-                const theme = getCandidateTheme(c);
-                const vals = (Array.isArray(c.axes) && c.axes.length === 9 ? c.axes : buildFallbackAxes(c.nom, theme.spectre))
-                  .map(v => Math.max(0, Math.min(100, Number(v) || 0)));
-                return {
-                  label: c.nom,
-                  data: vals,
-                  borderColor: theme.color,
-                  backgroundColor: theme.color + "29",
-                  pointBackgroundColor: theme.color,
-                  pointBorderColor: "#ffffff",
-                  pointRadius: 3.5,
-                  borderWidth: 2
-                };
-              })
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: "transparent" } } }
-            }
-          });
-        } catch (err) {
-          console.warn("Erreur radar Chart.js :", err);
-        }
+        if (state.charts.radar) { try { state.charts.radar.destroy(); } catch (_) {} }
+        state.charts.radar = new Chart(ctxRadar, {
+          type: "radar",
+          data: {
+            labels: AXES_LABELS.map((l, i) => `${l} (${(state.axisWeights[i] || 1).toFixed(1)}x)`),
+            datasets: selected.slice(0, 8).map(c => {
+              const theme = getCandidateTheme(c);
+              const vals = (Array.isArray(c.axes) && c.axes.length === 9 ? c.axes : buildFallbackAxes(c.nom, theme.spectre))
+                .map(v => Math.max(0, Math.min(100, Number(v) || 0)));
+              return {
+                label: c.nom,
+                data: vals,
+                borderColor: theme.color,
+                backgroundColor: theme.color + "26",
+                pointBackgroundColor: theme.color,
+                pointBorderColor: "#ffffff",
+                pointRadius: 3.5,
+                borderWidth: 2
+              };
+            })
+          },
+          options: {
+            animation: false,
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: "transparent" } } }
+          }
+        });
       }
 
       const ctxTwo = document.getElementById("twoAxesChart");
       if (ctxTwo && typeof Chart !== "undefined") {
-        if (state.charts.twoAxes) {
-          try { state.charts.twoAxes.destroy(); } catch (_) {}
-        }
+        if (state.charts.twoAxes) { try { state.charts.twoAxes.destroy(); } catch (_) {} }
         const idxX = state.twoAxisX;
         const idxY = state.twoAxisY;
-        try {
-          state.charts.twoAxes = new Chart(ctxTwo, {
-            type: "scatter",
-            data: {
-              datasets: selected.map(c => {
-                const theme = getCandidateTheme(c);
-                const vals = Array.isArray(c.axes) && c.axes.length === 9 ? c.axes : buildFallbackAxes(c.nom, theme.spectre);
-                return {
-                  label: `${c.nom} (${vals[idxX]}/${vals[idxY]})`,
-                  data: [{ x: Number(vals[idxX]) || 0, y: Number(vals[idxY]) || 0 }],
-                  backgroundColor: theme.color,
-                  borderColor: "#ffffff",
-                  borderWidth: 2,
-                  pointRadius: 8,
-                  pointHoverRadius: 10
-                };
-              })
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              scales: {
-                x: { min: 0, max: 100, title: { display: true, text: AXES_LABELS[idxX] } },
-                y: { min: 0, max: 100, title: { display: true, text: AXES_LABELS[idxY] } }
-              }
+        state.charts.twoAxes = new Chart(ctxTwo, {
+          type: "scatter",
+          data: {
+            datasets: selected.map(c => {
+              const theme = getCandidateTheme(c);
+              const vals = Array.isArray(c.axes) && c.axes.length === 9 ? c.axes : buildFallbackAxes(c.nom, theme.spectre);
+              return {
+                label: `${c.nom} (${vals[idxX]}/${vals[idxY]})`,
+                data: [{ x: Number(vals[idxX]) || 0, y: Number(vals[idxY]) || 0 }],
+                backgroundColor: theme.color,
+                borderColor: "#ffffff",
+                borderWidth: 2,
+                pointRadius: 8,
+                pointHoverRadius: 10
+              };
+            })
+          },
+          options: {
+            animation: false,
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { min: 0, max: 100, title: { display: true, text: AXES_LABELS[idxX] } },
+              y: { min: 0, max: 100, title: { display: true, text: AXES_LABELS[idxY] } }
             }
-          });
-        } catch (err) {
-          console.warn("Erreur 2-axes Chart.js :", err);
-        }
+          }
+        });
       }
     }
 
-    /* COMPARATEUR + HYPOTHÈSES + REPERES EUROPÉENS */
+    /* 4. COMPARATEUR MULTI-CANDIDATS + SYNTHÈSE BENCHMARK UE/NATIONAL */
     function renderComparateur() {
       const selected = getSelectedCandidates();
       const theadRow = document.querySelector("#comparateurTable thead tr");
@@ -1791,18 +2466,14 @@
       const baseRows = [
         {
           label: "Parti & logo",
-          fn: c => `<div data-tooltip="${escapeAttr(`${c.nom} — Mouvement politique : ${c.parti || "Non précisé"}`)}">${renderPartyBadge(c.parti, c.logo_parti_url, getCandidateTheme(c).pastel)}</div>`
+          fn: c => `<div data-tip="${escapeAttr(`${c.nom} — Mouvement politique : ${c.parti || "Non précisé"}`)}">${renderPartyBadge(c.parti, c.logo_parti_url, getCandidateTheme(c).pastel)}</div>`
         },
         {
-          label: "Positionnement",
+          label: "Score Benchmark UE / National",
           fn: c => {
-            const th = getCandidateTheme(c);
-            return `<span data-tooltip="Famille politique / positionnement sur l'échiquier (indice spectre : ${th.spectre}/100)" style="display:inline-block; padding:3px 8px; border-radius:6px; background:${th.pastel}; border:1px solid ${th.color}44; font-weight:600;">${escapeHtml(th.bloc)}</span>`;
+            const bm = computeOfficialBenchmarksForCandidate(c);
+            return renderMeter(bm.scorePct, 100, "#0f766e", "%", `Alignement global de ${c.nom} aux 6 indicateurs officiels européens et nationaux : ${bm.scorePct}%`);
           }
-        },
-        {
-          label: "Statut",
-          fn: c => `<span data-tooltip="Statut actuel de la candidature déclaré ou observé">${escapeHtml(c.statut_candidature || "—")}</span>`
         },
         {
           label: "Sondage 1er tour",
@@ -1811,23 +2482,17 @@
             maxPoll,
             getCandidateTheme(c).color,
             " %",
-            `${c.nom} : ${c.sondage_t1 != null ? Number(c.sondage_t1).toFixed(1) + "%" : "—"} d'intentions au 1er tour (${c.pollInstitut || "agrégat/source"})`
+            `${c.nom} : ${c.sondage_t1 != null ? Number(c.sondage_t1).toFixed(1) + "%" : "—"} au 1er tour`
           )
         },
         {
           label: "Parrainages validés",
-          fn: c => renderMeter(
-            c.parrainages ?? 0,
-            500,
-            getCandidateTheme(c).color,
-            " / 500",
-            `${c.nom} : ${c.parrainages ?? 0} parrainages sur les 500 requis par le Conseil constitutionnel`
-          )
+          fn: c => renderMeter(c.parrainages ?? 0, 500, getCandidateTheme(c).color, " / 500", `${c.nom} : ${c.parrainages ?? 0} parrainages sur les 500 requis`)
         },
         {
           label: "Qualité économique",
           fn: c => c.ecoScore != null
-            ? renderMeter(c.ecoScore, 10, "#0f766e", " / 10", `Note de crédibilité/cohérence économique (${c.ecoScore}/10) : ${c.verdictAudit || "Analyse budgétaire"}`)
+            ? renderMeter(c.ecoScore, 10, "#0f766e", " / 10", `Note économique (${c.ecoScore}/10) : ${c.verdictAudit || ""}`)
             : "—"
         },
         {
@@ -1837,12 +2502,12 @@
             const s = Number(c.solde);
             const col = s >= -10 ? "#0f766e" : (s >= -25 ? "#b45309" : "#b91c1c");
             const bg = s >= -10 ? "#f0fdfa" : (s >= -25 ? "#fffbeb" : "#fef2f2");
-            return `<span data-tooltip="Impact annuel estimé sur le solde budgétaire (${s > 0 ? "+" : ""}${s} Md€ ; repère limite UE ≈ 3 % PIB ≈ -85 à -90 Md€ de déficit total)" style="display:inline-block; padding:3px 8px; border-radius:6px; background:${bg}; color:${col}; font-weight:700;">${s > 0 ? "+" : ""}${s} Md€</span>`;
+            return `<span data-tip="Solde budgétaire annuel estimé (${s > 0 ? "+" : ""}${s} Md€)" style="display:inline-block; padding:3px 8px; border-radius:6px; background:${bg}; color:${col}; font-weight:700;">${s > 0 ? "+" : ""}${s} Md€</span>`;
           }
         },
         {
           label: "Dette / PIB 2032",
-          fn: c => `<strong data-tooltip="Trajectoire projetée de la dette publique à l'horizon 2032 (${c.dette2032 || "—"}) vs seuil de référence UE de 60 % du PIB">${escapeHtml(c.dette2032 || "—")}</strong>`
+          fn: c => `<strong data-tip="Dette publique projetée en 2032 (${c.dette2032 || "—"}) vs référence UE 60 % PIB">${escapeHtml(c.dette2032 || "—")}</strong>`
         }
       ];
 
@@ -1852,8 +2517,7 @@
           const th = getCandidateTheme(c);
           const arr = Array.isArray(c.axes) && c.axes.length === 9 ? c.axes : buildFallbackAxes(c.nom, th.spectre);
           const val = Number(arr[idx]) || 0;
-          const tip = `${c.nom} — ${axLabel} (${val}/100) : ${AXIS_DESCRIPTIONS[axLabel] || ""}`;
-          return renderMeter(val, 100, th.color, "/100", tip);
+          return renderMeter(val, 100, th.color, "/100", `${c.nom} — ${axLabel} (${val}/100) : ${AXIS_DESCRIPTIONS[axLabel] || ""}`);
         }
       }));
 
@@ -1864,43 +2528,189 @@
         </tr>
       `).join("");
 
-      document.querySelector("#economicAuditTable tbody").innerHTML = selected.map(c => {
+      document.querySelector("#euComparisonTable tbody").innerHTML = selected.map(c => {
         const th = getCandidateTheme(c);
-        const soldeVal = c.solde != null ? Number(c.solde) : null;
-        const euStatus = soldeVal == null
-          ? "À évaluer"
-          : (soldeVal >= -15 ? "Compatible effort UE" : (soldeVal >= -30 ? "Tension vs discipline UE" : "Écart fort vs discipline UE"));
+        const bm = computeOfficialBenchmarksForCandidate(c);
+        const [defItem, detItem, croItem, infItem, parrItem] = bm.items;
         return `
           <tr>
             <td><span class="cand-cell"><span class="cand-dot" style="background:${th.color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
-            <td>${c.ecoScore != null ? renderMeter(c.ecoScore, 10, "#0f766e", "/10", `Score qualité économique : ${c.ecoScore}/10`) : "—"}</td>
-            <td><span data-tooltip="Solde annuel estimé : ${soldeVal != null ? soldeVal + " Md€" : "—"}">${c.solde != null ? `<strong>${Number(c.solde) > 0 ? "+" : ""}${c.solde} Md€</strong>` : "—"}</span></td>
-            <td><strong data-tooltip="Dette projetée 2032 : ${c.dette2032 || "—"} (seuil UE : 60 % PIB)">${escapeHtml(c.dette2032 || "—")}</strong></td>
-            <td data-tooltip="Hypothèses macroéconomiques retenues pour le programme (croissance / inflation)">${escapeHtml(c.croissanceHyp || "—")}</td>
-            <td data-tooltip="Évaluation comparative face aux règles européennes et au consensus macroéconomique"><strong>${escapeHtml(euStatus)}</strong> — ${escapeHtml(c.verdictAudit || "Analyse macroéconomique en cours de consolidation.")}</td>
+            <td>${renderMeter(bm.scorePct, 100, "#0f766e", "%")}</td>
+            <td data-tip="${escapeAttr(defItem.detail)}"><span class="pill-status ${defItem.badgeClass}">${escapeHtml(defItem.status)}</span><br/><span class="page-subtitle">${escapeHtml(defItem.candVal)}</span></td>
+            <td data-tip="${escapeAttr(detItem.detail)}"><span class="pill-status ${detItem.badgeClass}">${escapeHtml(detItem.status)}</span><br/><span class="page-subtitle">${escapeHtml(detItem.candVal)}</span></td>
+            <td data-tip="${escapeAttr(croItem.detail)}"><span class="pill-status ${croItem.badgeClass}">${escapeHtml(croItem.status)}</span><br/><span class="page-subtitle">${escapeHtml(croItem.candVal)}</span></td>
+            <td data-tip="${escapeAttr(infItem.detail)}"><span class="pill-status ${infItem.badgeClass}">${escapeHtml(infItem.status)}</span><br/><span class="page-subtitle">${escapeHtml(infItem.candVal)}</span></td>
+            <td data-tip="${escapeAttr(parrItem.detail)}"><span class="pill-status ${parrItem.badgeClass}">${escapeHtml(parrItem.status)}</span><br/><span class="page-subtitle">${escapeHtml(parrItem.candVal)}</span></td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="7">Aucun candidat sélectionné.</td></tr>`;
+
+      document.querySelector("#economicAuditTable tbody").innerHTML = selected.map(c => {
+        const th = getCandidateTheme(c);
+        return `
+          <tr>
+            <td><span class="cand-cell"><span class="cand-dot" style="background:${th.color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
+            <td>${c.ecoScore != null ? renderMeter(c.ecoScore, 10, "#0f766e", "/10") : "—"}</td>
+            <td>${c.solde != null ? `<strong>${Number(c.solde) > 0 ? "+" : ""}${c.solde} Md€</strong>` : "—"}</td>
+            <td><strong>${escapeHtml(c.dette2032 || "—")}</strong></td>
+            <td>${escapeHtml(c.croissanceHyp || "—")}</td>
+            <td>${escapeHtml(c.verdictAudit || "Analyse macroéconomique en cours de consolidation.")}</td>
           </tr>
         `;
       }).join("") || `<tr><td colspan="6">Aucun candidat sélectionné.</td></tr>`;
-
-      document.querySelector("#euComparisonTable tbody").innerHTML = selected.map(c => {
-        const th = getCandidateTheme(c);
-        const solde = Number(c.solde ?? 0);
-        const parr = Number(c.parrainages ?? 0);
-        const hyp = String(c.croissanceHyp || "—");
-        const isHighGrowth = /1\.[7-9]|2\.[0-9]/i.test(hyp);
-        return `
-          <tr>
-            <td><span class="cand-cell"><span class="cand-dot" style="background:${th.color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
-            <td data-tooltip="Règle européenne : déficit public ≤ 3 % du PIB. Impact propre estimé : ${solde} Md€/an">${solde >= -12 ? `<span class="pill-status st-approved">Effort modéré (${solde} Md€)</span>` : `<span class="pill-status st-pending">Écart budgétaire (${solde} Md€)</span>`}</td>
-            <td data-tooltip="Valeur de référence UE : 60 % du PIB. Projection 2032 : ${c.dette2032 || "—"}">${escapeHtml(c.dette2032 || "—")} <span class="page-subtitle">(vs 60 % UE)</span></td>
-            <td data-tooltip="Consensus macroéconomique : 1,2 % – 1,4 % de croissance">${escapeHtml(hyp)} — ${isHighGrowth ? `<span class="pill-status st-pending">Au-dessus du consensus</span>` : `<span class="pill-status st-approved">Près du consensus</span>`}</td>
-            <td data-tooltip="Seuil légal : 500 parrainages validés">${parr >= 500 ? `<span class="pill-status st-approved">${parr} / 500 (Seuil atteint)</span>` : `<span class="pill-status st-pending">${parr} / 500 (${500 - parr} manquants)</span>`}</td>
-          </tr>
-        `;
-      }).join("") || `<tr><td colspan="5">Aucun candidat sélectionné.</td></tr>`;
     }
 
-    /* FICHE CANDIDAT : boutons colorés + hover sur résumé programme + infos éco/UE */
+    /* 5. DUEL 1 VS 1 (AXE PAR AXE + TOUTES LES INFOS) */
+    function renderDuel1v1() {
+      const all = state.data.candidats || [];
+      if (all.length === 0) return;
+
+      const selA = document.getElementById("duelSelectA");
+      const selB = document.getElementById("duelSelectB");
+      const prevA = selA.value || all[0].id;
+      const prevB = selB.value || (all[1] ? all[1].id : all[0].id);
+
+      selA.innerHTML = all.map(c => `<option value="${c.id}" ${c.id === prevA ? "selected" : ""}>${escapeHtml(c.nom)} — ${escapeHtml(c.parti || "")}</option>`).join("");
+      selB.innerHTML = all.map(c => `<option value="${c.id}" ${c.id === prevB ? "selected" : ""}>${escapeHtml(c.nom)} — ${escapeHtml(c.parti || "")}</option>`).join("");
+      if (selA.value === selB.value && all.length > 1) selB.value = all[1].id;
+
+      selA.onchange = () => { selA.dataset.userChanged = "1"; renderDuel1v1(); };
+      selB.onchange = () => { selB.dataset.userChanged = "1"; renderDuel1v1(); };
+
+      const candA = all.find(c => c.id === selA.value) || all[0];
+      const candB = all.find(c => c.id === selB.value) || all[1] || all[0];
+      const thA = getCandidateTheme(candA);
+      const thB = getCandidateTheme(candB);
+      const bmA = computeOfficialBenchmarksForCandidate(candA);
+      const bmB = computeOfficialBenchmarksForCandidate(candB);
+
+      document.getElementById("duelCardsHeader").innerHTML = `
+        <div class="grid-2">
+          <div class="candidate-hero-banner" style="--cand-color:${thA.color}; --cand-pastel:${thA.pastel}; --cand-border:${thA.color}66; margin-bottom:0;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img class="candidate-avatar" src="${escapeAttr(candA.photo_url || "")}" alt="" onerror="this.style.display='none'" />
+              <div>
+                <div style="font-size:16px; font-weight:800;">${escapeHtml(candA.nom)}</div>
+                <div>${renderPartyBadge(candA.parti, candA.logo_parti_url, "#fff")}</div>
+                <div class="page-subtitle" style="margin-top:4px;">1er tour : <strong>${candA.sondage_t1 != null ? Number(candA.sondage_t1).toFixed(1) + "%" : "—"}</strong> • Benchmark UE : <strong>${bmA.scorePct}%</strong></div>
+              </div>
+            </div>
+            <button type="button" class="btn" onclick="document.getElementById('ficheCandidateSelect').value='${escapeAttr(candA.id)}'; state.dirtyPages.add('fiche'); setActivePage('fiche');">Fiche →</button>
+          </div>
+          <div class="candidate-hero-banner" style="--cand-color:${thB.color}; --cand-pastel:${thB.pastel}; --cand-border:${thB.color}66; margin-bottom:0;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img class="candidate-avatar" src="${escapeAttr(candB.photo_url || "")}" alt="" onerror="this.style.display='none'" />
+              <div>
+                <div style="font-size:16px; font-weight:800;">${escapeHtml(candB.nom)}</div>
+                <div>${renderPartyBadge(candB.parti, candB.logo_parti_url, "#fff")}</div>
+                <div class="page-subtitle" style="margin-top:4px;">1er tour : <strong>${candB.sondage_t1 != null ? Number(candB.sondage_t1).toFixed(1) + "%" : "—"}</strong> • Benchmark UE : <strong>${bmB.scorePct}%</strong></div>
+              </div>
+            </div>
+            <button type="button" class="btn" onclick="document.getElementById('ficheCandidateSelect').value='${escapeAttr(candB.id)}'; state.dirtyPages.add('fiche'); setActivePage('fiche');">Fiche →</button>
+          </div>
+        </div>
+      `;
+
+      const axesA = Array.isArray(candA.axes) && candA.axes.length === 9 ? candA.axes : buildFallbackAxes(candA.nom, thA.spectre);
+      const axesB = Array.isArray(candB.axes) && candB.axes.length === 9 ? candB.axes : buildFallbackAxes(candB.nom, thB.spectre);
+
+      const ctxDuel = document.getElementById("duelRadarChart");
+      if (ctxDuel && typeof Chart !== "undefined") {
+        if (state.charts.duelRadar) { try { state.charts.duelRadar.destroy(); } catch (_) {} }
+        state.charts.duelRadar = new Chart(ctxDuel, {
+          type: "radar",
+          data: {
+            labels: AXES_LABELS,
+            datasets: [
+              { label: candA.nom, data: axesA, borderColor: thA.color, backgroundColor: thA.color + "33", pointBackgroundColor: thA.color, borderWidth: 2.5 },
+              { label: candB.nom, data: axesB, borderColor: thB.color, backgroundColor: thB.color + "33", pointBackgroundColor: thB.color, borderWidth: 2.5 }
+            ]
+          },
+          options: {
+            animation: false,
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, backdropColor: "transparent" } } }
+          }
+        });
+      }
+
+      const diffs = AXES_LABELS.map((lbl, idx) => ({ lbl, diff: Math.abs((Number(axesA[idx]) || 0) - (Number(axesB[idx]) || 0)) }));
+      const mostConvergent = [...diffs].sort((a, b) => a.diff - b.diff).slice(0, 2);
+      const mostDivergent = [...diffs].sort((a, b) => b.diff - a.diff).slice(0, 2);
+      const pollA = Number(candA.sondage_t1) || 20;
+      const pollB = Number(candB.sondage_t1) || 20;
+      const shareA = Number(((pollA / (pollA + pollB)) * 100).toFixed(1));
+      const shareB = Number((100 - shareA).toFixed(1));
+
+      document.getElementById("duelSummaryBox").innerHTML = `
+        <div style="margin-bottom:10px;">
+          <div style="font-size:12.5px; font-weight:700; margin-bottom:4px;">Rapport de force relatif (base 1er tour)</div>
+          <div class="sim-bar-wrap">
+            <div class="sim-bar-a" style="width:${shareA}%; background:${thA.color};">${escapeHtml(getShortLabel(candA.nom))} ${shareA}%</div>
+            <div class="sim-bar-b" style="width:${shareB}%; background:${thB.color};">${escapeHtml(getShortLabel(candB.nom))} ${shareB}%</div>
+          </div>
+        </div>
+        <div class="legal-card" style="border-left-color:#15803d;">
+          <strong>Points de convergence principaux :</strong>
+          <p style="font-size:12.5px; margin-top:3px;">${mostConvergent.map(x => `${escapeHtml(x.lbl)} (écart ${x.diff} pts)`).join(" • ")}</p>
+        </div>
+        <div class="legal-card" style="border-left-color:#b45309;">
+          <strong>Points de divergence majeurs :</strong>
+          <p style="font-size:12.5px; margin-top:3px;">${mostDivergent.map(x => `${escapeHtml(x.lbl)} (écart ${x.diff} pts)`).join(" • ")}</p>
+        </div>
+      `;
+
+      document.querySelector("#duelAxesTable thead tr").innerHTML = `<th>Axe thématique</th><th>${escapeHtml(candA.nom)}</th><th>Écart</th><th>${escapeHtml(candB.nom)}</th>`;
+      document.querySelector("#duelAxesTable tbody").innerHTML = AXES_LABELS.map((lbl, idx) => {
+        const vA = Number(axesA[idx]) || 0;
+        const vB = Number(axesB[idx]) || 0;
+        const diff = Math.abs(vA - vB);
+        return `
+          <tr data-tip="${escapeAttr(AXIS_DESCRIPTIONS[lbl] || lbl)}">
+            <td><strong>${escapeHtml(lbl)}</strong></td>
+            <td>${renderMeter(vA, 100, thA.color, "/100")}</td>
+            <td><span class="pill-status ${diff <= 15 ? "st-approved" : (diff <= 35 ? "st-pending" : "st-rejected")}">${diff} pts</span></td>
+            <td>${renderMeter(vB, 100, thB.color, "/100")}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelector("#duelBenchmarkTable thead tr").innerHTML = `<th>Indicateur officiel / Référentiel</th><th>${escapeHtml(candA.nom)} (${bmA.scorePct}%)</th><th>${escapeHtml(candB.nom)} (${bmB.scorePct}%)</th>`;
+      document.querySelector("#duelBenchmarkTable tbody").innerHTML = bmA.items.map((itemA, idx) => {
+        const itemB = bmB.items[idx];
+        return `
+          <tr>
+            <td><strong>${escapeHtml(itemA.label)}</strong><br/><span class="page-subtitle">${escapeHtml(itemA.ref)}</span></td>
+            <td><span class="pill-status ${itemA.badgeClass}">${escapeHtml(itemA.status)}</span> — <strong>${escapeHtml(itemA.candVal)}</strong></td>
+            <td><span class="pill-status ${itemB.badgeClass}">${escapeHtml(itemB.status)}</span> — <strong>${escapeHtml(itemB.candVal)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      const fullRows = [
+        { label: "Identité & mandats", a: `${candA.age ? candA.age + " ans — " : ""}${candA.mandats_cles || "—"}`, b: `${candB.age ? candB.age + " ans — " : ""}${candB.mandats_cles || "—"}` },
+        { label: "Formation & métier", a: `${candA.formation || "—"} (${candA.metier_origine || "—"})`, b: `${candB.formation || "—"} (${candB.metier_origine || "—"})` },
+        { label: "Assiduité & temps de parole ARCOM", a: `Assiduité : ${candA.assiduite_parlement_pct ?? "—"}% • ARCOM : ${candA.arcom_temps_parole_min ?? "—"} min`, b: `Assiduité : ${candB.assiduite_parlement_pct ?? "—"}% • ARCOM : ${candB.arcom_temps_parole_min ?? "—"} min` },
+        { label: "Chiffrage budgétaire (Dépenses / Recettes / Économies)", a: `Dépenses : ${candA.depenses || "—"} | Recettes : ${candA.recettes || "—"} | Économies : ${candA.economies || "—"}`, b: `Dépenses : ${candB.depenses || "—"} | Recettes : ${candB.recettes || "—"} | Économies : ${candB.economies || "—"}` },
+        { label: "Verdict d'audit économique", a: candA.verdictAudit || "—", b: candB.verdictAudit || "—" },
+        { label: "Programme & propositions clés", a: (candA.programme && candA.programme.pointsCles) || (candA.propositions || []).map(p => p.mesure).slice(0, 3).join(" ; ") || "—", b: (candB.programme && candB.programme.pointsCles) || (candB.propositions || []).map(p => p.mesure).slice(0, 3).join(" ; ") || "—" },
+        { label: "Équipe de campagne", a: (candA.equipe || []).map(m => `${m.nom_membre || m.nom} (${m.role})`).join(", ") || "Non renseignée", b: (candB.equipe || []).map(m => `${m.nom_membre || m.nom} (${m.role})`).join(", ") || "Non renseignée" },
+        { label: "Situation juridique & CNCCFP", a: (candA.juridiqueList || []).map(j => `${j.type_info} : ${j.statut_exact}`).join(" | ") || "Aucun contentieux signalé", b: (candB.juridiqueList || []).map(j => `${j.type_info} : ${j.statut_exact}`).join(" | ") || "Aucun contentieux signalé" },
+        { label: "Dernière déclaration / polémique", a: (candA.polemiques && candA.polemiques[0]) ? `${candA.polemiques[0].date} — ${candA.polemiques[0].sujet}` : "—", b: (candB.polemiques && candB.polemiques[0]) ? `${candB.polemiques[0].date} — ${candB.polemiques[0].sujet}` : "—" }
+      ];
+
+      document.querySelector("#duelFullInfoTable thead tr").innerHTML = `<th>Rubrique</th><th>${escapeHtml(candA.nom)}</th><th>${escapeHtml(candB.nom)}</th>`;
+      document.querySelector("#duelFullInfoTable tbody").innerHTML = fullRows.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.label)}</strong></td>
+          <td>${escapeHtml(r.a)}</td>
+          <td>${escapeHtml(r.b)}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* 6. FICHE CANDIDAT INTÉGRALE */
     function renderFiche() {
       const select = document.getElementById("ficheCandidateSelect");
       const pillsBar = document.getElementById("ficheSelectorPills");
@@ -1909,6 +2719,16 @@
       select.innerHTML = all.map(c => `<option value="${c.id}" ${c.id === currentVal ? "selected" : ""}>${escapeHtml(c.nom)} — ${escapeHtml(c.parti || "")}</option>`).join("");
       const cand = all.find(c => c.id === select.value) || all[0];
       if (!cand) return;
+
+      document.getElementById("btnFicheToDuel").onclick = () => {
+        const selA = document.getElementById("duelSelectA");
+        if (selA) {
+          selA.value = cand.id;
+          selA.dataset.userChanged = "1";
+          state.dirtyPages.add("duel1v1");
+        }
+        setActivePage("duel1v1");
+      };
 
       pillsBar.innerHTML = all.map(c => {
         const th = getCandidateTheme(c);
@@ -1932,28 +2752,35 @@
       });
 
       const theme = getCandidateTheme(cand);
+      const bm = computeOfficialBenchmarksForCandidate(cand);
       const axesArr = Array.isArray(cand.axes) && cand.axes.length === 9 ? cand.axes : buildFallbackAxes(cand.nom, theme.spectre);
 
       document.getElementById("ficheProfileContainer").innerHTML = `
         <div class="candidate-hero-banner" style="--cand-color:${theme.color}; --cand-pastel:${theme.pastel}; --cand-border:${theme.color}66;">
-          <img class="candidate-avatar" src="${escapeAttr(cand.photo_url || "")}" alt="${escapeAttr(cand.nom)}" onerror="this.style.display='none'" />
-          <div>
-            <h2 style="font-size:18px; display:flex; align-items:center; gap:8px;">
-              <span class="cand-dot" style="background:${theme.color}; width:12px; height:12px;"></span>
-              <span>${escapeHtml(cand.nom)}</span>
-            </h2>
-            <div style="margin-top:5px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-              ${renderPartyBadge(cand.parti, cand.logo_parti_url, "#ffffff")}
-              <span class="page-subtitle">${cand.age ? cand.age + " ans • " : ""}${escapeHtml(theme.bloc)}${cand.statut_candidature ? " • " + escapeHtml(cand.statut_candidature) : ""}</span>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+            <img class="candidate-avatar" src="${escapeAttr(cand.photo_url || "")}" alt="${escapeAttr(cand.nom)}" onerror="this.style.display='none'" />
+            <div>
+              <h2 style="font-size:18px; display:flex; align-items:center; gap:8px;">
+                <span class="cand-dot" style="background:${theme.color}; width:12px; height:12px;"></span>
+                <span>${escapeHtml(cand.nom)}</span>
+              </h2>
+              <div style="margin-top:5px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                ${renderPartyBadge(cand.parti, cand.logo_parti_url, "#ffffff")}
+                <span class="page-subtitle">${cand.age ? cand.age + " ans • " : ""}${escapeHtml(theme.bloc)}${cand.statut_candidature ? " • " + escapeHtml(cand.statut_candidature) : ""}</span>
+              </div>
             </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px; color:var(--muted); font-weight:700;">Benchmark officiel UE / National</div>
+            <div style="font-size:20px; font-weight:900; color:#0f766e;">${bm.scorePct} %</div>
           </div>
         </div>
 
         <div class="kpi-mini-grid">
-          <div class="kpi-mini" data-tooltip="Intentions de vote au 1er tour"><div class="kpi-mini-label">Sondage 1er tour</div><div class="kpi-mini-val">${cand.sondage_t1 != null ? Number(cand.sondage_t1).toFixed(1) + " %" : "—"}</div></div>
-          <div class="kpi-mini" data-tooltip="Parrainages validés (seuil requis : 500)"><div class="kpi-mini-label">Parrainages</div><div class="kpi-mini-val">${cand.parrainages ?? 0}</div></div>
-          <div class="kpi-mini" data-tooltip="Assiduité parlementaire mesurée"><div class="kpi-mini-label">Assiduité</div><div class="kpi-mini-val">${cand.assiduite_parlement_pct != null ? cand.assiduite_parlement_pct + " %" : "—"}</div></div>
-          <div class="kpi-mini" data-tooltip="Temps de parole / visibilité ARCOM"><div class="kpi-mini-label">Parole ARCOM</div><div class="kpi-mini-val">${cand.arcom_temps_parole_min != null ? cand.arcom_temps_parole_min + " min" : "—"}</div></div>
+          <div class="kpi-mini" data-tip="Intentions de vote au 1er tour"><div class="kpi-mini-label">Sondage 1er tour</div><div class="kpi-mini-val">${cand.sondage_t1 != null ? Number(cand.sondage_t1).toFixed(1) + " %" : "—"}</div></div>
+          <div class="kpi-mini" data-tip="Parrainages validés (seuil requis : 500)"><div class="kpi-mini-label">Parrainages</div><div class="kpi-mini-val">${cand.parrainages ?? 0}</div></div>
+          <div class="kpi-mini" data-tip="Assiduité parlementaire mesurée"><div class="kpi-mini-label">Assiduité</div><div class="kpi-mini-val">${cand.assiduite_parlement_pct != null ? cand.assiduite_parlement_pct + " %" : "—"}</div></div>
+          <div class="kpi-mini" data-tip="Temps de parole / visibilité ARCOM"><div class="kpi-mini-label">Parole ARCOM</div><div class="kpi-mini-val">${cand.arcom_temps_parole_min != null ? cand.arcom_temps_parole_min + " min" : "—"}</div></div>
         </div>
 
         <p><strong>Formation :</strong> ${escapeHtml(cand.formation || "—")}</p>
@@ -1962,52 +2789,95 @@
         <p style="margin-top:6px;"><strong>Transparence HATVP :</strong> <a href="${escapeAttr(cand.hatvp_url || "https://www.hatvp.fr")}" target="_blank" rel="noopener">Consulter les déclarations HATVP</a></p>
       `;
 
+      document.getElementById("ficheBenchmarkContainer").innerHTML = `
+        <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:14px;">
+          <h3 style="font-size:15px; font-weight:700; margin-bottom:8px;">Benchmark détaillé face aux indicateurs européens et nationaux officiels (${bm.scorePct}%)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Indicateur officiel / Référentiel</th><th>Programme / Situation du candidat</th><th>Évaluation</th></tr>
+              </thead>
+              <tbody>
+                ${bm.items.map(it => `
+                  <tr data-tip="${escapeAttr(it.detail)}">
+                    <td><strong>${escapeHtml(it.label)}</strong><br/><span class="page-subtitle">${escapeHtml(it.ref)}</span></td>
+                    <td><strong>${escapeHtml(it.candVal)}</strong></td>
+                    <td><span class="pill-status ${it.badgeClass}">${escapeHtml(it.status)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
       const summaryPoints = (cand.programme && cand.programme.pointsCles) || "";
       const fullProgrammeText = (cand.programme && cand.programme.complet) || "";
       const progTitle = (cand.programme && cand.programme.titre) || "Programme & orientations";
       const progSource = (cand.programme && cand.programme.sourceUrl) || "";
+      const propsHtml = Array.isArray(cand.propositions) && cand.propositions.length > 0
+        ? `<ul style="padding-left:16px; margin-top:8px; font-size:12.5px; display:flex; flex-direction:column; gap:5px;">
+            ${cand.propositions.map(p => `<li><strong>${escapeHtml(p.axe || "Mesure")} :</strong> ${escapeHtml(p.mesure || p.titre || "")} ${p.cout_ou_gain_md ? `<span class="page-subtitle">(${escapeHtml(p.cout_ou_gain_md)})</span>` : ""}</li>`).join("")}
+           </ul>`
+        : "";
 
       document.getElementById("ficheProgrammeContainer").innerHTML = `
-        <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:10px;">
-          <h3 style="font-size:15px; font-weight:700; margin-bottom:8px;">Résumé du programme sur les grands axes (survoler chaque bloc)</h3>
+        <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:14px;">
+          <h3 style="font-size:15px; font-weight:700; margin-bottom:8px;">Résumé du programme sur les 9 grands axes (survoler chaque bloc)</h3>
           ${summaryPoints ? `<p style="font-size:13px; margin-bottom:8px;">${escapeHtml(summaryPoints)}</p>` : ""}
           <div class="axes-mini-grid">
             ${AXES_LABELS.map((lbl, idx) => {
               const val = Number(axesArr[idx]) || 0;
               const infoTip = `${lbl} (${val}/100) — ${AXIS_DESCRIPTIONS[lbl] || ""}`;
               return `
-                <div class="axis-box" data-tooltip="${escapeAttr(infoTip)}">
+                <div class="axis-box" data-tip="${escapeAttr(infoTip)}">
                   <div style="font-size:11px; font-weight:700; color:var(--muted);">${escapeHtml(lbl)}</div>
-                  ${renderMeter(val, 100, theme.color, "/100", infoTip)}
+                  ${renderMeter(val, 100, theme.color, "/100")}
                 </div>
               `;
             }).join("")}
           </div>
 
-          <h3 style="font-size:15px; font-weight:700; margin-top:16px; margin-bottom:6px;">Programme complet — ${escapeHtml(progTitle)}</h3>
+          <h3 style="font-size:15px; font-weight:700; margin-top:16px; margin-bottom:6px;">Programme complet &amp; propositions — ${escapeHtml(progTitle)}</h3>
           ${fullProgrammeText
             ? `<p style="font-size:13px; white-space:pre-line; background:var(--surface-alt); padding:10px 12px; border-radius:8px; border:1px solid var(--border);">${escapeHtml(fullProgrammeText)}</p>`
             : `<p class="page-subtitle">Synthèse thématique consolidée à partir des axes, propositions et déclarations enregistrées.</p>`
           }
+          ${propsHtml}
           ${progSource ? `<p style="margin-top:8px;"><a href="${escapeAttr(progSource)}" target="_blank" rel="noopener">Source du programme ↗</a></p>` : ""}
         </div>
       `;
 
       document.getElementById("ficheEconomicContainer").innerHTML = `
         <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:14px;">
-          <h3 style="font-size:15px; font-weight:700; margin-bottom:8px;">Hypothèses économiques &amp; comparaison aux repères européens</h3>
+          <h3 style="font-size:15px; font-weight:700; margin-bottom:8px;">Chiffrage budgétaire détaillé</h3>
           <div class="kpi-mini-grid">
-            <div class="kpi-mini" data-tooltip="Score global d'évaluation économique (0 à 10)"><div class="kpi-mini-label">Qualité éco</div><div class="kpi-mini-val">${cand.ecoScore != null ? cand.ecoScore + " / 10" : "—"}</div></div>
-            <div class="kpi-mini" data-tooltip="Impact sur le solde budgétaire annuel (règle UE : déficit ≤ 3 % PIB)"><div class="kpi-mini-label">Solde annuel</div><div class="kpi-mini-val">${cand.solde != null ? (Number(cand.solde) > 0 ? "+" : "") + cand.solde + " Md€" : "—"}</div></div>
-            <div class="kpi-mini" data-tooltip="Dette projetée à l'horizon 2032 vs référence européenne de 60 % du PIB"><div class="kpi-mini-label">Dette / PIB 2032</div><div class="kpi-mini-val">${escapeHtml(cand.dette2032 || "—")}</div></div>
-            <div class="kpi-mini" data-tooltip="Hypothèses retenues vs consensus macroéconomique (croissance ~1,2–1,4 %, cible inflation UE ~2 %)"><div class="kpi-mini-label">Croissance / Infl.</div><div class="kpi-mini-val" style="font-size:12.5px;">${escapeHtml(cand.croissanceHyp || "—")}</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-label">Qualité éco</div><div class="kpi-mini-val">${cand.ecoScore != null ? cand.ecoScore + " / 10" : "—"}</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-label">Solde annuel</div><div class="kpi-mini-val">${cand.solde != null ? (Number(cand.solde) > 0 ? "+" : "") + cand.solde + " Md€" : "—"}</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-label">Dette / PIB 2032</div><div class="kpi-mini-val">${escapeHtml(cand.dette2032 || "—")}</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-label">Croissance / Infl.</div><div class="kpi-mini-val" style="font-size:12.5px;">${escapeHtml(cand.croissanceHyp || "—")}</div></div>
           </div>
+          <p class="page-subtitle" style="margin-bottom:6px;">
+            Dépenses nouvelles : <strong>${escapeHtml(cand.depenses || "—")}</strong> •
+            Recettes fiscales : <strong>${escapeHtml(cand.recettes || "—")}</strong> •
+            Économies documentées : <strong>${escapeHtml(cand.economies || "—")}</strong>
+          </p>
           <div class="legal-card" style="border-left-color:${theme.color};">
-            <strong>Évaluation vs indicateurs européens :</strong>
-            <p style="font-size:12.5px; margin-top:4px;">${escapeHtml(cand.verdictAudit || "Hypothèses à comparer aux critères de soutenabilité budgétaire de l'Union européenne (déficit ≤ 3 % PIB, trajectoire de dette).")}</p>
+            <strong>Verdict d'audit économique :</strong>
+            <p style="font-size:12.5px; margin-top:4px;">${escapeHtml(cand.verdictAudit || "Analyse macroéconomique en cours.")}</p>
           </div>
         </div>
       `;
+
+      const equipeList = Array.isArray(cand.equipe) ? cand.equipe : [];
+      document.getElementById("ficheExtraContainer").innerHTML = equipeList.length > 0
+        ? `<div style="border-top:1px solid var(--border); padding-top:12px;">
+            <h3 style="font-size:15px; font-weight:700; margin-bottom:6px;">Équipe de campagne</h3>
+            <ul style="padding-left:16px; font-size:12.5px;">
+              ${equipeList.map(m => `<li><strong>${escapeHtml(m.nom_membre || m.nom || "")}</strong> — ${escapeHtml(m.role || "")}</li>`).join("")}
+            </ul>
+           </div>`
+        : "";
 
       const legList = Array.isArray(cand.juridiqueList) ? cand.juridiqueList : [];
       document.getElementById("ficheLegalContainer").innerHTML = legList.length > 0
@@ -2040,7 +2910,6 @@
           }).join("")
         : `<div class="alert-box alert-info">Aucun dossier judiciaire ou contentieux CNCCFP spécifique enregistré pour ce candidat.</div>`;
 
-      document.getElementById("ficheExtraContainer").innerHTML = "";
       renderCandidatePolemiques(cand);
     }
 
@@ -2088,6 +2957,7 @@
     document.getElementById("fichePolThemeFilter").addEventListener("change", renderFiche);
     document.getElementById("fichePolSearchInput").addEventListener("input", renderFiche);
 
+    /* 7. POLÉMIQUES & CITATIONS */
     function renderPolemiques() {
       const selectedIds = state.selectedIds;
       const themeVal = document.getElementById("polThemeFilter").value;
@@ -2134,88 +3004,7 @@
     document.getElementById("polThemeFilter").addEventListener("change", renderPolemiques);
     document.getElementById("polSearchInput").addEventListener("input", renderPolemiques);
 
-    /* QUIZ : mise à jour en direct dès la 1re réponse */
-    const QUIZ_ITEMS = [
-      { id: "q1", axisIdx: 0, question: "Économie : priorité au redressement budgétaire ou au soutien du pouvoir d'achat ?", choices: ["Rigueur / baisse de la dépense d'abord", "Équilibre progressif", "Soutien du pouvoir d'achat / relance"], weights: [25, 55, 85] },
-      { id: "q2", axisIdx: 1, question: "Écologie : quel rythme pour la transition énergétique et climatique ?", choices: ["Accélération forte / planification verte", "Équilibre pragmatique (nucléaire + ENR)", "Priorité aux coûts et à la compétitivité"], weights: [85, 58, 25] },
-      { id: "q3", axisIdx: 2, question: "Sécurité : quelle approche sur l'ordre public, la police et la justice ?", choices: ["Approche préventive et sociale prioritaire", "Équilibre prévention / fermeté", "Fermeté renforcée et hausse des moyens"], weights: [25, 55, 88] },
-      { id: "q4", axisIdx: 3, question: "Europe : quelle place pour l'Union européenne dans les décisions françaises ?", choices: ["Souveraineté nationale / primauté du droit national", "Réforme de l'UE et coopération ciblée", "Intégration européenne renforcée"], weights: [20, 55, 90] },
-      { id: "q5", axisIdx: 4, question: "Immigration : quelle politique migratoire et d'intégration privilégier ?", choices: ["Accueil et régularisation / intégration large", "Régulation encadrée et maîtrise des flux", "Restriction stricte et contrôle renforcé"], weights: [20, 52, 92] },
-      { id: "q6", axisIdx: 5, question: "Social : quel niveau de redistribution, de protection sociale et d'aides ?", choices: ["Protection sociale ciblée et incitation au travail", "Maintien du modèle social actuel", "Renforcement net de la redistribution et des minima"], weights: [28, 55, 88] },
-      { id: "q7", axisIdx: 6, question: "Retraites : quelle orientation sur l'âge légal et la durée de cotisation ?", choices: ["Allongement / capitalisation / flexibilité", "Maintien du cadre réformé (64 ans)", "Abrogation / retour à un âge de départ plus bas"], weights: [25, 52, 88] },
-      { id: "q8", axisIdx: 7, question: "Institutions : comment faire évoluer la Ve République et la démocratie ?", choices: ["Renforcement de l'exécutif / stabilité", "Ajustements parlementaires et décentralisation", "Référendum d'initiative citoyenne / VIe République"], weights: [30, 58, 88] },
-      { id: "q9", axisIdx: 8, question: "Santé & Éducation : quelle priorité pour l'hôpital public et l'école ?", choices: ["Autonomie, concurrence et gestion décentralisée", "Investissements ciblés et réformes structurelles", "Service public renforcé et moyens massifs"], weights: [28, 55, 88] }
-    ];
-
-    function computeAndRenderQuizRanking() {
-      const answers = QUIZ_ITEMS.map(q => {
-        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
-        if (!checked) return null;
-        return {
-          axisIdx: q.axisIdx,
-          target: q.weights[Number(checked.value)],
-          weight: Number(state.axisWeights[q.axisIdx]) || 1.0
-        };
-      }).filter(Boolean);
-
-      const list = getSelectedCandidates().length ? getSelectedCandidates() : (state.data.candidats || []).slice(0, 8);
-      const scored = list.map((c, idx) => {
-        const theme = getCandidateTheme(c);
-        const axesArr = Array.isArray(c.axes) && c.axes.length === 9 ? c.axes : buildFallbackAxes(c.nom, theme.spectre);
-        let score;
-        if (answers.length > 0) {
-          let weightedDiffSum = 0;
-          let totalW = 0;
-          answers.forEach(a => {
-            const diff = Math.abs((Number(axesArr[a.axisIdx]) || 50) - a.target);
-            weightedDiffSum += diff * a.weight;
-            totalW += a.weight;
-          });
-          const avgDiff = totalW > 0 ? weightedDiffSum / totalW : 0;
-          score = Math.round(Math.max(15, Math.min(98, 100 - avgDiff)));
-        } else {
-          score = Math.max(35, Math.min(92, 65 + ((idx * 11) % 26) - 10));
-        }
-        return { nom: c.nom, color: theme.color, score };
-      }).sort((a, b) => b.score - a.score);
-
-      document.getElementById("quizResultsContainer").innerHTML =
-        `<p class="page-subtitle" style="margin-bottom:10px;">${answers.length === 0 ? "Classement initial (répondez à 1 question pour lancer le calcul personnalisé)" : `${answers.length} / ${QUIZ_ITEMS.length} réponse(s) prise(s) en compte en direct`}</p>` +
-        scored.map((item, rank) => `
-          <div style="margin-bottom:10px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
-              <span class="cand-cell"><strong>#${rank + 1}</strong><span class="cand-dot" style="background:${item.color};"></span><span>${escapeHtml(item.nom)}</span></span>
-              <strong>${item.score} %</strong>
-            </div>
-            ${renderMeter(item.score, 100, item.color, "")}
-          </div>
-        `).join("");
-    }
-
-    function renderQuiz() {
-      const container = document.getElementById("quizQuestionsContainer");
-      if (!container.dataset.rendered) {
-        container.innerHTML = QUIZ_ITEMS.map((q, i) => `
-          <div class="form-row">
-            <label>${i + 1}. ${escapeHtml(q.question)}</label>
-            ${q.choices.map((ch, idx) => `
-              <label class="quiz-option">
-                <input type="radio" name="${q.id}" value="${idx}" />
-                <span>${escapeHtml(ch)}</span>
-              </label>
-            `).join("")}
-          </div>
-        `).join("");
-        container.dataset.rendered = "1";
-        container.querySelectorAll("input[type='radio']").forEach(radio => {
-          radio.addEventListener("change", computeAndRenderQuizRanking);
-        });
-      }
-      computeAndRenderQuizRanking();
-    }
-
-    document.getElementById("btnComputeQuiz").addEventListener("click", computeAndRenderQuizRanking);
-
+    /* 8. SONDAGES */
     function renderSondages() {
       const meta = state.data.meta || {};
       const banner = document.getElementById("silenceBannerContainer");
@@ -2288,29 +3077,24 @@
 
       const ctx = document.getElementById("sondagesTour1Chart");
       if (ctx && typeof Chart !== "undefined") {
-        if (state.charts.sondages) {
-          try { state.charts.sondages.destroy(); } catch (_) {}
-        }
-        try {
-          state.charts.sondages = new Chart(ctx, {
-            type: "bar",
-            data: {
-              labels: cands.map(c => c.nom),
-              datasets: [{
-                label: "Intentions 1er tour (%)",
-                data: cands.map(c => Number(c.sondage_t1) || 0),
-                backgroundColor: cands.map(c => getCandidateTheme(c).color)
-              }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { display: false } }
-            }
-          });
-        } catch (err) {
-          console.warn("Erreur sondages Chart.js :", err);
-        }
+        if (state.charts.sondages) { try { state.charts.sondages.destroy(); } catch (_) {} }
+        state.charts.sondages = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: cands.map(c => c.nom),
+            datasets: [{
+              label: "Intentions 1er tour (%)",
+              data: cands.map(c => Number(c.sondage_t1) || 0),
+              backgroundColor: cands.map(c => getCandidateTheme(c).color)
+            }]
+          },
+          options: {
+            animation: false,
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+          }
+        });
       }
 
       const duels = state.data.duels_tour2 || [];
@@ -2325,6 +3109,7 @@
       `).join("") || `<tr><td colspan="5">Aucun duel enregistré dans Sondages_Tour2.</td></tr>`;
     }
 
+    /* 9. PARRAINAGES & IDÉES */
     function renderParrainagesAndFeatures() {
       const cands = state.data.candidats || [];
       document.querySelector("#parrainagesTable tbody").innerHTML = cands.map(c => {
@@ -2454,6 +3239,7 @@
       renderParrainagesAndFeatures();
     });
 
+    /* 10. MÉTHODOLOGIE & REPÈRES */
     function renderMethodo() {
       const card = document.getElementById("benchmarksCard");
       const content = document.getElementById("benchmarksContent");
@@ -2481,17 +3267,21 @@
 
     function renderCurrentPage() {
       renderHeaderStatus();
-      switch (state.activePage) {
+      renderJourneyBar();
+      const page = state.activePage;
+      switch (page) {
         case "hemicycle": renderHemicycle(); break;
+        case "quiz": renderQuiz(); break;
         case "radar": renderRadar(); break;
         case "comparateur": renderComparateur(); break;
+        case "duel1v1": renderDuel1v1(); break;
         case "fiche": renderFiche(); break;
         case "polemiques": renderPolemiques(); break;
-        case "quiz": renderQuiz(); break;
         case "sondages": renderSondages(); break;
         case "parrainages": renderParrainagesAndFeatures(); break;
         case "methodo": renderMethodo(); break;
       }
+      state.dirtyPages.delete(page);
     }
 
     function escapeHtml(str) {
