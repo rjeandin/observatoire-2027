@@ -127,7 +127,7 @@
     </div>
 
     <nav class="max-w-7xl mx-auto px-4 flex gap-4 overflow-x-auto text-xs sm:text-sm mt-1 border-t border-slate-800 pt-2">
-      <a href="#accueil" id="nav-accueil" class="pb-2 whitespace-nowrap tab-active">1. Vue d'ensemble & 9 Axes</a>
+      <a href="#accueil" id="nav-accueil" class="pb-2 whitespace-nowrap tab-active">1. Hémicycle & Vue d'ensemble</a>
       <a href="#clivages" id="nav-clivages" class="pb-2 whitespace-nowrap tab-inactive">2. Clivages & Radar</a>
       <a href="#scopes" id="nav-scopes" class="pb-2 whitespace-nowrap tab-inactive">3. Économie & 9 Thèmes</a>
       <a href="#sondages" id="nav-sondages" class="pb-2 whitespace-nowrap tab-inactive">4. Sondages (T1 / T2)</a>
@@ -157,9 +157,10 @@
 
   <main class="max-w-7xl mx-auto px-4 py-6">
 
-    <!-- PAGE 1 : VUE D'ENSEMBLE + LISTE DES 9 AXES -->
+    <!-- PAGE 1 : HÉMICYCLE + TABLEAU SYNTHÉTIQUE + VUE D'ENSEMBLE -->
     <section id="page-accueil" class="space-y-6">
- <!-- HÉMICYCLE ASSEMBLÉE NATIONALE + TABLEAU SYNTHÉTIQUE ALLÉGÉ -->
+
+      <!-- HÉMICYCLE ASSEMBLÉE NATIONALE + TABLEAU SYNTHÉTIQUE ALLÉGÉ -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
           <div>
@@ -167,10 +168,10 @@
             <h2 class="text-base font-bold text-slate-900">Hémicycle Gauche → Droite & Synthèse Rapide</h2>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs" id="filtres-blocs-hemicycle">
-            <button onclick="filtrerParBlocHemicycle('TOUS')" class="px-2.5 py-1 rounded-full font-semibold bg-slate-900 text-white">Tous les blocs</button>
-            <button onclick="filtrerParBlocHemicycle('GAUCHE')" class="px-2.5 py-1 rounded-full font-semibold bg-rose-100 text-rose-900">Gauche & Écologie</button>
-            <button onclick="filtrerParBlocHemicycle('CENTRE')" class="px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-900">Centre</button>
-            <button onclick="filtrerParBlocHemicycle('DROITE')" class="px-2.5 py-1 rounded-full font-semibold bg-blue-100 text-blue-900">Droite & Souverainistes</button>
+            <button onclick="filtrerParBlocHemicycle('TOUS')" id="btn-bloc-TOUS" class="px-2.5 py-1 rounded-full font-semibold bg-slate-900 text-white">Tous les blocs</button>
+            <button onclick="filtrerParBlocHemicycle('GAUCHE')" id="btn-bloc-GAUCHE" class="px-2.5 py-1 rounded-full font-semibold bg-rose-100 text-rose-900">Gauche & Écologie</button>
+            <button onclick="filtrerParBlocHemicycle('CENTRE')" id="btn-bloc-CENTRE" class="px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-900">Centre</button>
+            <button onclick="filtrerParBlocHemicycle('DROITE')" id="btn-bloc-DROITE" class="px-2.5 py-1 rounded-full font-semibold bg-blue-100 text-blue-900">Droite & Souverainistes</button>
           </div>
         </div>
 
@@ -183,6 +184,7 @@
               <span class="text-amber-700">Centre</span>
               <span class="text-blue-800">Droite →</span>
             </div>
+            <p class="text-[11px] text-slate-500 mt-1.5 text-center">Cliquez sur un siège pour ouvrir la fiche synthétique du candidat.</p>
           </div>
 
           <!-- Tableau récapitulatif léger (5 colonnes + 1 colonne dynamique) -->
@@ -202,6 +204,7 @@
                 <option value="6">Éco ≥ 6/10</option>
                 <option value="7">Éco ≥ 7/10</option>
               </select>
+              <a href="#affinite" class="text-blue-600 font-semibold hover:underline">Test 13 questions →</a>
             </div>
 
             <div class="overflow-x-auto max-h-64 border border-slate-200 rounded-lg">
@@ -219,7 +222,10 @@
                         <option value="Securite">Axe : Sécurité</option>
                         <option value="Europe">Axe : Europe</option>
                         <option value="Immigration">Axe : Immigration</option>
+                        <option value="Social">Axe : Social</option>
                         <option value="Retraites">Axe : Retraites</option>
+                        <option value="Institutions">Axe : Institutions</option>
+                        <option value="Sante_Education">Axe : Santé/Éduc.</option>
                       </select>
                     </th>
                     <th class="p-2 text-center">9 Axes</th>
@@ -231,6 +237,8 @@
           </div>
         </div>
       </div>
+
+      <!-- PANORAMA DES 9 AXES -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
           <div>
@@ -742,6 +750,7 @@
 
     const LEXIQUE_COMPLET = [
       { titre: "Qu'est-ce que l'Arcom ?", texte: "Autorité de régulation de la communication audiovisuelle et numérique (ex-CSA). Elle contrôle le temps de parole des candidats à la radio et à la télévision : principe d'équité jusqu'à la liste officielle du Conseil constitutionnel, puis égalité stricte pendant la campagne officielle." },
+      { titre: "Positionnement sur l'Hémicycle", texte: "L'indice Gauche → Droite (-2 à +2) positionne chaque candidat sur le demi-cercle à partir de la moyenne pondérée de ses scores programmatiques sur les axes Économie, Social, Retraites, Sécurité et Immigration." },
       { titre: "Règle d'affichage des Graphiques", texte: "Seuls les candidats cochés dans le bandeau supérieur apparaissent dans les graphiques. Si plus de 10 candidats sont sélectionnés, les graphiques en barres affichent automatiquement les Top 10 les plus représentatifs pour garantir la lisibilité." },
       { titre: "Convention budgétaire (- Dépenses / + Recettes)", texte: "Dépenses nouvelles en négatif (- Md€), recettes et économies en positif (+ Md€)." },
       { titre: "Indice de Qualité Économique (/10)", texte: "Évalue le réalisme face aux prévisions de la Commission européenne (1,2 %) et la soutenabilité de la dette à 2032." }
@@ -749,6 +758,7 @@
 
     let appData = null;
     let candidatsVisibles = new Set();
+    let blocHemicycleActif = "TOUS";
     let axeWidgetActif = "SYNTHESE_9";
     let sousPageSondagesActif = "T1";
     let duelCand1 = "";
@@ -935,6 +945,7 @@
       if (actifBtn) { actifBtn.classList.remove("tab-inactive"); actifBtn.classList.add("tab-active"); }
 
       if (cible === "accueil") {
+        afficherHemicycleEtTableau();
         afficherWidgetAxesPrincipaux();
         afficherPageAccueil();
       } else if (cible === "clivages") {
@@ -1076,6 +1087,106 @@
       }
       return (AXES_ETENDUS_FALLBACK[candidatId] && AXES_ETENDUS_FALLBACK[candidatId][axe] !== undefined)
         ? AXES_ETENDUS_FALLBACK[candidatId][axe] : 0;
+    }
+
+    function calculerIndiceGaucheDroite(cid) {
+      const eco = getScoreAxe9(cid, "Economie");
+      const soc = getScoreAxe9(cid, "Social");
+      const imm = getScoreAxe9(cid, "Immigration");
+      const sec = getScoreAxe9(cid, "Securite");
+      const ret = getScoreAxe9(cid, "Retraites");
+      return Number(((eco * 1.3 + soc * 1.2 + imm * 1.2 + sec + ret) / 5.7).toFixed(2));
+    }
+
+    function filtrerParBlocHemicycle(bloc) {
+      blocHemicycleActif = bloc;
+      ["TOUS", "GAUCHE", "CENTRE", "DROITE"].forEach(b => {
+        const btn = document.getElementById("btn-bloc-" + b);
+        if (!btn) return;
+        if (b === bloc) btn.className = "px-2.5 py-1 rounded-full font-semibold bg-slate-900 text-white";
+        else if (b === "GAUCHE") btn.className = "px-2.5 py-1 rounded-full font-semibold bg-rose-100 text-rose-900";
+        else if (b === "CENTRE") btn.className = "px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-900";
+        else if (b === "DROITE") btn.className = "px-2.5 py-1 rounded-full font-semibold bg-blue-100 text-blue-900";
+        else btn.className = "px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-700";
+      });
+      afficherHemicycleEtTableau();
+    }
+
+    function afficherHemicycleEtTableau() {
+      const prio = document.getElementById("entonnoir-priorite")?.value || "TOUS";
+      const minEco = parseFloat(document.getElementById("entonnoir-eco")?.value || "0");
+      const axeCol = document.getElementById("colonne-axe-tableau")?.value || "Economie";
+
+      const listesAvecPos = appData.candidats
+        .filter(c => candidatsVisibles.has(c.id))
+        .map(c => {
+          const gd = calculerIndiceGaucheDroite(c.id);
+          const qual = parseFloat(((appData.qualite_economique || []).find(q => q.candidat_id === c.id) || {}).indice_global_qualite || 0);
+          const sond = parseFloat((appData.sondages.find(s => s.candidat_id === c.id) || {}).intention_tour_1_pct || 0);
+          const bNorm = calculerBudgetNormalise(appData.audit_budgetaire.find(b => b.candidat_id === c.id) || {});
+          return { c, gd, qual, sond, solde: bNorm.soldeNet };
+        })
+        .filter(item => {
+          if (blocHemicycleActif === "GAUCHE" && item.gd > -0.35) return false;
+          if (blocHemicycleActif === "CENTRE" && (item.gd <= -0.35 || item.gd >= 0.45)) return false;
+          if (blocHemicycleActif === "DROITE" && item.gd < 0.45) return false;
+          if (minEco > 0 && item.qual < minEco) return false;
+          if (prio === "SOCIAL" && !(getScoreAxe9(item.c.id, "Social") <= -1 && getScoreAxe9(item.c.id, "Retraites") <= -1)) return false;
+          if (prio === "LIBERAL" && !(getScoreAxe9(item.c.id, "Economie") >= 1 && getScoreAxe9(item.c.id, "Retraites") >= 1)) return false;
+          if (prio === "ECOLO" && getScoreAxe9(item.c.id, "Ecologie") < 1) return false;
+          if (prio === "NUCLEAIRE" && getScoreAxe9(item.c.id, "Ecologie") > -1) return false;
+          if (prio === "FERMETE" && !(getScoreAxe9(item.c.id, "Securite") >= 1.5 && getScoreAxe9(item.c.id, "Immigration") >= 1.5)) return false;
+          return true;
+        })
+        .sort((a, b) => a.gd - b.gd);
+
+      const svg = document.getElementById("svg-hemicycle");
+      if (svg) {
+        let htmlSvg = `<path d="M 30 185 A 150 150 0 0 1 330 185" fill="none" stroke="#cbd5e1" stroke-width="34" stroke-linecap="round" opacity="0.35"/>`;
+        const total = listesAvecPos.length;
+        listesAvecPos.forEach((item, idx) => {
+          const ratio = total <= 1 ? 0.5 : idx / (total - 1);
+          const angle = Math.PI * (1 - ratio);
+          const rayon = idx % 2 === 0 ? 154 : 122;
+          const cx = 180 + rayon * Math.cos(angle);
+          const cy = 185 - rayon * Math.sin(angle);
+          const coul = getCouleurCandidat(item.c.id).hex;
+          htmlSvg += `
+            <g onclick="ouvrirMenuCandidat('${item.c.id}')" class="cursor-pointer">
+              <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12.5" fill="${coul}" stroke="#ffffff" stroke-width="2"></circle>
+              <text x="${cx.toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="bold">${getInitiales(item.c.nom)}</text>
+              <title>${item.c.nom} (${item.c.parti}) — Indice G/D : ${item.gd}</title>
+            </g>
+          `;
+        });
+        svg.innerHTML = htmlSvg;
+      }
+
+      const tbody = document.getElementById("tbody-synthese-accueil");
+      if (tbody) {
+        tbody.innerHTML = listesAvecPos.map(item => {
+          const coul = getCouleurCandidat(item.c.id).hex;
+          const scoreAxe = getScoreAxe9(item.c.id, axeCol);
+          const miniHeatmap = AXES_LISTE.map(a => {
+            const s = getScoreAxe9(item.c.id, a);
+            const bg = s <= -1.5 ? "#4f46e5" : s < 0 ? "#93c5fd" : s === 0 ? "#cbd5e1" : s < 1.5 ? "#fcd34d" : "#d97706";
+            return `<span title="${AXES_CONFIG[a].label} : ${s}" style="background:${bg};" class="inline-block w-2 h-3 rounded-2xs"></span>`;
+          }).join("");
+
+          return `
+            <tr onclick="ouvrirMenuCandidat('${item.c.id}')" class="hover:bg-blue-50/60 cursor-pointer">
+              <td class="p-2 font-bold text-slate-900 whitespace-nowrap">
+                <span style="background:${coul};" class="inline-block w-2 h-2 rounded-full mr-1.5"></span>${item.c.nom}
+              </td>
+              <td class="p-2 text-center font-semibold">${appData.meta.silence_electoral_actif ? '—' : item.sond + '%'}</td>
+              <td class="p-2 text-center font-bold text-blue-700">${item.qual}/10</td>
+              <td class="p-2 text-right font-mono font-bold ${item.solde < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(item.solde)}</td>
+              <td class="p-2 text-center font-mono font-bold">${scoreAxe > 0 ? '+' + scoreAxe : scoreAxe}</td>
+              <td class="p-2 text-center whitespace-nowrap space-x-0.5">${miniHeatmap}</td>
+            </tr>
+          `;
+        }).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-500">Aucun candidat ne correspond à ces critères.</td></tr>`;
+      }
     }
 
     function selectionnerAxeWidget(axe) {
@@ -1378,102 +1489,7 @@
     function fermerModal(e) {
       if (!e || e.target.id === "modal-candidat") document.getElementById("modal-candidat").classList.add("hidden");
     }
-let blocHemicycleActif = "TOUS";
 
-    function calculerIndiceGaucheDroite(cid) {
-      // Moyenne pondérée des axes structurants (-2 = Gauche radicale, +2 = Droite radicale)
-      const eco = getScoreAxe9(cid, "Economie");
-      const soc = getScoreAxe9(cid, "Social");
-      const imm = getScoreAxe9(cid, "Immigration");
-      const sec = getScoreAxe9(cid, "Securite");
-      const ret = getScoreAxe9(cid, "Retraites");
-      return Number(((eco * 1.3 + soc * 1.2 + imm * 1.2 + sec + ret) / 5.7).toFixed(2));
-    }
-
-    function filtrerParBlocHemicycle(bloc) {
-      blocHemicycleActif = bloc;
-      afficherHemicycleEtTableau();
-    }
-
-    function afficherHemicycleEtTableau() {
-      const prio = document.getElementById("entonnoir-priorite")?.value || "TOUS";
-      const minEco = parseFloat(document.getElementById("entonnoir-eco")?.value || "0");
-      const axeCol = document.getElementById("colonne-axe-tableau")?.value || "Economie";
-
-      const listesAvecPos = appData.candidats
-        .filter(c => candidatsVisibles.has(c.id))
-        .map(c => {
-          const gd = calculerIndiceGaucheDroite(c.id);
-          const qual = parseFloat(((appData.qualite_economique || []).find(q => q.candidat_id === c.id) || {}).indice_global_qualite || 0);
-          const sond = parseFloat((appData.sondages.find(s => s.candidat_id === c.id) || {}).intention_tour_1_pct || 0);
-          const bNorm = calculerBudgetNormalise(appData.audit_budgetaire.find(b => b.candidat_id === c.id) || {});
-          return { c, gd, qual, sond, solde: bNorm.soldeNet };
-        })
-        .filter(item => {
-          if (blocHemicycleActif === "GAUCHE" && item.gd > -0.35) return false;
-          if (blocHemicycleActif === "CENTRE" && (item.gd <= -0.35 || item.gd >= 0.45)) return false;
-          if (blocHemicycleActif === "DROITE" && item.gd < 0.45) return false;
-          if (minEco > 0 && item.qual < minEco) return false;
-          if (prio === "SOCIAL" && !(getScoreAxe9(item.c.id, "Social") <= -1 && getScoreAxe9(item.c.id, "Retraites") <= -1)) return false;
-          if (prio === "LIBERAL" && !(getScoreAxe9(item.c.id, "Economie") >= 1 && getScoreAxe9(item.c.id, "Retraites") >= 1)) return false;
-          if (prio === "ECOLO" && getScoreAxe9(item.c.id, "Ecologie") < 1) return false;
-          if (prio === "NUCLEAIRE" && getScoreAxe9(item.c.id, "Ecologie") > -1) return false;
-          if (prio === "FERMETE" && !(getScoreAxe9(item.c.id, "Securite") >= 1.5 && getScoreAxe9(item.c.id, "Immigration") >= 1.5)) return false;
-          return true;
-        })
-        .sort((a, b) => a.gd - b.gd);
-
-      // Dessin SVG de l'hémicycle (2 rangées semi-circulaires de gauche à droite)
-      const svg = document.getElementById("svg-hemicycle");
-      if (svg) {
-        let htmlSvg = `<path d="M 30 185 A 150 150 0 0 1 330 185" fill="none" stroke="#cbd5e1" stroke-width="28" stroke-linecap="round" opacity="0.35"/>`;
-        const total = listesAvecPos.length;
-        listesAvecPos.forEach((item, idx) => {
-          const ratio = total <= 1 ? 0.5 : idx / (total - 1);
-          const angle = Math.PI * (1 - ratio); // PI (gauche) -> 0 (droite)
-          const rayon = idx % 2 === 0 ? 152 : 122;
-          const cx = 180 + rayon * Math.cos(angle);
-          const cy = 185 - rayon * Math.sin(angle);
-          const coul = getCouleurCandidat(item.c.id).hex;
-          htmlSvg += `
-            <g onclick="ouvrirMenuCandidat('${item.c.id}')" class="cursor-pointer">
-              <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="${coul}" stroke="#ffffff" stroke-width="2"></circle>
-              <text x="${cx.toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="bold">${getInitiales(item.c.nom)}</text>
-              <title>${item.c.nom} (${item.c.parti}) — Indice G/D : ${item.gd}</title>
-            </g>
-          `;
-        });
-        svg.innerHTML = htmlSvg;
-      }
-
-      // Remplissage du tableau synthétique léger
-      const tbody = document.getElementById("tbody-synthese-accueil");
-      if (tbody) {
-        tbody.innerHTML = listesAvecPos.map(item => {
-          const coul = getCouleurCandidat(item.c.id).hex;
-          const scoreAxe = getScoreAxe9(item.c.id, axeCol);
-          // Mini-heatmap des 9 axes (9 petits carrés colorés sans surcharger en texte)
-          const miniHeatmap = AXES_LISTE.map(a => {
-            const s = getScoreAxe9(item.c.id, a);
-            const bg = s <= -1.5 ? "#4f46e5" : s < 0 ? "#93c5fd" : s === 0 ? "#cbd5e1" : s < 1.5 ? "#fcd34d" : "#d97706";
-            return `<span title="${AXES_CONFIG[a].label} : ${s}" style="background:${bg};" class="inline-block w-2 h-3 rounded-2xs"></span>`;
-          }).join("");
-
-          return `
-            <tr onclick="ouvrirMenuCandidat('${item.c.id}')" class="hover:bg-blue-50/60 cursor-pointer">
-              <td class="p-2 font-bold text-slate-900 whitespace-nowrap">
-                <span style="background:${coul};" class="inline-block w-2 h-2 rounded-full mr-1.5"></span>${item.c.nom}
-              </td>
-              <td class="p-2 text-center font-semibold">${appData.meta.silence_electoral_actif ? '—' : item.sond + '%'}</td>
-              <td class="p-2 text-center font-bold text-blue-700">${item.qual}/10</td>
-              <td class="p-2 text-right font-mono font-bold ${item.solde < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(item.solde)}</td>
-              <td class="p-2 text-center font-mono font-bold">${scoreAxe > 0 ? '+' + scoreAxe : scoreAxe}</td>
-              <td class="p-2 text-center whitespace-nowrap space-x-0.5">${miniHeatmap}</td>
-            </tr>
-          `;
-        }).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-500">Aucun candidat ne correspond à ces critères.</td></tr>`;
-      }
-    }
     function afficherPageAccueil() {
       const q = document.getElementById("recherche-accueil").value.toLowerCase().trim();
       const statut = document.getElementById("filtre-statut-accueil").value;
