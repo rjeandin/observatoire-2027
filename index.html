@@ -25,7 +25,7 @@
       --shadow: 0 2px 10px rgba(20, 27, 45, 0.05);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -849,9 +849,111 @@
   </main>
 
   <script>
-    // Configuration Apps Script Web App URL (à renseigner avec votre déploiement Apps Script)
-    const APPS_SCRIPT_URL = window.OBSERVATOIRE_API_URL || "";
+    // Fonction d'import et de synchronisation (JSONP + cache local)
+    const URL_FLUX_JSON = window.OBSERVATOIRE_API_URL || "https://script.google.com/macros/s/AKfycbw3sFGlK-jzK7BztFXPl8QtmJ2Pm_rDwo7bF6XdTRw3swlLSs2hVqCh9pZyX3WB_oj8Dw/exec";
+    const APPS_SCRIPT_URL = URL_FLUX_JSON;
     const ADMIN_ACCESS_KEY = window.OBSERVATOIRE_ADMIN_KEY || "obs2027admin";
+
+    function normaliserDonneesImportees(raw) {
+      if (!raw || typeof raw !== "object") return state.data;
+      const base = state.data || DEFAULT_DATA;
+      const meta = Object.assign({}, base.meta || {}, raw.meta || {});
+      const candidatsRaw = Array.isArray(raw.candidats) ? raw.candidats : (base.candidats || []);
+      const sondagesList = Array.isArray(raw.sondages) ? raw.sondages : [];
+      const parrainagesList = Array.isArray(raw.parrainages) ? raw.parrainages : [];
+      const polemiquesList = Array.isArray(raw.polemiques_declarations) ? raw.polemiques_declarations : [];
+
+      const candidats = candidatsRaw.map((c, idx) => {
+        const id = c.id || ("cand_" + String(idx + 1).padStart(2, "0"));
+        const sond = sondagesList.find(s => s.candidat_id === id);
+        const parr = parrainagesList.find(p => p.candidat_id === id);
+        const pols = Array.isArray(c.polemiques)
+          ? c.polemiques
+          : polemiquesList
+              .filter(p => p.candidat_id === id)
+              .map(p => ({
+                date: p.date || "",
+                sujet: p.titre || p.type || "Déclaration",
+                detail: p.description || p.contexte_source || ""
+              }));
+
+        return Object.assign({}, c, {
+          id,
+          sondage_t1: c.sondage_t1 != null ? c.sondage_t1 : (sond && sond.intention_tour_1_pct != null ? sond.intention_tour_1_pct : null),
+          parrainages: c.parrainages != null ? c.parrainages : (parr && parr.parrainages_valides_cc != null ? parr.parrainages_valides_cc : null),
+          polemiques: pols
+        });
+      });
+
+      const duels_tour2 = Array.isArray(raw.duels_tour2) ? raw.duels_tour2 : (base.duels_tour2 || []);
+      const features = Array.isArray(raw.features)
+        ? raw.features
+        : (Array.isArray(raw.demandes_features) ? raw.demandes_features : (base.features || []));
+
+      return Object.assign({}, raw, {
+        meta,
+        candidats,
+        duels_tour2,
+        features
+      });
+    }
+
+    function appliquerDonneesChargees(raw) {
+      state.data = normaliserDonneesImportees(raw);
+      const validIds = new Set((state.data.candidats || []).map(c => c.id));
+      state.selectedIds = new Set([...state.selectedIds].filter(id => validIds.has(id)));
+      if (state.selectedIds.size === 0 && (state.data.candidats || []).length > 0) {
+        state.selectedIds = new Set((state.data.candidats || []).slice(0, 8).map(c => c.id));
+      }
+      renderSelectionBar();
+      renderCurrentPage();
+    }
+
+    function chargerDonnees(forcerReseau = false) {
+      const cacheKeyData = "obs27_local_v6";
+      const cacheKeyTs = "obs27_local_ts_v6";
+      const cacheStr = localStorage.getItem(cacheKeyData);
+      if (cacheStr) {
+        try {
+          const parsed = JSON.parse(cacheStr);
+          appliquerDonneesChargees(parsed);
+        } catch (_) {}
+      }
+
+      const cacheTs = Number(localStorage.getItem(cacheKeyTs) || 0);
+      if (!forcerReseau && cacheStr && (Date.now() - cacheTs < 15 * 60 * 1000)) {
+        return;
+      }
+
+      if (!URL_FLUX_JSON) return;
+
+      const badge = document.getElementById("statusBadge");
+      if (badge) badge.textContent = "Synchro…";
+
+      const nomCallback = "cbObs27_" + Date.now();
+      window[nomCallback] = function(data) {
+        try { delete window[nomCallback]; } catch (_) {}
+        try {
+          localStorage.setItem(cacheKeyData, JSON.stringify(data));
+          localStorage.setItem(cacheKeyTs, String(Date.now()));
+        } catch (_) {}
+        appliquerDonneesChargees(data);
+      };
+
+      const script = document.createElement("script");
+      script.src = URL_FLUX_JSON + (URL_FLUX_JSON.includes("?") ? "&" : "?") + "callback=" + nomCallback;
+      script.async = true;
+      script.onerror = function() {
+        try { delete window[nomCallback]; } catch (_) {}
+        renderHeaderStatus();
+      };
+      document.body.appendChild(script);
+    }
+
+    function forcerSynchronisation() {
+      try { localStorage.removeItem("obs27_local_ts_v6"); } catch (_) {}
+      chargerDonnees(true);
+    }
 
     const DEFAULT_DATA = {
       meta: {
@@ -867,8 +969,8 @@
         { id: "cand_04", nom: "Raphaël Glucksmann", parti: "Place Publique", statut_candidature: "Déclaré", age: 47, formation: "Sciences Po Paris", metier_origine: "Essayiste / Réalisateur", mandats_cles: "Député européen", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 86, arcom_temps_parole_min: 370, photo_url: "", sondage_t1: 11.0, parrainages: 240, juridique: "Déclarations d'intérêts parlementaires européens et HATVP.", polemiques: [{ date: "2026-09", sujet: "Politique industrielle & climat", detail: "Débat sur le rythme de transition énergétique et la compétitivité." }] },
         { id: "cand_05", nom: "David Lisnard", parti: "Nouvelle Énergie", statut_candidature: "Déclaré", age: 57, formation: "Sciences Po Paris / Paris-Dauphine", metier_origine: "Cadre dirigeant / Élu local", mandats_cles: "Maire de Cannes, Président de l'AMF", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 310, photo_url: "", sondage_t1: 4.5, parrainages: 390, juridique: "Déclarations HATVP et gestion municipale soumise au contrôle CRC.", polemiques: [{ date: "2026-10", sujet: "Décentralisation & dépense publique", detail: "Critique des normes imposées aux collectivités territoriales." }] },
         { id: "cand_06", nom: "Gabriel Attal", parti: "Renaissance", statut_candidature: "Déclaré", age: 37, formation: "Sciences Po Paris / Paris II", metier_origine: "Cabinet ministériel", mandats_cles: "Député, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 82, arcom_temps_parole_min: 410, photo_url: "", sondage_t1: 12.5, parrainages: 460, juridique: "Déclarations ministérielles et parlementaires HATVP.", polemiques: [{ date: "2026-11", sujet: "Bilan gouvernemental & majorité", detail: "Débats sur la continuité des réformes économiques et sociales." }] },
-        { id: "cand_07", nom: "Bruno Retailleau", parti: "Les Républicains (LR)", statut_candidature: "Déclaré", age: 66, formation: "Sciences Po Paris", metier_origine: "Cadre dirigeant", mandats_cles: "Sénateur de la Vendée, Ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 88, arcom_temps_parole_min: 345, photo_url: "", sondage_t1: 9.0, parrainages: 430, juridique: "Déclarations sénatoriales et ministérielles HATVP.", polemiques: [{ date: "2026-11", sujet: "Ordre public & immigration", detail: "Discussions sur les textes législatifs relatifs au droit d'asile et à la justice." }] },
-        { id_08", nom: "Éric Zemmour", parti: "Reconquête", statut_candidature: "Déclaré", age: 68, formation: "Sciences Po Paris", metier_origine: "Journaliste / Essayiste", mandats_cles: "Président de Reconquête", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 260, photo_url: "", sondage_t1: 5.0, parrainages: 115, juridique: "Comptes de campagne CNCCFP et procédures judiciaires publiques.", polemiques: [{ date: "2026-10", sujet: "Identité & souveraineté", detail: "Prises de position sur la priorité nationale et le droit européen." }] }
+        { id_07", nom: "Bruno Retailleau", parti: "Les Républicains (LR)", statut_candidature: "Déclaré", age: 66, formation: "Sciences Po Paris", metier_origine: "Cadre dirigeant", mandats_cles: "Sénateur de la Vendée, Ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 88, arcom_temps_parole_min: 345, photo_url: "", sondage_t1: 9.0, parrainages: 430, juridique: "Déclarations sénatoriales et ministérielles HATVP.", polemiques: [{ date: "2026-11", sujet: "Ordre public & immigration", detail: "Discussions sur les textes législatifs relatifs au droit d'asile et à la justice." }] },
+        { id: "cand_08", nom: "Éric Zemmour", parti: "Reconquête", statut_candidature: "Déclaré", age: 68, formation: "Sciences Po Paris", metier_origine: "Journaliste / Essayiste", mandats_cles: "Président de Reconquête", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 260, photo_url: "", sondage_t1: 5.0, parrainages: 115, juridique: "Comptes de campagne CNCCFP et procédures judiciaires publiques.", polemiques: [{ date: "2026-10", sujet: "Identité & souveraineté", detail: "Prises de position sur la priorité nationale et le droit européen." }] }
       ],
       duels_tour2: [
         { candidat_a: "Marine Le Pen", candidat_b: "Édouard Philippe", score_a: 46.0, score_b: 54.0, institut: "Panel National", date: "2026-12-01" },
@@ -1400,6 +1502,7 @@
       setSelectionExpanded(false);
       renderSelectionBar();
       renderCurrentPage();
+      chargerDonnees(false);
     })();
   </script>
 </body>
