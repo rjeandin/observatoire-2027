@@ -1,4 +1,4 @@
-html_code = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -1056,13 +1056,16 @@ html_code = """<!DOCTYPE html>
       `).join("") || `<tr><td colspan="4">Aucun candidat sélectionné.</td></tr>`;
 
       const ctx = document.getElementById("radarChart");
-      if (!ctx) return;
-      if (state.charts.radar) state.charts.radar.destroy();
+      if (!ctx || typeof Chart === "undefined") return;
+      if (state.charts.radar) {
+        try { state.charts.radar.destroy(); } catch (_) {}
+      }
 
       const labels = ["Assiduité (%)", "Temps parole (÷10)", "Sondage T1 (×2)", "Parrainages (÷10)"];
       const palette = ["#1e40af", "#0f766e", "#b45309", "#7c3aed", "#be123c", "#0369a1", "#4d7c0f", "#4338ca"];
 
-      state.charts.radar = new Chart(ctx, {
+      try {
+        state.charts.radar = new Chart(ctx, {
         type: "radar",
         data: {
           labels,
@@ -1088,6 +1091,9 @@ html_code = """<!DOCTYPE html>
           scales: { r: { beginAtZero: true, max: 100 } }
         }
       });
+      } catch (err) {
+        console.warn("Erreur rendu radar Chart.js :", err);
+      }
     }
 
     function renderComparateur() {
@@ -1219,9 +1225,12 @@ html_code = """<!DOCTYPE html>
       `).join("");
 
       const ctx = document.getElementById("sondagesTour1Chart");
-      if (ctx) {
-        if (state.charts.sondages) state.charts.sondages.destroy();
-        state.charts.sondages = new Chart(ctx, {
+      if (ctx && typeof Chart !== "undefined") {
+        if (state.charts.sondages) {
+          try { state.charts.sondages.destroy(); } catch (_) {}
+        }
+        try {
+          state.charts.sondages = new Chart(ctx, {
           type: "bar",
           data: {
             labels: cands.map(c => c.nom),
@@ -1237,6 +1246,9 @@ html_code = """<!DOCTYPE html>
             plugins: { legend: { display: false } }
           }
         });
+        } catch (err) {
+          console.warn("Erreur rendu sondages Chart.js :", err);
+        }
       }
 
       const duels = state.data.duels_tour2 || [];
@@ -1383,6 +1395,7 @@ html_code = """<!DOCTYPE html>
 
     // Initialisation : bandeau replié par défaut (isSelectionExpanded = false)
     (function init() {
+      renderHeaderStatus();
       state.selectedIds = new Set((state.data.candidats || []).slice(0, 8).map(c => c.id));
       setSelectionExpanded(false);
       renderSelectionBar();
@@ -1391,9 +1404,3 @@ html_code = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index-v4.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
-
-print("Fichier index-v4.html généré avec succès.")
