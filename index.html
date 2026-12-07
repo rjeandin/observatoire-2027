@@ -43,14 +43,14 @@
       z-index: 50;
     }
     .nav-container {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       padding: 0.75rem 1.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
     }
     .brand {
       font-weight: 800;
@@ -71,13 +71,13 @@
     .status-badge.ok { background: #dcfce7; color: #166534; }
     .status-badge.err { background: #fee2e2; color: #991b1b; }
 
-    .tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
     .tab-btn {
       background: transparent;
       border: 1px solid transparent;
-      padding: 0.45rem 0.85rem;
+      padding: 0.45rem 0.8rem;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -85,7 +85,7 @@
     .tab-btn:hover { background: #f1f5f9; color: var(--text); }
     .tab-btn.active { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; }
 
-    main { max-width: 1200px; margin: 1.5rem auto; padding: 0 1.25rem 3rem; }
+    main { max-width: 1220px; margin: 1.5rem auto; padding: 0 1.25rem 3rem; }
     .page-section { display: none; }
     .page-section.active { display: block; }
 
@@ -107,7 +107,7 @@
     }
     h1 { font-size: 1.35rem; margin-bottom: 0.2rem; }
     h2 { font-size: 1.08rem; }
-    h3 { font-size: 0.98rem; margin-bottom: 0.4rem; color: var(--primary); }
+    h3 { font-size: 0.98rem; margin-bottom: 0.45rem; color: var(--primary); }
     .subtitle { color: var(--muted); font-size: 0.9rem; }
 
     /* Hémicycle */
@@ -135,7 +135,7 @@
     /* Parcours rapides */
     .journeys-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
     }
     .journey-card {
@@ -171,6 +171,24 @@
     }
     .btn-outline:hover { background: #eff6ff; }
 
+    /* Inputs & Filtres */
+    .sort-select, .search-input {
+      padding: 0.42rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.86rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .search-input { min-width: 240px; flex: 1; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
     /* Comparateur */
     .controls-bar {
       display: flex;
@@ -190,13 +208,6 @@
       font-size: 0.88rem;
       cursor: pointer;
       padding: 0 0.25rem;
-    }
-    .sort-select {
-      padding: 0.4rem 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 0.86rem;
-      background: #fff;
     }
     .pills-container { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .cand-pill {
@@ -265,7 +276,7 @@
       display: none;
     }
 
-    /* Fiches Candidats */
+    /* Fiches Candidats & Alertes Pénales */
     .fiche-header {
       display: flex;
       flex-wrap: wrap;
@@ -273,7 +284,7 @@
       align-items: center;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
     .fiche-avatar {
       width: 84px;
@@ -283,28 +294,60 @@
       border: 3px solid var(--border);
       background: #e2e8f0;
     }
+    .penal-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      color: #7f1d1d;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.1rem;
+      font-size: 0.88rem;
+    }
     .fiche-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1.15rem;
     }
     .sub-box {
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1.05rem;
     }
     .sub-box ul { padding-left: 1.15rem; font-size: 0.88rem; }
-    .sub-box li { margin-bottom: 0.4rem; }
+    .sub-box li { margin-bottom: 0.5rem; }
     .tag {
       display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       padding: 0.15rem 0.5rem;
       border-radius: 5px;
       background: #e2e8f0;
       color: #1e293b;
       margin-right: 0.35rem;
+    }
+    .tag-polemique { background: #fee2e2; color: #991b1b; }
+    .tag-declaration { background: #dbeafe; color: #1e40af; }
+    .tag-penal { background: #fef3c7; color: #92400e; }
+
+    /* Liste globale Déclarations & Polémiques */
+    .feed-item {
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      background: #fff;
+    }
+    .feed-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     /* Quiz & Parrainages */
@@ -362,11 +405,12 @@
       <span id="data-status" class="status-badge">Connexion Google Sheets...</span>
     </div>
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="radar">1. Le Radar (Hémicycle)</button>
+      <button class="tab-btn active" data-tab="radar">1. Le Radar</button>
       <button class="tab-btn" data-tab="comparateur">2. Comparateur & 9 Axes</button>
-      <button class="tab-btn" data-tab="fiches">3. Fiches Candidats</button>
-      <button class="tab-btn" data-tab="quiz">4. Qui me correspond ?</button>
-      <button class="tab-btn" data-tab="parrainages">5. Parrainages (500)</button>
+      <button class="tab-btn" data-tab="fiches">3. Fiches & Pénal</button>
+      <button class="tab-btn" data-tab="polemiques">4. Déclarations & Polémiques</button>
+      <button class="tab-btn" data-tab="quiz">5. Quiz Affinités</button>
+      <button class="tab-btn" data-tab="parrainages">6. Parrainages (500)</button>
     </nav>
   </div>
 </header>
@@ -378,7 +422,7 @@
       <div class="card-header">
         <div>
           <h1>Échiquier politique & Hémicycle 2027</h1>
-          <p class="subtitle">Cliquez sur un candidat dans l'hémicycle pour ouvrir sa fiche complète (programme, budget, équipe, statut).</p>
+          <p class="subtitle">Cliquez sur un candidat pour ouvrir sa fiche complète (programme, budget, pénal en cours, déclarations).</p>
         </div>
       </div>
 
@@ -400,30 +444,30 @@
       <div class="journey-card">
         <div>
           <h2>Comparer les programmes</h2>
-          <p class="subtitle">Tableau comparatif des intentions de vote, notes économiques, soldes budgétaires et 9 axes.</p>
+          <p class="subtitle">Intentions de vote, qualité économique, soldes budgétaires et 9 axes.</p>
         </div>
         <button class="btn-primary" onclick="switchTab('comparateur')">Ouvrir le comparateur</button>
       </div>
       <div class="journey-card">
         <div>
-          <h2>Consulter une fiche candidat</h2>
-          <p class="subtitle">Accédez au programme détaillé, à l'audit budgétaire, à l'équipe et au suivi judiciaire.</p>
+          <h2>Fiches & Pénal en cours</h2>
+          <p class="subtitle">Biographie, chiffrage, équipe de campagne et procédures judiciaires / CNCCFP.</p>
         </div>
         <button class="btn-primary" onclick="switchTab('fiches')">Explorer les fiches</button>
       </div>
       <div class="journey-card">
         <div>
-          <h2>Vous hésitez encore ?</h2>
-          <p class="subtitle">Test d'affinités en 9 thèmes pour mesurer votre proximité avec chaque candidat.</p>
+          <h2>Déclarations & Polémiques</h2>
+          <p class="subtitle">Recherche par mot-clé ou catégorie sur un candidat ou sur l'ensemble des candidats.</p>
         </div>
-        <button class="btn-primary" onclick="switchTab('quiz')">Faire le test</button>
+        <button class="btn-primary" onclick="switchTab('polemiques')">Rechercher</button>
       </div>
       <div class="journey-card">
         <div>
-          <h2>Course aux 500 parrainages</h2>
-          <p class="subtitle">Suivi des parrainages validés CC, promesses revendiquées et réserve disponible.</p>
+          <h2>Quiz d'affinités</h2>
+          <p class="subtitle">Mesurez votre proximité sur les 9 grands axes du scrutin.</p>
         </div>
-        <button class="btn-primary" onclick="switchTab('parrainages')">Voir les parrainages</button>
+        <button class="btn-primary" onclick="switchTab('quiz')">Faire le test</button>
       </div>
     </div>
   </section>
@@ -492,13 +536,13 @@
     </div>
   </section>
 
-  <!-- PAGE 3 : FICHES CANDIDATS -->
+  <!-- PAGE 3 : FICHES CANDIDATS & PÉNAL EN COURS -->
   <section id="tab-fiches" class="page-section">
     <div class="card">
       <div class="card-header">
         <div>
-          <h1>Fiche détaillée par candidat</h1>
-          <p class="subtitle">Toutes les données issues de votre base (programme, chiffrage, propositions, équipe, judiciaire).</p>
+          <h1>Fiche détaillée & Pénal en cours</h1>
+          <p class="subtitle">Programme, chiffrage budgétaire, procédures judiciaires / CNCCFP et déclarations filtrables.</p>
         </div>
         <select id="fiche-select" class="sort-select" onchange="renderFicheDetail(this.value)"></select>
       </div>
@@ -506,7 +550,40 @@
     </div>
   </section>
 
-  <!-- PAGE 4 : QUIZ -->
+  <!-- PAGE 4 : DÉCLARATIONS & POLÉMIQUES (RECHERCHE GLOBALE OU PAR CANDIDAT) -->
+  <section id="tab-polemiques" class="page-section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h1>Déclarations & Polémiques</h1>
+          <p class="subtitle">Recherchez par mot-clé, catégorie (type) ou candidat sur l'ensemble de la base.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input
+          type="text"
+          id="global-pol-search"
+          class="search-input"
+          placeholder="Rechercher un mot-clé (ex. retraite, immigration, appel, Europe...)"
+          oninput="renderGlobalPolemiques()"
+        />
+        <select id="global-pol-cand" class="sort-select" onchange="renderGlobalPolemiques()">
+          <option value="ALL">Tous les candidats</option>
+        </select>
+        <select id="global-pol-type" class="sort-select" onchange="renderGlobalPolemiques()">
+          <option value="ALL">Toutes catégories (Déclarations & Polémiques)</option>
+          <option value="Déclaration">Déclarations uniquement</option>
+          <option value="Polémique">Polémiques uniquement</option>
+        </select>
+      </div>
+
+      <p id="global-pol-count" class="subtitle" style="margin-bottom: 0.85rem;"></p>
+      <div id="global-pol-list"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 5 : QUIZ -->
   <section id="tab-quiz" class="page-section">
     <div class="card">
       <h1>Simulateur d'affinités (9 axes)</h1>
@@ -519,7 +596,7 @@
     </div>
   </section>
 
-  <!-- PAGE 5 : PARRAINAGES -->
+  <!-- PAGE 6 : PARRAINAGES -->
   <section id="tab-parrainages" class="page-section">
     <div class="card">
       <h1>Suivi des parrainages (Seuil : 500 signatures)</h1>
@@ -536,7 +613,6 @@
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbw3sFGlK-jzK7BztFXPl8QtmJ2Pm_rDwo7bF6XdTRw3swlLSs2hVqCh9pZyX3WB_oj8Dw/exec";
 
-  // Aligné exactement sur les 9 colonnes de votre onglet Axes_Etendus
   const AXES_NAMES = [
     "Économie",
     "Écologie",
@@ -574,6 +650,13 @@
     if (val <= 0.25) return "Neutre / Mixte";
     if (val < 1.5) return "Centre-droit";
     return "Très à droite";
+  }
+
+  function normalizeText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
   }
 
   function switchTab(tabId) {
@@ -826,7 +909,7 @@
     });
   }
 
-  // 3. Fiches Candidats complètes
+  // 3. Fiches Candidats (avec Pénal en cours + filtre local Déclarations/Polémiques)
   function initFicheSelector() {
     const sel = document.getElementById("fiche-select");
     sel.innerHTML = "";
@@ -842,10 +925,64 @@
     }
   }
 
+  function filterLocalPolemiques(candId) {
+    const cand = CANDIDATES.find(c => c.id === candId);
+    const listEl = document.getElementById("local-pol-list");
+    if (!cand || !listEl) return;
+
+    const kw = normalizeText(document.getElementById("local-pol-search").value);
+    const typeFilter = document.getElementById("local-pol-type").value;
+
+    const filtered = cand.polemiques.filter(p => {
+      const matchType = typeFilter === "ALL" || normalizeText(p.type) === normalizeText(typeFilter);
+      const hay = normalizeText(`${p.titre} ${p.description} ${p.contexte_source}`);
+      const matchKw = !kw || hay.includes(kw);
+      return matchType && matchKw;
+    });
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<p class="subtitle">Aucune déclaration ou polémique ne correspond à ce filtre.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = `<ul>${filtered.map(p => {
+      const isPol = normalizeText(p.type).includes("polemique");
+      const badgeClass = isPol ? "tag-polemique" : "tag-declaration";
+      return `
+        <li>
+          <span class="tag ${badgeClass}">${p.type}</span>
+          <strong>${p.titre}</strong> <span style="color:var(--muted)">(${p.date})</span> : ${p.description}
+          ${p.contexte_source ? `<br><span style="font-size:0.8rem; color:var(--muted)">Contexte : ${p.contexte_source}</span>` : ""}
+          ${p.source_url ? ` · <a href="${p.source_url}" target="_blank" rel="noopener" style="font-size:0.8rem;">Source</a>` : ""}
+        </li>
+      `;
+    }).join("")}</ul>`;
+  }
+
   function renderFicheDetail(candId) {
     const cand = CANDIDATES.find(c => c.id === candId);
     const container = document.getElementById("fiche-content");
     if (!cand) return;
+
+    // Détection des procédures pénales / judiciaires en cours
+    const penalItems = cand.judiciaire.filter(j => {
+      const txt = normalizeText(`${j.type_info} ${j.statut_exact} ${j.ineligibilite}`);
+      return txt.includes("judiciaire") || txt.includes("penal") || txt.includes("appel") || txt.includes("cassation") || txt.includes("examen") || txt.includes("condamnation") || txt.includes("enquete");
+    });
+
+    const penalBannerHtml = penalItems.length
+      ? `<div class="penal-banner">
+          <strong>Procédure pénale / judiciaire signalée :</strong>
+          ${penalItems.map(j => `
+            <div style="margin-top:0.35rem;">
+              <span class="tag tag-penal">${j.statut_exact}</span>
+              (${j.date_fait}) — ${j.resume_factuel}
+              · <strong>Inéligibilité :</strong> ${j.ineligibilite || "Non précisé"}
+              ${j.source_url ? ` · <a href="${j.source_url}" target="_blank" rel="noopener">Source officielle</a>` : ""}
+            </div>
+          `).join("")}
+        </div>`
+      : "";
 
     const propsHtml = cand.propositions.length
       ? `<ul>${cand.propositions.map(p => `<li><strong>[${p.theme}] ${p.titre_mesure} :</strong> ${p.description} <span class="tag">${p.badge_juridique}</span></li>`).join("")}</ul>`
@@ -856,12 +993,17 @@
       : `<p class="subtitle">Équipe de campagne non renseignée.</p>`;
 
     const judHtml = cand.judiciaire.length
-      ? `<ul>${cand.judiciaire.map(j => `<li><strong>${j.type_info} (${j.statut_exact}) :</strong> ${j.resume_factuel}</li>`).join("")}</ul>`
-      : `<p class="subtitle">Aucun élément signalé.</p>`;
-
-    const polHtml = cand.polemiques.length
-      ? `<ul>${cand.polemiques.map(p => `<li><span class="tag">${p.type}</span> <strong>${p.titre}</strong> (${p.date}) : ${p.description}</li>`).join("")}</ul>`
-      : `<p class="subtitle">Aucune déclaration ou polémique répertoriée.</p>`;
+      ? `<ul>${cand.judiciaire.map(j => `
+          <li>
+            <span class="tag tag-penal">${j.type_info}</span>
+            <strong>${j.statut_exact}</strong> (${j.date_fait}) : ${j.resume_factuel}
+            <br><span style="font-size:0.82rem; color:var(--muted);">
+              Inéligibilité : <strong>${j.ineligibilite || "Non"}</strong> · Plafond CNCCFP : <strong>${j.cnccfp_plafond_ok || "N/A"}</strong>
+              ${j.source_url ? ` · <a href="${j.source_url}" target="_blank" rel="noopener">Source</a>` : ""}
+            </span>
+          </li>
+        `).join("")}</ul>`
+      : `<p class="subtitle">Aucune procédure pénale en cours ni anomalie CNCCFP signalée.</p>`;
 
     container.innerHTML = `
       <div class="fiche-header">
@@ -873,11 +1015,32 @@
           <p style="font-size:0.86rem; margin-top:0.25rem;"><strong>Mandats clés :</strong> ${cand.mandats}</p>
           <p style="font-size:0.84rem; color:var(--muted); margin-top:0.2rem;">
             Sondages T1 : <strong>${cand.poll}%</strong> · Assiduité parlementaire : <strong>${cand.assiduite || "N/A"}</strong> · Temps de parole ARCOM : <strong>${cand.tempsParole || "N/A"}</strong>
+            ${cand.hatvpUrl ? ` · <a href="${cand.hatvpUrl}" target="_blank" rel="noopener">Déclaration HATVP</a>` : ""}
           </p>
         </div>
       </div>
 
+      ${penalBannerHtml}
+
       <div class="fiche-grid">
+        <div class="sub-box">
+          <h3>Pénal en cours, Judiciaire & Comptes (CNCCFP)</h3>
+          ${judHtml}
+        </div>
+
+        <div class="sub-box">
+          <h3>Déclarations & Polémiques du candidat</h3>
+          <div class="filter-bar">
+            <input type="text" id="local-pol-search" class="search-input" style="min-width:150px;" placeholder="Mot-clé..." oninput="filterLocalPolemiques('${cand.id}')" />
+            <select id="local-pol-type" class="sort-select" onchange="filterLocalPolemiques('${cand.id}')">
+              <option value="ALL">Tout</option>
+              <option value="Déclaration">Déclarations</option>
+              <option value="Polémique">Polémiques</option>
+            </select>
+          </div>
+          <div id="local-pol-list"></div>
+        </div>
+
         <div class="sub-box">
           <h3>Programme : ${cand.programme.titre || "Synthèse"}</h3>
           <p style="font-size:0.88rem; margin-bottom:0.6rem;"><strong>Points clés :</strong> ${cand.programme.pointsCles || "Non renseigné"}</p>
@@ -903,21 +1066,81 @@
           <h3>Équipe de campagne</h3>
           ${equipeHtml}
         </div>
-
-        <div class="sub-box">
-          <h3>Suivi Judiciaire & Comptes (CNCCFP)</h3>
-          ${judHtml}
-        </div>
-
-        <div class="sub-box">
-          <h3>Déclarations & Polémiques récentes</h3>
-          ${polHtml}
-        </div>
       </div>
     `;
+
+    filterLocalPolemiques(cand.id);
   }
 
-  // 4. Quiz
+  // 4. Recherche globale Déclarations & Polémiques (tous candidats ou un candidat)
+  function initGlobalPolemiquesFilter() {
+    const sel = document.getElementById("global-pol-cand");
+    sel.innerHTML = `<option value="ALL">Tous les candidats (${CANDIDATES.length})</option>`;
+    [...CANDIDATES].sort((a, b) => a.spectre - b.spectre).forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c.id;
+      opt.textContent = `${c.name} (${c.polemiques.length})`;
+      sel.appendChild(opt);
+    });
+    renderGlobalPolemiques();
+  }
+
+  function renderGlobalPolemiques() {
+    const kw = normalizeText(document.getElementById("global-pol-search").value);
+    const candFilter = document.getElementById("global-pol-cand").value;
+    const typeFilter = document.getElementById("global-pol-type").value;
+
+    const allItems = [];
+    CANDIDATES.forEach(c => {
+      if (candFilter !== "ALL" && c.id !== candFilter) return;
+      c.polemiques.forEach(p => {
+        if (typeFilter !== "ALL" && normalizeText(p.type) !== normalizeText(typeFilter)) return;
+        const hay = normalizeText(`${c.name} ${c.parti} ${p.titre} ${p.description} ${p.contexte_source}`);
+        if (kw && !hay.includes(kw)) return;
+        allItems.push({ cand: c, item: p });
+      });
+    });
+
+    // Tri antéchronologique (plus récent en premier)
+    allItems.sort((a, b) => String(b.item.date || "").localeCompare(String(a.item.date || "")));
+
+    document.getElementById("global-pol-count").textContent =
+      `${allItems.length} résultat(s) trouvé(s)` + (kw ? ` pour « ${document.getElementById("global-pol-search").value} »` : "");
+
+    const listEl = document.getElementById("global-pol-list");
+    if (allItems.length === 0) {
+      listEl.innerHTML = `<p class="subtitle">Aucune déclaration ou polémique ne correspond à votre recherche.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = allItems.map(({ cand, item }) => {
+      const isPol = normalizeText(item.type).includes("polemique");
+      const badgeClass = isPol ? "tag-polemique" : "tag-declaration";
+      return `
+        <div class="feed-item">
+          <div class="feed-meta">
+            <div>
+              <span class="tag ${badgeClass}">${item.type}</span>
+              <strong style="color:var(--text); font-size:0.92rem;">${cand.name}</strong>
+              <span>(${cand.parti})</span>
+            </div>
+            <div>
+              <span>${item.date || ""}</span>
+              · <button class="btn-outline" style="padding:0.15rem 0.45rem; font-size:0.75rem;" onclick="openFiche('${cand.id}')">Fiche candidat</button>
+            </div>
+          </div>
+          <div style="font-weight:700; margin-bottom:0.25rem;">${item.titre}</div>
+          <p style="font-size:0.88rem; color:#334155;">${item.description}</p>
+          <div style="font-size:0.8rem; color:var(--muted); margin-top:0.35rem;">
+            ${item.contexte_source ? `Contexte : ${item.contexte_source}` : ""}
+            ${item.source_url ? ` · <a href="${item.source_url}" target="_blank" rel="noopener">Consulter la source</a>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // 5. Quiz
   const userAnswers = Array(9).fill(0);
   function initQuiz() {
     const container = document.getElementById("quiz-questions");
@@ -965,7 +1188,7 @@
     `).join("");
   }
 
-  // 5. Parrainages (Validés CC + Revendiqués)
+  // 6. Parrainages
   function renderParrainages() {
     const TOTAL_ELUS = 42000;
     const totalValides = CANDIDATES.reduce((s, c) => s + (Number(c.parrainagesValides) || 0), 0);
@@ -1020,6 +1243,7 @@
         renderHemicycle();
         renderComparator();
         initFicheSelector();
+        initGlobalPolemiquesFilter();
         renderParrainages();
         statusEl.textContent = "BDD synchronisée (" + CANDIDATES.length + " candidats)";
         statusEl.className = "status-badge ok";
@@ -1028,7 +1252,7 @@
       }
     } catch (err) {
       console.error("Erreur de chargement :", err);
-      statusEl.textContent = "Erreur de synchronisation (redéployer nouvelle version Apps Script)";
+      statusEl.textContent = "Erreur de synchronisation";
       statusEl.className = "status-badge err";
     }
   }
