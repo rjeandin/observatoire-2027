@@ -159,7 +159,78 @@
 
     <!-- PAGE 1 : VUE D'ENSEMBLE + LISTE DES 9 AXES -->
     <section id="page-accueil" class="space-y-6">
+ <!-- HÉMICYCLE ASSEMBLÉE NATIONALE + TABLEAU SYNTHÉTIQUE ALLÉGÉ -->
+      <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Repérage Politique & Entonnoir</span>
+            <h2 class="text-base font-bold text-slate-900">Hémicycle Gauche → Droite & Synthèse Rapide</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs" id="filtres-blocs-hemicycle">
+            <button onclick="filtrerParBlocHemicycle('TOUS')" class="px-2.5 py-1 rounded-full font-semibold bg-slate-900 text-white">Tous les blocs</button>
+            <button onclick="filtrerParBlocHemicycle('GAUCHE')" class="px-2.5 py-1 rounded-full font-semibold bg-rose-100 text-rose-900">Gauche & Écologie</button>
+            <button onclick="filtrerParBlocHemicycle('CENTRE')" class="px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-900">Centre</button>
+            <button onclick="filtrerParBlocHemicycle('DROITE')" class="px-2.5 py-1 rounded-full font-semibold bg-blue-100 text-blue-900">Droite & Souverainistes</button>
+          </div>
+        </div>
 
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Demi-cercle SVG façon Assemblée Nationale -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-3 flex flex-col items-center">
+            <svg id="svg-hemicycle" viewBox="0 0 360 205" class="w-full max-w-sm overflow-visible"></svg>
+            <div class="w-full flex justify-between text-[10px] font-bold uppercase text-slate-500 px-3 mt-1">
+              <span class="text-rose-700">← Gauche</span>
+              <span class="text-amber-700">Centre</span>
+              <span class="text-blue-800">Droite →</span>
+            </div>
+          </div>
+
+          <!-- Tableau récapitulatif léger (5 colonnes + 1 colonne dynamique) -->
+          <div class="lg:col-span-7 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 text-xs">
+              <span class="font-bold text-slate-700">🎯 Trouver mon candidat :</span>
+              <select id="entonnoir-priorite" onchange="afficherHemicycleEtTableau()" class="border border-slate-300 rounded px-2 py-1 bg-white">
+                <option value="TOUS">Toutes priorités</option>
+                <option value="SOCIAL">Hausse SMIC & Retraite 60-62 ans</option>
+                <option value="LIBERAL">Baisse impôts & Retraite 64 ans</option>
+                <option value="ECOLO">Priorité Écologie & Renouvelables</option>
+                <option value="NUCLEAIRE">Priorité Nucléaire (EPR2)</option>
+                <option value="FERMETE">Fermeté Sécurité & Immigration</option>
+              </select>
+              <select id="entonnoir-eco" onchange="afficherHemicycleEtTableau()" class="border border-slate-300 rounded px-2 py-1 bg-white">
+                <option value="0">Qualité Éco : Toutes</option>
+                <option value="6">Éco ≥ 6/10</option>
+                <option value="7">Éco ≥ 7/10</option>
+              </select>
+            </div>
+
+            <div class="overflow-x-auto max-h-64 border border-slate-200 rounded-lg">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="sticky top-0 bg-slate-100 text-slate-700 border-b border-slate-200 z-10">
+                  <tr>
+                    <th class="p-2">Candidat</th>
+                    <th class="p-2 text-center">Sond. T1</th>
+                    <th class="p-2 text-center">Éco</th>
+                    <th class="p-2 text-right">Solde/an</th>
+                    <th class="p-2 text-center">
+                      <select id="colonne-axe-tableau" onchange="afficherHemicycleEtTableau()" class="bg-white border border-slate-300 rounded px-1.5 py-0.5 text-[11px] font-bold">
+                        <option value="Economie">Axe : Économie</option>
+                        <option value="Ecologie">Axe : Énergie/Écolo</option>
+                        <option value="Securite">Axe : Sécurité</option>
+                        <option value="Europe">Axe : Europe</option>
+                        <option value="Immigration">Axe : Immigration</option>
+                        <option value="Retraites">Axe : Retraites</option>
+                      </select>
+                    </th>
+                    <th class="p-2 text-center">9 Axes</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-synthese-accueil" class="divide-y divide-slate-100 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
           <div>
