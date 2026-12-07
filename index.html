@@ -7,7 +7,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f3f5f9;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
       --text: #0f172a;
@@ -22,7 +22,7 @@
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
       --radius: 12px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,6 +35,7 @@
       font-size: 14px;
     }
 
+    /* Header une ligne (Desktop) */
     .site-header {
       position: sticky;
       top: 0;
@@ -46,7 +47,7 @@
     }
 
     .header-row {
-      max-width: 1540px;
+      max-width: 1560px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -138,24 +139,21 @@
       transition: all 0.15s ease;
     }
 
-    .nav-btn:hover {
-      color: var(--text);
-      background: var(--surface-alt);
-    }
-
+    .nav-btn:hover { color: var(--text); background: var(--surface-alt); }
     .nav-btn.active {
       color: var(--accent);
       background: var(--accent-soft);
       border-color: #bfdbfe;
     }
 
-    @media (max-width: 1180px) {
+    @media (max-width: 1220px) {
       .header-row { flex-wrap: wrap; gap: 8px; }
       .nav-scroll { justify-content: flex-start; width: 100%; }
     }
 
+    /* Bandeau de sélection en auto-hide avec ronds alignés couleurs partis / hémicycle */
     .selection-wrapper {
-      max-width: 1540px;
+      max-width: 1560px;
       margin: 10px auto 0;
       padding: 0 16px;
     }
@@ -218,9 +216,9 @@
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
-      background: var(--surface-alt);
+      background: var(--cand-pastel, var(--surface-alt));
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--cand-border, var(--border));
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.1s ease, box-shadow 0.15s ease;
@@ -232,11 +230,13 @@
     }
 
     .cand-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       flex-shrink: 0;
       display: inline-block;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.15);
     }
 
     .pill-remove {
@@ -311,9 +311,9 @@
 
     .candidates-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 6px;
-      max-height: 240px;
+      max-height: 250px;
       overflow-y: auto;
     }
 
@@ -330,13 +330,14 @@
     }
 
     .cand-check-item.selected {
-      background: #ffffff;
+      background: var(--cand-pastel, #fff);
       font-weight: 700;
       box-shadow: inset 3px 0 0 var(--cand-color, var(--accent));
     }
 
+    /* Main Layout */
     .main-container {
-      max-width: 1540px;
+      max-width: 1560px;
       margin: 12px auto 44px;
       padding: 0 16px;
     }
@@ -449,6 +450,112 @@
       flex-shrink: 0;
     }
 
+    /* Hémicycle SVG */
+    .hemicycle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hemicycle-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    .hemi-seat {
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .hemi-seat:hover {
+      opacity: 0.85;
+    }
+
+    /* Fiche candidat */
+    .candidate-hero-banner {
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: var(--cand-pastel, var(--surface-alt));
+      border: 1px solid var(--cand-border, var(--border));
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .candidate-avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--cand-color, var(--accent));
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 680px) {
+      .kpi-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-mini {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .kpi-mini-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-mini-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .legal-card {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .legal-card.warn {
+      border-left-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .legal-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      align-items: center;
+    }
+
     .pill-status {
       display: inline-block;
       padding: 2px 8px;
@@ -528,25 +635,6 @@
       border: 1px solid #fde68a;
     }
 
-    .candidate-hero {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .candidate-avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--cand-color, var(--accent));
-      background: var(--surface-alt);
-      flex-shrink: 0;
-    }
-
     .sim-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -575,14 +663,6 @@
       transition: width 0.2s ease;
       white-space: nowrap;
     }
-
-    .legal-item {
-      padding: 9px 11px;
-      border-radius: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
-    }
   </style>
 </head>
 <body>
@@ -595,18 +675,20 @@
         <button id="btnForceSync" class="btn-sync" type="button" title="Forcer la synchronisation Google Sheets">↻ Sync</button>
       </div>
       <nav class="nav-scroll" aria-label="Navigation principale">
-        <button class="nav-btn active" data-page="radar">1. Radar</button>
-        <button class="nav-btn" data-page="comparateur">2. Comparateur</button>
-        <button class="nav-btn" data-page="fiche">3. Fiche candidat</button>
-        <button class="nav-btn" data-page="polemiques">4. Polémiques</button>
-        <button class="nav-btn" data-page="quiz">5. Quiz</button>
-        <button class="nav-btn" data-page="sondages">6. Sondages &amp; T2</button>
-        <button class="nav-btn" data-page="parrainages">7. Parrainages &amp; Idées</button>
-        <button class="nav-btn" data-page="methodo">8. Méthodo</button>
+        <button class="nav-btn active" data-page="hemicycle">1. Hémicycle</button>
+        <button class="nav-btn" data-page="radar">2. Radar</button>
+        <button class="nav-btn" data-page="comparateur">3. Comparateur</button>
+        <button class="nav-btn" data-page="fiche">4. Fiche candidat</button>
+        <button class="nav-btn" data-page="polemiques">5. Polémiques</button>
+        <button class="nav-btn" data-page="quiz">6. Quiz</button>
+        <button class="nav-btn" data-page="sondages">7. Sondages &amp; T2</button>
+        <button class="nav-btn" data-page="parrainages">8. Parrainages &amp; Idées</button>
+        <button class="nav-btn" data-page="methodo">9. Méthodo</button>
       </nav>
     </div>
   </header>
 
+  <!-- Bandeau auto-hide avec pastilles alignées sur les couleurs de l'hémicycle / partis -->
   <div class="selection-wrapper">
     <div class="selection-bar" id="selectionBar">
       <div class="selection-compact" id="selectionCompact">
@@ -626,7 +708,8 @@
             <button class="mini-btn" id="btnSelectNone" type="button">Aucun</button>
           </div>
           <div class="drawer-actions">
-            <button class="mini-btn active" data-sort="ordre" type="button">Ordre fiche</button>
+            <button class="mini-btn active" data-sort="spectre" type="button">Ordre hémicycle</button>
+            <button class="mini-btn" data-sort="ordre" type="button">Ordre fiche</button>
             <button class="mini-btn" data-sort="nom" type="button">Nom A-Z</button>
             <button class="mini-btn" data-sort="sondage" type="button">Sondage 1er tour</button>
           </div>
@@ -638,11 +721,45 @@
 
   <main class="main-container" id="mainContainer">
 
-    <!-- PAGE 1 : RADAR -->
-    <section class="page-section active" id="page-radar">
+    <!-- PAGE 1 : HÉMICYCLE INTERACTIF -->
+    <section class="page-section active" id="page-hemicycle">
       <div class="page-header">
-        <h1 class="page-title">1. Radar thématique des candidats</h1>
+        <h1 class="page-title">1. Hémicycle politique &amp; Spectre des candidatures</h1>
         <span class="page-subtitle" id="lastUpdateLabel">Synchronisation en cours…</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Répartition gauche → droite (cliquer sur un siège pour ouvrir la fiche)</div>
+          <div class="hemicycle-wrap">
+            <svg id="hemicycleSvg" viewBox="0 0 640 350" style="width:100%; max-width:620px; height:auto;"></svg>
+            <div class="hemicycle-legend" id="hemicycleLegend"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Tableau de synthèse par bloc politique</div>
+          <div style="overflow-x:auto; max-height:420px; overflow-y:auto;">
+            <table id="hemicycleTable">
+              <thead>
+                <tr>
+                  <th>Candidat</th>
+                  <th>Parti / Logo</th>
+                  <th>Bloc</th>
+                  <th>Statut</th>
+                  <th>Sondage T1</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 : RADAR -->
+    <section class="page-section" id="page-radar">
+      <div class="page-header">
+        <h1 class="page-title">2. Radar thématique des candidats</h1>
+        <span class="page-subtitle">Comparaison multidimensionnelle sur les 9 axes programmatiques</span>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -652,13 +769,13 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-title">Indicateurs clés des candidats sélectionnés</div>
+          <div class="card-title">Indicateurs parlementaires, médiatiques &amp; économiques</div>
           <div style="overflow-x:auto;">
             <table id="radarSummaryTable">
               <thead>
                 <tr>
                   <th>Candidat</th>
-                  <th>Parti / Logo</th>
+                  <th>Parti</th>
                   <th>Sondage T1</th>
                   <th>Assiduité</th>
                   <th>Parole ARCOM</th>
@@ -671,11 +788,11 @@
       </div>
     </section>
 
-    <!-- PAGE 2 : COMPARATEUR -->
+    <!-- PAGE 3 : COMPARATEUR -->
     <section class="page-section" id="page-comparateur">
       <div class="page-header">
-        <h1 class="page-title">2. Comparateur analytique</h1>
-        <span class="page-subtitle">Comparaison côte à côte des partis, sondages, parrainages et audits budgétaires</span>
+        <h1 class="page-title">3. Comparateur analytique &amp; Audit budgétaire</h1>
+        <span class="page-subtitle">Comparaison côte à côte des partis, chiffrages budgétaires, qualité économique et parrainages</span>
       </div>
       <div class="card">
         <div class="card-title">Matrice comparative des candidats sélectionnés</div>
@@ -690,11 +807,11 @@
       </div>
     </section>
 
-    <!-- PAGE 3 : FICHE CANDIDAT -->
+    <!-- PAGE 4 : FICHE CANDIDAT -->
     <section class="page-section" id="page-fiche">
       <div class="page-header">
-        <h1 class="page-title">3. Fiche candidat</h1>
-        <span class="page-subtitle">Parcours, programme, logo &amp; mouvement, transparence HATVP, comptes CNCCFP et suivis judiciaires</span>
+        <h1 class="page-title">4. Fiche candidat détaillée</h1>
+        <span class="page-subtitle">Parcours, programme, équipe, transparence HATVP, comptes CNCCFP et suivis judiciaires</span>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -707,14 +824,15 @@
         <div class="card">
           <div class="card-title">Suivi juridique, pénal &amp; conformité (HATVP / CNCCFP)</div>
           <div id="ficheLegalContainer"></div>
+          <div id="ficheExtraContainer" style="margin-top:14px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 4 : POLÉMIQUES -->
+    <!-- PAGE 5 : POLÉMIQUES -->
     <section class="page-section" id="page-polemiques">
       <div class="page-header">
-        <h1 class="page-title">4. Polémiques &amp; déclarations documentées</h1>
+        <h1 class="page-title">5. Polémiques &amp; déclarations documentées</h1>
         <span class="page-subtitle">Filtrage automatique selon les candidats sélectionnés</span>
       </div>
       <div class="card">
@@ -735,11 +853,11 @@
       </div>
     </section>
 
-    <!-- PAGE 5 : QUIZ -->
+    <!-- PAGE 6 : QUIZ -->
     <section class="page-section" id="page-quiz">
       <div class="page-header">
-        <h1 class="page-title">5. Quiz d'affinité programmatique</h1>
-        <span class="page-subtitle">Évaluez la proximité de vos réponses avec les positions sur les axes</span>
+        <h1 class="page-title">6. Quiz d'affinité programmatique</h1>
+        <span class="page-subtitle">Évaluez la proximité de vos réponses avec les positions sur les 9 axes</span>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -756,11 +874,11 @@
       </div>
     </section>
 
-    <!-- PAGE 6 : SONDAGES & SIMULATEUR T2 -->
+    <!-- PAGE 7 : SONDAGES & SIMULATEUR T2 -->
     <section class="page-section" id="page-sondages">
       <div class="page-header">
-        <h1 class="page-title">6. Sondages — 1er tour &amp; Simulateur / Duels du 2nd tour</h1>
-        <span class="page-subtitle">Intentions de vote, simulation de duel et hypothèses de second tour</span>
+        <h1 class="page-title">7. Sondages — 1er tour &amp; Simulateur / Duels du 2nd tour</h1>
+        <span class="page-subtitle">Intentions de vote, simulation interactive de duel et hypothèses de second tour</span>
       </div>
       <div id="silenceBannerContainer"></div>
 
@@ -824,10 +942,10 @@
       </div>
     </section>
 
-    <!-- PAGE 7 : PARRAINAGES & IDÉES -->
+    <!-- PAGE 8 : PARRAINAGES & BOÎTE À IDÉES -->
     <section class="page-section" id="page-parrainages">
       <div class="page-header">
-        <h1 class="page-title">7. Parrainages, Boîte à idées &amp; Administration</h1>
+        <h1 class="page-title">8. Parrainages, Boîte à idées &amp; Administration</h1>
         <span class="page-subtitle">Suivi des parrainages, soumission de suggestions et gestion administrative</span>
       </div>
 
@@ -861,6 +979,7 @@
               <label for="featCategorie">Catégorie</label>
               <select id="featCategorie">
                 <option value="Suggestion">Suggestion</option>
+                <option value="Simulateur">Simulateur</option>
                 <option value="Donnée / Source">Donnée / Source</option>
                 <option value="Interface / UX">Interface / UX</option>
                 <option value="Signalement">Signalement</option>
@@ -912,11 +1031,11 @@
       </div>
     </section>
 
-    <!-- PAGE 8 : MÉTHODOLOGIE -->
+    <!-- PAGE 9 : MÉTHODOLOGIE -->
     <section class="page-section" id="page-methodo">
       <div class="page-header">
-        <h1 class="page-title">8. Méthodologie &amp; Gouvernance des données</h1>
-        <span class="page-subtitle">Sources officielles, périodicité et cadre électoral</span>
+        <h1 class="page-title">9. Méthodologie &amp; Gouvernance des données</h1>
+        <span class="page-subtitle">Sources officielles, repères macroéconomiques et cadre électoral</span>
       </div>
       <div class="card">
         <div class="card-title">Sources &amp; règles d'affichage</div>
@@ -939,150 +1058,82 @@
     const APPS_SCRIPT_URL = URL_FLUX_JSON;
     const ADMIN_ACCESS_KEY = window.OBSERVATOIRE_ADMIN_KEY || "obs2027admin";
 
-    // Palette dédiée et stable par candidat
-    const CANDIDATE_COLORS = {
-      "cand_01": "#1d4ed8", // Marine Le Pen (bleu marine)
-      "cand_02": "#dc2626", // Jean-Luc Mélenchon (rouge)
-      "cand_03": "#0284c7", // Édouard Philippe (bleu horizon)
-      "cand_04": "#ec4899", // Raphaël Glucksmann (rose/magenta)
-      "cand_05": "#0d9488", // David Lisnard (sarcelle)
-      "cand_06": "#f59e0b", // Gabriel Attal (ambre/or)
-      "cand_07": "#2563eb", // Bruno Retailleau (bleu LR)
-      "cand_08": "#312e81", // Éric Zemmour (indigo foncé)
-      "cand_09": "#b91c1c", // Fabien Roussel (cr Crimson PCF)
-      "cand_10": "#4f46e5", // Dominique de Villepin (indigo)
-      "cand_11": "#16a34a"  // Teddy Riner (vert)
+    // Couleurs officielles alignées sur les partis / blocs de l'hémicycle
+    const PARTY_THEME_BY_NAME = {
+      "Nathalie Arthaud": { bloc: "Extrême gauche", blocKey: "eg", spectre: 5, color: "#991b1b", pastel: "#fef2f2" },
+      "Jean-Luc Mélenchon": { bloc: "Gauche radicale (LFI)", blocKey: "eg", spectre: 12, color: "#dc2626", pastel: "#fef2f2" },
+      "Fabien Roussel": { bloc: "Gauche (PCF)", blocKey: "g", spectre: 20, color: "#b91c1c", pastel: "#fef2f2" },
+      "François Ruffin": { bloc: "Gauche (Debout !)", blocKey: "g", spectre: 25, color: "#e11d48", pastel: "#fff1f2" },
+      "Marine Tondelier": { bloc: "Écologistes (EELV)", blocKey: "g", spectre: 30, color: "#16a34a", pastel: "#f0fdf4" },
+      "Raphaël Glucksmann": { bloc: "Social-démocratie (PP / PS)", blocKey: "g", spectre: 36, color: "#ec4899", pastel: "#fdf2f8" },
+      "Delphine Batho": { bloc: "Écologie intégrale (GÉ)", blocKey: "g", spectre: 40, color: "#15803d", pastel: "#f0fdf4" },
+      "Gabriel Attal": { bloc: "Centre (Renaissance)", blocKey: "c", spectre: 48, color: "#f59e0b", pastel: "#fffbeb" },
+      "Édouard Philippe": { bloc: "Centre-droit (Horizons)", blocKey: "c", spectre: 52, color: "#0284c7", pastel: "#f0f9ff" },
+      "Dominique de Villepin": { bloc: "Droite gaulliste", blocKey: "d", spectre: 58, color: "#4f46e5", pastel: "#eef2ff" },
+      "Xavier Bertrand": { bloc: "Droite (LR)", blocKey: "d", spectre: 62, color: "#2563eb", pastel: "#eff6ff" },
+      "Laurent Wauquiez": { bloc: "Droite (LR)", blocKey: "d", spectre: 66, color: "#1d4ed8", pastel: "#eff6ff" },
+      "David Lisnard": { bloc: "Droite libérale (NE)", blocKey: "d", spectre: 70, color: "#0d9488", pastel: "#f0fdfa" },
+      "Bruno Retailleau": { bloc: "Droite conservatrice (LR)", blocKey: "d", spectre: 74, color: "#1e40af", pastel: "#eff6ff" },
+      "Nicolas Dupont-Aignan": { bloc: "Souverainiste (DLF)", blocKey: "ed", spectre: 80, color: "#4338ca", pastel: "#eef2ff" },
+      "Marine Le Pen": { bloc: "Extrême droite (RN)", blocKey: "ed", spectre: 84, color: "#0f296b", pastel: "#eff6ff" },
+      "Éric Zemmour": { bloc: "Extrême droite (Reconquête)", blocKey: "ed", spectre: 88, color: "#312e81", pastel: "#eef2ff" },
+      "Florian Philippot": { bloc: "Souverainiste (Les Patriotes)", blocKey: "ed", spectre: 91, color: "#475569", pastel: "#f8fafc" },
+      "François Asselineau": { bloc: "Souverainiste (UPR)", blocKey: "ed", spectre: 94, color: "#64748b", pastel: "#f8fafc" },
+      "Natacha Polony": { bloc: "Hors-clivage / Divers", blocKey: "divers", spectre: 97, color: "#7c3aed", pastel: "#f5f3ff" },
+      "Teddy Riner": { bloc: "Hors-clivage / Divers", blocKey: "divers", spectre: 99, color: "#059669", pastel: "#ecfdf5" }
     };
 
-    const FALLBACK_PALETTE = ["#1d4ed8", "#dc2626", "#0284c7", "#ec4899", "#0d9488", "#f59e0b", "#7c3aed", "#16a34a", "#ea580c", "#475569"];
+    const BLOC_COLORS = {
+      eg: { label: "Extrême gauche / LFI", color: "#dc2626" },
+      g: { label: "Gauche / Écologie", color: "#ec4899" },
+      c: { label: "Centre / Horizons", color: "#f59e0b" },
+      d: { label: "Droite / LR", color: "#2563eb" },
+      ed: { label: "Extrême droite / Souverainistes", color: "#0f296b" },
+      divers: { label: "Hors-clivage / Divers", color: "#7c3aed" }
+    };
 
-    function getCandidateColor(cand, index = 0) {
-      if (cand && cand.id && CANDIDATE_COLORS[cand.id]) return CANDIDATE_COLORS[cand.id];
-      return FALLBACK_PALETTE[index % FALLBACK_PALETTE.length];
+    function getCandidateTheme(cand) {
+      const byName = cand && cand.nom ? PARTY_THEME_BY_NAME[cand.nom] : null;
+      return {
+        bloc: (cand && cand.bloc) || (byName && byName.bloc) || "Hors-clivage / Divers",
+        blocKey: (cand && cand.blocKey) || (byName && byName.blocKey) || "divers",
+        spectre: Number((cand && cand.spectre) || (byName && byName.spectre) || 95),
+        color: (cand && cand.partyColor) || (byName && byName.color) || "#475569",
+        pastel: (cand && cand.partyPastel) || (byName && byName.pastel) || "#f8fafc"
+      };
     }
 
     const DEFAULT_DATA = {
       meta: {
         projet: "Observatoire Présidentielle 2027",
-        derniere_mise_a_jour: "2026-12-07T09:30:00Z",
-        silence_electoral_actif: false,
-        message_legal: "Données analytiques locales (en attente de synchro réseau)."
+        derniere_mise_a_jour: "2026-12-07",
+        silence_electoral_actif: false
       },
       candidats: [
-        {
-          id: "cand_01", nom: "Marine Le Pen", parti: "Rassemblement National (RN)", statut_candidature: "Déclaré", age: 58,
-          formation: "Université Paris II Panthéon-Assas (DEA Droit pénal)", metier_origine: "Avocate",
-          mandats_cles: "Députée du Pas-de-Calais, Présidente du groupe RN à l'Assemblée nationale",
-          hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 78, arcom_temps_parole_min: 510,
-          photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Marine_Le_Pen.jpg",
-          logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Rassemblement_National.svg",
-          sondage_t1: 32.5, parrainages: 450,
-          axes: [45, 30, 90, 25, 95, 55, 65, 60, 50],
-          juridiqueList: [{ type_info: "Judiciaire", statut_exact: "Condamnation en appel - Pourvoi en cassation en cours", date_fait: "2026-07-07", resume_factuel: "Affaire des assistants parlementaires européens (recours suspensif en cassation sur la peine d'inéligibilité).", ineligibilite: "En cassation", cnccfp_plafond_ok: "Oui", source_url: "https://www.courdecassation.fr" }],
-          polemiques: [{ date: "2026-07-07", type: "Polémique", sujet: "Maintien de candidature malgré le procès en appel", detail: "Pourvoi en cassation contre la peine d'inéligibilité dans l'affaire des assistants parlementaires.", source: "Conseil constitutionnel" }]
-        },
-        {
-          id: "cand_02", nom: "Jean-Luc Mélenchon", parti: "La France Insoumise (LFI)", statut_candidature: "Déclaré", age: 75,
-          formation: "Université de Franche-Comté (Licence de philosophie)", metier_origine: "Professeur de français / Journaliste",
-          mandats_cles: "Ancien député européen, ancien député des Bouches-du-Rhône, ancien ministre",
-          hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 465,
-          photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Luc_M%C3%A9lenchon_(Place_au_Peuple)_001_(red%C3%A9coup%C3%A9).jpg",
-          logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/LOGO-LFI-2026.png",
-          sondage_t1: 18.0, parrainages: 420,
-          axes: [85, 80, 35, 45, 30, 95, 90, 88, 85],
-          juridiqueList: [{ type_info: "CNCCFP", statut_exact: "Comptes validés (2022)", date_fait: "2023-02-10", resume_factuel: "Compte de campagne 2022 approuvé après réformations mineures.", ineligibilite: "Non", cnccfp_plafond_ok: "Oui", source_url: "https://www.cnccfp.fr" }],
-          polemiques: [{ date: "2026-10-15", type: "Déclaration", sujet: "Stratégie d'union & VIe République", detail: "Propositions sur la convocation d'une constituante et le calendrier de campagne.", source: "Presse nationale" }]
-        },
-        {
-          id: "cand_03", nom: "Édouard Philippe", parti: "Horizons", statut_candidature: "Déclaré", age: 56,
-          formation: "Sciences Po Paris / ENA", metier_origine: "Conseiller d'État / Avocat",
-          mandats_cles: "Maire du Havre, Ancien Premier ministre (2017-2020)",
-          hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 390,
-          photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89douard_Philippe.jpg",
-          logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Horizons.svg",
-          sondage_t1: 19.5, parrainages: 520,
-          axes: [62, 55, 70, 85, 58, 50, 35, 45, 60],
-          juridiqueList: [{ type_info: "HATVP", statut_exact: "Déclarations d'intérêts et de situation patrimoniale déposées", date_fait: "2026-06-01", resume_factuel: "Aucun contentieux pénal personnel signalé.", ineligibilite: "Non", cnccfp_plafond_ok: "Oui", source_url: "https://www.hatvp.fr" }],
-          polemiques: [{ date: "2026-11-10", type: "Déclaration", sujet: "Trajectoire budgétaire & retraites", detail: "Prises de position sur la maîtrise du déficit public et le financement des retraites.", source: "Horizons" }]
-        },
-        {
-          id: "cand_04", nom: "Raphaël Glucksmann", parti: "Place Publique", statut_candidature: "Déclaré", age: 47,
-          formation: "Sciences Po Paris", metier_origine: "Essayiste / Réalisateur",
-          mandats_cles: "Député européen (depuis 2019)",
-          hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 86, arcom_temps_parole_min: 370,
-          photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rapha%C3%ABl_Glucksmann.jpg",
-          logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Place_publique.svg",
-          sondage_t1: 12.5, parrainages: 240,
-          axes: [70, 82, 50, 92, 42, 78, 70, 65, 75],
-          juridiqueList: [{ type_info: "HATVP / PE", statut_exact: "Déclarations d'intérêts européens et HATVP à jour", date_fait: "2026-05-15", resume_factuel: "Suivi de conformité parlementaire européen sans manquement signalé.", ineligibilite: "Non", cnccfp_plafond_ok: "Oui", source_url: "https://www.hatvp.fr" }],
-          polemiques: [{ date: "2026-10-10", type: "Déclaration", sujet: "Investiture primaire social-démocrate", detail: "Désignation comme candidat commun de la primaire social-démocrate.", source: "LCP" }]
-        },
-        {
-          id: "cand_05", nom: "David Lisnard", parti: "Nouvelle Énergie", statut_candidature: "Déclaré", age: 57,
-          formation: "Sciences Po Paris / Université Paris-Dauphine", metier_origine: "Cadre dirigeant / Élu local",
-          mandats_cles: "Maire de Cannes, Président de l'AMF",
-          hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 310,
-          photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/David_Lisnard.jpg",
-          logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Nouvelle_%C3%89nergie.png",
-          sondage_t1: 4.5, parrainages: 390,
-          axes: [30, 45, 78, 70, 72, 40, 30, 75, 55],
-          juridiqueList: [{ type_info: "HATVP", statut_exact: "Déclaration de situation patrimoniale et d'intérêts à jour", date_fait: "2026-04-20", resume_factuel: "Gestion communale suivie par la Chambre régionale des comptes.", ineligibilite: "Non", cnccfp_plafond_ok: "Oui", source_url: "https://www.hatvp.fr" }],
-          polemiques: [{ date: "2026-10-18", type: "Déclaration", sujet: "Décentralisation & dépense publique", detail: "Plaidoyer pour la liberté locale et la baisse de la dépense de l'État.", source: "Nouvelle Énergie" }]
-        },
-        {
-          id: "cand_06", nom: "Gabriel Attal", parti: "Renaissance", statut_candidature: "Déclaré", age: 37,
-          formation: "Sciences Po Paris / Université Paris II", metier_origine: "Cabinet ministériel",
-          mandats_cles: "Député des Hauts-de-Seine, Ancien Premier ministre",
-          hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 82, arcom_temps_parole_min: 410,
-          photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gabriel_Attal.jpg",
-          logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-LREM-noir.svg",
-          sondage_t1: 13.0, parrainages: 460,
-          axes: [58, 60, 68, 88, 55, 55, 40, 50, 68],
-          juridiqueList: [{ type_info: "HATVP", statut_exact: "Déclarations ministérielles et parlementaires déposées", date_fait: "2026-05-02", resume_factuel: "Aucun dossier judiciaire ou contentieux électoral signalé.", ineligibilite: "Non", cnccfp_plafond_ok: "Oui", source_url: "https://www.hatvp.fr" }],
-          polemiques: [{ date: "2026-11-12", type: "Déclaration", sujet: "Bilan & réformes structurelles", detail: "Débats autour de l'organisation du travail et de la sécurité du quotidien.", source: "Renaissance" }]
-        },
-        {
-          id: "cand_07", nom: "Bruno Retailleau", parti: "Les Républicains (LR)", statut_candidature: "Déclaré", age: 66,
-          formation: "Sciences Po Paris / Maîtrise de sciences économiques", metier_origine: "Cadre dirigeant",
-          mandats_cles: "Sénateur de la Vendée, Ancien ministre de l'Intérieur",
-          hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 88, arcom_temps_parole_min: 345,
-          photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bruno_Retailleau.jpg",
-          logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-Les-R%C3%A9publicains-2024.jpg",
-          sondage_t1: 9.5, parrainages: 430,
-          axes: [38, 40, 88, 65, 85, 42, 32, 50, 52],
-          juridiqueList: [{ type_info: "HATVP", statut_exact: "Déclarations sénatoriales et ministérielles à jour", date_fait: "2026-05-10", resume_factuel: "Aucun dossier judiciaire personnel signalé.", ineligibilite: "Non", cnccfp_plafond_ok: "Oui", source_url: "https://www.hatvp.fr" }],
-          polemiques: [{ date: "2026-11-14", type: "Déclaration", sujet: "Ordre public & droit d'asile", detail: "Propositions sur le durcissement des règles migratoires et pénales.", source: "Les Républicains" }]
-        },
-        {
-          id: "cand_08", nom: "Éric Zemmour", parti: "Reconquête", statut_candidature: "Déclaré", age: 68,
-          formation: "Sciences Po Paris", metier_origine: "Journaliste / Essayiste",
-          mandats_cles: "Président de Reconquête",
-          hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 260,
-          photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89ric_Zemmour.jpg",
-          logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_du_parti_Reconqu%C3%AAte.svg",
-          sondage_t1: 5.5, parrainages: 115,
-          axes: [28, 25, 92, 30, 98, 35, 35, 55, 45],
-          juridiqueList: [{ type_info: "Judiciaire / CNCCFP", statut_exact: "Suivi des procédures d'expression publique et comptes 2022", date_fait: "2026-03-15", resume_factuel: "Procédures liées à la liberté d'expression / diffamation et comptes de campagne contrôlés.", ineligibilite: "Non", cnccfp_plafond_ok: "Oui", source_url: "https://www.cnccfp.fr" }],
-          polemiques: [{ date: "2026-10-22", type: "Déclaration", sujet: "Identité & souveraineté nationale", detail: "Déclarations sur la priorité nationale et la réforme des politiques migratoires.", source: "Reconquête" }]
-        }
+        { id: "cand_01", nom: "Marine Le Pen", parti: "Rassemblement National (RN)", statut_candidature: "Déclaré", age: 58, formation: "Université Paris II Panthéon-Assas (DEA Droit pénal)", metier_origine: "Avocate", mandats_cles: "Députée du Pas-de-Calais, Présidente du groupe RN à l'Assemblée nationale", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 78, arcom_temps_parole_min: 510, photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Marine_Le_Pen.jpg", logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Rassemblement_National.svg", sondage_t1: 32.5, parrainages: 450, axes: [45, 30, 90, 25, 95, 55, 65, 60, 50], juridiqueList: [{ type_info: "Judiciaire", statut_exact: "Condamnation en appel - Pourvoi en cassation en cours", date_fait: "2026-07-07", resume_factuel: "Affaire des assistants parlementaires européens (recours suspensif en cassation sur la peine d'inéligibilité).", ineligibilite: "En cassation", cnccfp_plafond_ok: "Oui", source_url: "https://www.courdecassation.fr" }] },
+        { id: "cand_02", nom: "Jean-Luc Mélenchon", parti: "La France Insoumise (LFI)", statut_candidature: "Déclaré", age: 75, formation: "Université de Franche-Comté (Licence de philosophie)", metier_origine: "Professeur de français / Journaliste", mandats_cles: "Ancien député européen, ancien député des Bouches-du-Rhône, ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 465, photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Luc_M%C3%A9lenchon_(Place_au_Peuple)_001_(red%C3%A9coup%C3%A9).jpg", logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/LOGO-LFI-2026.png", sondage_t1: 18.0, parrainages: 420, axes: [85, 80, 35, 45, 30, 95, 90, 88, 85], juridiqueList: [{ type_info: "CNCCFP", statut_exact: "Comptes validés (2022)", date_fait: "2023-02-10", resume_factuel: "Compte de campagne 2022 approuvé après réformations mineures.", ineligibilite: "Non", cnccfp_plafond_ok: "Oui", source_url: "https://www.cnccfp.fr" }] },
+        { id: "cand_03", nom: "Édouard Philippe", parti: "Horizons", statut_candidature: "Déclaré", age: 56, formation: "Sciences Po Paris / ENA", metier_origine: "Conseiller d'État / Avocat", mandats_cles: "Maire du Havre, Ancien Premier ministre (2017-2020)", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 390, photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89douard_Philippe.jpg", logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Horizons.svg", sondage_t1: 19.5, parrainages: 520, axes: [62, 55, 70, 85, 58, 50, 35, 45, 60], juridiqueList: [{ type_info: "HATVP", statut_exact: "Déclarations d'intérêts et de situation patrimoniale déposées", date_fait: "2026-06-01", resume_factuel: "Aucun contentieux pénal personnel signalé.", ineligibilite: "Non", cnccfp_plafond_ok: "Oui", source_url: "https://www.hatvp.fr" }] },
+        { id: "cand_04", nom: "Raphaël Glucksmann", parti: "Place Publique", statut_candidature: "Déclaré", age: 47, formation: "Sciences Po Paris", metier_origine: "Essayiste / Réalisateur", mandats_cles: "Député européen (depuis 2019)", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 86, arcom_temps_parole_min: 370, photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rapha%C3%ABl_Glucksmann.jpg", logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Place_publique.svg", sondage_t1: 12.5, parrainages: 240, axes: [70, 82, 50, 92, 42, 78, 70, 65, 75], juridiqueList: [] },
+        { id: "cand_05", nom: "David Lisnard", parti: "Nouvelle Énergie", statut_candidature: "Déclaré", age: 57, formation: "Sciences Po Paris / Université Paris-Dauphine", metier_origine: "Cadre dirigeant / Élu local", mandats_cles: "Maire de Cannes, Président de l'AMF", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 310, photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/David_Lisnard.jpg", logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Nouvelle_%C3%89nergie.png", sondage_t1: 4.5, parrainages: 390, axes: [30, 45, 78, 70, 72, 40, 30, 75, 55], juridiqueList: [] },
+        { id: "cand_06", nom: "Gabriel Attal", parti: "Renaissance", statut_candidature: "Déclaré", age: 37, formation: "Sciences Po Paris / Université Paris II", metier_origine: "Cabinet ministériel", mandats_cles: "Député des Hauts-de-Seine, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 82, arcom_temps_parole_min: 410, photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Gabriel_Attal.jpg", logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-LREM-noir.svg", sondage_t1: 13.0, parrainages: 460, axes: [58, 60, 68, 88, 55, 55, 40, 50, 68], juridiqueList: [] },
+        { id: "cand_07", nom: "Bruno Retailleau", parti: "Les Républicains (LR)", statut_candidature: "Déclaré", age: 66, formation: "Sciences Po Paris", metier_origine: "Cadre dirigeant", mandats_cles: "Sénateur de la Vendée, Ancien ministre de l'Intérieur", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 88, arcom_temps_parole_min: 345, photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Bruno_Retailleau.jpg", logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-Les-R%C3%A9publicains-2024.jpg", sondage_t1: 9.5, parrainages: 430, axes: [38, 40, 88, 65, 85, 42, 32, 50, 52], juridiqueList: [] },
+        { id: "cand_08", nom: "Éric Zemmour", parti: "Reconquête", statut_candidature: "Déclaré", age: 68, formation: "Sciences Po Paris", metier_origine: "Journaliste / Essayiste", mandats_cles: "Président de Reconquête", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 260, photo_url: "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89ric_Zemmour.jpg", logo_parti_url: "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_du_parti_Reconqu%C3%AAte.svg", sondage_t1: 5.5, parrainages: 115, axes: [28, 25, 92, 30, 98, 35, 35, 55, 45], juridiqueList: [] }
       ],
       duels_tour2: [
         { candidat_a: "Marine Le Pen", candidat_b: "Édouard Philippe", score_a: 47.0, score_b: 53.0, institut: "Simulation / Baromètre 2027", date: "2026-12-06" },
         { candidat_a: "Marine Le Pen", candidat_b: "Gabriel Attal", score_a: 48.5, score_b: 51.5, institut: "Simulation / Baromètre 2027", date: "2026-12-06" },
         { candidat_a: "Édouard Philippe", candidat_b: "Jean-Luc Mélenchon", score_a: 61.0, score_b: 39.0, institut: "Simulation / Baromètre 2027", date: "2026-12-06" }
       ],
-      features: [
-        { id_demande: "FEAT-001", date: "2026-12-06", auteur_email: "admin@observatoire2027.fr", categorie: "Simulateur", titre: "Simulateur budgétaire et duels du 2nd tour", description: "Permettre de simuler des confrontations du 2nd tour et de suivre les demandes.", statut: "Validé", reponse_admin: "Intégré dans l'application." }
-      ],
+      features: [],
       benchmarks: [],
       thinkTanks: []
     };
 
     const state = {
       data: DEFAULT_DATA,
-      activePage: "radar",
+      activePage: "hemicycle",
       selectedIds: new Set(),
-      sortMode: "ordre",
+      sortMode: "spectre",
       isSelectionExpanded: false,
       isAdminUnlocked: false,
       syncStatus: "loading",
@@ -1117,9 +1168,7 @@
 
     function normaliserDonneesImportees(raw) {
       if (!raw || typeof raw !== "object") return state.data;
-      if (raw.ok === false && raw.error) {
-        throw new Error(raw.error);
-      }
+      if (raw.ok === false && raw.error) throw new Error(raw.error);
 
       const base = state.data || DEFAULT_DATA;
       const cfgMap = {};
@@ -1146,9 +1195,7 @@
         const id = c.id || ("cand_" + String(idx + 1).padStart(2, "0"));
         const fb = fallbackMap[id] || {};
         const nom = String(c.name || c.nom || fb.nom || "").trim();
-
-        const sondageT1 = parseNumSafe(c.poll ?? c.sondage_t1) ?? fb.sondage_t1 ?? null;
-        const parrainagesVal = parseNumSafe(c.parrainagesValides ?? c.parrainages) ?? fb.parrainages ?? null;
+        const theme = getCandidateTheme({ nom, bloc: c.bloc, blocKey: c.blocKey, spectre: c.spectre, partyColor: c.partyColor, partyPastel: c.partyPastel });
 
         let pols = [];
         if (Array.isArray(c.polemiques) && c.polemiques.length > 0) {
@@ -1160,16 +1207,11 @@
             source: p.source || "",
             lien: p.lien || p.url || ""
           }));
-        } else if (Array.isArray(fb.polemiques)) {
-          pols = fb.polemiques;
         }
 
-        let juridiqueList = [];
-        if (Array.isArray(c.judiciaire) && c.judiciaire.length > 0) {
-          juridiqueList = c.judiciaire;
-        } else if (Array.isArray(fb.juridiqueList) && fb.juridiqueList.length > 0) {
-          juridiqueList = fb.juridiqueList;
-        }
+        const juridiqueList = Array.isArray(c.judiciaire)
+          ? c.judiciaire
+          : (Array.isArray(fb.juridiqueList) ? fb.juridiqueList : []);
 
         const axesValid = Array.isArray(c.axes) && c.axes.length === 9 && c.axes.some(v => Number(v) !== 0)
           ? c.axes
@@ -1189,23 +1231,31 @@
           arcom_temps_parole_min: parseNumSafe(c.tempsParole !== undefined ? c.tempsParole : c.arcom_temps_parole_min) ?? fb.arcom_temps_parole_min ?? null,
           photo_url: c.photoUrl || c.photo_url || fb.photo_url || "",
           logo_parti_url: c.logoPartiUrl || c.logo_parti_url || fb.logo_parti_url || "",
-          sondage_t1: sondageT1,
+          bloc: theme.bloc,
+          blocKey: theme.blocKey,
+          spectre: theme.spectre,
+          partyColor: theme.color,
+          partyPastel: theme.pastel,
+          sondage_t1: parseNumSafe(c.poll ?? c.sondage_t1) ?? fb.sondage_t1 ?? null,
           pollInstitut: c.pollInstitut || fb.pollInstitut || "",
           pollMarge: c.pollMarge || fb.pollMarge || "",
           pollDate: c.pollDate || fb.pollDate || "",
-          parrainages: parrainagesVal,
-          parrainagesRevendiques: parseNumSafe(c.parrainagesRevendiques) ?? fb.parrainagesRevendiques ?? null,
-          nbDepartements: parseNumSafe(c.nbDepartements) ?? fb.nbDepartements ?? null,
-          parrainagesStatut: c.parrainagesStatut || fb.parrainagesStatut || "",
+          parrainages: parseNumSafe(c.parrainagesValides ?? c.parrainages) ?? fb.parrainages ?? null,
+          parrainagesRevendiques: parseNumSafe(c.parrainagesRevendiques) ?? null,
+          nbDepartements: parseNumSafe(c.nbDepartements) ?? null,
+          parrainagesStatut: c.parrainagesStatut || "",
           axes: axesValid,
-          ecoScore: parseNumSafe(c.ecoScore) ?? fb.ecoScore ?? null,
-          solde: parseNumSafe(c.solde) ?? fb.solde ?? null,
-          dette2032: c.dette2032 || fb.dette2032 || "",
-          croissanceHyp: c.croissanceHyp || fb.croissanceHyp || "",
-          verdictAudit: c.verdictAudit || fb.verdictAudit || "",
-          programme: c.programme || fb.programme || null,
-          propositions: Array.isArray(c.propositions) && c.propositions.length > 0 ? c.propositions : (fb.propositions || []),
-          equipe: Array.isArray(c.equipe) && c.equipe.length > 0 ? c.equipe : (fb.equipe || []),
+          ecoScore: parseNumSafe(c.ecoScore) ?? null,
+          solde: parseNumSafe(c.solde) ?? null,
+          depenses: c.depenses || "",
+          recettes: c.recettes || "",
+          economies: c.economies || "",
+          dette2032: c.dette2032 || "",
+          croissanceHyp: c.croissanceHyp || "",
+          verdictAudit: c.verdictAudit || "",
+          programme: c.programme || null,
+          propositions: Array.isArray(c.propositions) ? c.propositions : [],
+          equipe: Array.isArray(c.equipe) ? c.equipe : [],
           juridiqueList,
           polemiques: pols
         });
@@ -1270,8 +1320,8 @@
     }
 
     function chargerDonnees(forcerReseau = false) {
-      const cacheKeyData = "obs27_local_v8";
-      const cacheKeyTs = "obs27_local_ts_v8";
+      const cacheKeyData = "obs27_local_v9";
+      const cacheKeyTs = "obs27_local_ts_v9";
       const cacheStr = localStorage.getItem(cacheKeyData);
       let hasValidCache = false;
 
@@ -1351,7 +1401,7 @@
     }
 
     function forcerSynchronisation() {
-      try { localStorage.removeItem("obs27_local_ts_v8"); } catch (_) {}
+      try { localStorage.removeItem("obs27_local_ts_v9"); } catch (_) {}
       chargerDonnees(true);
     }
 
@@ -1393,7 +1443,9 @@
 
     function getSortedCandidates() {
       const list = [...(state.data.candidats || [])];
-      if (state.sortMode === "nom") {
+      if (state.sortMode === "spectre") {
+        list.sort((a, b) => (Number(a.spectre) || 50) - (Number(b.spectre) || 50));
+      } else if (state.sortMode === "nom") {
         list.sort((a, b) => (a.nom || "").localeCompare(b.nom || "", "fr"));
       } else if (state.sortMode === "sondage") {
         list.sort((a, b) => (Number(b.sondage_t1) || 0) - (Number(a.sondage_t1) || 0));
@@ -1412,13 +1464,15 @@
       renderCurrentPage();
     }
 
-    function renderPartyBadge(parti, logoUrl) {
+    function renderPartyBadge(parti, logoUrl, pastel) {
       const logoHtml = logoUrl
         ? `<img class="party-logo" src="${escapeAttr(logoUrl)}" alt="" onerror="this.style.display='none'" />`
         : "";
-      return `<span class="party-badge">${logoHtml}<span>${escapeHtml(parti || "—")}</span></span>`;
+      const bgStyle = pastel ? `style="background:${pastel};"` : "";
+      return `<span class="party-badge" ${bgStyle}>${logoHtml}<span>${escapeHtml(parti || "—")}</span></span>`;
     }
 
+    // Bandeau de sélection : ronds de couleur alignés sur les couleurs des partis et de l'hémicycle
     function renderSelectionBar() {
       const all = state.data.candidats || [];
       const selected = getSelectedCandidates();
@@ -1426,14 +1480,15 @@
 
       const chipsStrip = document.getElementById("selectedChipsStrip");
       chipsStrip.innerHTML = "";
-      selected.forEach((c, idx) => {
-        const color = getCandidateColor(c, idx);
+      selected.forEach(c => {
+        const theme = getCandidateTheme(c);
         const pill = document.createElement("span");
         pill.className = "cand-pill";
-        pill.style.borderColor = color + "55";
-        pill.title = `Cliquer pour ouvrir la fiche de ${c.nom} (${c.parti || ""}) — × pour retirer`;
+        pill.style.setProperty("--cand-pastel", theme.pastel);
+        pill.style.setProperty("--cand-border", theme.color + "55");
+        pill.title = `${c.nom} (${c.parti || theme.bloc}) — Cliquer sur le nom pour ouvrir la fiche, × pour retirer`;
         pill.innerHTML = `
-          <span class="cand-dot" style="background:${color};"></span>
+          <span class="cand-dot" style="background:${theme.color};"></span>
           <span class="pill-label">${escapeHtml(c.nom)}</span>
           <button type="button" class="pill-remove" aria-label="Retirer ${escapeAttr(c.nom)}">×</button>
         `;
@@ -1451,15 +1506,16 @@
 
       const grid = document.getElementById("candidatesCheckboxGrid");
       grid.innerHTML = "";
-      getSortedCandidates().forEach((c, idx) => {
-        const color = getCandidateColor(c, idx);
+      getSortedCandidates().forEach(c => {
+        const theme = getCandidateTheme(c);
         const checked = state.selectedIds.has(c.id);
         const label = document.createElement("label");
         label.className = `cand-check-item ${checked ? "selected" : ""}`;
-        label.style.setProperty("--cand-color", color);
+        label.style.setProperty("--cand-color", theme.color);
+        label.style.setProperty("--cand-pastel", theme.pastel);
         label.innerHTML = `
           <input type="checkbox" ${checked ? "checked" : ""} style="width:auto;" />
-          <span class="cand-dot" style="background:${color};"></span>
+          <span class="cand-dot" style="background:${theme.color};"></span>
           <span>${escapeHtml(c.nom)}</span>
         `;
         label.querySelector("input").addEventListener("change", () => toggleCandidateSelection(c.id));
@@ -1526,15 +1582,84 @@
       document.getElementById("lastUpdateLabel").textContent = `Dernière mise à jour : ${majLabel}`;
     }
 
+    // PAGE 1 : HÉMICYCLE INTERACTIF
+    function renderHemicycle() {
+      const allSorted = [...(state.data.candidats || [])].sort((a, b) => (Number(a.spectre) || 50) - (Number(b.spectre) || 50));
+      const svg = document.getElementById("hemicycleSvg");
+      const cx = 320, cy = 305;
+      const radii = [155, 210, 265];
+
+      // Arcs de fond de l'hémicycle
+      let svgHtml = radii.map(r =>
+        `<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 4" />`
+      ).join("");
+
+      svgHtml += `<text x="55" y="332" font-size="11" fill="#64748b" font-weight="700">Gauche</text>`;
+      svgHtml += `<text x="302" y="25" font-size="11" fill="#64748b" font-weight="700">Centre</text>`;
+      svgHtml += `<text x="545" y="332" font-size="11" fill="#64748b" font-weight="700">Droite</text>`;
+
+      allSorted.forEach((c, idx) => {
+        const theme = getCandidateTheme(c);
+        const isSelected = state.selectedIds.has(c.id);
+        const isRetire = String(c.statut_candidature || "").toLowerCase().includes("retir");
+        const r = radii[idx % radii.length];
+        // Angle de PI (gauche) à 0 (droite) selon le score spectre (0..100)
+        const ratio = Math.min(0.97, Math.max(0.03, (Number(c.spectre) || 50) / 100));
+        const angle = Math.PI * (1 - ratio);
+        const x = cx + r * Math.cos(angle);
+        const y = cy - r * Math.sin(angle);
+        const seatRadius = isSelected ? 14 : 10;
+        const opacity = isRetire ? 0.35 : (isSelected ? 1 : 0.65);
+
+        const shortLabel = (c.nom || "").split(" ").slice(-1)[0];
+        svgHtml += `
+          <g class="hemi-seat" data-cid="${escapeAttr(c.id)}" opacity="${opacity}">
+            <title>${escapeHtml(c.nom)} — ${escapeHtml(c.parti || theme.bloc)} (${c.sondage_t1 != null ? c.sondage_t1 + "%" : "—"})</title>
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${seatRadius}" fill="${theme.color}" stroke="#ffffff" stroke-width="2.2" />
+            <text x="${x.toFixed(1)}" y="${(y + seatRadius + 12).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="${isSelected ? "700" : "500"}" fill="#0f172a">${escapeHtml(shortLabel)}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = svgHtml;
+      svg.querySelectorAll(".hemi-seat").forEach(el => {
+        el.addEventListener("click", () => {
+          document.getElementById("ficheCandidateSelect").value = el.dataset.cid;
+          setActivePage("fiche");
+        });
+      });
+
+      document.getElementById("hemicycleLegend").innerHTML = Object.values(BLOC_COLORS).map(b => `
+        <span class="legend-item">
+          <span class="cand-dot" style="background:${b.color};"></span>
+          <span>${escapeHtml(b.label)}</span>
+        </span>
+      `).join("");
+
+      document.querySelector("#hemicycleTable tbody").innerHTML = allSorted.map(c => {
+        const theme = getCandidateTheme(c);
+        return `
+          <tr style="cursor:pointer;" onclick="document.getElementById('ficheCandidateSelect').value='${escapeAttr(c.id)}'; setActivePage('fiche');">
+            <td><span class="cand-cell"><span class="cand-dot" style="background:${theme.color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
+            <td>${renderPartyBadge(c.parti, c.logo_parti_url, theme.pastel)}</td>
+            <td>${escapeHtml(theme.bloc)}</td>
+            <td>${escapeHtml(c.statut_candidature || "—")}</td>
+            <td><strong>${c.sondage_t1 != null ? Number(c.sondage_t1).toFixed(1) + " %" : "—"}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // PAGE 2 : RADAR
     function renderRadar() {
       const selected = getSelectedCandidates();
       const tbody = document.querySelector("#radarSummaryTable tbody");
-      tbody.innerHTML = selected.map((c, idx) => {
-        const color = getCandidateColor(c, idx);
+      tbody.innerHTML = selected.map(c => {
+        const theme = getCandidateTheme(c);
         return `
           <tr>
-            <td><span class="cand-cell"><span class="cand-dot" style="background:${color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
-            <td>${renderPartyBadge(c.parti, c.logo_parti_url)}</td>
+            <td><span class="cand-cell"><span class="cand-dot" style="background:${theme.color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
+            <td>${renderPartyBadge(c.parti, c.logo_parti_url, theme.pastel)}</td>
             <td>${c.sondage_t1 != null ? Number(c.sondage_t1).toFixed(1) + " %" : "—"}</td>
             <td>${c.assiduite_parlement_pct != null ? c.assiduite_parlement_pct + " %" : "—"}</td>
             <td>${c.arcom_temps_parole_min != null ? c.arcom_temps_parole_min + " min" : "—"}</td>
@@ -1558,8 +1683,8 @@
           type: "radar",
           data: {
             labels,
-            datasets: selected.slice(0, 8).map((c, idx) => {
-              const color = getCandidateColor(c, idx);
+            datasets: selected.slice(0, 8).map(c => {
+              const theme = getCandidateTheme(c);
               const vals = has9Axes
                 ? (c.axes || [0, 0, 0, 0, 0, 0, 0, 0, 0]).map(v => Number(v) || 0)
                 : [
@@ -1571,9 +1696,9 @@
               return {
                 label: c.nom,
                 data: vals,
-                borderColor: color,
-                backgroundColor: color + "24",
-                pointBackgroundColor: color,
+                borderColor: theme.color,
+                backgroundColor: theme.color + "22",
+                pointBackgroundColor: theme.color,
                 pointBorderColor: "#ffffff",
                 pointRadius: 4,
                 borderWidth: 2.2
@@ -1591,17 +1716,19 @@
       }
     }
 
+    // PAGE 3 : COMPARATEUR
     function renderComparateur() {
       const selected = getSelectedCandidates();
       const theadRow = document.querySelector("#comparateurTable thead tr");
       const tbody = document.querySelector("#comparateurTable tbody");
-      theadRow.innerHTML = `<th>Critère</th>` + selected.map((c, idx) => {
-        const color = getCandidateColor(c, idx);
-        return `<th><span class="cand-cell"><span class="cand-dot" style="background:${color};"></span><span>${escapeHtml(c.nom)}</span></span></th>`;
+      theadRow.innerHTML = `<th>Critère</th>` + selected.map(c => {
+        const theme = getCandidateTheme(c);
+        return `<th><span class="cand-cell"><span class="cand-dot" style="background:${theme.color};"></span><span>${escapeHtml(c.nom)}</span></span></th>`;
       }).join("");
 
       const rows = [
-        { label: "Parti & logo", fn: c => renderPartyBadge(c.parti, c.logo_parti_url) },
+        { label: "Parti & logo", fn: c => renderPartyBadge(c.parti, c.logo_parti_url, getCandidateTheme(c).pastel) },
+        { label: "Positionnement", fn: c => escapeHtml(getCandidateTheme(c).bloc) },
         { label: "Statut candidature", fn: c => escapeHtml(c.statut_candidature || "—") },
         { label: "Âge", fn: c => c.age ? `${escapeHtml(c.age)} ans` : "—" },
         { label: "Formation", fn: c => escapeHtml(c.formation || "—") },
@@ -1609,8 +1736,8 @@
         { label: "Mandats clés", fn: c => escapeHtml(c.mandats_cles || "—") },
         { label: "Sondage 1er tour", fn: c => c.sondage_t1 != null ? `${Number(c.sondage_t1).toFixed(1)} %` : "—" },
         { label: "Parrainages validés", fn: c => c.parrainages ?? "—" },
-        { label: "Score qualité éco", fn: c => c.ecoScore != null ? `${c.ecoScore} / 10` : "—" },
-        { label: "Solde budgétaire annuel", fn: c => c.solde != null ? `${c.solde} Md€` : "—" },
+        { label: "Score qualité éco", fn: c => c.ecoScore ? `${c.ecoScore} / 10` : "—" },
+        { label: "Solde budgétaire annuel", fn: c => c.solde ? `${c.solde} Md€` : "—" },
         { label: "Dette / PIB 2032", fn: c => escapeHtml(c.dette2032 || "—") }
       ];
 
@@ -1622,78 +1749,153 @@
       `).join("");
     }
 
+    // PAGE 4 : FICHE CANDIDAT (FORMATÉE SANS JSON BRUT, AVEC LOGOS & PASTEL)
     function renderFiche() {
       const select = document.getElementById("ficheCandidateSelect");
       const all = state.data.candidats || [];
       const currentVal = select.value || (all[0] && all[0].id) || "";
       select.innerHTML = all.map(c => `<option value="${c.id}" ${c.id === currentVal ? "selected" : ""}>${escapeHtml(c.nom)} — ${escapeHtml(c.parti || "")}</option>`).join("");
-      const idx = Math.max(0, all.findIndex(c => c.id === select.value));
-      const cand = all[idx] || all[0];
+      const cand = all.find(c => c.id === select.value) || all[0];
       if (!cand) return;
 
-      const color = getCandidateColor(cand, idx);
+      const theme = getCandidateTheme(cand);
+
       const progHtml = cand.programme && (cand.programme.titre || cand.programme.pointsCles)
-        ? `<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+        ? `<div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
             <p><strong>Programme :</strong> ${escapeHtml(cand.programme.titre || "Synthèse programmatique")}</p>
             <p class="page-subtitle" style="margin-top:4px;">${escapeHtml(cand.programme.pointsCles || "")}</p>
+            ${cand.programme.sourceUrl ? `<p style="margin-top:4px;"><a href="${escapeAttr(cand.programme.sourceUrl)}" target="_blank" rel="noopener">Consulter le programme source</a></p>` : ""}
+           </div>`
+        : "";
+
+      const propsHtml = Array.isArray(cand.propositions) && cand.propositions.length > 0
+        ? `<div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+            <p style="margin-bottom:6px;"><strong>Mesures phares chiffrées (${cand.propositions.length}) :</strong></p>
+            <ul style="padding-left:16px; font-size:12.5px; display:flex; flex-direction:column; gap:4px;">
+              ${cand.propositions.slice(0, 5).map(p => `<li><strong>${escapeHtml(p.axe || "Mesure")} :</strong> ${escapeHtml(p.mesure || p.titre || "")} ${p.cout_ou_gain_md ? `<em>(${escapeHtml(p.cout_ou_gain_md)})</em>` : ""}</li>`).join("")}
+            </ul>
            </div>`
         : "";
 
       document.getElementById("ficheProfileContainer").innerHTML = `
-        <div class="candidate-hero" style="--cand-color:${color};">
+        <div class="candidate-hero-banner" style="--cand-color:${theme.color}; --cand-pastel:${theme.pastel}; --cand-border:${theme.color}55;">
           <img class="candidate-avatar" src="${escapeAttr(cand.photo_url || "")}" alt="${escapeAttr(cand.nom)}" onerror="this.style.display='none'" />
           <div>
-            <h2 style="font-size:17px; display:flex; align-items:center; gap:8px;">
-              <span class="cand-dot" style="background:${color}; width:11px; height:11px;"></span>
+            <h2 style="font-size:18px; display:flex; align-items:center; gap:8px;">
+              <span class="cand-dot" style="background:${theme.color}; width:12px; height:12px;"></span>
               <span>${escapeHtml(cand.nom)}</span>
             </h2>
-            <div style="margin-top:4px;">${renderPartyBadge(cand.parti, cand.logo_parti_url)} <span class="page-subtitle">${cand.age ? "• " + cand.age + " ans" : ""} ${cand.statut_candidature ? "• " + escapeHtml(cand.statut_candidature) : ""}</span></div>
+            <div style="margin-top:5px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+              ${renderPartyBadge(cand.parti, cand.logo_parti_url, "#ffffff")}
+              <span class="page-subtitle">${cand.age ? cand.age + " ans • " : ""}${escapeHtml(theme.bloc)}${cand.statut_candidature ? " • " + escapeHtml(cand.statut_candidature) : ""}</span>
+            </div>
           </div>
         </div>
+
+        <div class="kpi-mini-grid">
+          <div class="kpi-mini"><div class="kpi-mini-label">Sondage 1er tour</div><div class="kpi-mini-val">${cand.sondage_t1 != null ? Number(cand.sondage_t1).toFixed(1) + " %" : "—"}</div></div>
+          <div class="kpi-mini"><div class="kpi-mini-label">Parrainages</div><div class="kpi-mini-val">${cand.parrainages ?? 0}</div></div>
+          <div class="kpi-mini"><div class="kpi-mini-label">Assiduité</div><div class="kpi-mini-val">${cand.assiduite_parlement_pct != null ? cand.assiduite_parlement_pct + " %" : "—"}</div></div>
+          <div class="kpi-mini"><div class="kpi-mini-label">Parole ARCOM</div><div class="kpi-mini-val">${cand.arcom_temps_parole_min != null ? cand.arcom_temps_parole_min + " min" : "—"}</div></div>
+        </div>
+
         <p><strong>Formation :</strong> ${escapeHtml(cand.formation || "—")}</p>
         <p><strong>Métier d'origine :</strong> ${escapeHtml(cand.metier_origine || "—")}</p>
         <p><strong>Mandats clés :</strong> ${escapeHtml(cand.mandats_cles || "—")}</p>
-        <p style="margin-top:8px;"><strong>Transparence HATVP :</strong> <a href="${escapeAttr(cand.hatvp_url || "https://www.hatvp.fr")}" target="_blank" rel="noopener">Consulter HATVP</a></p>
+        <p style="margin-top:8px;"><strong>Transparence HATVP :</strong> <a href="${escapeAttr(cand.hatvp_url || "https://www.hatvp.fr")}" target="_blank" rel="noopener">Consulter les déclarations HATVP</a></p>
         ${progHtml}
+        ${propsHtml}
       `;
 
+      // Formatage propre des blocs Judiciaire & CNCCFP (jamais de JSON brut)
       const legList = Array.isArray(cand.juridiqueList) ? cand.juridiqueList : [];
       const legalCardsHtml = legList.length > 0
-        ? legList.map(j => `
-            <div class="legal-item">
-              <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:4px;">
-                <strong>${escapeHtml(j.type_info || "Dossier")} — ${escapeHtml(j.statut_exact || j.statut || "Suivi")}</strong>
-                <span class="page-subtitle">${escapeHtml(j.date_fait || "")}</span>
+        ? legList.map(j => {
+            const typeInfo = j.type_info || j.type || "Suivi";
+            const statutExact = j.statut_exact || j.statut || "Information enregistrée";
+            const dateFait = j.date_fait || j.date || "";
+            const resume = j.resume_factuel || j.description || j.resume || "";
+            const inelig = j.ineligibilite || "Non";
+            const cnccfpOk = j.cnccfp_plafond_ok || "Oui";
+            const sourceUrl = j.source_url || j.url || "";
+            const isAlert = /condamn|cassation|examen|procès|rejet/i.test(statutExact + " " + inelig);
+
+            return `
+              <div class="legal-card ${isAlert ? "warn" : ""}">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:4px;">
+                  <div>
+                    <span class="party-badge" style="margin-right:6px;">${escapeHtml(typeInfo)}</span>
+                    <strong>${escapeHtml(statutExact)}</strong>
+                  </div>
+                  ${dateFait ? `<span class="page-subtitle" style="white-space:nowrap;">${escapeHtml(dateFait)}</span>` : ""}
+                </div>
+                ${resume ? `<p style="font-size:12.5px; margin-top:4px;">${escapeHtml(resume)}</p>` : ""}
+                <div class="legal-meta-row">
+                  <span class="pill-status ${inelig.toLowerCase() === "non" ? "st-approved" : "st-rejected"}">Inéligibilité : ${escapeHtml(inelig)}</span>
+                  <span class="pill-status ${cnccfpOk.toLowerCase() === "oui" ? "st-approved" : "st-pending"}">Plafond CNCCFP : ${escapeHtml(cnccfpOk)}</span>
+                  ${sourceUrl ? `<a href="${escapeAttr(sourceUrl)}" target="_blank" rel="noopener" style="font-size:12px; margin-left:auto;">Source officielle ↗</a>` : ""}
+                </div>
               </div>
-              <p style="font-size:12.5px;">${escapeHtml(j.resume_factuel || j.description || "")}</p>
-              <div class="page-subtitle" style="margin-top:4px;">
-                Inéligibilité : <strong>${escapeHtml(j.ineligibilite || "Non renseigné")}</strong> •
-                Plafond CNCCFP : <strong>${escapeHtml(j.cnccfp_plafond_ok || "Non renseigné")}</strong>
-                ${j.source_url ? ` • <a href="${escapeAttr(j.source_url)}" target="_blank" rel="noopener">Source</a>` : ""}
-              </div>
-            </div>
-          `).join("")
+            `;
+          }).join("")
         : `<div class="alert-box alert-info">Aucun dossier judiciaire ou contentieux CNCCFP spécifique enregistré pour ce candidat.</div>`;
 
       document.getElementById("ficheLegalContainer").innerHTML = legalCardsHtml;
+
+      // Équipe de campagne & Audit budgétaire
+      const equipeList = Array.isArray(cand.equipe) ? cand.equipe : [];
+      const seenMembers = new Set();
+      const uniqueEquipe = equipeList.filter(m => {
+        const key = String(m.nom_membre || m.nom || "").trim().toLowerCase();
+        if (!key || seenMembers.has(key)) return false;
+        seenMembers.add(key);
+        return true;
+      });
+
+      let extraHtml = "";
+      if (cand.verdictAudit || cand.solde || cand.dette2032) {
+        extraHtml += `
+          <div style="margin-bottom:12px; padding:10px 12px; border-radius:9px; background:var(--surface-alt); border:1px solid var(--border);">
+            <div style="font-weight:700; margin-bottom:4px;">Audit budgétaire &amp; soutenabilité macro</div>
+            <div class="page-subtitle">
+              Solde annuel : <strong>${cand.solde ? cand.solde + " Md€" : "—"}</strong> •
+              Dette/PIB 2032 : <strong>${escapeHtml(cand.dette2032 || "—")}</strong> •
+              Score qualité éco : <strong>${cand.ecoScore ? cand.ecoScore + "/10" : "—"}</strong>
+            </div>
+            ${cand.verdictAudit ? `<p style="font-size:12.5px; margin-top:4px;">${escapeHtml(cand.verdictAudit)}</p>` : ""}
+          </div>
+        `;
+      }
+
+      if (uniqueEquipe.length > 0) {
+        extraHtml += `
+          <div>
+            <div style="font-weight:700; margin-bottom:6px;">Équipe de campagne</div>
+            <ul style="padding-left:16px; font-size:12.5px; display:flex; flex-direction:column; gap:3px;">
+              ${uniqueEquipe.map(m => `<li><strong>${escapeHtml(m.nom_membre || m.nom || "")}</strong> — ${escapeHtml(m.role || "")}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
+      document.getElementById("ficheExtraContainer").innerHTML = extraHtml;
     }
 
     document.getElementById("ficheCandidateSelect").addEventListener("change", renderFiche);
 
+    // PAGE 5 : POLÉMIQUES
     function renderPolemiques() {
       const selectedIds = state.selectedIds;
       const allCands = state.data.candidats || [];
-      const colorById = {};
-      allCands.forEach((c, idx) => { colorById[c.id] = getCandidateColor(c, idx); });
-
       const rows = [];
+
       allCands.forEach(c => {
         if (selectedIds.size > 0 && !selectedIds.has(c.id)) return;
+        const theme = getCandidateTheme(c);
         (c.polemiques || []).forEach(p => {
           rows.push({
             date: p.date || "—",
             candidat: c.nom,
-            color: colorById[c.id] || "#1e40af",
+            color: theme.color,
             type: p.type || "",
             sujet: p.sujet || "—",
             detail: p.detail || "—",
@@ -1720,6 +1922,7 @@
       `).join("") || `<tr><td colspan="4">Aucune polémique ou déclaration enregistrée pour la sélection courante.</td></tr>`;
     }
 
+    // PAGE 6 : QUIZ
     const QUIZ_ITEMS = [
       { id: "q1", axisIdx: 0, question: "Priorité budgétaire : redresser les comptes publics avant de nouvelles baisses d'impôts ?", choices: ["Oui, priorité absolue", "Équilibre progressif", "Non, soutenir le pouvoir d'achat d'abord"], weights: [25, 55, 85] },
       { id: "q2", axisIdx: 1, question: "Transition énergétique : accélérer la planification écologique et les renouvelables ?", choices: ["Oui, priorité forte", "Mix équilibré nucléaire / ENR", "Priorité souveraineté / coûts"], weights: [85, 58, 30] },
@@ -1751,6 +1954,7 @@
 
       const list = getSelectedCandidates().length ? getSelectedCandidates() : (state.data.candidats || []).slice(0, 8);
       const scored = list.map((c, idx) => {
+        const theme = getCandidateTheme(c);
         let score;
         if (answers.length > 0 && Array.isArray(c.axes)) {
           const diffs = answers.map(a => Math.abs((Number(c.axes[a.axisIdx]) || 50) - a.target));
@@ -1759,7 +1963,7 @@
         } else {
           score = Math.max(35, Math.min(92, 65 + ((answers.length * 7 + idx * 11) % 26) - 10));
         }
-        return { nom: c.nom, color: getCandidateColor(c, idx), score };
+        return { nom: c.nom, color: theme.color, score };
       }).sort((a, b) => b.score - a.score);
 
       document.getElementById("quizResultsContainer").innerHTML =
@@ -1772,6 +1976,7 @@
         `).join("");
     });
 
+    // PAGE 7 : SONDAGES & SIMULATEUR T2
     function renderSondages() {
       const meta = state.data.meta || {};
       const banner = document.getElementById("silenceBannerContainer");
@@ -1784,7 +1989,6 @@
         .filter(c => c.sondage_t1 != null && Number(c.sondage_t1) > 0)
         .sort((a, b) => Number(b.sondage_t1) - Number(a.sondage_t1));
 
-      // Populate T2 Simulator selects
       const selA = document.getElementById("simCandA");
       const selB = document.getElementById("simCandB");
       const prevA = selA.value || (cands[0] && cands[0].id) || "";
@@ -1792,9 +1996,7 @@
 
       selA.innerHTML = cands.map(c => `<option value="${c.id}" ${c.id === prevA ? "selected" : ""}>${escapeHtml(c.nom)} (${Number(c.sondage_t1).toFixed(1)}%)</option>`).join("");
       selB.innerHTML = cands.map(c => `<option value="${c.id}" ${c.id === prevB ? "selected" : ""}>${escapeHtml(c.nom)} (${Number(c.sondage_t1).toFixed(1)}%)</option>`).join("");
-      if (selA.value === selB.value && cands.length > 1) {
-        selB.value = cands[1].id;
-      }
+      if (selA.value === selB.value && cands.length > 1) selB.value = cands[1].id;
 
       const updateSim = () => {
         const candA = cands.find(c => c.id === selA.value) || cands[0];
@@ -1807,10 +2009,8 @@
           return;
         }
 
-        const idxA = allCands.findIndex(c => c.id === candA.id);
-        const idxB = allCands.findIndex(c => c.id === candB.id);
-        const colorA = getCandidateColor(candA, idxA);
-        const colorB = getCandidateColor(candB, idxB);
+        const themeA = getCandidateTheme(candA);
+        const themeB = getCandidateTheme(candB);
 
         const baseA = Number(candA.sondage_t1) || 20;
         const baseB = Number(candB.sondage_t1) || 20;
@@ -1820,12 +2020,12 @@
 
         document.getElementById("simResultBox").innerHTML = `
           <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13px;">
-            <span class="cand-cell"><span class="cand-dot" style="background:${colorA};"></span><span>${escapeHtml(candA.nom)} : ${scoreA.toFixed(1)} %</span></span>
-            <span class="cand-cell"><span>${escapeHtml(candB.nom)} : ${scoreB.toFixed(1)} %</span><span class="cand-dot" style="background:${colorB};"></span></span>
+            <span class="cand-cell"><span class="cand-dot" style="background:${themeA.color};"></span><span>${escapeHtml(candA.nom)} : ${scoreA.toFixed(1)} %</span></span>
+            <span class="cand-cell"><span>${escapeHtml(candB.nom)} : ${scoreB.toFixed(1)} %</span><span class="cand-dot" style="background:${themeB.color};"></span></span>
           </div>
           <div class="sim-bar-wrap">
-            <div class="sim-bar-a" style="width:${scoreA}%; background:${colorA};">${scoreA.toFixed(1)}%</div>
-            <div class="sim-bar-b" style="width:${scoreB}%; background:${colorB};">${scoreB.toFixed(1)}%</div>
+            <div class="sim-bar-a" style="width:${scoreA}%; background:${themeA.color};">${scoreA.toFixed(1)}%</div>
+            <div class="sim-bar-b" style="width:${scoreB}%; background:${themeB.color};">${scoreB.toFixed(1)}%</div>
           </div>
           <div class="page-subtitle">Estimation pondérée par les intentions du 1er tour (${baseA.toFixed(1)}% vs ${baseB.toFixed(1)}%) et l'ajustement sélectionné.</div>
         `;
@@ -1836,11 +2036,11 @@
       document.getElementById("simTransfer").oninput = updateSim;
       updateSim();
 
-      document.querySelector("#sondagesTour1Table tbody").innerHTML = cands.map((c, idx) => {
-        const color = getCandidateColor(c, allCands.findIndex(x => x.id === c.id));
+      document.querySelector("#sondagesTour1Table tbody").innerHTML = cands.map(c => {
+        const theme = getCandidateTheme(c);
         return `
           <tr>
-            <td><span class="cand-cell"><span class="cand-dot" style="background:${color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
+            <td><span class="cand-cell"><span class="cand-dot" style="background:${theme.color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
             <td><strong>${Number(c.sondage_t1).toFixed(1)} %</strong></td>
             <td>${escapeHtml(c.pollInstitut || "Agrégat / Source")} ${c.pollMarge ? `(±${escapeHtml(c.pollMarge)})` : ""}</td>
             <td>${escapeHtml(c.pollDate || (meta.derniere_mise_a_jour || "").slice(0, 10))}</td>
@@ -1861,7 +2061,7 @@
               datasets: [{
                 label: "Intentions 1er tour (%)",
                 data: cands.map(c => Number(c.sondage_t1) || 0),
-                backgroundColor: cands.map(c => getCandidateColor(c, allCands.findIndex(x => x.id === c.id)))
+                backgroundColor: cands.map(c => getCandidateTheme(c).color)
               }]
             },
             options: {
@@ -1887,13 +2087,14 @@
       `).join("") || `<tr><td colspan="5">Aucun duel enregistré dans Sondages_Tour2.</td></tr>`;
     }
 
+    // PAGE 8 : PARRAINAGES & BOÎTE À IDÉES
     function renderParrainagesAndFeatures() {
       const cands = state.data.candidats || [];
-      document.querySelector("#parrainagesTable tbody").innerHTML = cands.map((c, idx) => {
-        const color = getCandidateColor(c, idx);
+      document.querySelector("#parrainagesTable tbody").innerHTML = cands.map(c => {
+        const theme = getCandidateTheme(c);
         return `
           <tr>
-            <td><span class="cand-cell"><span class="cand-dot" style="background:${color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
+            <td><span class="cand-cell"><span class="cand-dot" style="background:${theme.color};"></span><span>${escapeHtml(c.nom)}</span></span></td>
             <td>${c.parrainages ?? 0}</td>
             <td>${c.parrainagesRevendiques ?? "—"}</td>
             <td>${c.nbDepartements ?? 0}</td>
@@ -1928,10 +2129,20 @@
       `).join("") || `<tr><td colspan="4">Aucune idée enregistrée.</td></tr>`;
     }
 
-    window.updateFeatureStatusLocal = function(id, newStatus) {
+    window.updateFeatureStatusLocal = async function(id, newStatus) {
       const target = (state.data.features || []).find(f => f.id_demande === id);
       if (target) target.statut = newStatus;
       renderParrainagesAndFeatures();
+      if (APPS_SCRIPT_URL) {
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "update_feature_status", id_demande: id, statut: newStatus })
+          });
+        } catch (_) {}
+      }
     };
 
     document.getElementById("btnToggleAdmin").addEventListener("click", () => {
@@ -1987,7 +2198,7 @@
           });
           feedback.style.color = "var(--success)";
           feedback.textContent = `Proposition envoyée (${localId}) et notification déclenchée.`;
-          try { localStorage.removeItem("obs27_local_ts_v8"); } catch (_) {}
+          try { localStorage.removeItem("obs27_local_ts_v9"); } catch (_) {}
         } catch (err) {
           feedback.style.color = "var(--warning)";
           feedback.textContent = `Ajouté localement (${localId}). Erreur réseau vers Apps Script.`;
@@ -2001,6 +2212,7 @@
       renderParrainagesAndFeatures();
     });
 
+    // PAGE 9 : MÉTHODO & BENCHMARKS
     function renderMethodo() {
       const card = document.getElementById("benchmarksCard");
       const content = document.getElementById("benchmarksContent");
@@ -2026,6 +2238,7 @@
     function renderCurrentPage() {
       renderHeaderStatus();
       switch (state.activePage) {
+        case "hemicycle": renderHemicycle(); break;
         case "radar": renderRadar(); break;
         case "comparateur": renderComparateur(); break;
         case "fiche": renderFiche(); break;
