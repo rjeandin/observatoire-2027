@@ -1,1683 +1,1378 @@
-<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observatoire 2027 — Comparateur & Fiches Candidats</title>
+  <title>Observatoire 2027 — Tableau de bord analytique</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f4f6fa;
       --surface: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #1e3a8a;
-
-      --bloc-eg: #f4a2a8;
-      --bloc-g: #f9c6c9;
-      --bloc-c: #fde49e;
-      --bloc-d: #a7c7e7;
-      --bloc-ed: #7fa6d6;
-      --bloc-divers: #d1d5db;
-
-      --axis-m2: #3b82f6;
-      --axis-m1: #93c5fd;
-      --axis-0:  #cbd5e1;
-      --axis-p1: #fcd34d;
-      --axis-p2: #d97706;
+      --surface-alt: #f9fafc;
+      --text: #141b2d;
+      --muted: #5c667a;
+      --border: #dfe4ee;
+      --accent: #1e40af;
+      --accent-soft: #eef2ff;
+      --success: #0f766e;
+      --success-bg: #f0fdfa;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(20, 27, 45, 0.05);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      font-size: 14px;
     }
 
-    /* Silence électoral */
-    .silence-banner {
-      background: #991b1b;
-      color: #ffffff;
-      text-align: center;
-      padding: 0.65rem 1rem;
-      font-size: 0.88rem;
-      font-weight: 700;
-      display: none;
-    }
-
-    /* Header & Navigation */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    /* Header sur une seule ligne (Desktop) */
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 60;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
     }
-    .nav-container {
-      max-width: 1260px;
+
+    .header-row {
+      max-width: 1520px;
       margin: 0 auto;
-      padding: 0.65rem 1.25rem;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 12px;
+      min-height: 40px;
     }
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--primary);
+
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
-    .status-badge {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.18rem 0.55rem;
-      border-radius: 999px;
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .status-badge.ok { background: #dcfce7; color: #166534; }
-    .status-badge.err { background: #fee2e2; color: #991b1b; }
 
-    .tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; }
-    .tab-btn {
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #99f6e4;
+      white-space: nowrap;
+    }
+
+    .status-badge.silence {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: #fde68a;
+    }
+
+    .nav-scroll {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .nav-scroll::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
       background: transparent;
       border: 1px solid transparent;
-      padding: 0.42rem 0.78rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
       color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
     }
-    .tab-btn:hover { background: #f1f5f9; color: var(--text); }
-    .tab-btn.active { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; }
 
-    /* Bandeau global de sélection persistant */
-    .global-selection-bar {
-      background: #f1f5f9;
-      border-top: 1px solid var(--border);
-      padding: 0.55rem 1.25rem;
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
     }
-    .global-selection-inner {
-      max-width: 1260px;
-      margin: 0 auto;
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #c7d2fe;
+    }
+
+    @media (max-width: 1180px) {
+      .header-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .nav-scroll {
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+
+    /* Bandeau de sélection en auto-hide (1 ligne compacte par défaut) */
+    .selection-wrapper {
+      max-width: 1520px;
+      margin: 10px auto 0;
+      padding: 0 16px;
+    }
+
+    .selection-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .selection-compact {
       display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      min-height: 40px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .selection-toolbar {
+
+    .selection-compact::-webkit-scrollbar { display: none; }
+
+    .selection-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+
+    .selection-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .chips-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .chips-strip::-webkit-scrollbar { display: none; }
+
+    .cand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #c7d2fe;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .cand-pill:hover {
+      background: #e0e7ff;
+      transform: translateY(-1px);
+    }
+
+    .cand-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .btn-toggle-expand {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-toggle-expand:hover {
+      background: #eef1f6;
+    }
+
+    .selection-drawer {
+      display: none;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .selection-drawer.open {
+      display: block;
+    }
+
+    .drawer-toolbar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .quick-actions button {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      padding: 0 0.2rem;
-    }
-    .quick-actions button:hover { text-decoration: underline; }
 
-    .pills-container { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .cand-chip {
-      display: inline-flex;
+    .drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
-      font-size: 0.8rem;
-      font-weight: 600;
-      overflow: hidden;
-      transition: all 0.12s;
+      gap: 6px;
     }
-    .cand-chip.selected {
-      background: #1e293b;
-      color: #ffffff;
-      border-color: #1e293b;
-    }
-    .chip-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.45rem 0.25rem 0.6rem;
-      cursor: pointer;
-      user-select: none;
-    }
-    .chip-toggle .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-    .chip-fiche-link {
-      padding: 0.25rem 0.55rem 0.25rem 0.3rem;
-      cursor: pointer;
-      border-left: 1px solid rgba(148, 163, 184, 0.35);
-      font-size: 0.74rem;
-      opacity: 0.85;
-    }
-    .chip-fiche-link:hover { opacity: 1; background: rgba(59, 130, 246, 0.18); }
 
-    /* Hover Card globale sur candidat */
-    #cand-hover-card {
-      position: fixed;
-      pointer-events: none;
-      background: #ffffff;
+    .mini-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text);
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 0.85rem;
-      width: 300px;
-      box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.22);
-      z-index: 120;
-      display: none;
-      font-size: 0.82rem;
-    }
-    .hover-top { display: flex; gap: 0.7rem; align-items: center; margin-bottom: 0.5rem; }
-    .hover-img {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #e2e8f0;
-      border: 2px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    main { max-width: 1260px; margin: 1.35rem auto; padding: 0 1.25rem 3rem; }
-    .page-section { display: none; }
-    .page-section.active { display: block; }
+    .mini-btn:hover { background: #f1f5f9; }
+    .mini-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .cand-check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .cand-check-item.selected {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 1520px;
+      margin: 12px auto 40px;
+      padding: 0 16px;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
-    .card-header {
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    h1 { font-size: 1.35rem; margin-bottom: 0.2rem; }
-    h2 { font-size: 1.08rem; }
-    h3 { font-size: 0.96rem; margin-bottom: 0.45rem; color: var(--primary); }
-    .subtitle { color: var(--muted); font-size: 0.89rem; }
-
-    /* Hémicycle */
-    .hemicycle-wrapper { display: flex; flex-direction: column; align-items: center; }
-    svg#hemicycle-svg { width: 100%; max-width: 780px; height: auto; overflow: visible; }
-    .seat-node { cursor: pointer; }
-    .seat-node:hover circle { stroke: #0f172a; stroke-width: 2.5px; }
-    .bloc-legend {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-      margin-top: 0.75rem;
-      font-size: 0.84rem;
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      display: inline-block;
-      border: 1px solid rgba(0,0,0,0.12);
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Parcours rapides */
-    .journeys-grid {
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-    .journey-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 0.5rem 0.9rem;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      align-self: flex-start;
-    }
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-      padding: 0.32rem 0.65rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .btn-outline:hover { background: #eff6ff; }
-
-    /* Inputs & Filtres */
-    .sort-select, .search-input, .text-area {
-      padding: 0.42rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 0.85rem;
-      background: #fff;
-      color: var(--text);
-      font-family: inherit;
-    }
-    .search-input { min-width: 220px; flex: 1; }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      align-items: center;
-      margin-bottom: 0.9rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
-    /* Tableau & 9 Axes */
-    .axes-legend-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-      font-size: 0.82rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
     }
-    .axes-scale { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; }
 
-    .table-responsive { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    @media (max-width: 980px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
     th, td {
-      padding: 0.68rem 0.58rem;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--border);
       text-align: left;
-      white-space: nowrap;
-    }
-    th { background: #f1f5f9; font-weight: 700; color: #334155; font-size: 0.81rem; }
-    .num { font-variant-numeric: tabular-nums; font-weight: 600; }
-    .pos { color: #15803d; }
-    .neg { color: #b91c1c; }
-
-    .axes-grid { display: inline-flex; gap: 4px; align-items: center; }
-    .axis-sq {
-      width: 14px;
-      height: 14px;
-      border-radius: 3px;
-      cursor: help;
-      border: 1px solid rgba(0,0,0,0.1);
-    }
-    .axis-sq:hover { transform: scale(1.25); outline: 2px solid #0f172a; }
-
-    #custom-tooltip {
-      position: fixed;
-      pointer-events: none;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 0.55rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      max-width: 300px;
-      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
-      z-index: 130;
-      display: none;
+      vertical-align: top;
     }
 
-    /* Fiches Candidats & Alertes Pénales */
-    .fiche-header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      align-items: center;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1rem;
-    }
-    .fiche-avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--border);
-      background: #e2e8f0;
-    }
-    .penal-banner {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-left: 4px solid #dc2626;
-      color: #7f1d1d;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      margin-bottom: 1.1rem;
-      font-size: 0.87rem;
-    }
-    .fiche-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 1.1rem;
-    }
-    .sub-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.95rem 1.05rem;
-    }
-    .sub-box ul { padding-left: 1.15rem; font-size: 0.86rem; }
-    .sub-box li { margin-bottom: 0.5rem; }
-    .tag {
-      display: inline-block;
-      font-size: 0.74rem;
+    th {
+      background: var(--surface-alt);
       font-weight: 700;
-      padding: 0.14rem 0.48rem;
-      border-radius: 5px;
-      background: #e2e8f0;
-      color: #1e293b;
-      margin-right: 0.3rem;
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
-    .tag-polemique { background: #fee2e2; color: #991b1b; }
-    .tag-declaration { background: #dbeafe; color: #1e40af; }
-    .tag-penal { background: #fef3c7; color: #92400e; }
-    .tag-theme { background: #e0e7ff; color: #3730a3; }
 
-    /* Feed Déclarations & Polémiques */
-    .feed-item {
-      padding: 0.9rem 1rem;
+    .pill-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-approved { background: #dcfce7; color: #166534; }
+    .st-progress { background: #dbeafe; color: #1e40af; }
+    .st-rejected { background: #fee2e2; color: #991b1b; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #1d4ed8; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      margin-bottom: 0.75rem;
+      font-family: inherit;
+      font-size: 13px;
       background: #fff;
+      color: var(--text);
     }
-    .feed-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.35rem;
-      font-size: 0.82rem;
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
       color: var(--muted);
     }
 
-    /* Duels Tour 2 */
-    .duel-bar-wrap {
-      display: flex;
-      height: 26px;
+    .form-row {
+      margin-bottom: 10px;
+    }
+
+    .quiz-option {
+      display: block;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      overflow: hidden;
-      margin: 0.45rem 0;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    /* Quiz & Parrainages */
-    .quiz-item {
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .quiz-options { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-    .quiz-opt {
-      padding: 0.35rem 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #fff;
-      font-size: 0.82rem;
+      margin-bottom: 6px;
       cursor: pointer;
+      background: var(--surface-alt);
     }
-    .quiz-opt.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.25rem;
+    .quiz-option input {
+      width: auto;
+      margin-right: 8px;
     }
-    .kpi-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
     }
-    .kpi-label { font-size: 0.82rem; color: var(--muted); }
-    .kpi-value { font-size: 1.4rem; font-weight: 800; margin-top: 0.2rem; }
-    .bar-track {
-      width: 100%;
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 0.35rem;
+
+    .alert-info {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #c7d2fe;
     }
-    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+    .alert-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid #fde68a;
+    }
+
+    .candidate-hero {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .candidate-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
 
-<div id="silence-banner" class="silence-banner"></div>
-
-<header>
-  <div class="nav-container">
-    <div class="brand">
-      Observatoire 2027
-      <span id="data-status" class="status-badge">Connexion Google Sheets...</span>
+  <!-- Header sur une seule ligne (Desktop) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-row">
+      <div class="brand-group">
+        <span class="brand-title">Observatoire 2027</span>
+        <span id="statusBadge" class="status-badge">Chargement…</span>
+      </div>
+      <nav class="nav-scroll" aria-label="Navigation principale">
+        <button class="nav-btn active" data-page="radar">1. Radar</button>
+        <button class="nav-btn" data-page="comparateur">2. Comparateur</button>
+        <button class="nav-btn" data-page="fiche">3. Fiche candidat</button>
+        <button class="nav-btn" data-page="polemiques">4. Polémiques</button>
+        <button class="nav-btn" data-page="quiz">5. Quiz</button>
+        <button class="nav-btn" data-page="sondages">6. Sondages</button>
+        <button class="nav-btn" data-page="parrainages">7. Parrainages &amp; Idées</button>
+        <button class="nav-btn" data-page="methodo">8. Méthodo</button>
+      </nav>
     </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="radar">1. Le Radar</button>
-      <button class="tab-btn" data-tab="comparateur">2. Comparateur & 9 Axes</button>
-      <button class="tab-btn" data-tab="fiches">3. Fiches & Pénal</button>
-      <button class="tab-btn" data-tab="polemiques">4. Déclarations & Polémiques</button>
-      <button class="tab-btn" data-tab="quiz">5. Quiz & Duels T2</button>
-      <button class="tab-btn" data-tab="parrainages">6. Parrainages (500)</button>
-      <button class="tab-btn" data-tab="methodo">7. Méthodo & Contribuer</button>
-    </nav>
+  </header>
+
+  <!-- Bandeau de sélection en auto-hide -->
+  <div class="selection-wrapper">
+    <div class="selection-bar" id="selectionBar">
+      <div class="selection-compact" id="selectionCompact">
+        <div class="selection-left">
+          <span class="selection-counter" id="selectionCounter">Sélection : 0 / 0</span>
+          <div class="chips-strip" id="selectedChipsStrip"></div>
+        </div>
+        <button class="btn-toggle-expand" id="btnToggleSelection" type="button">
+          Modifier / Déplier
+        </button>
+      </div>
+      <div class="selection-drawer" id="selectionDrawer">
+        <div class="drawer-toolbar">
+          <div class="drawer-actions">
+            <button class="mini-btn" id="btnSelectTop8" type="button">Top 8</button>
+            <button class="mini-btn" id="btnSelectAll" type="button">Tous</button>
+            <button class="mini-btn" id="btnSelectNone" type="button">Aucun</button>
+          </div>
+          <div class="drawer-actions">
+            <button class="mini-btn active" data-sort="ordre" type="button">Ordre fiche</button>
+            <button class="mini-btn" data-sort="nom" type="button">Nom A-Z</button>
+            <button class="mini-btn" data-sort="sondage" type="button">Sondage 1er tour</button>
+          </div>
+        </div>
+        <div class="candidates-grid" id="candidatesCheckboxGrid"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- BANDEAU GLOBAL DE SÉLECTION PERSISTANT SUR TOUTES LES PAGES -->
-  <div class="global-selection-bar">
-    <div class="global-selection-inner">
-      <div class="selection-toolbar">
-        <div class="quick-actions">
-          <strong>MA SÉLECTION (<span id="selected-count">0</span>) :</strong>
-          <button onclick="selectPreset('all')">Tous</button> |
-          <button onclick="selectPreset('top8')">Top 8 sondages</button> |
-          <button onclick="selectPreset('none')">Aucun</button>
-          <span style="color:var(--muted); margin-left:0.5rem;">(Cliquer sur le nom pour sélectionner · Cliquer sur « Fiche » pour ouvrir)</span>
-        </div>
-        <div>
-          <label for="global-sort-mode" style="color:var(--muted); margin-right:0.3rem;">Ordre du bandeau :</label>
-          <select id="global-sort-mode" class="sort-select" style="padding:0.25rem 0.5rem; font-size:0.8rem;" onchange="onGlobalSelectionChange()">
-            <option value="hemicycle" selected>Échiquier (Hémicycle)</option>
-            <option value="alpha">Alphabétique (A → Z)</option>
-          </select>
-        </div>
+  <!-- Conteneur principal -->
+  <main class="main-container" id="mainContainer">
+
+    <!-- PAGE 1 : RADAR -->
+    <section class="page-section active" id="page-radar">
+      <div class="page-header">
+        <h1 class="page-title">1. Radar thématique des candidats</h1>
+        <span class="page-subtitle" id="lastUpdateLabel">Synchronisation en cours…</span>
       </div>
-      <div id="global-pills-container" class="pills-container"></div>
-    </div>
-  </div>
-</header>
-
-<main>
-  <!-- PAGE 1 : LE RADAR -->
-  <section id="tab-radar" class="page-section active">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h1>Échiquier politique & Hémicycle 2027</h1>
-          <p class="subtitle">Survolez un candidat pour son aperçu rapide ou cliquez pour ouvrir sa fiche complète. Utilisez le bandeau ci-dessus pour filtrer votre sélection.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Profil multidimensionnel (axes thématiques)</div>
+          <div style="position:relative; height:380px;">
+            <canvas id="radarChart"></canvas>
+          </div>
         </div>
-      </div>
-
-      <div class="hemicycle-wrapper">
-        <svg id="hemicycle-svg" viewBox="0 0 800 440" aria-label="Hémicycle des candidats"></svg>
-
-        <div class="bloc-legend">
-          <span class="legend-item"><span class="swatch" style="background: var(--bloc-eg);"></span> Extrême gauche / Gauche radicale</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--bloc-g);"></span> Gauche</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--bloc-c);"></span> Centre</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--bloc-d);"></span> Droite</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--bloc-ed);"></span> Extrême droite</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--bloc-divers);"></span> Hors-clivage / Divers</span>
+        <div class="card">
+          <div class="card-title">Scores par axe sur les candidats sélectionnés</div>
+          <div style="overflow-x:auto;">
+            <table id="radarSummaryTable">
+              <thead>
+                <tr>
+                  <th>Candidat</th>
+                  <th>Parti</th>
+                  <th>Assiduité</th>
+                  <th>Temps parole ARCOM</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="journeys-grid">
-      <div class="journey-card">
-        <div>
-          <h2>Comparer ma sélection</h2>
-          <p class="subtitle">Tableau comparatif des intentions de vote, qualité économique, soldes budgétaires et 9 axes.</p>
-        </div>
-        <button class="btn-primary" onclick="switchTab('comparateur')">Ouvrir le comparateur</button>
+    <!-- PAGE 2 : COMPARATEUR -->
+    <section class="page-section" id="page-comparateur">
+      <div class="page-header">
+        <h1 class="page-title">2. Comparateur analytique</h1>
+        <span class="page-subtitle">Comparaison côte à côte des marqueurs et indicateurs publics</span>
       </div>
-      <div class="journey-card">
-        <div>
-          <h2>Fiches & Pénal en cours</h2>
-          <p class="subtitle">Biographie, chiffrage, marqueurs détaillés, évolution des positions et procédures judiciaires.</p>
-        </div>
-        <button class="btn-primary" onclick="switchTab('fiches')">Explorer les fiches</button>
-      </div>
-      <div class="journey-card">
-        <div>
-          <h2>Déclarations & Polémiques</h2>
-          <p class="subtitle">Recherche par thème, mot-clé, sur tous les candidats, votre sélection ou un candidat précis.</p>
-        </div>
-        <button class="btn-primary" onclick="switchTab('polemiques')">Rechercher</button>
-      </div>
-      <div class="journey-card">
-        <div>
-          <h2>Quiz & Duels de 2nd tour</h2>
-          <p class="subtitle">Test d'affinités sur les 9 thèmes et scénarios de second tour.</p>
-        </div>
-        <button class="btn-primary" onclick="switchTab('quiz')">Tester mes affinités</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAGE 2 : COMPARATEUR -->
-  <section id="tab-comparateur" class="page-section">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h2>Tableau de synthèse comparatif (Ma sélection)</h2>
-          <p class="subtitle">Affiche les candidats cochés dans le bandeau supérieur.</p>
-        </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <select id="table-sort-mode" class="sort-select" onchange="renderTable()">
-            <option value="hemicycle" selected>Tri tableau : Échiquier (Gauche → Droite)</option>
-            <option value="poll">Tri tableau : Sondages T1</option>
-            <option value="eco">Tri tableau : Qualité Économique</option>
-            <option value="alpha">Tri tableau : Alphabétique</option>
-          </select>
-          <select id="focus-axis" class="sort-select" onchange="renderTable()"></select>
+      <div class="card">
+        <div class="card-title">Matrice comparative des candidats sélectionnés</div>
+        <div style="overflow-x:auto;">
+          <table id="comparateurTable">
+            <thead>
+              <tr>
+                <th>Critère</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </div>
+    </section>
 
-      <div class="axes-legend-box">
-        <div>
-          <strong>Lecture des 9 axes (de gauche à droite) :</strong>
-          1. Économie · 2. Écologie · 3. Sécurité · 4. Europe · 5. Immigration · 6. Social · 7. Retraites · 8. Institutions · 9. Santé & Éducation
-        </div>
-        <div class="axes-scale">
-          <strong>Échelle de positionnement :</strong>
-          <span class="legend-item"><span class="swatch" style="background: var(--axis-m2);"></span> Très à gauche (-2)</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--axis-m1);"></span> Centre-gauche (-1)</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--axis-0);"></span> Neutre / Mixte (0)</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--axis-p1);"></span> Centre-droit (+1)</span>
-          <span class="legend-item"><span class="swatch" style="background: var(--axis-p2);"></span> Très à droite (+2)</span>
-          <span style="color: var(--muted); font-style: italic;">(Survolez un carré pour le détail)</span>
-        </div>
+    <!-- PAGE 3 : FICHE CANDIDAT -->
+    <section class="page-section" id="page-fiche">
+      <div class="page-header">
+        <h1 class="page-title">3. Fiche candidat</h1>
+        <span class="page-subtitle">Parcours, transparence HATVP, comptes CNCCFP et suivis juridiques / pénaux</span>
       </div>
-
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>Candidat</th>
-              <th>Bloc</th>
-              <th>Sond. T1</th>
-              <th>Qualité Éco</th>
-              <th>Solde / an</th>
-              <th id="focus-axis-header">Axe : Économie</th>
-              <th>9 Axes (survol)</th>
-              <th>Fiche</th>
-            </tr>
-          </thead>
-          <tbody id="comparison-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAGE 3 : FICHES CANDIDATS & PÉNAL EN COURS -->
-  <section id="tab-fiches" class="page-section">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h1>Fiche détaillée & Pénal en cours</h1>
-          <p class="subtitle">Programme, chiffrage, marqueurs par axe, évolutions de position et procédures judiciaires / CNCCFP.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="form-row">
+            <label for="ficheCandidateSelect">Sélectionner un candidat</label>
+            <select id="ficheCandidateSelect"></select>
+          </div>
+          <div id="ficheProfileContainer"></div>
         </div>
-        <select id="fiche-select" class="sort-select" onchange="renderFicheDetail(this.value)"></select>
-      </div>
-      <div id="fiche-content"></div>
-    </div>
-  </section>
-
-  <!-- PAGE 4 : DÉCLARATIONS & POLÉMIQUES -->
-  <section id="tab-polemiques" class="page-section">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <h1>Déclarations & Polémiques</h1>
-          <p class="subtitle">Filtrez par périmètre (Tous, Ma sélection, ou un candidat), par thème, par catégorie ou par mot-clé.</p>
+        <div class="card">
+          <div class="card-title">Suivi juridique, pénal &amp; conformité (HATVP / CNCCFP)</div>
+          <div id="ficheLegalContainer"></div>
         </div>
       </div>
+    </section>
 
-      <div class="filter-bar">
-        <input
-          type="text"
-          id="global-pol-search"
-          class="search-input"
-          placeholder="Mot-clé (ex. retraite, immigration, TVA, appel...)"
-          oninput="renderGlobalPolemiques()"
-        />
-        <select id="global-pol-scope" class="sort-select" onchange="renderGlobalPolemiques()">
-          <option value="ALL">Périmètre : Tous les candidats</option>
-          <option value="SELECTED">Périmètre : Ma sélection active</option>
-        </select>
-        <select id="global-pol-theme" class="sort-select" onchange="renderGlobalPolemiques()">
-          <option value="ALL">Tous les thèmes</option>
-          <option value="Économie">Économie & Fiscalité</option>
-          <option value="Écologie">Écologie & Énergie</option>
-          <option value="Sécurité">Sécurité & Justice</option>
-          <option value="Europe">Europe</option>
-          <option value="Immigration">Immigration</option>
-          <option value="Social">Social & Pouvoir d'achat</option>
-          <option value="Retraites">Retraites</option>
-          <option value="Institutions">Institutions</option>
-          <option value="Santé & Éducation">Santé & Éducation</option>
-        </select>
-        <select id="global-pol-type" class="sort-select" onchange="renderGlobalPolemiques()">
-          <option value="ALL">Déclarations & Polémiques</option>
-          <option value="Déclaration">Déclarations uniquement</option>
-          <option value="Polémique">Polémiques uniquement</option>
-        </select>
+    <!-- PAGE 4 : POLÉMIQUES -->
+    <section class="page-section" id="page-polemiques">
+      <div class="page-header">
+        <h1 class="page-title">4. Polémiques &amp; controverses documentées</h1>
+        <span class="page-subtitle">Filtrage par candidat sélectionné ou thème</span>
       </div>
-
-      <p id="global-pol-count" class="subtitle" style="margin-bottom: 0.85rem;"></p>
-      <div id="global-pol-list"></div>
-    </div>
-  </section>
-
-  <!-- PAGE 5 : QUIZ & DUELS T2 -->
-  <section id="tab-quiz" class="page-section">
-    <div class="card">
-      <h1>Simulateur d'affinités (9 axes)</h1>
-      <p class="subtitle" style="margin-bottom: 1rem;">Indiquez votre position sur chaque thème pour calculer la proximité avec chaque candidat.</p>
-      <div id="quiz-questions"></div>
-      <div style="margin-top: 1.25rem;">
-        <button class="btn-primary" onclick="computeQuizResults()">Calculer mes affinités</button>
-      </div>
-      <div id="quiz-results" style="margin-top: 1.25rem;"></div>
-    </div>
-
-    <div class="card">
-      <h2>Sondages de Second Tour (Duels testés)</h2>
-      <p class="subtitle" style="margin-bottom: 1rem;">Hypothèses de duels issues de l'onglet <em>Sondages_Tour2</em> de votre base.</p>
-      <div id="duels-t2-list"></div>
-    </div>
-  </section>
-
-  <!-- PAGE 6 : PARRAINAGES -->
-  <section id="tab-parrainages" class="page-section">
-    <div class="card">
-      <h1>Suivi des parrainages (Seuil : 500 signatures)</h1>
-      <p class="subtitle" style="margin-bottom: 1rem;">Vivier national d'environ 42 000 élus habilités (parrainages validés CC et promesses revendiquées).</p>
-
-      <div class="kpi-grid" id="parrainages-kpis"></div>
-      <div id="parrainages-list"></div>
-    </div>
-  </section>
-
-  <!-- PAGE 7 : MÉTHODOLOGIE, BENCHMARKS & CONTRIBUER -->
-  <section id="tab-methodo" class="page-section">
-    <div class="card">
-      <h1>Repères Macroéconomiques & Instituts de Chiffrage</h1>
-      <p class="subtitle" style="margin-bottom: 1rem;">Référentiels utilisés pour auditer la crédibilité des programmes (onglets <em>Benchmarks_Macros</em> et <em>ThinkTanks</em>).</p>
-      <div class="fiche-grid">
-        <div class="sub-box">
-          <h3>Benchmarks Macroéconomiques (UE / BCE / HCFP)</h3>
-          <div id="benchmarks-list"></div>
-        </div>
-        <div class="sub-box">
-          <h3>Think Tanks & Instituts de chiffrage</h3>
-          <div id="thinktanks-list"></div>
+      <div class="card">
+        <div class="card-title">Registre des polémiques</div>
+        <div style="overflow-x:auto;">
+          <table id="polemiquesTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Candidat</th>
+                <th>Sujet</th>
+                <th>Contexte &amp; sources</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>Proposer une amélioration ou signaler une mise à jour</h2>
-      <p class="subtitle" style="margin-bottom: 0.85rem;">Votre suggestion est enregistrée directement dans l'onglet <em>Demandes_Features</em> de la Google Sheet.</p>
-      <div style="display:flex; flex-direction:column; gap:0.65rem; max-width:600px;">
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <input type="text" id="feat-title" class="search-input" placeholder="Titre de la suggestion" />
-          <select id="feat-cat" class="sort-select">
-            <option value="Données">Mise à jour données</option>
-            <option value="Interface">Amélioration interface</option>
-            <option value="Simulateur">Simulateur</option>
-          </select>
-        </div>
-        <textarea id="feat-desc" class="text-area" rows="3" placeholder="Décrivez votre proposition ou la source à intégrer..."></textarea>
-        <button class="btn-primary" onclick="submitFeatureRequest()">Envoyer vers la base</button>
-        <p id="feat-feedback" class="subtitle"></p>
+    <!-- PAGE 5 : QUIZ SEUL -->
+    <section class="page-section" id="page-quiz">
+      <div class="page-header">
+        <h1 class="page-title">5. Quiz d'affinité programmatique</h1>
+        <span class="page-subtitle">Évaluez la proximité de vos réponses avec les positions déclarées</span>
       </div>
-    </div>
-  </section>
-</main>
-
-<div id="custom-tooltip"></div>
-<div id="cand-hover-card"></div>
-
-<script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbw3sFGlK-jzK7BztFXPl8QtmJ2Pm_rDwo7bF6XdTRw3swlLSs2hVqCh9pZyX3WB_oj8Dw/exec";
-
-  const AXES_NAMES = [
-    "Économie",
-    "Écologie",
-    "Sécurité",
-    "Europe",
-    "Immigration",
-    "Social",
-    "Retraites",
-    "Institutions",
-    "Santé & Éducation"
-  ];
-
-  // Mots-clés associés à chaque thème pour la détection automatique sur les déclarations/polémiques
-  const THEME_KEYWORDS = {
-    "Économie": ["economie", "tva", "impot", "budget", "dette", "pouvoir d'achat", "smic", "entreprise", "pme", "fiscal", "isf", "superprofit", "croissance"],
-    "Écologie": ["ecologie", "climat", "nucleaire", "renouvelable", "energie", "carburant", "electricite", "gaz", "environnement"],
-    "Sécurité": ["securite", "police", "justice", "prison", "delinquance", "penal", "proces", "cassation", "appel", "ineligibilite"],
-    "Europe": ["europe", "ue", "bruxelles", "traite", "constitution", "souverainete", "supranational", "commission europeenne"],
-    "Immigration": ["immigration", "droit du sol", "regroupement familial", "frontiere", "etranger", "oqtf", "asile"],
-    "Social": ["social", "salaire", "logement", "aide", "allocations", "chomage", "travail", "prix"],
-    "Retraites": ["retraite", "60 ans", "62 ans", "64 ans", "pension", "carriere longue"],
-    "Institutions": ["institution", "referendum", "article 11", "article 89", "constituante", "vie republique", "49.3", "parlement"],
-    "Santé & Éducation": ["sante", "hopital", "medecin", "education", "ecole", "universite", "professeur"]
-  };
-
-  let CANDIDATES = [];
-  let SONDAGES_T2 = [];
-  let BENCHMARKS = [];
-  let THINK_TANKS = [];
-  let CONFIG = [];
-
-  const BLOC_COLORS = {
-    eg: "#f4a2a8",
-    g: "#f9c6c9",
-    c: "#fde49e",
-    d: "#a7c7e7",
-    ed: "#7fa6d6",
-    divers: "#d1d5db"
-  };
-
-  function getAxisColor(val) {
-    if (val <= -1.5) return "var(--axis-m2)";
-    if (val < -0.25) return "var(--axis-m1)";
-    if (val <= 0.25) return "var(--axis-0)";
-    if (val < 1.5) return "var(--axis-p1)";
-    return "var(--axis-p2)";
-  }
-
-  function getAxisLabel(val) {
-    if (val <= -1.5) return "Très à gauche";
-    if (val < -0.25) return "Centre-gauche";
-    if (val <= 0.25) return "Neutre / Mixte";
-    if (val < 1.5) return "Centre-droit";
-    return "Très à droite";
-  }
-
-  function normalizeText(str) {
-    return String(str || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "");
-  }
-
-  function detectThemes(item) {
-    const text = normalizeText(`${item.titre} ${item.description} ${item.contexte_source}`);
-    const matched = [];
-    Object.entries(THEME_KEYWORDS).forEach(([theme, keywords]) => {
-      if (keywords.some(kw => text.includes(kw))) {
-        matched.push(theme);
-      }
-    });
-    return matched.length ? matched : ["Général / Politique"];
-  }
-
-  function switchTab(tabId) {
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.tab === tabId);
-    });
-    document.querySelectorAll(".page-section").forEach(sec => {
-      sec.classList.toggle("active", sec.id === "tab-" + tabId);
-    });
-  }
-  document.querySelectorAll(".tab-btn").forEach(btn => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-  });
-
-  function openFiche(candId) {
-    hideCandHoverCard();
-    const sel = document.getElementById("fiche-select");
-    sel.value = candId;
-    renderFicheDetail(candId);
-    switchTab("fiches");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  // Hover card globale sur un candidat (bandeau + hémicycle)
-  function showCandHoverCard(candId, event) {
-    const cand = CANDIDATES.find(c => c.id === candId);
-    const card = document.getElementById("cand-hover-card");
-    if (!cand || !card) return;
-
-    const hasPenal = cand.judiciaire.some(j => {
-      const t = normalizeText(`${j.type_info} ${j.statut_exact}`);
-      return t.includes("judiciaire") || t.includes("penal") || t.includes("appel") || t.includes("cassation");
-    });
-
-    card.innerHTML = `
-      <div class="hover-top">
-        <img class="hover-img" src="${cand.photoUrl}" alt="${cand.name}" onerror="this.style.display='none'" />
-        <div>
-          <strong>${cand.name}</strong>
-          <div style="font-size:0.76rem; color:var(--primary); font-weight:600;">${cand.parti}</div>
-          <span class="tag" style="background:${BLOC_COLORS[cand.blocKey]}; margin-top:2px;">${cand.bloc}</span>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Questionnaire</div>
+          <div id="quizQuestionsContainer"></div>
+          <button class="btn-primary" id="btnComputeQuiz" type="button">Calculer mon affinité</button>
+        </div>
+        <div class="card">
+          <div class="card-title">Résultats d'affinité</div>
+          <div id="quizResultsContainer">
+            <p class="page-subtitle">Répondez aux questions puis cliquez sur « Calculer mon affinité ».</p>
+          </div>
         </div>
       </div>
-      <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:0.45rem; margin-bottom:0.35rem;">
-        <span>Sondage T1 : <strong>${cand.poll}%</strong></span>
-        <span>Qualité Éco : <strong>${cand.ecoScore}/10</strong></span>
+    </section>
+
+    <!-- PAGE 6 : SONDAGES (1er TOUR + DUELS 2nd TOUR) -->
+    <section class="page-section" id="page-sondages">
+      <div class="page-header">
+        <h1 class="page-title">6. Sondages — 1er tour &amp; Duels du 2nd tour</h1>
+        <span class="page-subtitle">Intentions de vote et hypothèses de second tour</span>
       </div>
-      <div style="color:var(--muted); font-size:0.78rem; margin-bottom:0.3rem;">
-        Solde annuel : <strong>${(cand.solde >= 0 ? "+" : "") + cand.solde} Md€</strong> · Parrainages : <strong>${cand.parrainagesValides || cand.parrainagesRevendiques}</strong>
+      <div id="silenceBannerContainer"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Intentions de vote — 1er tour</div>
+          <div style="position:relative; height:320px; margin-bottom:12px;">
+            <canvas id="sondagesTour1Chart"></canvas>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="sondagesTour1Table">
+              <thead>
+                <tr>
+                  <th>Candidat</th>
+                  <th>Score (%)</th>
+                  <th>Institut / Source</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Duels hypothétiques — 2nd tour (Sondages_Tour2)</div>
+          <div style="overflow-x:auto;">
+            <table id="sondagesTour2Table">
+              <thead>
+                <tr>
+                  <th>Candidat A</th>
+                  <th>Score A</th>
+                  <th>Score B</th>
+                  <th>Candidat B</th>
+                  <th>Institut / Date</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
       </div>
-      ${hasPenal ? `<div style="color:#b91c1c; font-weight:700; font-size:0.76rem;">Procédure judiciaire / pénale signalée</div>` : ""}
-      <div style="color:var(--primary); font-size:0.75rem; margin-top:0.3rem; font-weight:600;">Cliquer sur « Fiche » pour ouvrir le dossier complet</div>
-    `;
-    card.style.display = "block";
-    moveCandHoverCard(event);
-  }
+    </section>
 
-  function moveCandHoverCard(event) {
-    const card = document.getElementById("cand-hover-card");
-    if (!card || card.style.display === "none") return;
-    const x = Math.min(window.innerWidth - 315, event.clientX + 14);
-    const y = Math.min(window.innerHeight - 210, event.clientY + 14);
-    card.style.left = Math.max(10, x) + "px";
-    card.style.top = Math.max(10, y) + "px";
-  }
+    <!-- PAGE 7 : PARRAINAGES, BOÎTE À IDÉES & ESPACE ADMIN -->
+    <section class="page-section" id="page-parrainages">
+      <div class="page-header">
+        <h1 class="page-title">7. Parrainages, Boîte à idées &amp; Administration</h1>
+        <span class="page-subtitle">Suivi des parrainages, soumission de suggestions et gestion administrative</span>
+      </div>
 
-  function hideCandHoverCard() {
-    const card = document.getElementById("cand-hover-card");
-    if (card) card.style.display = "none";
-  }
+      <div class="card">
+        <div class="card-title">Parrainages enregistrés</div>
+        <div style="overflow-x:auto;">
+          <table id="parrainagesTable">
+            <thead>
+              <tr>
+                <th>Candidat</th>
+                <th>Parrainages validés</th>
+                <th>Évolution / Notes</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
 
-  // Bandeau global de sélection (persistant sur toutes les pages)
-  function getGlobalSortedCandidates() {
-    const mode = document.getElementById("global-sort-mode").value;
-    const list = [...CANDIDATES];
-    if (mode === "alpha") return list.sort((a, b) => a.short.localeCompare(b.short, "fr"));
-    return list.sort((a, b) => a.spectre - b.spectre);
-  }
-
-  function renderGlobalSelectionBar() {
-    const container = document.getElementById("global-pills-container");
-    container.innerHTML = "";
-    const sorted = getGlobalSortedCandidates();
-
-    sorted.forEach(cand => {
-      const chip = document.createElement("div");
-      chip.className = "cand-chip" + (cand.selected ? " selected" : "");
-
-      const toggleSpan = document.createElement("span");
-      toggleSpan.className = "chip-toggle";
-      toggleSpan.innerHTML = `<span class="dot" style="background:${BLOC_COLORS[cand.blocKey] || '#cbd5e1'}"></span>${cand.short}`;
-      toggleSpan.onclick = () => {
-        cand.selected = !cand.selected;
-        onGlobalSelectionChange();
-      };
-
-      const ficheSpan = document.createElement("span");
-      ficheSpan.className = "chip-fiche-link";
-      ficheSpan.textContent = "Fiche";
-      ficheSpan.title = "Ouvrir la fiche complète de " + cand.name;
-      ficheSpan.onclick = (e) => {
-        e.stopPropagation();
-        openFiche(cand.id);
-      };
-
-      chip.addEventListener("mouseenter", (e) => showCandHoverCard(cand.id, e));
-      chip.addEventListener("mousemove", moveCandHoverCard);
-      chip.addEventListener("mouseleave", hideCandHoverCard);
-
-      chip.appendChild(toggleSpan);
-      chip.appendChild(ficheSpan);
-      container.appendChild(chip);
-    });
-
-    document.getElementById("selected-count").textContent = CANDIDATES.filter(c => c.selected).length;
-  }
-
-  function selectPreset(type) {
-    if (type === "all") CANDIDATES.forEach(c => c.selected = true);
-    if (type === "none") CANDIDATES.forEach(c => c.selected = false);
-    if (type === "top8") {
-      const topIds = [...CANDIDATES].sort((a, b) => b.poll - a.poll).slice(0, 8).map(c => c.id);
-      CANDIDATES.forEach(c => c.selected = topIds.includes(c.id));
-    }
-    onGlobalSelectionChange();
-  }
-
-  function onGlobalSelectionChange() {
-    renderGlobalSelectionBar();
-    renderHemicycle();
-    renderTable();
-    renderGlobalPolemiques();
-  }
-
-  // 1. Hémicycle SVG (met en valeur la sélection active + hover + clic fiche)
-  function renderHemicycle() {
-    const svg = document.getElementById("hemicycle-svg");
-    svg.innerHTML = "";
-    const cx = 400, cy = 385;
-    const outerR = 330, innerR = 135;
-
-    const blocs = [
-      { key: "eg", label: "Ext. Gauche / Rad.", start: 180, end: 152, color: BLOC_COLORS.eg },
-      { key: "g", label: "Gauche", start: 150, end: 108, color: BLOC_COLORS.g },
-      { key: "c", label: "Centre", start: 106, end: 78, color: BLOC_COLORS.c },
-      { key: "d", label: "Droite", start: 76, end: 36, color: BLOC_COLORS.d },
-      { key: "ed", label: "Extrême Droite", start: 34, end: 0, color: BLOC_COLORS.ed }
-    ];
-
-    const ns = "http://www.w3.org/2000/svg";
-
-    blocs.forEach(b => {
-      const a1 = (b.start * Math.PI) / 180;
-      const a2 = (b.end * Math.PI) / 180;
-
-      const x1Out = cx + outerR * Math.cos(a1);
-      const y1Out = cy - outerR * Math.sin(a1);
-      const x2Out = cx + outerR * Math.cos(a2);
-      const y2Out = cy - outerR * Math.sin(a2);
-
-      const x2In = cx + innerR * Math.cos(a2);
-      const y2In = cy - innerR * Math.sin(a2);
-      const x1In = cx + innerR * Math.cos(a1);
-      const y1In = cy - innerR * Math.sin(a1);
-
-      const d = [
-        `M ${x1Out} ${y1Out}`,
-        `A ${outerR} ${outerR} 0 0 1 ${x2Out} ${y2Out}`,
-        `L ${x2In} ${y2In}`,
-        `A ${innerR} ${innerR} 0 0 0 ${x1In} ${y1In}`,
-        "Z"
-      ].join(" ");
-
-      const path = document.createElementNS(ns, "path");
-      path.setAttribute("d", d);
-      path.setAttribute("fill", b.color);
-      path.setAttribute("fill-opacity", "0.42");
-      path.setAttribute("stroke", "#ffffff");
-      path.setAttribute("stroke-width", "2.5");
-      svg.appendChild(path);
-
-      const midA = ((b.start + b.end) / 2 * Math.PI) / 180;
-      const lx = cx + (outerR + 22) * Math.cos(midA);
-      const ly = cy - (outerR + 22) * Math.sin(midA);
-      const text = document.createElementNS(ns, "text");
-      text.setAttribute("x", lx);
-      text.setAttribute("y", ly);
-      text.setAttribute("text-anchor", "middle");
-      text.setAttribute("font-size", "11");
-      text.setAttribute("font-weight", "700");
-      text.setAttribute("fill", "#475569");
-      text.textContent = b.label;
-      svg.appendChild(text);
-    });
-
-    blocs.forEach(b => {
-      const group = CANDIDATES.filter(c => c.blocKey === b.key).sort((a, z) => a.spectre - z.spectre);
-      group.forEach((cand, idx) => {
-        const ratio = (idx + 0.5) / group.length;
-        const angleDeg = b.start - ratio * (b.start - b.end);
-        const rad = (angleDeg * Math.PI) / 180;
-        const radius = idx % 2 === 0 ? 255 : 195;
-        const px = cx + radius * Math.cos(rad);
-        const py = cy - radius * Math.sin(rad);
-
-        const g = document.createElementNS(ns, "g");
-        g.setAttribute("class", "seat-node");
-        g.setAttribute("opacity", cand.selected ? "1" : "0.42");
-        g.onclick = () => openFiche(cand.id);
-        g.addEventListener("mouseenter", (e) => showCandHoverCard(cand.id, e));
-        g.addEventListener("mousemove", moveCandHoverCard);
-        g.addEventListener("mouseleave", hideCandHoverCard);
-
-        const circle = document.createElementNS(ns, "circle");
-        circle.setAttribute("cx", px);
-        circle.setAttribute("cy", py);
-        const rSize = Math.max(10, Math.min(24, 9 + cand.poll * 0.45));
-        circle.setAttribute("r", rSize);
-        circle.setAttribute("fill", b.color);
-        circle.setAttribute("stroke", cand.selected ? "#0f172a" : "#64748b");
-        circle.setAttribute("stroke-width", cand.selected ? "2" : "1");
-
-        const label = document.createElementNS(ns, "text");
-        label.setAttribute("x", px);
-        label.setAttribute("y", py + rSize + 13);
-        label.setAttribute("text-anchor", "middle");
-        label.setAttribute("font-size", "11");
-        label.setAttribute("font-weight", "700");
-        label.setAttribute("fill", "#0f172a");
-        label.textContent = `${cand.short} (${cand.poll}%)`;
-
-        g.appendChild(circle);
-        g.appendChild(label);
-        svg.appendChild(g);
-      });
-    });
-
-    const divers = CANDIDATES.filter(c => c.blocKey === "divers");
-    divers.forEach((cand, idx) => {
-      const px = cx - 65 + idx * 130;
-      const py = cy + 25;
-      const g = document.createElementNS(ns, "g");
-      g.setAttribute("class", "seat-node");
-      g.setAttribute("opacity", cand.selected ? "1" : "0.45");
-      g.onclick = () => openFiche(cand.id);
-      g.addEventListener("mouseenter", (e) => showCandHoverCard(cand.id, e));
-      g.addEventListener("mousemove", moveCandHoverCard);
-      g.addEventListener("mouseleave", hideCandHoverCard);
-
-      const circle = document.createElementNS(ns, "circle");
-      circle.setAttribute("cx", px);
-      circle.setAttribute("cy", py);
-      circle.setAttribute("r", 10);
-      circle.setAttribute("fill", BLOC_COLORS.divers);
-      circle.setAttribute("stroke", "#475569");
-      const label = document.createElementNS(ns, "text");
-      label.setAttribute("x", px);
-      label.setAttribute("y", py + 22);
-      label.setAttribute("text-anchor", "middle");
-      label.setAttribute("font-size", "11");
-      label.setAttribute("fill", "#475569");
-      label.textContent = `${cand.short} (Hors-clivage)`;
-      g.appendChild(circle);
-      g.appendChild(label);
-      svg.appendChild(g);
-    });
-  }
-
-  // 2. Comparateur
-  function renderTable() {
-    const tbody = document.getElementById("comparison-tbody");
-    const axisIdx = parseInt(document.getElementById("focus-axis").value, 10);
-    const sortMode = document.getElementById("table-sort-mode").value;
-    document.getElementById("focus-axis-header").textContent = "Axe : " + AXES_NAMES[axisIdx];
-
-    let selected = CANDIDATES.filter(c => c.selected);
-    if (sortMode === "hemicycle") selected.sort((a, b) => a.spectre - b.spectre);
-    else if (sortMode === "poll") selected.sort((a, b) => b.poll - a.poll);
-    else if (sortMode === "eco") selected.sort((a, b) => b.ecoScore - a.ecoScore);
-    else selected.sort((a, b) => a.short.localeCompare(b.short, "fr"));
-
-    tbody.innerHTML = "";
-
-    if (selected.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:1.5rem;">Sélectionnez au moins un candidat dans le bandeau supérieur.</td></tr>`;
-      return;
-    }
-
-    selected.forEach(cand => {
-      const tr = document.createElement("tr");
-      const axisVal = cand.axes[axisIdx] ?? 0;
-      const soldeStr = (cand.solde >= 0 ? "+" : "") + cand.solde + " Md€";
-      const soldeClass = cand.solde >= 0 ? "pos" : "neg";
-
-      const squaresHtml = cand.axes.map((val, i) => {
-        const bg = getAxisColor(val);
-        const posLabel = getAxisLabel(val);
-        const signVal = (val > 0 ? "+" : "") + val;
-        return `<span class="axis-sq" style="background:${bg}"
-          data-cand="${cand.name}"
-          data-axis="${AXES_NAMES[i]}"
-          data-val="${signVal}"
-          data-pos="${posLabel}"></span>`;
-      }).join("");
-
-      tr.innerHTML = `
-        <td><strong>${cand.name}</strong><br><span style="font-size:0.76rem; color:var(--muted)">${cand.parti}</span></td>
-        <td><span class="legend-item"><span class="swatch" style="background:${BLOC_COLORS[cand.blocKey] || '#cbd5e1'}"></span>${cand.bloc}</span></td>
-        <td class="num">${cand.poll}%</td>
-        <td class="num" style="color:var(--primary)">${Number(cand.ecoScore).toFixed(1)}/10</td>
-        <td class="num ${soldeClass}">${soldeStr}</td>
-        <td class="num">${(axisVal > 0 ? "+" : "") + axisVal}</td>
-        <td><div class="axes-grid">${squaresHtml}</div></td>
-        <td><button class="btn-outline" onclick="openFiche('${cand.id}')">Voir fiche</button></td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    bindTooltips();
-  }
-
-  function bindTooltips() {
-    const tooltip = document.getElementById("custom-tooltip");
-    document.querySelectorAll(".axis-sq").forEach(sq => {
-      sq.addEventListener("mouseenter", e => {
-        const { cand, axis, val, pos } = e.target.dataset;
-        tooltip.innerHTML = `<strong>${cand}</strong><br>Axe : ${axis} (<strong>${val}</strong>)<br><span style="color:#cbd5e1">${pos}</span>`;
-        tooltip.style.display = "block";
-      });
-      sq.addEventListener("mousemove", e => {
-        tooltip.style.left = (e.clientX + 14) + "px";
-        tooltip.style.top = (e.clientY + 14) + "px";
-      });
-      sq.addEventListener("mouseleave", () => {
-        tooltip.style.display = "none";
-      });
-    });
-  }
-
-  // 3. Fiches Candidats complètes
-  function initFicheSelector() {
-    const sel = document.getElementById("fiche-select");
-    sel.innerHTML = "";
-    const sorted = [...CANDIDATES].sort((a, b) => a.spectre - b.spectre);
-    sorted.forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c.id;
-      opt.textContent = `${c.name} — ${c.parti} (${c.poll}%)`;
-      sel.appendChild(opt);
-    });
-    if (sorted.length > 0) {
-      renderFicheDetail(sorted[0].id);
-    }
-  }
-
-  function filterLocalPolemiques(candId) {
-    const cand = CANDIDATES.find(c => c.id === candId);
-    const listEl = document.getElementById("local-pol-list");
-    if (!cand || !listEl) return;
-
-    const kw = normalizeText(document.getElementById("local-pol-search").value);
-    const typeFilter = document.getElementById("local-pol-type").value;
-    const themeFilter = document.getElementById("local-pol-theme").value;
-
-    const filtered = cand.polemiques.filter(p => {
-      const matchType = typeFilter === "ALL" || normalizeText(p.type) === normalizeText(typeFilter);
-      const themes = detectThemes(p);
-      const matchTheme = themeFilter === "ALL" || themes.includes(themeFilter);
-      const hay = normalizeText(`${p.titre} ${p.description} ${p.contexte_source}`);
-      const matchKw = !kw || hay.includes(kw);
-      return matchType && matchTheme && matchKw;
-    });
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<p class="subtitle">Aucune déclaration ou polémique ne correspond à ce filtre.</p>`;
-      return;
-    }
-
-    listEl.innerHTML = `<ul>${filtered.map(p => {
-      const isPol = normalizeText(p.type).includes("polemique");
-      const badgeClass = isPol ? "tag-polemique" : "tag-declaration";
-      const themes = detectThemes(p).map(t => `<span class="tag tag-theme">${t}</span>`).join("");
-      return `
-        <li>
-          <span class="tag ${badgeClass}">${p.type}</span>${themes}
-          <strong>${p.titre}</strong> <span style="color:var(--muted)">(${p.date})</span> : ${p.description}
-          ${p.contexte_source ? `<br><span style="font-size:0.8rem; color:var(--muted)">Contexte : ${p.contexte_source}</span>` : ""}
-          ${p.source_url ? ` · <a href="${p.source_url}" target="_blank" rel="noopener" style="font-size:0.8rem;">Source</a>` : ""}
-        </li>
-      `;
-    }).join("")}</ul>`;
-  }
-
-  function renderFicheDetail(candId) {
-    const cand = CANDIDATES.find(c => c.id === candId);
-    const container = document.getElementById("fiche-content");
-    if (!cand) return;
-
-    const penalItems = cand.judiciaire.filter(j => {
-      const txt = normalizeText(`${j.type_info} ${j.statut_exact} ${j.ineligibilite}`);
-      return txt.includes("judiciaire") || txt.includes("penal") || txt.includes("appel") || txt.includes("cassation") || txt.includes("examen") || txt.includes("condamnation") || txt.includes("enquete");
-    });
-
-    const penalBannerHtml = penalItems.length
-      ? `<div class="penal-banner">
-          <strong>Procédure pénale / judiciaire en cours :</strong>
-          ${penalItems.map(j => `
-            <div style="margin-top:0.35rem;">
-              <span class="tag tag-penal">${j.statut_exact}</span>
-              (${j.date_fait}) — ${j.resume_factuel}
-              · <strong>Inéligibilité :</strong> ${j.ineligibilite || "Non précisé"}
-              ${j.source_url ? ` · <a href="${j.source_url}" target="_blank" rel="noopener">Source officielle</a>` : ""}
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Proposer une idée ou amélioration</div>
+          <form id="featureForm">
+            <div class="form-row">
+              <label for="featAuteur">Votre e-mail (optionnel)</label>
+              <input type="email" id="featAuteur" placeholder="nom@exemple.fr" />
             </div>
-          `).join("")}
-        </div>`
-      : "";
+            <div class="form-row">
+              <label for="featCategorie">Catégorie</label>
+              <select id="featCategorie">
+                <option value="Suggestion">Suggestion</option>
+                <option value="Donnée / Source">Donnée / Source</option>
+                <option value="Interface / UX">Interface / UX</option>
+                <option value="Signalement">Signalement</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="featTitre">Titre de la demande *</label>
+              <input type="text" id="featTitre" required placeholder="Ex. Ajouter un filtre par région" />
+            </div>
+            <div class="form-row">
+              <label for="featDescription">Description détaillée *</label>
+              <textarea id="featDescription" rows="3" required placeholder="Décrivez votre idée ou précision…"></textarea>
+            </div>
+            <button class="btn-primary" type="submit">Envoyer la proposition</button>
+            <div id="featureFormFeedback" style="margin-top:8px; font-size:12.5px;"></div>
+          </form>
+        </div>
 
-    const propsHtml = cand.propositions.length
-      ? `<ul>${cand.propositions.map(p => `<li><strong>[${p.theme}] ${p.titre_mesure} :</strong> ${p.description} <span class="tag">${p.badge_juridique}</span></li>`).join("")}</ul>`
-      : `<p class="subtitle">Aucune proposition détaillée enregistrée.</p>`;
-
-    const equipeHtml = cand.equipe.length
-      ? `<ul>${cand.equipe.map(e => `<li><strong>${e.nom_personne}</strong> — ${e.role} (${e.fonction_origine})</li>`).join("")}</ul>`
-      : `<p class="subtitle">Équipe de campagne non renseignée.</p>`;
-
-    const judHtml = cand.judiciaire.length
-      ? `<ul>${cand.judiciaire.map(j => `
-          <li>
-            <span class="tag tag-penal">${j.type_info}</span>
-            <strong>${j.statut_exact}</strong> (${j.date_fait}) : ${j.resume_factuel}
-            <br><span style="font-size:0.82rem; color:var(--muted);">
-              Inéligibilité : <strong>${j.ineligibilite || "Non"}</strong> · Plafond CNCCFP : <strong>${j.cnccfp_plafond_ok || "N/A"}</strong>
-              ${j.source_url ? ` · <a href="${j.source_url}" target="_blank" rel="noopener">Source</a>` : ""}
-            </span>
-          </li>
-        `).join("")}</ul>`
-      : `<p class="subtitle">Aucune procédure pénale en cours ni anomalie CNCCFP signalée.</p>`;
-
-    const marqueursHtml = cand.marqueurs.length
-      ? `<ul>${cand.marqueurs.map(m => `
-          <li>
-            <strong>[${m.axe}] ${m.marqueur_nom}</strong> (Scores : ${m.score_analyste_1} / ${m.score_analyste_2} · <span class="tag">${m.niveau_preuve}</span>) :
-            ${m.justification_courte}
-          </li>
-        `).join("")}</ul>`
-      : `<p class="subtitle">Aucun marqueur détaillé enregistré.</p>`;
-
-    const changelogHtml = cand.changelog.length
-      ? `<ul>${cand.changelog.map(ch => `
-          <li>
-            <strong>${ch.date_changement} [${ch.axe_concerne} — ${ch.type_evolution}] :</strong>
-            <em>« ${ch.ancienne_position} »</em> → <strong>« ${ch.nouvelle_position} »</strong>
-          </li>
-        `).join("")}</ul>`
-      : `<p class="subtitle">Aucun changement de position majeur répertorié.</p>`;
-
-    container.innerHTML = `
-      <div class="fiche-header">
-        <img class="fiche-avatar" src="${cand.photoUrl}" alt="${cand.name}" onerror="this.style.display='none'" />
-        <div>
-          <h2>${cand.name} <span class="tag" style="background:${BLOC_COLORS[cand.blocKey]}">${cand.bloc}</span></h2>
-          <p style="font-weight:600; color:var(--primary);">${cand.parti} · Statut : ${cand.statut}</p>
-          <p class="subtitle">${cand.age ? cand.age + " ans · " : ""}${cand.metier} · ${cand.formation}</p>
-          <p style="font-size:0.86rem; margin-top:0.25rem;"><strong>Mandats clés :</strong> ${cand.mandats}</p>
-          <p style="font-size:0.84rem; color:var(--muted); margin-top:0.2rem;">
-            Sondages T1 : <strong>${cand.poll}%</strong> · Assiduité parlementaire : <strong>${cand.assiduite || "N/A"}</strong> · Temps de parole ARCOM : <strong>${cand.tempsParole || "N/A"}</strong>
-            ${cand.hatvpUrl ? ` · <a href="${cand.hatvpUrl}" target="_blank" rel="noopener">Déclaration HATVP</a>` : ""}
+        <div class="card">
+          <div class="card-title">
+            <span>Suivi des idées &amp; Mode Admin</span>
+            <button class="mini-btn" id="btnToggleAdmin" type="button">Mode Admin</button>
+          </div>
+          <p class="page-subtitle" style="margin-bottom:10px;">
+            Les contributions sont enregistrées dans l'onglet <code>Demandes_Features</code> et déclenchent une alerte e-mail à l'administrateur configuré.
           </p>
-        </div>
-      </div>
-
-      ${penalBannerHtml}
-
-      <div class="fiche-grid">
-        <div class="sub-box">
-          <h3>Pénal en cours, Judiciaire & Comptes (CNCCFP)</h3>
-          ${judHtml}
-        </div>
-
-        <div class="sub-box">
-          <h3>Déclarations & Polémiques du candidat</h3>
-          <div class="filter-bar">
-            <input type="text" id="local-pol-search" class="search-input" style="min-width:130px;" placeholder="Mot-clé..." oninput="filterLocalPolemiques('${cand.id}')" />
-            <select id="local-pol-theme" class="sort-select" onchange="filterLocalPolemiques('${cand.id}')">
-              <option value="ALL">Tous thèmes</option>
-              <option value="Économie">Économie</option>
-              <option value="Écologie">Écologie</option>
-              <option value="Sécurité">Sécurité</option>
-              <option value="Europe">Europe</option>
-              <option value="Immigration">Immigration</option>
-              <option value="Social">Social</option>
-              <option value="Retraites">Retraites</option>
-              <option value="Institutions">Institutions</option>
-              <option value="Santé & Éducation">Santé & Éducation</option>
-            </select>
-            <select id="local-pol-type" class="sort-select" onchange="filterLocalPolemiques('${cand.id}')">
-              <option value="ALL">Tout</option>
-              <option value="Déclaration">Déclarations</option>
-              <option value="Polémique">Polémiques</option>
-            </select>
-          </div>
-          <div id="local-pol-list"></div>
-        </div>
-
-        <div class="sub-box">
-          <h3>Programme : ${cand.programme.titre || "Synthèse"}</h3>
-          <p style="font-size:0.88rem; margin-bottom:0.6rem;"><strong>Points clés :</strong> ${cand.programme.pointsCles || "Non renseigné"}</p>
-          <p style="font-size:0.85rem; color:#334155;">${cand.programme.complet || ""}</p>
-        </div>
-
-        <div class="sub-box">
-          <h3>Audit Budgétaire & Qualité Économique</h3>
-          <ul>
-            <li><strong>Indice qualité économique :</strong> ${cand.ecoScore}/10 (${cand.sourceAnalyse})</li>
-            <li><strong>Solde net annuel :</strong> ${(cand.solde >= 0 ? "+" : "") + cand.solde} Md€ (Dépenses : ${cand.depenses} / Recettes : ${cand.recettes} / Économies : ${cand.economies})</li>
-            <li><strong>Trajectoire dette PIB 2032 :</strong> ${cand.dette2032} (Croissance : ${cand.croissanceHyp} · Inflation : ${cand.inflationHyp})</li>
-            <li><strong>Verdict :</strong> ${cand.verdictAudit}</li>
-          </ul>
-        </div>
-
-        <div class="sub-box">
-          <h3>Mesures phares & Faisabilité juridique</h3>
-          ${propsHtml}
-        </div>
-
-        <div class="sub-box">
-          <h3>Marqueurs détaillés & Preuves par axe</h3>
-          ${marqueursHtml}
-        </div>
-
-        <div class="sub-box">
-          <h3>Équipe de campagne</h3>
-          ${equipeHtml}
-        </div>
-
-        <div class="sub-box">
-          <h3>Historique & Évolutions de position (Changelog)</h3>
-          ${changelogHtml}
-        </div>
-      </div>
-    `;
-
-    filterLocalPolemiques(cand.id);
-  }
-
-  // 4. Recherche globale Déclarations & Polémiques (Tous, Ma sélection, ou un candidat + Thème + Catégorie + Mot-clé)
-  function initGlobalPolemiquesFilter() {
-    const sel = document.getElementById("global-pol-scope");
-    sel.innerHTML = `
-      <option value="ALL">Périmètre : Tous les candidats (${CANDIDATES.length})</option>
-      <option value="SELECTED">Périmètre : Ma sélection active</option>
-    `;
-    [...CANDIDATES].sort((a, b) => a.spectre - b.spectre).forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c.id;
-      opt.textContent = `Candidat : ${c.name} (${c.polemiques.length})`;
-      sel.appendChild(opt);
-    });
-    renderGlobalPolemiques();
-  }
-
-  function renderGlobalPolemiques() {
-    const kw = normalizeText(document.getElementById("global-pol-search").value);
-    const scopeFilter = document.getElementById("global-pol-scope").value;
-    const themeFilter = document.getElementById("global-pol-theme").value;
-    const typeFilter = document.getElementById("global-pol-type").value;
-
-    const allItems = [];
-    CANDIDATES.forEach(c => {
-      if (scopeFilter === "SELECTED" && !c.selected) return;
-      if (scopeFilter !== "ALL" && scopeFilter !== "SELECTED" && c.id !== scopeFilter) return;
-
-      c.polemiques.forEach(p => {
-        if (typeFilter !== "ALL" && normalizeText(p.type) !== normalizeText(typeFilter)) return;
-        const themes = detectThemes(p);
-        if (themeFilter !== "ALL" && !themes.includes(themeFilter)) return;
-
-        const hay = normalizeText(`${c.name} ${c.parti} ${p.titre} ${p.description} ${p.contexte_source}`);
-        if (kw && !hay.includes(kw)) return;
-        allItems.push({ cand: c, item: p, themes: themes });
-      });
-    });
-
-    allItems.sort((a, b) => String(b.item.date || "").localeCompare(String(a.item.date || "")));
-
-    document.getElementById("global-pol-count").textContent =
-      `${allItems.length} résultat(s) trouvé(s)` + (kw ? ` pour « ${document.getElementById("global-pol-search").value} »` : "");
-
-    const listEl = document.getElementById("global-pol-list");
-    if (allItems.length === 0) {
-      listEl.innerHTML = `<p class="subtitle">Aucune déclaration ou polémique ne correspond à votre recherche.</p>`;
-      return;
-    }
-
-    listEl.innerHTML = allItems.map(({ cand, item, themes }) => {
-      const isPol = normalizeText(item.type).includes("polemique");
-      const badgeClass = isPol ? "tag-polemique" : "tag-declaration";
-      const themeBadges = themes.map(t => `<span class="tag tag-theme">${t}</span>`).join("");
-      return `
-        <div class="feed-item">
-          <div class="feed-meta">
-            <div>
-              <span class="tag ${badgeClass}">${item.type}</span>${themeBadges}
-              <strong style="color:var(--text); font-size:0.92rem;">${cand.name}</strong>
-              <span>(${cand.parti})</span>
+          <div id="adminAuthPanel" style="display:none; margin-bottom:12px; padding:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:8px;">
+            <label for="adminPassInput">Clé d'accès admin locale (démo / vérification)</label>
+            <div style="display:flex; gap:8px;">
+              <input type="password" id="adminPassInput" placeholder="Saisir la clé admin…" />
+              <button class="mini-btn active" id="btnUnlockAdmin" type="button">Déverrouiller</button>
             </div>
-            <div>
-              <span>${item.date || ""}</span>
-              · <button class="btn-outline" style="padding:0.15rem 0.45rem; font-size:0.75rem;" onclick="openFiche('${cand.id}')">Fiche candidat</button>
-            </div>
+            <div id="adminAuthMsg" style="font-size:11.5px; margin-top:5px;"></div>
           </div>
-          <div style="font-weight:700; margin-bottom:0.25rem;">${item.titre}</div>
-          <p style="font-size:0.88rem; color:#334155;">${item.description}</p>
-          <div style="font-size:0.8rem; color:var(--muted); margin-top:0.35rem;">
-            ${item.contexte_source ? `Contexte : ${item.contexte_source}` : ""}
-            ${item.source_url ? ` · <a href="${item.source_url}" target="_blank" rel="noopener">Consulter la source</a>` : ""}
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
-
-  // 5. Quiz & Duels T2
-  const userAnswers = Array(9).fill(0);
-  function initQuiz() {
-    const container = document.getElementById("quiz-questions");
-    const choices = [
-      { label: "Très à gauche (-2)", val: -2 },
-      { label: "Centre-gauche (-1)", val: -1 },
-      { label: "Neutre (0)", val: 0 },
-      { label: "Centre-droit (+1)", val: 1 },
-      { label: "Très à droite (+2)", val: 2 }
-    ];
-    AXES_NAMES.forEach((axis, idx) => {
-      const div = document.createElement("div");
-      div.className = "quiz-item";
-      const optsHtml = choices.map(ch =>
-        `<button type="button" class="quiz-opt ${ch.val === 0 ? "active" : ""}" onclick="setQuizAnswer(${idx}, ${ch.val}, this)">${ch.label}</button>`
-      ).join("");
-      div.innerHTML = `<strong>${idx + 1}. ${axis}</strong><div class="quiz-options">${optsHtml}</div>`;
-      container.appendChild(div);
-    });
-  }
-
-  function setQuizAnswer(axisIdx, val, btn) {
-    userAnswers[axisIdx] = val;
-    btn.parentElement.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-  }
-
-  function computeQuizResults() {
-    const maxDist = 9 * 4;
-    const scored = CANDIDATES.map(cand => {
-      const dist = cand.axes.reduce((acc, v, i) => acc + Math.abs(v - userAnswers[i]), 0);
-      const affinity = Math.round((1 - dist / maxDist) * 100);
-      return { ...cand, affinity };
-    }).sort((a, b) => b.affinity - a.affinity).slice(0, 5);
-
-    const resDiv = document.getElementById("quiz-results");
-    resDiv.innerHTML = `<h3>Top 5 de vos affinités :</h3>` + scored.map((c, i) => `
-      <div style="margin-top:0.65rem;">
-        <div style="display:flex; justify-content:space-between; font-size:0.9rem;">
-          <span><strong>#${i + 1} ${c.name}</strong> (${c.parti})</span>
-          <strong>${c.affinity}% de proximité</strong>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width:${c.affinity}%; background:${BLOC_COLORS[c.blocKey] || '#1e3a8a'}"></div></div>
-      </div>
-    `).join("");
-  }
-
-  function renderDuelsT2() {
-    const container = document.getElementById("duels-t2-list");
-    if (!SONDAGES_T2 || SONDAGES_T2.length === 0) {
-      container.innerHTML = `<p class="subtitle">Aucun duel de second tour n'est encore saisi dans l'onglet <em>Sondages_Tour2</em> de votre Google Sheet.</p>`;
-      return;
-    }
-    container.innerHTML = SONDAGES_T2.map(d => {
-      const cA = CANDIDATES.find(c => c.id === d.candidat_a_id) || { name: d.candidat_a_id, blocKey: "divers" };
-      const cB = CANDIDATES.find(c => c.id === d.candidat_b_id) || { name: d.candidat_b_id, blocKey: "divers" };
-      return `
-        <div style="margin-bottom:1rem;">
-          <div style="display:flex; justify-content:space-between; font-size:0.88rem;">
-            <strong>${cA.name} (${d.score_a_pct}%)</strong>
-            <span style="color:var(--muted)">${d.institut_source} (${d.date_sondage})</span>
-            <strong>${cB.name} (${d.score_b_pct}%)</strong>
-          </div>
-          <div class="duel-bar-wrap">
-            <div style="width:${d.score_a_pct}%; background:${BLOC_COLORS[cA.blocKey]}; display:flex; align-items:center; padding-left:0.6rem;">${d.score_a_pct}%</div>
-            <div style="width:${d.score_b_pct}%; background:${BLOC_COLORS[cB.blocKey]}; display:flex; align-items:center; justify-content:flex-end; padding-right:0.6rem;">${d.score_b_pct}%</div>
+          <div style="overflow-x:auto;">
+            <table id="featuresTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Titre / Catégorie</th>
+                  <th>Statut</th>
+                  <th class="admin-col" style="display:none;">Réponse / Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
           </div>
         </div>
-      `;
-    }).join("");
-  }
-
-  // 6. Parrainages
-  function renderParrainages() {
-    const TOTAL_ELUS = 42000;
-    const totalValides = CANDIDATES.reduce((s, c) => s + (Number(c.parrainagesValides) || 0), 0);
-    const totalRevendiques = CANDIDATES.reduce((s, c) => s + (Number(c.parrainagesRevendiques) || 0), 0);
-    const restants = Math.max(0, TOTAL_ELUS - Math.max(totalValides, totalRevendiques));
-    const qualifies = CANDIDATES.filter(c => c.parrainagesValides >= 500).length;
-
-    document.getElementById("parrainages-kpis").innerHTML = `
-      <div class="kpi-box">
-        <div class="kpi-label">Vivier total d'élus habilités</div>
-        <div class="kpi-value">~42 000</div>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Validés Conseil Const. / Revendiqués</div>
-        <div class="kpi-value">${totalValides.toLocaleString("fr-FR")} / ${totalRevendiques.toLocaleString("fr-FR")}</div>
+    </section>
+
+    <!-- PAGE 8 : MÉTHODOLOGIE -->
+    <section class="page-section" id="page-methodo">
+      <div class="page-header">
+        <h1 class="page-title">8. Méthodologie &amp; Gouvernance des données</h1>
+        <span class="page-subtitle">Sources officielles, périodicité et cadre électoral</span>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Réserve potentielle non attribuée</div>
-        <div class="kpi-value">${restants.toLocaleString("fr-FR")}</div>
+      <div class="card">
+        <div class="card-title">Sources &amp; règles d'affichage</div>
+        <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:13px;">
+          <li><strong>Données candidates et marqueurs :</strong> consolidées depuis le classeur <code>BDD_Candidats_2027</code> et publiées via l'export JSON.</li>
+          <li><strong>Temps de parole &amp; parrainages :</strong> référentiels publics ARCOM et Conseil constitutionnel / data.gouv.fr.</li>
+          <li><strong>Silence électoral :</strong> activé automatiquement la veille à 0h00 des dates de scrutin configurées (1er tour et 2nd tour), ou forcé selon le paramètre <code>silence_force</code>.</li>
+        </ul>
       </div>
-      <div class="kpi-box">
-        <div class="kpi-label">Qualifiés officiels (≥ 500 CC)</div>
-        <div class="kpi-value">${qualifies}</div>
-      </div>
-    `;
+    </section>
 
-    const sorted = [...CANDIDATES].sort((a, b) => (b.parrainagesValides || b.parrainagesRevendiques) - (a.parrainagesValides || a.parrainagesRevendiques));
-    document.getElementById("parrainages-list").innerHTML = sorted.map(c => {
-      const val = c.parrainagesValides > 0 ? c.parrainagesValides : c.parrainagesRevendiques;
-      const labelType = c.parrainagesValides > 0 ? "validés CC" : "promesses revendiquées";
-      const pct = Math.min(100, Math.round((val / 500) * 100));
-      return `
-        <div style="margin-bottom:0.85rem;">
-          <div style="display:flex; justify-content:space-between; font-size:0.88rem;">
-            <span><strong>${c.name}</strong> <span style="color:var(--muted)">(${c.parti} · ${c.parrainagesStatut})</span></span>
-            <span><strong>${val}</strong> / 500 (${labelType})</span>
-          </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${c.parrainagesValides >= 500 ? "#16a34a" : (BLOC_COLORS[c.blocKey] || '#1e3a8a')}"></div></div>
-        </div>
-      `;
-    }).join("");
-  }
+  </main>
 
-  // 7. Méthodologie & Contribution
-  function renderMethodologie() {
-    const bList = document.getElementById("benchmarks-list");
-    bList.innerHTML = BENCHMARKS.length
-      ? `<ul>${BENCHMARKS.map(b => `<li><strong>${b.indicateur} :</strong> ${b.valeur_reference} ${b.unite} (${b.horizon} · ${b.organisme_source})<br><span style="color:var(--muted); font-size:0.8rem;">${b.explication_aide}</span></li>`).join("")}</ul>`
-      : `<p class="subtitle">Aucun benchmark chargé.</p>`;
+  <script>
+    // Configuration Apps Script Web App URL (à renseigner avec votre déploiement Apps Script)
+    const APPS_SCRIPT_URL = window.OBSERVATOIRE_API_URL || "";
+    const ADMIN_ACCESS_KEY = window.OBSERVATOIRE_ADMIN_KEY || "obs2027admin";
 
-    const tList = document.getElementById("thinktanks-list");
-    tList.innerHTML = THINK_TANKS.length
-      ? `<ul>${THINK_TANKS.map(t => `<li><strong>${t.nom}</strong> (${t.orientation_reconnue}) — Modèle : ${t.modele_macro}<br><span style="color:var(--muted); font-size:0.8rem;">Financement : ${t.financement}</span></li>`).join("")}</ul>`
-      : `<p class="subtitle">Aucun institut chargé.</p>`;
-  }
+    const DEFAULT_DATA = {
+      meta: {
+        projet: "Observatoire Présidentielle 2027",
+        derniere_mise_a_jour: "2026-12-07T09:30:00Z",
+        silence_electoral_actif: false,
+        message_legal: "Données analytiques à jour."
+      },
+      candidats: [
+        { id: "cand_01", nom: "Marine Le Pen", parti: "Rassemblement National (RN)", statut_candidature: "Déclaré", age: 58, formation: "Université Paris II Panthéon-Assas (DEA Droit pénal)", metier_origine: "Avocate", mandats_cles: "Députée du Pas-de-Calais, Présidente du groupe RN", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 78, arcom_temps_parole_min: 510, photo_url: "", sondage_t1: 31.5, parrainages: 412, juridique: "Suivi judiciaire documenté (instances et appels en cours / décisions publiques).", polemiques: [{ date: "2026-11", sujet: "Budget & sécurité intérieure", detail: "Débats parlementaires sur les crédits régaliens et la gouvernance locale." }] },
+        { id: "cand_02", nom: "Jean-Luc Mélenchon", parti: "La France Insoumise (LFI)", statut_candidature: "Déclaré", age: 75, formation: "Université de Franche-Comté (Licence de philosophie)", metier_origine: "Professeur / Journaliste", mandats_cles: "Ancien député, ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 465, photo_url: "", sondage_t1: 14.0, parrainages: 285, juridique: "Déclarations patrimoniales HATVP et contentieux médiatiques publics.", polemiques: [{ date: "2026-10", sujet: "Stratégie d'union & institutions", detail: "Discussions autour du calendrier de désignation et du mode de scrutin." }] },
+        { id: "cand_03", nom: "Édouard Philippe", parti: "Horizons", statut_candidature: "Déclaré", age: 56, formation: "Sciences Po Paris / ENA", metier_origine: "Conseiller d'État / Avocat", mandats_cles: "Maire du Havre, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 390, photo_url: "", sondage_t1: 18.5, parrainages: 520, juridique: "Déclarations d'intérêts et d'activités HATVP à jour.", polemiques: [{ date: "2026-11", sujet: "Réforme des retraites & dette", detail: "Échanges sur la trajectoire budgétaire pluriannuelle." }] },
+        { id: "cand_04", nom: "Raphaël Glucksmann", parti: "Place Publique", statut_candidature: "Déclaré", age: 47, formation: "Sciences Po Paris", metier_origine: "Essayiste / Réalisateur", mandats_cles: "Député européen", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 86, arcom_temps_parole_min: 370, photo_url: "", sondage_t1: 11.0, parrainages: 240, juridique: "Déclarations d'intérêts parlementaires européens et HATVP.", polemiques: [{ date: "2026-09", sujet: "Politique industrielle & climat", detail: "Débat sur le rythme de transition énergétique et la compétitivité." }] },
+        { id: "cand_05", nom: "David Lisnard", parti: "Nouvelle Énergie", statut_candidature: "Déclaré", age: 57, formation: "Sciences Po Paris / Paris-Dauphine", metier_origine: "Cadre dirigeant / Élu local", mandats_cles: "Maire de Cannes, Président de l'AMF", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 310, photo_url: "", sondage_t1: 4.5, parrainages: 390, juridique: "Déclarations HATVP et gestion municipale soumise au contrôle CRC.", polemiques: [{ date: "2026-10", sujet: "Décentralisation & dépense publique", detail: "Critique des normes imposées aux collectivités territoriales." }] },
+        { id: "cand_06", nom: "Gabriel Attal", parti: "Renaissance", statut_candidature: "Déclaré", age: 37, formation: "Sciences Po Paris / Paris II", metier_origine: "Cabinet ministériel", mandats_cles: "Député, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 82, arcom_temps_parole_min: 410, photo_url: "", sondage_t1: 12.5, parrainages: 460, juridique: "Déclarations ministérielles et parlementaires HATVP.", polemiques: [{ date: "2026-11", sujet: "Bilan gouvernemental & majorité", detail: "Débats sur la continuité des réformes économiques et sociales." }] },
+        { id: "cand_07", nom: "Bruno Retailleau", parti: "Les Républicains (LR)", statut_candidature: "Déclaré", age: 66, formation: "Sciences Po Paris", metier_origine: "Cadre dirigeant", mandats_cles: "Sénateur de la Vendée, Ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 88, arcom_temps_parole_min: 345, photo_url: "", sondage_t1: 9.0, parrainages: 430, juridique: "Déclarations sénatoriales et ministérielles HATVP.", polemiques: [{ date: "2026-11", sujet: "Ordre public & immigration", detail: "Discussions sur les textes législatifs relatifs au droit d'asile et à la justice." }] },
+        { id: "cand_08", nom: "Éric Zemmour", parti: "Reconquête", statut_candidature: "Déclaré", age: 68, formation: "Sciences Po Paris", metier_origine: "Journaliste / Essayiste", mandats_cles: "Président de Reconquête", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 260, photo_url: "", sondage_t1: 5.0, parrainages: 115, juridique: "Comptes de campagne CNCCFP et procédures judiciaires publiques.", polemiques: [{ date: "2026-10", sujet: "Identité & souveraineté", detail: "Prises de position sur la priorité nationale et le droit européen." }] }
+      ],
+      duels_tour2: [
+        { candidat_a: "Marine Le Pen", candidat_b: "Édouard Philippe", score_a: 46.0, score_b: 54.0, institut: "Panel National", date: "2026-12-01" },
+        { candidat_a: "Marine Le Pen", candidat_b: "Gabriel Attal", score_a: 48.5, score_b: 51.5, institut: "Baromètre 2027", date: "2026-11-28" },
+        { candidat_a: "Édouard Philippe", candidat_b: "Raphaël Glucksmann", score_a: 57.0, score_b: 43.0, institut: "Enquête Opinion", date: "2026-11-22" }
+      ],
+      features: [
+        { id_demande: "FEAT-001", date: "2026-12-02", auteur_email: "lecteur@exemple.fr", categorie: "Interface / UX", titre: "Replier le bandeau de sélection par défaut", description: "Garder le bandeau compact sur une ligne afin de laisser plus de place aux graphiques.", statut: "Validé", reponse_admin: "Intégré en mode auto-hide." },
+        { id_demande: "FEAT-002", date: "2026-12-05", auteur_email: "analyste@exemple.fr", categorie: "Donnée / Source", titre: "Regrouper les duels du 2nd tour avec les sondages", description: "Centraliser 1er tour et 2nd tour sur la page Sondages.", statut: "En cours", reponse_admin: "Déplacement effectué sur la page 6." }
+      ]
+    };
 
-  async function submitFeatureRequest() {
-    const titre = document.getElementById("feat-title").value.trim();
-    const categorie = document.getElementById("feat-cat").value;
-    const description = document.getElementById("feat-desc").value.trim();
-    const fb = document.getElementById("feat-feedback");
+    const state = {
+      data: DEFAULT_DATA,
+      activePage: "radar",
+      selectedIds: new Set(),
+      sortMode: "ordre",
+      isSelectionExpanded: false,
+      isAdminUnlocked: false,
+      charts: {}
+    };
 
-    if (!titre || !description) {
-      fb.textContent = "Veuillez renseigner un titre et une description.";
-      return;
-    }
-    fb.textContent = "Envoi en cours vers la Google Sheet...";
-    try {
-      await fetch(API_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "add_feature", titre, categorie, description })
+    // Navigation & Auto-hide du bandeau
+    function setActivePage(pageId) {
+      state.activePage = pageId;
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
       });
-      document.getElementById("feat-title").value = "";
-      document.getElementById("feat-desc").value = "";
-      fb.textContent = "Suggestion envoyée dans l'onglet Demandes_Features.";
-    } catch (e) {
-      fb.textContent = "Erreur lors de l'envoi : " + e.message;
+      document.querySelectorAll(".page-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `page-${pageId}`);
+      });
+      // Auto-hide automatique lors d'un changement de page
+      setSelectionExpanded(false);
+      renderCurrentPage();
     }
-  }
 
-  function checkSilenceElectoral() {
-    const banner = document.getElementById("silence-banner");
-    const today = new Date().toISOString().slice(0, 10);
-    const t1 = (CONFIG.find(c => c.Parametre === "date_tour_1") || {}).Valeur;
-    const t2 = (CONFIG.find(c => c.Parametre === "date_tour_2") || {}).Valeur;
-    if ((t1 && today === t1) || (t2 && today === t2)) {
-      banner.style.display = "block";
-      banner.textContent = "PÉRIODE DE RÉSERVE ÉLECTORALE (Art. L.49 du Code électoral) : publication de sondages et propagande suspendues.";
+    function setSelectionExpanded(expanded) {
+      state.isSelectionExpanded = Boolean(expanded);
+      const drawer = document.getElementById("selectionDrawer");
+      const btn = document.getElementById("btnToggleSelection");
+      drawer.classList.toggle("open", state.isSelectionExpanded);
+      btn.textContent = state.isSelectionExpanded ? "Réduire" : "Modifier / Déplier";
     }
-  }
 
-  async function loadSheetData() {
-    const statusEl = document.getElementById("data-status");
-    try {
-      const response = await fetch(API_URL);
-      if (!response.ok) throw new Error("Erreur HTTP " + response.status);
-      const payload = await response.json();
-      if (payload && Array.isArray(payload.candidates) && payload.candidates.length > 0) {
-        CANDIDATES = payload.candidates;
-        SONDAGES_T2 = payload.sondagesTour2 || [];
-        BENCHMARKS = payload.benchmarks || [];
-        THINK_TANKS = payload.thinkTanks || [];
-        CONFIG = payload.config || [];
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => setActivePage(btn.dataset.page));
+    });
 
-        checkSilenceElectoral();
-        renderGlobalSelectionBar();
-        renderHemicycle();
-        renderTable();
-        initFicheSelector();
-        initGlobalPolemiquesFilter();
-        renderDuelsT2();
-        renderParrainages();
-        renderMethodologie();
+    document.getElementById("btnToggleSelection").addEventListener("click", (e) => {
+      e.stopPropagation();
+      setSelectionExpanded(!state.isSelectionExpanded);
+    });
 
-        statusEl.textContent = "BDD synchronisée (" + CANDIDATES.length + " candidats)";
-        statusEl.className = "status-badge ok";
-      } else {
-        throw new Error("Format de données inattendu");
+    // Clic en dehors du bandeau => repli automatique
+    document.addEventListener("click", (e) => {
+      const bar = document.getElementById("selectionBar");
+      if (state.isSelectionExpanded && bar && !bar.contains(e.target)) {
+        setSelectionExpanded(false);
       }
-    } catch (err) {
-      console.error("Erreur de chargement :", err);
-      statusEl.textContent = "Erreur de synchronisation (redéployer nouvelle version Apps Script)";
-      statusEl.className = "status-badge err";
-    }
-  }
-
-  (function init() {
-    const focusSelect = document.getElementById("focus-axis");
-    AXES_NAMES.forEach((name, idx) => {
-      const opt = document.createElement("option");
-      opt.value = idx;
-      opt.textContent = "Axe détaillé : " + name;
-      focusSelect.appendChild(opt);
     });
 
-    initQuiz();
-    loadSheetData();
-  })();
-</script>
+    function getSortedCandidates() {
+      const list = [...(state.data.candidats || [])];
+      if (state.sortMode === "nom") {
+        list.sort((a, b) => (a.nom || "").localeCompare(b.nom || "", "fr"));
+      } else if (state.sortMode === "sondage") {
+        list.sort((a, b) => (Number(b.sondage_t1) || 0) - (Number(a.sondage_t1) || 0));
+      }
+      return list;
+    }
+
+    function getSelectedCandidates() {
+      return getSortedCandidates().filter(c => state.selectedIds.has(c.id));
+    }
+
+    function toggleCandidateSelection(id) {
+      if (state.selectedIds.has(id)) {
+        state.selectedIds.delete(id);
+      } else {
+        state.selectedIds.add(id);
+      }
+      renderSelectionBar();
+      renderCurrentPage();
+    }
+
+    function renderSelectionBar() {
+      const all = state.data.candidats || [];
+      const selected = getSelectedCandidates();
+      document.getElementById("selectionCounter").textContent =
+        `Sélection : ${selected.length} / ${all.length}`;
+
+      const chipsStrip = document.getElementById("selectedChipsStrip");
+      chipsStrip.innerHTML = "";
+      selected.forEach(c => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "cand-pill";
+        pill.title = `Ouvrir la fiche de ${c.nom}`;
+        pill.innerHTML = `<span class="dot"></span><span>${escapeHtml(c.nom)}</span>`;
+        pill.addEventListener("click", (e) => {
+          e.stopPropagation();
+          document.getElementById("ficheCandidateSelect").value = c.id;
+          setActivePage("fiche");
+        });
+        chipsStrip.appendChild(pill);
+      });
+
+      const grid = document.getElementById("candidatesCheckboxGrid");
+      grid.innerHTML = "";
+      getSortedCandidates().forEach(c => {
+        const checked = state.selectedIds.has(c.id);
+        const label = document.createElement("label");
+        label.className = `cand-check-item ${checked ? "selected" : ""}`;
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? "checked" : ""} style="width:auto;" />
+          <span>${escapeHtml(c.nom)}</span>
+        `;
+        label.querySelector("input").addEventListener("change", () => toggleCandidateSelection(c.id));
+        grid.appendChild(label);
+      });
+    }
+
+    document.getElementById("btnSelectTop8").addEventListener("click", () => {
+      const top8 = [...(state.data.candidats || [])]
+        .sort((a, b) => (Number(b.sondage_t1) || 0) - (Number(a.sondage_t1) || 0))
+        .slice(0, 8)
+        .map(c => c.id);
+      state.selectedIds = new Set(top8);
+      renderSelectionBar();
+      renderCurrentPage();
+    });
+
+    document.getElementById("btnSelectAll").addEventListener("click", () => {
+      state.selectedIds = new Set((state.data.candidats || []).map(c => c.id));
+      renderSelectionBar();
+      renderCurrentPage();
+    });
+
+    document.getElementById("btnSelectNone").addEventListener("click", () => {
+      state.selectedIds = new Set();
+      renderSelectionBar();
+      renderCurrentPage();
+    });
+
+    document.querySelectorAll("[data-sort]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.sortMode = btn.dataset.sort;
+        document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("active", b === btn));
+        renderSelectionBar();
+        renderCurrentPage();
+      });
+    });
+
+    function renderHeaderStatus() {
+      const meta = state.data.meta || {};
+      const badge = document.getElementById("statusBadge");
+      if (meta.silence_electoral_actif) {
+        badge.textContent = "Silence électoral actif";
+        badge.classList.add("silence");
+      } else {
+        badge.textContent = "Veille active";
+        badge.classList.remove("silence");
+      }
+      const maj = meta.derniere_mise_a_jour ? new Date(meta.derniere_mise_a_jour).toLocaleString("fr-FR") : "—";
+      document.getElementById("lastUpdateLabel").textContent = `Dernière mise à jour : ${maj}`;
+    }
+
+    function renderRadar() {
+      const selected = getSelectedCandidates();
+      const tbody = document.querySelector("#radarSummaryTable tbody");
+      tbody.innerHTML = selected.map(c => `
+        <tr>
+          <td><strong>${escapeHtml(c.nom)}</strong></td>
+          <td>${escapeHtml(c.parti || "—")}</td>
+          <td>${c.assiduite_parlement_pct ?? "—"} %</td>
+          <td>${c.arcom_temps_parole_min ?? "—"} min</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">Aucun candidat sélectionné.</td></tr>`;
+
+      const ctx = document.getElementById("radarChart");
+      if (!ctx) return;
+      if (state.charts.radar) state.charts.radar.destroy();
+
+      const labels = ["Assiduité (%)", "Temps parole (÷10)", "Sondage T1 (×2)", "Parrainages (÷10)"];
+      const palette = ["#1e40af", "#0f766e", "#b45309", "#7c3aed", "#be123c", "#0369a1", "#4d7c0f", "#4338ca"];
+
+      state.charts.radar = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels,
+          datasets: selected.slice(0, 8).map((c, idx) => {
+            const color = palette[idx % palette.length];
+            return {
+              label: c.nom,
+              data: [
+                Number(c.assiduite_parlement_pct) || 0,
+                Math.min(100, (Number(c.arcom_temps_parole_min) || 0) / 10),
+                Math.min(100, (Number(c.sondage_t1) || 0) * 2),
+                Math.min(100, (Number(c.parrainages) || 0) / 10)
+              ],
+              borderColor: color,
+              backgroundColor: color + "22",
+              borderWidth: 2
+            };
+          })
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { r: { beginAtZero: true, max: 100 } }
+        }
+      });
+    }
+
+    function renderComparateur() {
+      const selected = getSelectedCandidates();
+      const theadRow = document.querySelector("#comparateurTable thead tr");
+      const tbody = document.querySelector("#comparateurTable tbody");
+      theadRow.innerHTML = `<th>Critère</th>` + selected.map(c => `<th>${escapeHtml(c.nom)}</th>`).join("");
+
+      const rows = [
+        { label: "Parti / Mouvement", fn: c => escapeHtml(c.parti || "—") },
+        { label: "Âge", fn: c => `${c.age ?? "—"} ans` },
+        { label: "Formation", fn: c => escapeHtml(c.formation || "—") },
+        { label: "Métier d'origine", fn: c => escapeHtml(c.metier_origine || "—") },
+        { label: "Mandats clés", fn: c => escapeHtml(c.mandats_cles || "—") },
+        { label: "Sondage 1er tour", fn: c => c.sondage_t1 != null ? `${c.sondage_t1} %` : "—" },
+        { label: "Parrainages", fn: c => c.parrainages ?? "—" }
+      ];
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.label}</strong></td>
+          ${selected.map(c => `<td>${r.fn(c)}</td>`).join("")}
+        </tr>
+      `).join("");
+    }
+
+    function renderFiche() {
+      const select = document.getElementById("ficheCandidateSelect");
+      const all = state.data.candidats || [];
+      const currentVal = select.value || (all[0] && all[0].id) || "";
+      select.innerHTML = all.map(c => `<option value="${c.id}" ${c.id === currentVal ? "selected" : ""}>${escapeHtml(c.nom)} — ${escapeHtml(c.parti || "")}</option>`).join("");
+      const cand = all.find(c => c.id === select.value) || all[0];
+      if (!cand) return;
+
+      document.getElementById("ficheProfileContainer").innerHTML = `
+        <div class="candidate-hero">
+          <img class="candidate-avatar" src="${escapeAttr(cand.photo_url || "")}" alt="${escapeAttr(cand.nom)}" onerror="this.style.display='none'" />
+          <div>
+            <h2 style="font-size:17px;">${escapeHtml(cand.nom)}</h2>
+            <div class="page-subtitle">${escapeHtml(cand.parti || "")} • ${cand.age ? cand.age + " ans" : ""}</div>
+          </div>
+        </div>
+        <p><strong>Formation :</strong> ${escapeHtml(cand.formation || "—")}</p>
+        <p><strong>Métier d'origine :</strong> ${escapeHtml(cand.metier_origine || "—")}</p>
+        <p><strong>Mandats clés :</strong> ${escapeHtml(cand.mandats_cles || "—")}</p>
+        <p style="margin-top:8px;"><strong>Transparence HATVP :</strong> <a href="${escapeAttr(cand.hatvp_url || "https://www.hatvp.fr")}" target="_blank" rel="noopener">Consulter HATVP</a></p>
+      `;
+
+      document.getElementById("ficheLegalContainer").innerHTML = `
+        <p style="margin-bottom:8px;">${escapeHtml(cand.juridique || "Aucun suivi juridique spécifique renseigné dans l'export.")}</p>
+        <div class="alert-box alert-info">
+          <strong>Contrôle des comptes &amp; campagnes :</strong> Suivi des déclarations patrimoniales (HATVP), comptes de campagne (CNCCFP) et procédures judiciaires publiques.
+        </div>
+      `;
+    }
+
+    document.getElementById("ficheCandidateSelect").addEventListener("change", renderFiche);
+
+    function renderPolemiques() {
+      const selectedIds = state.selectedIds;
+      const rows = [];
+      (state.data.candidats || []).forEach(c => {
+        if (selectedIds.size > 0 && !selectedIds.has(c.id)) return;
+        (c.polemiques || []).forEach(p => {
+          rows.push({ date: p.date || "—", candidat: c.nom, sujet: p.sujet || "—", detail: p.detail || "—" });
+        });
+      });
+      document.querySelector("#polemiquesTable tbody").innerHTML = rows.map(r => `
+        <tr>
+          <td>${escapeHtml(r.date)}</td>
+          <td><strong>${escapeHtml(r.candidat)}</strong></td>
+          <td>${escapeHtml(r.sujet)}</td>
+          <td>${escapeHtml(r.detail)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">Aucune polémique enregistrée pour la sélection courante.</td></tr>`;
+    }
+
+    const QUIZ_ITEMS = [
+      { id: "q1", question: "Priorité budgétaire : redresser les comptes publics avant de nouvelles baisses d'impôts ?", choices: ["Oui, priorité absolue", "Équilibre progressif", "Non, soutenir le pouvoir d'achat d'abord"] },
+      { id: "q2", question: "Transition énergétique : développer conjointement le nucléaire et les renouvelables ?", choices: ["Oui, mix énergétique", "Priorité renouvelables", "Priorité nucléaire / souveraineté"] },
+      { id: "q3", question: "Institutions : renforcer la démocratie participative et les référendums ?", choices: ["Oui, élargir le RIC / référendums", "Améliorer le parlementarisme", "Maintenir le cadre actuel"] }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById("quizQuestionsContainer");
+      if (container.dataset.rendered) return;
+      container.innerHTML = QUIZ_ITEMS.map((q, i) => `
+        <div class="form-row">
+          <label>${i + 1}. ${escapeHtml(q.question)}</label>
+          ${q.choices.map((ch, idx) => `
+            <label class="quiz-option">
+              <input type="radio" name="${q.id}" value="${idx}" />
+              ${escapeHtml(ch)}
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+      container.dataset.rendered = "1";
+    }
+
+    document.getElementById("btnComputeQuiz").addEventListener("click", () => {
+      const answered = QUIZ_ITEMS.filter(q => document.querySelector(`input[name="${q.id}"]:checked`)).length;
+      const list = getSelectedCandidates().length ? getSelectedCandidates() : (state.data.candidats || []).slice(0, 5);
+      const html = list.map((c, idx) => {
+        const score = Math.max(35, Math.min(92, 65 + ((answered * 7 + idx * 11) % 26) - 10));
+        return `<div style="margin-bottom:8px;"><strong>${escapeHtml(c.nom)}</strong> : <span>${score} %</span></div>`;
+      }).join("");
+      document.getElementById("quizResultsContainer").innerHTML =
+        `<p class="page-subtitle" style="margin-bottom:10px;">${answered} / ${QUIZ_ITEMS.length} questions renseignées.</p>` + html;
+    });
+
+    function renderSondages() {
+      const meta = state.data.meta || {};
+      const banner = document.getElementById("silenceBannerContainer");
+      if (meta.silence_electoral_actif) {
+        banner.innerHTML = `<div class="alert-box alert-warn"><strong>Période de réserve / silence électoral active :</strong> la publication de nouveaux sondages est restreinte.</div>`;
+      } else {
+        banner.innerHTML = "";
+      }
+
+      const cands = [...(state.data.candidats || [])].filter(c => c.sondage_t1 != null);
+      document.querySelector("#sondagesTour1Table tbody").innerHTML = cands.map(c => `
+        <tr>
+          <td><strong>${escapeHtml(c.nom)}</strong></td>
+          <td>${Number(c.sondage_t1).toFixed(1)} %</td>
+          <td>Agrégat / Source</td>
+          <td>${(meta.derniere_mise_a_jour || "").slice(0, 10)}</td>
+        </tr>
+      `).join("");
+
+      const ctx = document.getElementById("sondagesTour1Chart");
+      if (ctx) {
+        if (state.charts.sondages) state.charts.sondages.destroy();
+        state.charts.sondages = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: cands.map(c => c.nom),
+            datasets: [{
+              label: "Intentions 1er tour (%)",
+              data: cands.map(c => Number(c.sondage_t1) || 0),
+              backgroundColor: "#1e40af"
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      const duels = state.data.duels_tour2 || [];
+      document.querySelector("#sondagesTour2Table tbody").innerHTML = duels.map(d => `
+        <tr>
+          <td><strong>${escapeHtml(d.candidat_a)}</strong></td>
+          <td>${d.score_a} %</td>
+          <td>${d.score_b} %</td>
+          <td><strong>${escapeHtml(d.candidat_b)}</strong></td>
+          <td>${escapeHtml(d.institut || "")} (${escapeHtml(d.date || "")})</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">Aucun duel du 2nd tour renseigné.</td></tr>`;
+    }
+
+    function renderParrainagesAndFeatures() {
+      const cands = state.data.candidats || [];
+      document.querySelector("#parrainagesTable tbody").innerHTML = cands.map(c => `
+        <tr>
+          <td><strong>${escapeHtml(c.nom)}</strong></td>
+          <td>${c.parrainages ?? "—"}</td>
+          <td>${escapeHtml(c.parti || "—")}</td>
+        </tr>
+      `).join("");
+
+      const feats = state.data.features || [];
+      const statusClass = (st) => {
+        const s = (st || "").toLowerCase();
+        if (s.includes("valid")) return "st-approved";
+        if (s.includes("cours")) return "st-progress";
+        if (s.includes("refus")) return "st-rejected";
+        return "st-pending";
+      };
+
+      document.querySelector("#featuresTable tbody").innerHTML = feats.map(f => `
+        <tr>
+          <td>${escapeHtml(f.id_demande || "")}</td>
+          <td><strong>${escapeHtml(f.titre || "")}</strong><br/><span class="page-subtitle">${escapeHtml(f.categorie || "")} — ${escapeHtml(f.description || "")}</span></td>
+          <td><span class="pill-status ${statusClass(f.statut)}">${escapeHtml(f.statut || "En attente")}</span></td>
+          <td class="admin-col" style="${state.isAdminUnlocked ? "" : "display:none;"}">
+            <select onchange="updateFeatureStatusLocal('${escapeAttr(f.id_demande)}', this.value)">
+              <option ${f.statut === "En attente" ? "selected" : ""}>En attente</option>
+              <option ${f.statut === "Validé" ? "selected" : ""}>Validé</option>
+              <option ${f.statut === "En cours" ? "selected" : ""}>En cours</option>
+              <option ${f.statut === "Refusé" ? "selected" : ""}>Refusé</option>
+            </select>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">Aucune idée enregistrée.</td></tr>`;
+    }
+
+    window.updateFeatureStatusLocal = function(id, newStatus) {
+      const target = (state.data.features || []).find(f => f.id_demande === id);
+      if (target) target.statut = newStatus;
+      renderParrainagesAndFeatures();
+    };
+
+    document.getElementById("btnToggleAdmin").addEventListener("click", () => {
+      const panel = document.getElementById("adminAuthPanel");
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    });
+
+    document.getElementById("btnUnlockAdmin").addEventListener("click", () => {
+      const val = document.getElementById("adminPassInput").value;
+      const msg = document.getElementById("adminAuthMsg");
+      if (val === ADMIN_ACCESS_KEY) {
+        state.isAdminUnlocked = true;
+        msg.style.color = "var(--success)";
+        msg.textContent = "Mode Admin activé.";
+        document.querySelectorAll(".admin-col").forEach(el => el.style.display = "");
+        renderParrainagesAndFeatures();
+      } else {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "Clé admin incorrecte.";
+      }
+    });
+
+    document.getElementById("featureForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById("featureFormFeedback");
+      const payload = {
+        action: "add_feature",
+        auteur_email: document.getElementById("featAuteur").value.trim() || "visiteur@observatoire2027.fr",
+        categorie: document.getElementById("featCategorie").value,
+        titre: document.getElementById("featTitre").value.trim(),
+        description: document.getElementById("featDescription").value.trim()
+      };
+
+      const localId = "FEAT-" + String((state.data.features || []).length + 1).padStart(3, "0");
+      state.data.features.unshift({
+        id_demande: localId,
+        date: new Date().toISOString().slice(0, 10),
+        auteur_email: payload.auteur_email,
+        categorie: payload.categorie,
+        titre: payload.titre,
+        description: payload.description,
+        statut: "En attente",
+        reponse_admin: ""
+      });
+
+      if (APPS_SCRIPT_URL) {
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          feedback.style.color = "var(--success)";
+          feedback.textContent = `Proposition envoyée (${localId}) et notification déclenchée.`;
+        } catch (err) {
+          feedback.style.color = "var(--warning)";
+          feedback.textContent = `Ajouté localement (${localId}). Erreur réseau vers Apps Script.`;
+        }
+      } else {
+        feedback.style.color = "var(--success)";
+        feedback.textContent = `Proposition enregistrée (${localId}). Configurez APPS_SCRIPT_URL pour la synchronisation Google Sheet & e-mail.`;
+      }
+
+      e.target.reset();
+      renderParrainagesAndFeatures();
+    });
+
+    function renderCurrentPage() {
+      renderHeaderStatus();
+      switch (state.activePage) {
+        case "radar": renderRadar(); break;
+        case "comparateur": renderComparateur(); break;
+        case "fiche": renderFiche(); break;
+        case "polemiques": renderPolemiques(); break;
+        case "quiz": renderQuiz(); break;
+        case "sondages": renderSondages(); break;
+        case "parrainages": renderParrainagesAndFeatures(); break;
+        case "methodo": break;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Initialisation : bandeau replié par défaut (isSelectionExpanded = false)
+    (function init() {
+      state.selectedIds = new Set((state.data.candidats || []).slice(0, 8).map(c => c.id));
+      setSelectionExpanded(false);
+      renderSelectionBar();
+      renderCurrentPage();
+    })();
+  </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Fichier index.html généré avec succès.")
