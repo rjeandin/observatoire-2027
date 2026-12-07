@@ -1378,7 +1378,102 @@
     function fermerModal(e) {
       if (!e || e.target.id === "modal-candidat") document.getElementById("modal-candidat").classList.add("hidden");
     }
+let blocHemicycleActif = "TOUS";
 
+    function calculerIndiceGaucheDroite(cid) {
+      // Moyenne pondérée des axes structurants (-2 = Gauche radicale, +2 = Droite radicale)
+      const eco = getScoreAxe9(cid, "Economie");
+      const soc = getScoreAxe9(cid, "Social");
+      const imm = getScoreAxe9(cid, "Immigration");
+      const sec = getScoreAxe9(cid, "Securite");
+      const ret = getScoreAxe9(cid, "Retraites");
+      return Number(((eco * 1.3 + soc * 1.2 + imm * 1.2 + sec + ret) / 5.7).toFixed(2));
+    }
+
+    function filtrerParBlocHemicycle(bloc) {
+      blocHemicycleActif = bloc;
+      afficherHemicycleEtTableau();
+    }
+
+    function afficherHemicycleEtTableau() {
+      const prio = document.getElementById("entonnoir-priorite")?.value || "TOUS";
+      const minEco = parseFloat(document.getElementById("entonnoir-eco")?.value || "0");
+      const axeCol = document.getElementById("colonne-axe-tableau")?.value || "Economie";
+
+      const listesAvecPos = appData.candidats
+        .filter(c => candidatsVisibles.has(c.id))
+        .map(c => {
+          const gd = calculerIndiceGaucheDroite(c.id);
+          const qual = parseFloat(((appData.qualite_economique || []).find(q => q.candidat_id === c.id) || {}).indice_global_qualite || 0);
+          const sond = parseFloat((appData.sondages.find(s => s.candidat_id === c.id) || {}).intention_tour_1_pct || 0);
+          const bNorm = calculerBudgetNormalise(appData.audit_budgetaire.find(b => b.candidat_id === c.id) || {});
+          return { c, gd, qual, sond, solde: bNorm.soldeNet };
+        })
+        .filter(item => {
+          if (blocHemicycleActif === "GAUCHE" && item.gd > -0.35) return false;
+          if (blocHemicycleActif === "CENTRE" && (item.gd <= -0.35 || item.gd >= 0.45)) return false;
+          if (blocHemicycleActif === "DROITE" && item.gd < 0.45) return false;
+          if (minEco > 0 && item.qual < minEco) return false;
+          if (prio === "SOCIAL" && !(getScoreAxe9(item.c.id, "Social") <= -1 && getScoreAxe9(item.c.id, "Retraites") <= -1)) return false;
+          if (prio === "LIBERAL" && !(getScoreAxe9(item.c.id, "Economie") >= 1 && getScoreAxe9(item.c.id, "Retraites") >= 1)) return false;
+          if (prio === "ECOLO" && getScoreAxe9(item.c.id, "Ecologie") < 1) return false;
+          if (prio === "NUCLEAIRE" && getScoreAxe9(item.c.id, "Ecologie") > -1) return false;
+          if (prio === "FERMETE" && !(getScoreAxe9(item.c.id, "Securite") >= 1.5 && getScoreAxe9(item.c.id, "Immigration") >= 1.5)) return false;
+          return true;
+        })
+        .sort((a, b) => a.gd - b.gd);
+
+      // Dessin SVG de l'hémicycle (2 rangées semi-circulaires de gauche à droite)
+      const svg = document.getElementById("svg-hemicycle");
+      if (svg) {
+        let htmlSvg = `<path d="M 30 185 A 150 150 0 0 1 330 185" fill="none" stroke="#cbd5e1" stroke-width="28" stroke-linecap="round" opacity="0.35"/>`;
+        const total = listesAvecPos.length;
+        listesAvecPos.forEach((item, idx) => {
+          const ratio = total <= 1 ? 0.5 : idx / (total - 1);
+          const angle = Math.PI * (1 - ratio); // PI (gauche) -> 0 (droite)
+          const rayon = idx % 2 === 0 ? 152 : 122;
+          const cx = 180 + rayon * Math.cos(angle);
+          const cy = 185 - rayon * Math.sin(angle);
+          const coul = getCouleurCandidat(item.c.id).hex;
+          htmlSvg += `
+            <g onclick="ouvrirMenuCandidat('${item.c.id}')" class="cursor-pointer">
+              <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="12" fill="${coul}" stroke="#ffffff" stroke-width="2"></circle>
+              <text x="${cx.toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="bold">${getInitiales(item.c.nom)}</text>
+              <title>${item.c.nom} (${item.c.parti}) — Indice G/D : ${item.gd}</title>
+            </g>
+          `;
+        });
+        svg.innerHTML = htmlSvg;
+      }
+
+      // Remplissage du tableau synthétique léger
+      const tbody = document.getElementById("tbody-synthese-accueil");
+      if (tbody) {
+        tbody.innerHTML = listesAvecPos.map(item => {
+          const coul = getCouleurCandidat(item.c.id).hex;
+          const scoreAxe = getScoreAxe9(item.c.id, axeCol);
+          // Mini-heatmap des 9 axes (9 petits carrés colorés sans surcharger en texte)
+          const miniHeatmap = AXES_LISTE.map(a => {
+            const s = getScoreAxe9(item.c.id, a);
+            const bg = s <= -1.5 ? "#4f46e5" : s < 0 ? "#93c5fd" : s === 0 ? "#cbd5e1" : s < 1.5 ? "#fcd34d" : "#d97706";
+            return `<span title="${AXES_CONFIG[a].label} : ${s}" style="background:${bg};" class="inline-block w-2 h-3 rounded-2xs"></span>`;
+          }).join("");
+
+          return `
+            <tr onclick="ouvrirMenuCandidat('${item.c.id}')" class="hover:bg-blue-50/60 cursor-pointer">
+              <td class="p-2 font-bold text-slate-900 whitespace-nowrap">
+                <span style="background:${coul};" class="inline-block w-2 h-2 rounded-full mr-1.5"></span>${item.c.nom}
+              </td>
+              <td class="p-2 text-center font-semibold">${appData.meta.silence_electoral_actif ? '—' : item.sond + '%'}</td>
+              <td class="p-2 text-center font-bold text-blue-700">${item.qual}/10</td>
+              <td class="p-2 text-right font-mono font-bold ${item.solde < 0 ? 'text-rose-700' : 'text-emerald-700'}">${formatSoldeSigne(item.solde)}</td>
+              <td class="p-2 text-center font-mono font-bold">${scoreAxe > 0 ? '+' + scoreAxe : scoreAxe}</td>
+              <td class="p-2 text-center whitespace-nowrap space-x-0.5">${miniHeatmap}</td>
+            </tr>
+          `;
+        }).join("") || `<tr><td colspan="6" class="p-4 text-center text-slate-500">Aucun candidat ne correspond à ces critères.</td></tr>`;
+      }
+    }
     function afficherPageAccueil() {
       const q = document.getElementById("recherche-accueil").value.toLowerCase().trim();
       const statut = document.getElementById("filtre-statut-accueil").value;
