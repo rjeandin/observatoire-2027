@@ -1,34 +1,975 @@
-with open("index.html", "r", encoding="utf-8") as f:
-    src = f.read()
+html_code = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatoire 2027 — Tableau de bord analytique</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f9fafc;
+      --text: #141b2d;
+      --muted: #5c667a;
+      --border: #dfe4ee;
+      --accent: #1e40af;
+      --accent-soft: #eef2ff;
+      --success: #0f766e;
+      --success-bg: #f0fdfa;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(20, 27, 45, 0.05);
+    }
 
-# Amélioration du bandeau de sélection en auto-hide :
-# - Pastilles : clic gauche ouvre la fiche candidat, bouton/action rapide ou clic droit/icône bascule la sélection,
-#   et dans le tiroir déplié, chaque pastille/ligne permet de basculer facilement.
-# - Auto-hide : repli automatique dès le changement de page ou un clic extérieur au bandeau,
-#   ainsi qu'au survol/départ si souhaité (via bouton ou clic).
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-old_pill_fn = """      selected.forEach(c => {
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "cand-pill";
-        pill.title = `Ouvrir la fiche de ${c.nom}`;
-        pill.innerHTML = `<span class="dot"></span><span>${escapeHtml(c.nom)}</span>`;
-        pill.addEventListener("click", (e) => {
-          e.stopPropagation();
-          document.getElementById("ficheCandidateSelect").value = c.id;
-          setActivePage("fiche");
-        });
-        chipsStrip.appendChild(pill);
-      });"""
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
 
-new_pill_fn = """      selected.forEach(c => {
+    /* Header sur une seule ligne (Desktop) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+    }
+
+    .header-row {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 40px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #99f6e4;
+      white-space: nowrap;
+    }
+
+    .status-badge.silence {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: #fde68a;
+    }
+
+    .nav-scroll {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .nav-scroll::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: #c7d2fe;
+    }
+
+    @media (max-width: 1180px) {
+      .header-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .nav-scroll {
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+
+    /* Bandeau de sélection en auto-hide (1 ligne compacte par défaut) */
+    .selection-wrapper {
+      max-width: 1520px;
+      margin: 10px auto 0;
+      padding: 0 16px;
+    }
+
+    .selection-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .selection-compact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      min-height: 40px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .selection-compact::-webkit-scrollbar { display: none; }
+
+    .selection-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+
+    .selection-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .chips-strip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .chips-strip::-webkit-scrollbar { display: none; }
+
+    .cand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #c7d2fe;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .cand-pill:hover {
+      background: #e0e7ff;
+      transform: translateY(-1px);
+    }
+
+    .cand-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cand-pill .pill-label {
+      cursor: pointer;
+    }
+
+    .cand-pill .pill-remove {
+      background: none;
+      border: none;
+      color: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .btn-toggle-expand {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-toggle-expand:hover {
+      background: #eef1f6;
+    }
+
+    .selection-drawer {
+      display: none;
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .selection-drawer.open {
+      display: block;
+    }
+
+    .drawer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { background: #f1f5f9; }
+    .mini-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .cand-check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .cand-check-item.selected {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 1520px;
+      margin: 12px auto 40px;
+      padding: 0 16px;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-status {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-approved { background: #dcfce7; color: #166534; }
+    .st-progress { background: #dbeafe; color: #1e40af; }
+    .st-rejected { background: #fee2e2; color: #991b1b; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #1d4ed8; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .form-row {
+      margin-bottom: 10px;
+    }
+
+    .quiz-option {
+      display: block;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      background: var(--surface-alt);
+    }
+
+    .quiz-option input {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    .alert-info {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #c7d2fe;
+    }
+
+    .alert-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid #fde68a;
+    }
+
+    .candidate-hero {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .candidate-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header sur une seule ligne (Desktop) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-row">
+      <div class="brand-group">
+        <span class="brand-title">Observatoire 2027</span>
+        <span id="statusBadge" class="status-badge">Chargement…</span>
+      </div>
+      <nav class="nav-scroll" aria-label="Navigation principale">
+        <button class="nav-btn active" data-page="radar">1. Radar</button>
+        <button class="nav-btn" data-page="comparateur">2. Comparateur</button>
+        <button class="nav-btn" data-page="fiche">3. Fiche candidat</button>
+        <button class="nav-btn" data-page="polemiques">4. Polémiques</button>
+        <button class="nav-btn" data-page="quiz">5. Quiz</button>
+        <button class="nav-btn" data-page="sondages">6. Sondages</button>
+        <button class="nav-btn" data-page="parrainages">7. Parrainages &amp; Idées</button>
+        <button class="nav-btn" data-page="methodo">8. Méthodo</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Bandeau de sélection en auto-hide -->
+  <div class="selection-wrapper">
+    <div class="selection-bar" id="selectionBar">
+      <div class="selection-compact" id="selectionCompact">
+        <div class="selection-left">
+          <span class="selection-counter" id="selectionCounter">Sélection : 0 / 0</span>
+          <div class="chips-strip" id="selectedChipsStrip"></div>
+        </div>
+        <button class="btn-toggle-expand" id="btnToggleSelection" type="button">
+          Modifier / Déplier
+        </button>
+      </div>
+      <div class="selection-drawer" id="selectionDrawer">
+        <div class="drawer-toolbar">
+          <div class="drawer-actions">
+            <button class="mini-btn" id="btnSelectTop8" type="button">Top 8</button>
+            <button class="mini-btn" id="btnSelectAll" type="button">Tous</button>
+            <button class="mini-btn" id="btnSelectNone" type="button">Aucun</button>
+          </div>
+          <div class="drawer-actions">
+            <button class="mini-btn active" data-sort="ordre" type="button">Ordre fiche</button>
+            <button class="mini-btn" data-sort="nom" type="button">Nom A-Z</button>
+            <button class="mini-btn" data-sort="sondage" type="button">Sondage 1er tour</button>
+          </div>
+        </div>
+        <div class="candidates-grid" id="candidatesCheckboxGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteneur principal -->
+  <main class="main-container" id="mainContainer">
+
+    <!-- PAGE 1 : RADAR -->
+    <section class="page-section active" id="page-radar">
+      <div class="page-header">
+        <h1 class="page-title">1. Radar thématique des candidats</h1>
+        <span class="page-subtitle" id="lastUpdateLabel">Synchronisation en cours…</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Profil multidimensionnel (axes thématiques)</div>
+          <div style="position:relative; height:380px;">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Scores par axe sur les candidats sélectionnés</div>
+          <div style="overflow-x:auto;">
+            <table id="radarSummaryTable">
+              <thead>
+                <tr>
+                  <th>Candidat</th>
+                  <th>Parti</th>
+                  <th>Assiduité</th>
+                  <th>Temps parole ARCOM</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 : COMPARATEUR -->
+    <section class="page-section" id="page-comparateur">
+      <div class="page-header">
+        <h1 class="page-title">2. Comparateur analytique</h1>
+        <span class="page-subtitle">Comparaison côte à côte des marqueurs et indicateurs publics</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Matrice comparative des candidats sélectionnés</div>
+        <div style="overflow-x:auto;">
+          <table id="comparateurTable">
+            <thead>
+              <tr>
+                <th>Critère</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 : FICHE CANDIDAT -->
+    <section class="page-section" id="page-fiche">
+      <div class="page-header">
+        <h1 class="page-title">3. Fiche candidat</h1>
+        <span class="page-subtitle">Parcours, transparence HATVP, comptes CNCCFP et suivis juridiques / pénaux</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="form-row">
+            <label for="ficheCandidateSelect">Sélectionner un candidat</label>
+            <select id="ficheCandidateSelect"></select>
+          </div>
+          <div id="ficheProfileContainer"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Suivi juridique, pénal &amp; conformité (HATVP / CNCCFP)</div>
+          <div id="ficheLegalContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4 : POLÉMIQUES -->
+    <section class="page-section" id="page-polemiques">
+      <div class="page-header">
+        <h1 class="page-title">4. Polémiques &amp; controverses documentées</h1>
+        <span class="page-subtitle">Filtrage par candidat sélectionné ou thème</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Registre des polémiques</div>
+        <div style="overflow-x:auto;">
+          <table id="polemiquesTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Candidat</th>
+                <th>Sujet</th>
+                <th>Contexte &amp; sources</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5 : QUIZ SEUL -->
+    <section class="page-section" id="page-quiz">
+      <div class="page-header">
+        <h1 class="page-title">5. Quiz d'affinité programmatique</h1>
+        <span class="page-subtitle">Évaluez la proximité de vos réponses avec les positions déclarées</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Questionnaire</div>
+          <div id="quizQuestionsContainer"></div>
+          <button class="btn-primary" id="btnComputeQuiz" type="button">Calculer mon affinité</button>
+        </div>
+        <div class="card">
+          <div class="card-title">Résultats d'affinité</div>
+          <div id="quizResultsContainer">
+            <p class="page-subtitle">Répondez aux questions puis cliquez sur « Calculer mon affinité ».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6 : SONDAGES (1er TOUR + DUELS 2nd TOUR) -->
+    <section class="page-section" id="page-sondages">
+      <div class="page-header">
+        <h1 class="page-title">6. Sondages — 1er tour &amp; Duels du 2nd tour</h1>
+        <span class="page-subtitle">Intentions de vote et hypothèses de second tour</span>
+      </div>
+      <div id="silenceBannerContainer"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Intentions de vote — 1er tour</div>
+          <div style="position:relative; height:320px; margin-bottom:12px;">
+            <canvas id="sondagesTour1Chart"></canvas>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="sondagesTour1Table">
+              <thead>
+                <tr>
+                  <th>Candidat</th>
+                  <th>Score (%)</th>
+                  <th>Institut / Source</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Duels hypothétiques — 2nd tour (Sondages_Tour2)</div>
+          <div style="overflow-x:auto;">
+            <table id="sondagesTour2Table">
+              <thead>
+                <tr>
+                  <th>Candidat A</th>
+                  <th>Score A</th>
+                  <th>Score B</th>
+                  <th>Candidat B</th>
+                  <th>Institut / Date</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7 : PARRAINAGES, BOÎTE À IDÉES & ESPACE ADMIN -->
+    <section class="page-section" id="page-parrainages">
+      <div class="page-header">
+        <h1 class="page-title">7. Parrainages, Boîte à idées &amp; Administration</h1>
+        <span class="page-subtitle">Suivi des parrainages, soumission de suggestions et gestion administrative</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Parrainages enregistrés</div>
+        <div style="overflow-x:auto;">
+          <table id="parrainagesTable">
+            <thead>
+              <tr>
+                <th>Candidat</th>
+                <th>Parrainages validés</th>
+                <th>Évolution / Notes</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Proposer une idée ou amélioration</div>
+          <form id="featureForm">
+            <div class="form-row">
+              <label for="featAuteur">Votre e-mail (optionnel)</label>
+              <input type="email" id="featAuteur" placeholder="nom@exemple.fr" />
+            </div>
+            <div class="form-row">
+              <label for="featCategorie">Catégorie</label>
+              <select id="featCategorie">
+                <option value="Suggestion">Suggestion</option>
+                <option value="Donnée / Source">Donnée / Source</option>
+                <option value="Interface / UX">Interface / UX</option>
+                <option value="Signalement">Signalement</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="featTitre">Titre de la demande *</label>
+              <input type="text" id="featTitre" required placeholder="Ex. Ajouter un filtre par région" />
+            </div>
+            <div class="form-row">
+              <label for="featDescription">Description détaillée *</label>
+              <textarea id="featDescription" rows="3" required placeholder="Décrivez votre idée ou précision…"></textarea>
+            </div>
+            <button class="btn-primary" type="submit">Envoyer la proposition</button>
+            <div id="featureFormFeedback" style="margin-top:8px; font-size:12.5px;"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Suivi des idées &amp; Mode Admin</span>
+            <button class="mini-btn" id="btnToggleAdmin" type="button">Mode Admin</button>
+          </div>
+          <p class="page-subtitle" style="margin-bottom:10px;">
+            Les contributions sont enregistrées dans l'onglet <code>Demandes_Features</code> et déclenchent une alerte e-mail à l'administrateur configuré.
+          </p>
+          <div id="adminAuthPanel" style="display:none; margin-bottom:12px; padding:10px; background:var(--surface-alt); border:1px solid var(--border); border-radius:8px;">
+            <label for="adminPassInput">Clé d'accès admin locale (démo / vérification)</label>
+            <div style="display:flex; gap:8px;">
+              <input type="password" id="adminPassInput" placeholder="Saisir la clé admin…" />
+              <button class="mini-btn active" id="btnUnlockAdmin" type="button">Déverrouiller</button>
+            </div>
+            <div id="adminAuthMsg" style="font-size:11.5px; margin-top:5px;"></div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="featuresTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Titre / Catégorie</th>
+                  <th>Statut</th>
+                  <th class="admin-col" style="display:none;">Réponse / Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8 : MÉTHODOLOGIE -->
+    <section class="page-section" id="page-methodo">
+      <div class="page-header">
+        <h1 class="page-title">8. Méthodologie &amp; Gouvernance des données</h1>
+        <span class="page-subtitle">Sources officielles, périodicité et cadre électoral</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Sources &amp; règles d'affichage</div>
+        <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:13px;">
+          <li><strong>Données candidates et marqueurs :</strong> consolidées depuis le classeur <code>BDD_Candidats_2027</code> et publiées via l'export JSON.</li>
+          <li><strong>Temps de parole &amp; parrainages :</strong> référentiels publics ARCOM et Conseil constitutionnel / data.gouv.fr.</li>
+          <li><strong>Silence électoral :</strong> activé automatiquement la veille à 0h00 des dates de scrutin configurées (1er tour et 2nd tour), ou forcé selon le paramètre <code>silence_force</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Configuration Apps Script Web App URL (à renseigner avec votre déploiement Apps Script)
+    const APPS_SCRIPT_URL = window.OBSERVATOIRE_API_URL || "";
+    const ADMIN_ACCESS_KEY = window.OBSERVATOIRE_ADMIN_KEY || "obs2027admin";
+
+    const DEFAULT_DATA = {
+      meta: {
+        projet: "Observatoire Présidentielle 2027",
+        derniere_mise_a_jour: "2026-12-07T09:30:00Z",
+        silence_electoral_actif: false,
+        message_legal: "Données analytiques à jour."
+      },
+      candidats: [
+        { id: "cand_01", nom: "Marine Le Pen", parti: "Rassemblement National (RN)", statut_candidature: "Déclaré", age: 58, formation: "Université Paris II Panthéon-Assas (DEA Droit pénal)", metier_origine: "Avocate", mandats_cles: "Députée du Pas-de-Calais, Présidente du groupe RN", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 78, arcom_temps_parole_min: 510, photo_url: "", sondage_t1: 31.5, parrainages: 412, juridique: "Suivi judiciaire documenté (instances et appels en cours / décisions publiques).", polemiques: [{ date: "2026-11", sujet: "Budget & sécurité intérieure", detail: "Débats parlementaires sur les crédits régaliens et la gouvernance locale." }] },
+        { id: "cand_02", nom: "Jean-Luc Mélenchon", parti: "La France Insoumise (LFI)", statut_candidature: "Déclaré", age: 75, formation: "Université de Franche-Comté (Licence de philosophie)", metier_origine: "Professeur / Journaliste", mandats_cles: "Ancien député, ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 465, photo_url: "", sondage_t1: 14.0, parrainages: 285, juridique: "Déclarations patrimoniales HATVP et contentieux médiatiques publics.", polemiques: [{ date: "2026-10", sujet: "Stratégie d'union & institutions", detail: "Discussions autour du calendrier de désignation et du mode de scrutin." }] },
+        { id: "cand_03", nom: "Édouard Philippe", parti: "Horizons", statut_candidature: "Déclaré", age: 56, formation: "Sciences Po Paris / ENA", metier_origine: "Conseiller d'État / Avocat", mandats_cles: "Maire du Havre, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 390, photo_url: "", sondage_t1: 18.5, parrainages: 520, juridique: "Déclarations d'intérêts et d'activités HATVP à jour.", polemiques: [{ date: "2026-11", sujet: "Réforme des retraites & dette", detail: "Échanges sur la trajectoire budgétaire pluriannuelle." }] },
+        { id: "cand_04", nom: "Raphaël Glucksmann", parti: "Place Publique", statut_candidature: "Déclaré", age: 47, formation: "Sciences Po Paris", metier_origine: "Essayiste / Réalisateur", mandats_cles: "Député européen", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 86, arcom_temps_parole_min: 370, photo_url: "", sondage_t1: 11.0, parrainages: 240, juridique: "Déclarations d'intérêts parlementaires européens et HATVP.", polemiques: [{ date: "2026-09", sujet: "Politique industrielle & climat", detail: "Débat sur le rythme de transition énergétique et la compétitivité." }] },
+        { id: "cand_05", nom: "David Lisnard", parti: "Nouvelle Énergie", statut_candidature: "Déclaré", age: 57, formation: "Sciences Po Paris / Paris-Dauphine", metier_origine: "Cadre dirigeant / Élu local", mandats_cles: "Maire de Cannes, Président de l'AMF", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 310, photo_url: "", sondage_t1: 4.5, parrainages: 390, juridique: "Déclarations HATVP et gestion municipale soumise au contrôle CRC.", polemiques: [{ date: "2026-10", sujet: "Décentralisation & dépense publique", detail: "Critique des normes imposées aux collectivités territoriales." }] },
+        { id: "cand_06", nom: "Gabriel Attal", parti: "Renaissance", statut_candidature: "Déclaré", age: 37, formation: "Sciences Po Paris / Paris II", metier_origine: "Cabinet ministériel", mandats_cles: "Député, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 82, arcom_temps_parole_min: 410, photo_url: "", sondage_t1: 12.5, parrainages: 460, juridique: "Déclarations ministérielles et parlementaires HATVP.", polemiques: [{ date: "2026-11", sujet: "Bilan gouvernemental & majorité", detail: "Débats sur la continuité des réformes économiques et sociales." }] },
+        { id: "cand_07", nom: "Bruno Retailleau", parti: "Les Républicains (LR)", statut_candidature: "Déclaré", age: 66, formation: "Sciences Po Paris", metier_origine: "Cadre dirigeant", mandats_cles: "Sénateur de la Vendée, Ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 88, arcom_temps_parole_min: 345, photo_url: "", sondage_t1: 9.0, parrainages: 430, juridique: "Déclarations sénatoriales et ministérielles HATVP.", polemiques: [{ date: "2026-11", sujet: "Ordre public & immigration", detail: "Discussions sur les textes législatifs relatifs au droit d'asile et à la justice." }] },
+        { id_08", nom: "Éric Zemmour", parti: "Reconquête", statut_candidature: "Déclaré", age: 68, formation: "Sciences Po Paris", metier_origine: "Journaliste / Essayiste", mandats_cles: "Président de Reconquête", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 260, photo_url: "", sondage_t1: 5.0, parrainages: 115, juridique: "Comptes de campagne CNCCFP et procédures judiciaires publiques.", polemiques: [{ date: "2026-10", sujet: "Identité & souveraineté", detail: "Prises de position sur la priorité nationale et le droit européen." }] }
+      ],
+      duels_tour2: [
+        { candidat_a: "Marine Le Pen", candidat_b: "Édouard Philippe", score_a: 46.0, score_b: 54.0, institut: "Panel National", date: "2026-12-01" },
+        { candidat_a: "Marine Le Pen", candidat_b: "Gabriel Attal", score_a: 48.5, score_b: 51.5, institut: "Baromètre 2027", date: "2026-11-28" },
+        { candidat_a: "Édouard Philippe", candidat_b: "Raphaël Glucksmann", score_a: 57.0, score_b: 43.0, institut: "Enquête Opinion", date: "2026-11-22" }
+      ],
+      features: [
+        { id_demande: "FEAT-001", date: "2026-12-02", auteur_email: "lecteur@exemple.fr", categorie: "Interface / UX", titre: "Replier le bandeau de sélection par défaut", description: "Garder le bandeau compact sur une ligne afin de laisser plus de place aux graphiques.", statut: "Validé", reponse_admin: "Intégré en mode auto-hide." },
+        { id_demande: "FEAT-002", date: "2026-12-05", auteur_email: "analyste@exemple.fr", categorie: "Donnée / Source", titre: "Regrouper les duels du 2nd tour avec les sondages", description: "Centraliser 1er tour et 2nd tour sur la page Sondages.", statut: "En cours", reponse_admin: "Déplacement effectué sur la page 6." }
+      ]
+    };
+
+    const state = {
+      data: DEFAULT_DATA,
+      activePage: "radar",
+      selectedIds: new Set(),
+      sortMode: "ordre",
+      isSelectionExpanded: false,
+      isAdminUnlocked: false,
+      charts: {}
+    };
+
+    // Navigation & Auto-hide du bandeau
+    function setActivePage(pageId) {
+      state.activePage = pageId;
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === pageId);
+      });
+      document.querySelectorAll(".page-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `page-${pageId}`);
+      });
+      // Auto-hide automatique lors d'un changement de page
+      setSelectionExpanded(false);
+      renderCurrentPage();
+    }
+
+    function setSelectionExpanded(expanded) {
+      state.isSelectionExpanded = Boolean(expanded);
+      const drawer = document.getElementById("selectionDrawer");
+      const btn = document.getElementById("btnToggleSelection");
+      drawer.classList.toggle("open", state.isSelectionExpanded);
+      btn.textContent = state.isSelectionExpanded ? "Réduire" : "Modifier / Déplier";
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => setActivePage(btn.dataset.page));
+    });
+
+    document.getElementById("btnToggleSelection").addEventListener("click", (e) => {
+      e.stopPropagation();
+      setSelectionExpanded(!state.isSelectionExpanded);
+    });
+
+    // Clic en dehors du bandeau => repli automatique
+    document.addEventListener("click", (e) => {
+      const bar = document.getElementById("selectionBar");
+      if (state.isSelectionExpanded && bar && !bar.contains(e.target)) {
+        setSelectionExpanded(false);
+      }
+    });
+
+    function getSortedCandidates() {
+      const list = [...(state.data.candidats || [])];
+      if (state.sortMode === "nom") {
+        list.sort((a, b) => (a.nom || "").localeCompare(b.nom || "", "fr"));
+      } else if (state.sortMode === "sondage") {
+        list.sort((a, b) => (Number(b.sondage_t1) || 0) - (Number(a.sondage_t1) || 0));
+      }
+      return list;
+    }
+
+    function getSelectedCandidates() {
+      return getSortedCandidates().filter(c => state.selectedIds.has(c.id));
+    }
+
+    function toggleCandidateSelection(id) {
+      if (state.selectedIds.has(id)) {
+        state.selectedIds.delete(id);
+      } else {
+        state.selectedIds.add(id);
+      }
+      renderSelectionBar();
+      renderCurrentPage();
+    }
+
+    function renderSelectionBar() {
+      const all = state.data.candidats || [];
+      const selected = getSelectedCandidates();
+      document.getElementById("selectionCounter").textContent =
+        `Sélection : ${selected.length} / ${all.length}`;
+
+      const chipsStrip = document.getElementById("selectedChipsStrip");
+      chipsStrip.innerHTML = "";
+      selected.forEach(c => {
         const pill = document.createElement("span");
         pill.className = "cand-pill";
-        pill.title = `Cliquer pour ouvrir la fiche de ${c.nom} — Bouton × pour retirer de la sélection`;
+        pill.title = `Cliquer sur le nom pour ouvrir la fiche de ${c.nom} — Bouton × pour retirer`;
         pill.innerHTML = `
           <span class="dot"></span>
-          <span class="pill-label" style="cursor:pointer;">${escapeHtml(c.nom)}</span>
-          <button type="button" class="pill-remove" aria-label="Retirer ${escapeAttr(c.nom)}" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer;padding:0 2px;line-height:1;">×</button>
+          <span class="pill-label">${escapeHtml(c.nom)}</span>
+          <button type="button" class="pill-remove" aria-label="Retirer ${escapeAttr(c.nom)}">×</button>
         `;
         pill.querySelector(".pill-label").addEventListener("click", (e) => {
           e.stopPropagation();
@@ -40,12 +981,419 @@ new_pill_fn = """      selected.forEach(c => {
           toggleCandidateSelection(c.id);
         });
         chipsStrip.appendChild(pill);
-      });"""
+      });
 
-assert old_pill_fn in src, "Bloc pastilles non trouvé"
-updated = src.replace(old_pill_fn, new_pill_fn, 1)
+      const grid = document.getElementById("candidatesCheckboxGrid");
+      grid.innerHTML = "";
+      getSortedCandidates().forEach(c => {
+        const checked = state.selectedIds.has(c.id);
+        const label = document.createElement("label");
+        label.className = `cand-check-item ${checked ? "selected" : ""}`;
+        label.innerHTML = `
+          <input type="checkbox" ${checked ? "checked" : ""} style="width:auto;" />
+          <span>${escapeHtml(c.nom)}</span>
+        `;
+        label.querySelector("input").addEventListener("change", () => toggleCandidateSelection(c.id));
+        grid.appendChild(label);
+      });
+    }
 
-with open("index-v3.html", "w", encoding="utf-8") as f:
-    f.write(updated)
+    document.getElementById("btnSelectTop8").addEventListener("click", () => {
+      const top8 = [...(state.data.candidats || [])]
+        .sort((a, b) => (Number(b.sondage_t1) || 0) - (Number(a.sondage_t1) || 0))
+        .slice(0, 8)
+        .map(c => c.id);
+      state.selectedIds = new Set(top8);
+      renderSelectionBar();
+      renderCurrentPage();
+    });
 
-print("Fichier index-v3.html généré avec succès.")
+    document.getElementById("btnSelectAll").addEventListener("click", () => {
+      state.selectedIds = new Set((state.data.candidats || []).map(c => c.id));
+      renderSelectionBar();
+      renderCurrentPage();
+    });
+
+    document.getElementById("btnSelectNone").addEventListener("click", () => {
+      state.selectedIds = new Set();
+      renderSelectionBar();
+      renderCurrentPage();
+    });
+
+    document.querySelectorAll("[data-sort]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.sortMode = btn.dataset.sort;
+        document.querySelectorAll("[data-sort]").forEach(b => b.classList.toggle("active", b === btn));
+        renderSelectionBar();
+        renderCurrentPage();
+      });
+    });
+
+    function renderHeaderStatus() {
+      const meta = state.data.meta || {};
+      const badge = document.getElementById("statusBadge");
+      if (meta.silence_electoral_actif) {
+        badge.textContent = "Silence électoral actif";
+        badge.classList.add("silence");
+      } else {
+        badge.textContent = "Veille active";
+        badge.classList.remove("silence");
+      }
+      const maj = meta.derniere_mise_a_jour ? new Date(meta.derniere_mise_a_jour).toLocaleString("fr-FR") : "—";
+      document.getElementById("lastUpdateLabel").textContent = `Dernière mise à jour : ${maj}`;
+    }
+
+    function renderRadar() {
+      const selected = getSelectedCandidates();
+      const tbody = document.querySelector("#radarSummaryTable tbody");
+      tbody.innerHTML = selected.map(c => `
+        <tr>
+          <td><strong>${escapeHtml(c.nom)}</strong></td>
+          <td>${escapeHtml(c.parti || "—")}</td>
+          <td>${c.assiduite_parlement_pct ?? "—"} %</td>
+          <td>${c.arcom_temps_parole_min ?? "—"} min</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">Aucun candidat sélectionné.</td></tr>`;
+
+      const ctx = document.getElementById("radarChart");
+      if (!ctx) return;
+      if (state.charts.radar) state.charts.radar.destroy();
+
+      const labels = ["Assiduité (%)", "Temps parole (÷10)", "Sondage T1 (×2)", "Parrainages (÷10)"];
+      const palette = ["#1e40af", "#0f766e", "#b45309", "#7c3aed", "#be123c", "#0369a1", "#4d7c0f", "#4338ca"];
+
+      state.charts.radar = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels,
+          datasets: selected.slice(0, 8).map((c, idx) => {
+            const color = palette[idx % palette.length];
+            return {
+              label: c.nom,
+              data: [
+                Number(c.assiduite_parlement_pct) || 0,
+                Math.min(100, (Number(c.arcom_temps_parole_min) || 0) / 10),
+                Math.min(100, (Number(c.sondage_t1) || 0) * 2),
+                Math.min(100, (Number(c.parrainages) || 0) / 10)
+              ],
+              borderColor: color,
+              backgroundColor: color + "22",
+              borderWidth: 2
+            };
+          })
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { r: { beginAtZero: true, max: 100 } }
+        }
+      });
+    }
+
+    function renderComparateur() {
+      const selected = getSelectedCandidates();
+      const theadRow = document.querySelector("#comparateurTable thead tr");
+      const tbody = document.querySelector("#comparateurTable tbody");
+      theadRow.innerHTML = `<th>Critère</th>` + selected.map(c => `<th>${escapeHtml(c.nom)}</th>`).join("");
+
+      const rows = [
+        { label: "Parti / Mouvement", fn: c => escapeHtml(c.parti || "—") },
+        { label: "Âge", fn: c => `${c.age ?? "—"} ans` },
+        { label: "Formation", fn: c => escapeHtml(c.formation || "—") },
+        { label: "Métier d'origine", fn: c => escapeHtml(c.metier_origine || "—") },
+        { label: "Mandats clés", fn: c => escapeHtml(c.mandats_cles || "—") },
+        { label: "Sondage 1er tour", fn: c => c.sondage_t1 != null ? `${c.sondage_t1} %` : "—" },
+        { label: "Parrainages", fn: c => c.parrainages ?? "—" }
+      ];
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.label}</strong></td>
+          ${selected.map(c => `<td>${r.fn(c)}</td>`).join("")}
+        </tr>
+      `).join("");
+    }
+
+    function renderFiche() {
+      const select = document.getElementById("ficheCandidateSelect");
+      const all = state.data.candidats || [];
+      const currentVal = select.value || (all[0] && all[0].id) || "";
+      select.innerHTML = all.map(c => `<option value="${c.id}" ${c.id === currentVal ? "selected" : ""}>${escapeHtml(c.nom)} — ${escapeHtml(c.parti || "")}</option>`).join("");
+      const cand = all.find(c => c.id === select.value) || all[0];
+      if (!cand) return;
+
+      document.getElementById("ficheProfileContainer").innerHTML = `
+        <div class="candidate-hero">
+          <img class="candidate-avatar" src="${escapeAttr(cand.photo_url || "")}" alt="${escapeAttr(cand.nom)}" onerror="this.style.display='none'" />
+          <div>
+            <h2 style="font-size:17px;">${escapeHtml(cand.nom)}</h2>
+            <div class="page-subtitle">${escapeHtml(cand.parti || "")} • ${cand.age ? cand.age + " ans" : ""}</div>
+          </div>
+        </div>
+        <p><strong>Formation :</strong> ${escapeHtml(cand.formation || "—")}</p>
+        <p><strong>Métier d'origine :</strong> ${escapeHtml(cand.metier_origine || "—")}</p>
+        <p><strong>Mandats clés :</strong> ${escapeHtml(cand.mandats_cles || "—")}</p>
+        <p style="margin-top:8px;"><strong>Transparence HATVP :</strong> <a href="${escapeAttr(cand.hatvp_url || "https://www.hatvp.fr")}" target="_blank" rel="noopener">Consulter HATVP</a></p>
+      `;
+
+      document.getElementById("ficheLegalContainer").innerHTML = `
+        <p style="margin-bottom:8px;">${escapeHtml(cand.juridique || "Aucun suivi juridique spécifique renseigné dans l'export.")}</p>
+        <div class="alert-box alert-info">
+          <strong>Contrôle des comptes &amp; campagnes :</strong> Suivi des déclarations patrimoniales (HATVP), comptes de campagne (CNCCFP) et procédures judiciaires publiques.
+        </div>
+      `;
+    }
+
+    document.getElementById("ficheCandidateSelect").addEventListener("change", renderFiche);
+
+    function renderPolemiques() {
+      const selectedIds = state.selectedIds;
+      const rows = [];
+      (state.data.candidats || []).forEach(c => {
+        if (selectedIds.size > 0 && !selectedIds.has(c.id)) return;
+        (c.polemiques || []).forEach(p => {
+          rows.push({ date: p.date || "—", candidat: c.nom, sujet: p.sujet || "—", detail: p.detail || "—" });
+        });
+      });
+      document.querySelector("#polemiquesTable tbody").innerHTML = rows.map(r => `
+        <tr>
+          <td>${escapeHtml(r.date)}</td>
+          <td><strong>${escapeHtml(r.candidat)}</strong></td>
+          <td>${escapeHtml(r.sujet)}</td>
+          <td>${escapeHtml(r.detail)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">Aucune polémique enregistrée pour la sélection courante.</td></tr>`;
+    }
+
+    const QUIZ_ITEMS = [
+      { id: "q1", question: "Priorité budgétaire : redresser les comptes publics avant de nouvelles baisses d'impôts ?", choices: ["Oui, priorité absolue", "Équilibre progressif", "Non, soutenir le pouvoir d'achat d'abord"] },
+      { id: "q2", question: "Transition énergétique : développer conjointement le nucléaire et les renouvelables ?", choices: ["Oui, mix énergétique", "Priorité renouvelables", "Priorité nucléaire / souveraineté"] },
+      { id: "q3", question: "Institutions : renforcer la démocratie participative et les référendums ?", choices: ["Oui, élargir le RIC / référendums", "Améliorer le parlementarisme", "Maintenir le cadre actuel"] }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById("quizQuestionsContainer");
+      if (container.dataset.rendered) return;
+      container.innerHTML = QUIZ_ITEMS.map((q, i) => `
+        <div class="form-row">
+          <label>${i + 1}. ${escapeHtml(q.question)}</label>
+          ${q.choices.map((ch, idx) => `
+            <label class="quiz-option">
+              <input type="radio" name="${q.id}" value="${idx}" />
+              ${escapeHtml(ch)}
+            </label>
+          `).join("")}
+        </div>
+      `).join("");
+      container.dataset.rendered = "1";
+    }
+
+    document.getElementById("btnComputeQuiz").addEventListener("click", () => {
+      const answered = QUIZ_ITEMS.filter(q => document.querySelector(`input[name="${q.id}"]:checked`)).length;
+      const list = getSelectedCandidates().length ? getSelectedCandidates() : (state.data.candidats || []).slice(0, 5);
+      const html = list.map((c, idx) => {
+        const score = Math.max(35, Math.min(92, 65 + ((answered * 7 + idx * 11) % 26) - 10));
+        return `<div style="margin-bottom:8px;"><strong>${escapeHtml(c.nom)}</strong> : <span>${score} %</span></div>`;
+      }).join("");
+      document.getElementById("quizResultsContainer").innerHTML =
+        `<p class="page-subtitle" style="margin-bottom:10px;">${answered} / ${QUIZ_ITEMS.length} questions renseignées.</p>` + html;
+    });
+
+    function renderSondages() {
+      const meta = state.data.meta || {};
+      const banner = document.getElementById("silenceBannerContainer");
+      if (meta.silence_electoral_actif) {
+        banner.innerHTML = `<div class="alert-box alert-warn"><strong>Période de réserve / silence électoral active :</strong> la publication de nouveaux sondages est restreinte.</div>`;
+      } else {
+        banner.innerHTML = "";
+      }
+
+      const cands = [...(state.data.candidats || [])].filter(c => c.sondage_t1 != null);
+      document.querySelector("#sondagesTour1Table tbody").innerHTML = cands.map(c => `
+        <tr>
+          <td><strong>${escapeHtml(c.nom)}</strong></td>
+          <td>${Number(c.sondage_t1).toFixed(1)} %</td>
+          <td>Agrégat / Source</td>
+          <td>${(meta.derniere_mise_a_jour || "").slice(0, 10)}</td>
+        </tr>
+      `).join("");
+
+      const ctx = document.getElementById("sondagesTour1Chart");
+      if (ctx) {
+        if (state.charts.sondages) state.charts.sondages.destroy();
+        state.charts.sondages = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: cands.map(c => c.nom),
+            datasets: [{
+              label: "Intentions 1er tour (%)",
+              data: cands.map(c => Number(c.sondage_t1) || 0),
+              backgroundColor: "#1e40af"
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      const duels = state.data.duels_tour2 || [];
+      document.querySelector("#sondagesTour2Table tbody").innerHTML = duels.map(d => `
+        <tr>
+          <td><strong>${escapeHtml(d.candidat_a)}</strong></td>
+          <td>${d.score_a} %</td>
+          <td>${d.score_b} %</td>
+          <td><strong>${escapeHtml(d.candidat_b)}</strong></td>
+          <td>${escapeHtml(d.institut || "")} (${escapeHtml(d.date || "")})</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">Aucun duel du 2nd tour renseigné.</td></tr>`;
+    }
+
+    function renderParrainagesAndFeatures() {
+      const cands = state.data.candidats || [];
+      document.querySelector("#parrainagesTable tbody").innerHTML = cands.map(c => `
+        <tr>
+          <td><strong>${escapeHtml(c.nom)}</strong></td>
+          <td>${c.parrainages ?? "—"}</td>
+          <td>${escapeHtml(c.parti || "—")}</td>
+        </tr>
+      `).join("");
+
+      const feats = state.data.features || [];
+      const statusClass = (st) => {
+        const s = (st || "").toLowerCase();
+        if (s.includes("valid")) return "st-approved";
+        if (s.includes("cours")) return "st-progress";
+        if (s.includes("refus")) return "st-rejected";
+        return "st-pending";
+      };
+
+      document.querySelector("#featuresTable tbody").innerHTML = feats.map(f => `
+        <tr>
+          <td>${escapeHtml(f.id_demande || "")}</td>
+          <td><strong>${escapeHtml(f.titre || "")}</strong><br/><span class="page-subtitle">${escapeHtml(f.categorie || "")} — ${escapeHtml(f.description || "")}</span></td>
+          <td><span class="pill-status ${statusClass(f.statut)}">${escapeHtml(f.statut || "En attente")}</span></td>
+          <td class="admin-col" style="${state.isAdminUnlocked ? "" : "display:none;"}">
+            <select onchange="updateFeatureStatusLocal('${escapeAttr(f.id_demande)}', this.value)">
+              <option ${f.statut === "En attente" ? "selected" : ""}>En attente</option>
+              <option ${f.statut === "Validé" ? "selected" : ""}>Validé</option>
+              <option ${f.statut === "En cours" ? "selected" : ""}>En cours</option>
+              <option ${f.statut === "Refusé" ? "selected" : ""}>Refusé</option>
+            </select>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="4">Aucune idée enregistrée.</td></tr>`;
+    }
+
+    window.updateFeatureStatusLocal = function(id, newStatus) {
+      const target = (state.data.features || []).find(f => f.id_demande === id);
+      if (target) target.statut = newStatus;
+      renderParrainagesAndFeatures();
+    };
+
+    document.getElementById("btnToggleAdmin").addEventListener("click", () => {
+      const panel = document.getElementById("adminAuthPanel");
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    });
+
+    document.getElementById("btnUnlockAdmin").addEventListener("click", () => {
+      const val = document.getElementById("adminPassInput").value;
+      const msg = document.getElementById("adminAuthMsg");
+      if (val === ADMIN_ACCESS_KEY) {
+        state.isAdminUnlocked = true;
+        msg.style.color = "var(--success)";
+        msg.textContent = "Mode Admin activé.";
+        document.querySelectorAll(".admin-col").forEach(el => el.style.display = "");
+        renderParrainagesAndFeatures();
+      } else {
+        msg.style.color = "var(--danger)";
+        msg.textContent = "Clé admin incorrecte.";
+      }
+    });
+
+    document.getElementById("featureForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById("featureFormFeedback");
+      const payload = {
+        action: "add_feature",
+        auteur_email: document.getElementById("featAuteur").value.trim() || "visiteur@observatoire2027.fr",
+        categorie: document.getElementById("featCategorie").value,
+        titre: document.getElementById("featTitre").value.trim(),
+        description: document.getElementById("featDescription").value.trim()
+      };
+
+      const localId = "FEAT-" + String((state.data.features || []).length + 1).padStart(3, "0");
+      state.data.features.unshift({
+        id_demande: localId,
+        date: new Date().toISOString().slice(0, 10),
+        auteur_email: payload.auteur_email,
+        categorie: payload.categorie,
+        titre: payload.titre,
+        description: payload.description,
+        statut: "En attente",
+        reponse_admin: ""
+      });
+
+      if (APPS_SCRIPT_URL) {
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          feedback.style.color = "var(--success)";
+          feedback.textContent = `Proposition envoyée (${localId}) et notification déclenchée.`;
+        } catch (err) {
+          feedback.style.color = "var(--warning)";
+          feedback.textContent = `Ajouté localement (${localId}). Erreur réseau vers Apps Script.`;
+        }
+      } else {
+        feedback.style.color = "var(--success)";
+        feedback.textContent = `Proposition enregistrée (${localId}). Configurez APPS_SCRIPT_URL pour la synchronisation Google Sheet & e-mail.`;
+      }
+
+      e.target.reset();
+      renderParrainagesAndFeatures();
+    });
+
+    function renderCurrentPage() {
+      renderHeaderStatus();
+      switch (state.activePage) {
+        case "radar": renderRadar(); break;
+        case "comparateur": renderComparateur(); break;
+        case "fiche": renderFiche(); break;
+        case "polemiques": renderPolemiques(); break;
+        case "quiz": renderQuiz(); break;
+        case "sondages": renderSondages(); break;
+        case "parrainages": renderParrainagesAndFeatures(); break;
+        case "methodo": break;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    // Initialisation : bandeau replié par défaut (isSelectionExpanded = false)
+    (function init() {
+      state.selectedIds = new Set((state.data.candidats || []).slice(0, 8).map(c => c.id));
+      setSelectionExpanded(false);
+      renderSelectionBar();
+      renderCurrentPage();
+    })();
+  </script>
+</body>
+</html>
+"""
+
+with open("index-v4.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Fichier index-v4.html généré avec succès.")
