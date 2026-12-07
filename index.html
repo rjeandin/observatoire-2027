@@ -25,7 +25,7 @@
       --shadow: 0 2px 10px rgba(20, 27, 45, 0.05);
     }
 
-- { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -59,7 +59,7 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
       white-space: nowrap;
     }
@@ -90,6 +90,30 @@
       background: var(--warning-bg);
       color: var(--warning);
       border-color: #fde68a;
+    }
+
+    .status-badge.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-sync {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-sync:hover {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: var(--accent);
     }
 
     .nav-scroll {
@@ -304,7 +328,7 @@
 
     .candidates-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 6px;
       max-height: 220px;
       overflow-y: auto;
@@ -521,6 +545,17 @@
       background: var(--surface-alt);
       flex-shrink: 0;
     }
+
+    .tag-chip {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -531,6 +566,7 @@
       <div class="brand-group">
         <span class="brand-title">Observatoire 2027</span>
         <span id="statusBadge" class="status-badge">Chargement…</span>
+        <button id="btnForceSync" class="btn-sync" type="button" title="Forcer la synchronisation Google Sheets">↻ Sync</button>
       </div>
       <nav class="nav-scroll" aria-label="Navigation principale">
         <button class="nav-btn active" data-page="radar">1. Radar</button>
@@ -586,21 +622,22 @@
       </div>
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">Profil multidimensionnel (axes thématiques)</div>
+          <div class="card-title">Profil multidimensionnel (9 axes thématiques)</div>
           <div style="position:relative; height:380px;">
             <canvas id="radarChart"></canvas>
           </div>
         </div>
         <div class="card">
-          <div class="card-title">Scores par axe sur les candidats sélectionnés</div>
+          <div class="card-title">Indicateurs clés des candidats sélectionnés</div>
           <div style="overflow-x:auto;">
             <table id="radarSummaryTable">
               <thead>
                 <tr>
                   <th>Candidat</th>
-                  <th>Parti</th>
+                  <th>Parti / Statut</th>
+                  <th>Sondage T1</th>
                   <th>Assiduité</th>
-                  <th>Temps parole ARCOM</th>
+                  <th>Parole ARCOM</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -614,7 +651,7 @@
     <section class="page-section" id="page-comparateur">
       <div class="page-header">
         <h1 class="page-title">2. Comparateur analytique</h1>
-        <span class="page-subtitle">Comparaison côte à côte des marqueurs et indicateurs publics</span>
+        <span class="page-subtitle">Comparaison côte à côte des marqueurs, chiffrages budgétaires et indicateurs publics</span>
       </div>
       <div class="card">
         <div class="card-title">Matrice comparative des candidats sélectionnés</div>
@@ -635,7 +672,7 @@
     <section class="page-section" id="page-fiche">
       <div class="page-header">
         <h1 class="page-title">3. Fiche candidat</h1>
-        <span class="page-subtitle">Parcours, transparence HATVP, comptes CNCCFP et suivis juridiques / pénaux</span>
+        <span class="page-subtitle">Parcours, programme, transparence HATVP, comptes CNCCFP et suivis juridiques / pénaux</span>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -655,18 +692,18 @@
     <!-- PAGE 4 : POLÉMIQUES -->
     <section class="page-section" id="page-polemiques">
       <div class="page-header">
-        <h1 class="page-title">4. Polémiques &amp; controverses documentées</h1>
-        <span class="page-subtitle">Filtrage par candidat sélectionné ou thème</span>
+        <h1 class="page-title">4. Polémiques &amp; déclarations documentées</h1>
+        <span class="page-subtitle">Filtrage automatique selon les candidats sélectionnés</span>
       </div>
       <div class="card">
-        <div class="card-title">Registre des polémiques</div>
+        <div class="card-title">Registre de veille presse &amp; controverses</div>
         <div style="overflow-x:auto;">
           <table id="polemiquesTable">
             <thead>
               <tr>
                 <th>Date</th>
                 <th>Candidat</th>
-                <th>Sujet</th>
+                <th>Type / Sujet</th>
                 <th>Contexte &amp; sources</th>
               </tr>
             </thead>
@@ -680,7 +717,7 @@
     <section class="page-section" id="page-quiz">
       <div class="page-header">
         <h1 class="page-title">5. Quiz d'affinité programmatique</h1>
-        <span class="page-subtitle">Évaluez la proximité de vos réponses avec les positions déclarées</span>
+        <span class="page-subtitle">Évaluez la proximité de vos réponses avec les positions déclarées sur les axes</span>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -716,7 +753,7 @@
                 <tr>
                   <th>Candidat</th>
                   <th>Score (%)</th>
-                  <th>Institut / Source</th>
+                  <th>Institut / Marge</th>
                   <th>Date</th>
                 </tr>
               </thead>
@@ -758,8 +795,10 @@
             <thead>
               <tr>
                 <th>Candidat</th>
-                <th>Parrainages validés</th>
-                <th>Évolution / Notes</th>
+                <th>Validés CC</th>
+                <th>Revendiqués</th>
+                <th>Départements</th>
+                <th>Statut seuil 500</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -839,138 +878,40 @@
       <div class="card">
         <div class="card-title">Sources &amp; règles d'affichage</div>
         <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:13px;">
-          <li><strong>Données candidates et marqueurs :</strong> consolidées depuis le classeur <code>BDD_Candidats_2027</code> et publiées via l'export JSON.</li>
+          <li><strong>Données candidates et marqueurs :</strong> consolidées depuis le classeur <code>BDD_Candidats_2027</code> et publiées via l'export JSONP Google Apps Script.</li>
           <li><strong>Temps de parole &amp; parrainages :</strong> référentiels publics ARCOM et Conseil constitutionnel / data.gouv.fr.</li>
           <li><strong>Silence électoral :</strong> activé automatiquement la veille à 0h00 des dates de scrutin configurées (1er tour et 2nd tour), ou forcé selon le paramètre <code>silence_force</code>.</li>
         </ul>
+      </div>
+      <div class="card" id="benchmarksCard" style="display:none;">
+        <div class="card-title">Repères macroéconomiques &amp; Think Tanks</div>
+        <div id="benchmarksContent"></div>
       </div>
     </section>
 
   </main>
 
   <script>
-    // Fonction d'import et de synchronisation (JSONP + cache local)
     const URL_FLUX_JSON = window.OBSERVATOIRE_API_URL || "https://script.google.com/macros/s/AKfycbw3sFGlK-jzK7BztFXPl8QtmJ2Pm_rDwo7bF6XdTRw3swlLSs2hVqCh9pZyX3WB_oj8Dw/exec";
     const APPS_SCRIPT_URL = URL_FLUX_JSON;
     const ADMIN_ACCESS_KEY = window.OBSERVATOIRE_ADMIN_KEY || "obs2027admin";
-
-    function normaliserDonneesImportees(raw) {
-      if (!raw || typeof raw !== "object") return state.data;
-      const base = state.data || DEFAULT_DATA;
-      const meta = Object.assign({}, base.meta || {}, raw.meta || {});
-      const candidatsRaw = Array.isArray(raw.candidats) ? raw.candidats : (base.candidats || []);
-      const sondagesList = Array.isArray(raw.sondages) ? raw.sondages : [];
-      const parrainagesList = Array.isArray(raw.parrainages) ? raw.parrainages : [];
-      const polemiquesList = Array.isArray(raw.polemiques_declarations) ? raw.polemiques_declarations : [];
-
-      const candidats = candidatsRaw.map((c, idx) => {
-        const id = c.id || ("cand_" + String(idx + 1).padStart(2, "0"));
-        const sond = sondagesList.find(s => s.candidat_id === id);
-        const parr = parrainagesList.find(p => p.candidat_id === id);
-        const pols = Array.isArray(c.polemiques)
-          ? c.polemiques
-          : polemiquesList
-              .filter(p => p.candidat_id === id)
-              .map(p => ({
-                date: p.date || "",
-                sujet: p.titre || p.type || "Déclaration",
-                detail: p.description || p.contexte_source || ""
-              }));
-
-        return Object.assign({}, c, {
-          id,
-          sondage_t1: c.sondage_t1 != null ? c.sondage_t1 : (sond && sond.intention_tour_1_pct != null ? sond.intention_tour_1_pct : null),
-          parrainages: c.parrainages != null ? c.parrainages : (parr && parr.parrainages_valides_cc != null ? parr.parrainages_valides_cc : null),
-          polemiques: pols
-        });
-      });
-
-      const duels_tour2 = Array.isArray(raw.duels_tour2) ? raw.duels_tour2 : (base.duels_tour2 || []);
-      const features = Array.isArray(raw.features)
-        ? raw.features
-        : (Array.isArray(raw.demandes_features) ? raw.demandes_features : (base.features || []));
-
-      return Object.assign({}, raw, {
-        meta,
-        candidats,
-        duels_tour2,
-        features
-      });
-    }
-
-    function appliquerDonneesChargees(raw) {
-      state.data = normaliserDonneesImportees(raw);
-      const validIds = new Set((state.data.candidats || []).map(c => c.id));
-      state.selectedIds = new Set([...state.selectedIds].filter(id => validIds.has(id)));
-      if (state.selectedIds.size === 0 && (state.data.candidats || []).length > 0) {
-        state.selectedIds = new Set((state.data.candidats || []).slice(0, 8).map(c => c.id));
-      }
-      renderSelectionBar();
-      renderCurrentPage();
-    }
-
-    function chargerDonnees(forcerReseau = false) {
-      const cacheKeyData = "obs27_local_v6";
-      const cacheKeyTs = "obs27_local_ts_v6";
-      const cacheStr = localStorage.getItem(cacheKeyData);
-      if (cacheStr) {
-        try {
-          const parsed = JSON.parse(cacheStr);
-          appliquerDonneesChargees(parsed);
-        } catch (_) {}
-      }
-
-      const cacheTs = Number(localStorage.getItem(cacheKeyTs) || 0);
-      if (!forcerReseau && cacheStr && (Date.now() - cacheTs < 15 * 60 * 1000)) {
-        return;
-      }
-
-      if (!URL_FLUX_JSON) return;
-
-      const badge = document.getElementById("statusBadge");
-      if (badge) badge.textContent = "Synchro…";
-
-      const nomCallback = "cbObs27_" + Date.now();
-      window[nomCallback] = function(data) {
-        try { delete window[nomCallback]; } catch (_) {}
-        try {
-          localStorage.setItem(cacheKeyData, JSON.stringify(data));
-          localStorage.setItem(cacheKeyTs, String(Date.now()));
-        } catch (_) {}
-        appliquerDonneesChargees(data);
-      };
-
-      const script = document.createElement("script");
-      script.src = URL_FLUX_JSON + (URL_FLUX_JSON.includes("?") ? "&" : "?") + "callback=" + nomCallback;
-      script.async = true;
-      script.onerror = function() {
-        try { delete window[nomCallback]; } catch (_) {}
-        renderHeaderStatus();
-      };
-      document.body.appendChild(script);
-    }
-
-    function forcerSynchronisation() {
-      try { localStorage.removeItem("obs27_local_ts_v6"); } catch (_) {}
-      chargerDonnees(true);
-    }
 
     const DEFAULT_DATA = {
       meta: {
         projet: "Observatoire Présidentielle 2027",
         derniere_mise_a_jour: "2026-12-07T09:30:00Z",
         silence_electoral_actif: false,
-        message_legal: "Données analytiques à jour."
+        message_legal: "Données analytiques locales (en attente de synchro réseau)."
       },
       candidats: [
-        { id: "cand_01", nom: "Marine Le Pen", parti: "Rassemblement National (RN)", statut_candidature: "Déclaré", age: 58, formation: "Université Paris II Panthéon-Assas (DEA Droit pénal)", metier_origine: "Avocate", mandats_cles: "Députée du Pas-de-Calais, Présidente du groupe RN", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 78, arcom_temps_parole_min: 510, photo_url: "", sondage_t1: 31.5, parrainages: 412, juridique: "Suivi judiciaire documenté (instances et appels en cours / décisions publiques).", polemiques: [{ date: "2026-11", sujet: "Budget & sécurité intérieure", detail: "Débats parlementaires sur les crédits régaliens et la gouvernance locale." }] },
-        { id: "cand_02", nom: "Jean-Luc Mélenchon", parti: "La France Insoumise (LFI)", statut_candidature: "Déclaré", age: 75, formation: "Université de Franche-Comté (Licence de philosophie)", metier_origine: "Professeur / Journaliste", mandats_cles: "Ancien député, ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 465, photo_url: "", sondage_t1: 14.0, parrainages: 285, juridique: "Déclarations patrimoniales HATVP et contentieux médiatiques publics.", polemiques: [{ date: "2026-10", sujet: "Stratégie d'union & institutions", detail: "Discussions autour du calendrier de désignation et du mode de scrutin." }] },
-        { id: "cand_03", nom: "Édouard Philippe", parti: "Horizons", statut_candidature: "Déclaré", age: 56, formation: "Sciences Po Paris / ENA", metier_origine: "Conseiller d'État / Avocat", mandats_cles: "Maire du Havre, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 390, photo_url: "", sondage_t1: 18.5, parrainages: 520, juridique: "Déclarations d'intérêts et d'activités HATVP à jour.", polemiques: [{ date: "2026-11", sujet: "Réforme des retraites & dette", detail: "Échanges sur la trajectoire budgétaire pluriannuelle." }] },
-        { id: "cand_04", nom: "Raphaël Glucksmann", parti: "Place Publique", statut_candidature: "Déclaré", age: 47, formation: "Sciences Po Paris", metier_origine: "Essayiste / Réalisateur", mandats_cles: "Député européen", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 86, arcom_temps_parole_min: 370, photo_url: "", sondage_t1: 11.0, parrainages: 240, juridique: "Déclarations d'intérêts parlementaires européens et HATVP.", polemiques: [{ date: "2026-09", sujet: "Politique industrielle & climat", detail: "Débat sur le rythme de transition énergétique et la compétitivité." }] },
-        { id: "cand_05", nom: "David Lisnard", parti: "Nouvelle Énergie", statut_candidature: "Déclaré", age: 57, formation: "Sciences Po Paris / Paris-Dauphine", metier_origine: "Cadre dirigeant / Élu local", mandats_cles: "Maire de Cannes, Président de l'AMF", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 310, photo_url: "", sondage_t1: 4.5, parrainages: 390, juridique: "Déclarations HATVP et gestion municipale soumise au contrôle CRC.", polemiques: [{ date: "2026-10", sujet: "Décentralisation & dépense publique", detail: "Critique des normes imposées aux collectivités territoriales." }] },
-        { id: "cand_06", nom: "Gabriel Attal", parti: "Renaissance", statut_candidature: "Déclaré", age: 37, formation: "Sciences Po Paris / Paris II", metier_origine: "Cabinet ministériel", mandats_cles: "Député, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 82, arcom_temps_parole_min: 410, photo_url: "", sondage_t1: 12.5, parrainages: 460, juridique: "Déclarations ministérielles et parlementaires HATVP.", polemiques: [{ date: "2026-11", sujet: "Bilan gouvernemental & majorité", detail: "Débats sur la continuité des réformes économiques et sociales." }] },
-        { id_07", nom: "Bruno Retailleau", parti: "Les Républicains (LR)", statut_candidature: "Déclaré", age: 66, formation: "Sciences Po Paris", metier_origine: "Cadre dirigeant", mandats_cles: "Sénateur de la Vendée, Ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 88, arcom_temps_parole_min: 345, photo_url: "", sondage_t1: 9.0, parrainages: 430, juridique: "Déclarations sénatoriales et ministérielles HATVP.", polemiques: [{ date: "2026-11", sujet: "Ordre public & immigration", detail: "Discussions sur les textes législatifs relatifs au droit d'asile et à la justice." }] },
-        { id: "cand_08", nom: "Éric Zemmour", parti: "Reconquête", statut_candidature: "Déclaré", age: 68, formation: "Sciences Po Paris", metier_origine: "Journaliste / Essayiste", mandats_cles: "Président de Reconquête", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 260, photo_url: "", sondage_t1: 5.0, parrainages: 115, juridique: "Comptes de campagne CNCCFP et procédures judiciaires publiques.", polemiques: [{ date: "2026-10", sujet: "Identité & souveraineté", detail: "Prises de position sur la priorité nationale et le droit européen." }] }
+        { id: "cand_01", nom: "Marine Le Pen", parti: "Rassemblement National (RN)", statut_candidature: "Déclaré", age: 58, formation: "Université Paris II Panthéon-Assas (DEA Droit pénal)", metier_origine: "Avocate", mandats_cles: "Députée du Pas-de-Calais, Présidente du groupe RN", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 78, arcom_temps_parole_min: 510, photo_url: "", sondage_t1: 31.5, parrainages: 412, axes: [45, 30, 90, 25, 95, 55, 65, 60, 50], juridique: "Suivi judiciaire documenté (instances et appels en cours / décisions publiques).", polemiques: [{ date: "2026-11", sujet: "Budget & sécurité intérieure", detail: "Débats parlementaires sur les crédits régaliens et la gouvernance locale." }] },
+        { id: "cand_02", nom: "Jean-Luc Mélenchon", parti: "La France Insoumise (LFI)", statut_candidature: "Déclaré", age: 75, formation: "Université de Franche-Comté (Licence de philosophie)", metier_origine: "Professeur / Journaliste", mandats_cles: "Ancien député, ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 465, photo_url: "", sondage_t1: 14.0, parrainages: 285, axes: [85, 80, 35, 45, 30, 95, 90, 88, 85], juridique: "Déclarations patrimoniales HATVP et contentieux médiatiques publics.", polemiques: [{ date: "2026-10", sujet: "Stratégie d'union & institutions", detail: "Discussions autour du calendrier de désignation et du mode de scrutin." }] },
+        { id: "cand_03", nom: "Édouard Philippe", parti: "Horizons", statut_candidature: "Déclaré", age: 56, formation: "Sciences Po Paris / ENA", metier_origine: "Conseiller d'État / Avocat", mandats_cles: "Maire du Havre, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 390, photo_url: "", sondage_t1: 18.5, parrainages: 520, axes: [62, 55, 70, 85, 58, 50, 35, 45, 60], juridique: "Déclarations d'intérêts et d'activités HATVP à jour.", polemiques: [{ date: "2026-11", sujet: "Réforme des retraites & dette", detail: "Échanges sur la trajectoire budgétaire pluriannuelle." }] },
+        { id: "cand_04", nom: "Raphaël Glucksmann", parti: "Place Publique", statut_candidature: "Déclaré", age: 47, formation: "Sciences Po Paris", metier_origine: "Essayiste / Réalisateur", mandats_cles: "Député européen", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 86, arcom_temps_parole_min: 370, photo_url: "", sondage_t1: 11.0, parrainages: 240, axes: [70, 82, 50, 92, 42, 78, 70, 65, 75], juridique: "Déclarations d'intérêts parlementaires européens et HATVP.", polemiques: [{ date: "2026-09", sujet: "Politique industrielle & climat", detail: "Débat sur le rythme de transition énergétique et la compétitivité." }] },
+        { id: "cand_05", nom: "David Lisnard", parti: "Nouvelle Énergie", statut_candidature: "Déclaré", age: 57, formation: "Sciences Po Paris / Paris-Dauphine", metier_origine: "Cadre dirigeant / Élu local", mandats_cles: "Maire de Cannes, Président de l'AMF", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 310, photo_url: "", sondage_t1: 4.5, parrainages: 390, axes: [30, 45, 78, 70, 72, 40, 30, 75, 55], juridique: "Déclarations HATVP et gestion municipale soumise au contrôle CRC.", polemiques: [{ date: "2026-10", sujet: "Décentralisation & dépense publique", detail: "Critique des normes imposées aux collectivités territoriales." }] },
+        { id: "cand_06", nom: "Gabriel Attal", parti: "Renaissance", statut_candidature: "Déclaré", age: 37, formation: "Sciences Po Paris / Paris II", metier_origine: "Cabinet ministériel", mandats_cles: "Député, Ancien Premier ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 82, arcom_temps_parole_min: 410, photo_url: "", sondage_t1: 12.5, parrainages: 460, axes: [58, 60, 68, 88, 55, 55, 40, 50, 68], juridique: "Déclarations ministérielles et parlementaires HATVP.", polemiques: [{ date: "2026-11", sujet: "Bilan gouvernemental & majorité", detail: "Débats sur la continuité des réformes économiques et sociales." }] },
+        { id: "cand_07", nom: "Bruno Retailleau", parti: "Les Républicains (LR)", statut_candidature: "Déclaré", age: 66, formation: "Sciences Po Paris", metier_origine: "Cadre dirigeant", mandats_cles: "Sénateur de la Vendée, Ancien ministre", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 88, arcom_temps_parole_min: 345, photo_url: "", sondage_t1: 9.0, parrainages: 430, axes: [38, 40, 88, 65, 85, 42, 32, 50, 52], juridique: "Déclarations sénatoriales et ministérielles HATVP.", polemiques: [{ date: "2026-11", sujet: "Ordre public & immigration", detail: "Discussions sur les textes législatifs relatifs au droit d'asile et à la justice." }] },
+        { id: "cand_08", nom: "Éric Zemmour", parti: "Reconquête", statut_candidature: "Déclaré", age: 68, formation: "Sciences Po Paris", metier_origine: "Journaliste / Essayiste", mandats_cles: "Président de Reconquête", hatvp_url: "https://www.hatvp.fr", assiduite_parlement_pct: 0, arcom_temps_parole_min: 260, photo_url: "", sondage_t1: 5.0, parrainages: 115, axes: [28, 25, 92, 30, 98, 35, 35, 55, 45], juridique: "Comptes de campagne CNCCFP et procédures judiciaires publiques.", polemiques: [{ date: "2026-10", sujet: "Identité & souveraineté", detail: "Prises de position sur la priorité nationale et le droit européen." }] }
       ],
       duels_tour2: [
         { candidat_a: "Marine Le Pen", candidat_b: "Édouard Philippe", score_a: 46.0, score_b: 54.0, institut: "Panel National", date: "2026-12-01" },
@@ -980,7 +921,9 @@
       features: [
         { id_demande: "FEAT-001", date: "2026-12-02", auteur_email: "lecteur@exemple.fr", categorie: "Interface / UX", titre: "Replier le bandeau de sélection par défaut", description: "Garder le bandeau compact sur une ligne afin de laisser plus de place aux graphiques.", statut: "Validé", reponse_admin: "Intégré en mode auto-hide." },
         { id_demande: "FEAT-002", date: "2026-12-05", auteur_email: "analyste@exemple.fr", categorie: "Donnée / Source", titre: "Regrouper les duels du 2nd tour avec les sondages", description: "Centraliser 1er tour et 2nd tour sur la page Sondages.", statut: "En cours", reponse_admin: "Déplacement effectué sur la page 6." }
-      ]
+      ],
+      benchmarks: [],
+      thinkTanks: []
     };
 
     const state = {
@@ -990,8 +933,300 @@
       sortMode: "ordre",
       isSelectionExpanded: false,
       isAdminUnlocked: false,
+      syncStatus: "loading", // loading | ok | cache | error
       charts: {}
     };
+
+    function parseNumSafe(val) {
+      if (typeof val === "number") return isNaN(val) ? null : val;
+      if (val === "" || val === null || val === undefined) return null;
+      const cleaned = String(val).replace(/Md€|%|min|pts?|€/gi, "").replace(/\s+/g, "").replace(",", ".");
+      const n = parseFloat(cleaned);
+      return isNaN(n) ? null : n;
+    }
+
+    function computeSilenceActive(cfgMap, meta) {
+      const force = String(cfgMap.silence_force || "").trim().toUpperCase();
+      if (force === "OUI" || force === "TRUE" || force === "1") return true;
+      if (force === "NON" || force === "FALSE" || force === "0") return false;
+      if (typeof meta.silence_electoral_actif === "boolean") return meta.silence_electoral_actif;
+
+      const now = new Date();
+      const checkTour = (dateStr) => {
+        if (!dateStr) return false;
+        const d = new Date(dateStr + "T00:00:00");
+        if (isNaN(d.getTime())) return false;
+        const start = new Date(d.getTime() - 24 * 60 * 60 * 1000);
+        const end = new Date(d.getTime() + 20 * 60 * 60 * 1000);
+        return now >= start && now <= end;
+      };
+      return checkTour(cfgMap.date_tour_1) || checkTour(cfgMap.date_tour_2);
+    }
+
+    function normaliserDonneesImportees(raw) {
+      if (!raw || typeof raw !== "object") return state.data;
+      if (raw.ok === false && raw.error) {
+        throw new Error(raw.error);
+      }
+
+      const base = state.data || DEFAULT_DATA;
+
+      // Lecture du tableau Configuration renvoyé par code.gs
+      const cfgMap = {};
+      if (Array.isArray(raw.config)) {
+        raw.config.forEach(row => {
+          const k = String(row.Parametre || row.parametre || row.Cle || row.cle || "").trim();
+          const v = row.Valeur !== undefined ? row.Valeur : row.valeur;
+          if (k) cfgMap[k] = v;
+        });
+      }
+
+      const meta = Object.assign({}, base.meta || {}, raw.meta || {});
+      if (cfgMap.derniere_maj) meta.derniere_mise_a_jour = String(cfgMap.derniere_maj);
+      meta.silence_electoral_actif = computeSilenceActive(cfgMap, meta);
+
+      // code.gs renvoie `candidates` (anglais) alors que DEFAULT_DATA utilisait `candidats`
+      const sourceCandidates = Array.isArray(raw.candidates) && raw.candidates.length > 0
+        ? raw.candidates
+        : (Array.isArray(raw.candidats) && raw.candidats.length > 0 ? raw.candidats : (base.candidats || []));
+
+      const sondagesList = Array.isArray(raw.sondages) ? raw.sondages : [];
+      const parrainagesList = Array.isArray(raw.parrainages) ? raw.parrainages : [];
+      const polemiquesList = Array.isArray(raw.polemiques_declarations) ? raw.polemiques_declarations : [];
+
+      const candidats = sourceCandidates.map((c, idx) => {
+        const id = c.id || ("cand_" + String(idx + 1).padStart(2, "0"));
+        const nom = String(c.name || c.nom || "").trim();
+        const sond = sondagesList.find(s => s.candidat_id === id);
+        const parr = parrainagesList.find(p => p.candidat_id === id);
+
+        const sondageT1 = c.poll != null
+          ? Number(c.poll)
+          : (c.sondage_t1 != null
+              ? Number(c.sondage_t1)
+              : (sond ? parseNumSafe(sond.intention_tour_1_pct) : null));
+
+        const parrainagesVal = c.parrainagesValides != null
+          ? Number(c.parrainagesValides)
+          : (c.parrainages != null
+              ? Number(c.parrainages)
+              : (parr ? parseNumSafe(parr.parrainages_valides_cc) : null));
+
+        // Normalisation des polémiques (code.gs envoie titre / description / type / source / lien)
+        let pols = [];
+        if (Array.isArray(c.polemiques)) {
+          pols = c.polemiques.map(p => ({
+            date: p.date || "",
+            type: p.type || "",
+            sujet: p.sujet || p.titre || "Actualité",
+            detail: p.detail || p.description || p.contexte_source || "",
+            source: p.source || "",
+            lien: p.lien || p.url || ""
+          }));
+        } else if (polemiquesList.length > 0) {
+          pols = polemiquesList
+            .filter(p => p.candidat_id === id)
+            .map(p => ({
+              date: p.date || "",
+              type: p.type || "",
+              sujet: p.titre || p.type || "Déclaration",
+              detail: p.description || p.contexte_source || "",
+              source: p.source || "",
+              lien: p.lien || ""
+            }));
+        }
+
+        // Normalisation du suivi juridique (tableau dans code.gs ou chaîne dans DEFAULT_DATA)
+        let juridiqueList = [];
+        let juridiqueText = "";
+        if (Array.isArray(c.judiciaire)) {
+          juridiqueList = c.judiciaire;
+        } else if (typeof c.juridique === "string" && c.juridique.trim()) {
+          juridiqueText = c.juridique.trim();
+        }
+
+        return Object.assign({}, c, {
+          id,
+          nom,
+          parti: c.parti || "",
+          statut_candidature: c.statut || c.statut_candidature || "",
+          age: c.age || "",
+          formation: c.formation || "",
+          metier_origine: c.metier || c.metier_origine || "",
+          mandats_cles: c.mandats || c.mandats_cles || "",
+          hatvp_url: c.hatvpUrl || c.hatvp_url || "",
+          assiduite_parlement_pct: parseNumSafe(c.assiduite !== undefined ? c.assiduite : c.assiduite_parlement_pct),
+          arcom_temps_parole_min: parseNumSafe(c.tempsParole !== undefined ? c.tempsParole : c.arcom_temps_parole_min),
+          photo_url: c.photoUrl || c.photo_url || "",
+          sondage_t1: sondageT1,
+          pollInstitut: c.pollInstitut || "",
+          pollMarge: c.pollMarge || "",
+          pollDate: c.pollDate || "",
+          parrainages: parrainagesVal,
+          parrainagesRevendiques: c.parrainagesRevendiques ?? null,
+          nbDepartements: c.nbDepartements ?? null,
+          parrainagesStatut: c.parrainagesStatut || "",
+          axes: Array.isArray(c.axes) && c.axes.length === 9 ? c.axes : null,
+          ecoScore: c.ecoScore ?? null,
+          solde: c.solde ?? null,
+          dette2032: c.dette2032 || "",
+          croissanceHyp: c.croissanceHyp || "",
+          verdictAudit: c.verdictAudit || "",
+          programme: c.programme || null,
+          propositions: Array.isArray(c.propositions) ? c.propositions : [],
+          equipe: Array.isArray(c.equipe) ? c.equipe : [],
+          juridiqueList,
+          juridique: juridiqueText,
+          polemiques: pols
+        });
+      });
+
+      const nameById = {};
+      candidats.forEach(c => { nameById[c.id] = c.nom; });
+
+      // Normalisation sondagesTour2 (code.gs : candidat_a_id, candidat_b_id, score_a_pct, score_b_pct, institut_source, date_sondage)
+      const rawDuels = Array.isArray(raw.sondagesTour2)
+        ? raw.sondagesTour2
+        : (Array.isArray(raw.duels_tour2) ? raw.duels_tour2 : (base.duels_tour2 || []));
+
+      const duels_tour2 = rawDuels.map(d => ({
+        candidat_a: d.candidat_a || nameById[d.candidat_a_id] || d.candidat_a_id || "—",
+        candidat_b: d.candidat_b || nameById[d.candidat_b_id] || d.candidat_b_id || "—",
+        score_a: d.score_a != null ? d.score_a : (d.score_a_pct ?? 0),
+        score_b: d.score_b != null ? d.score_b : (d.score_b_pct ?? 0),
+        institut: d.institut || d.institut_source || "",
+        date: d.date || d.date_sondage || ""
+      }));
+
+      const rawFeatures = Array.isArray(raw.features)
+        ? raw.features
+        : (Array.isArray(raw.demandes_features) ? raw.demandes_features : (base.features || []));
+
+      const features = rawFeatures.map((f, i) => ({
+        id_demande: f.id_demande || f.id || ("FEAT-" + String(i + 1).padStart(3, "0")),
+        date: f.date || "",
+        auteur_email: f.auteur_email || f.auteur || "",
+        categorie: f.categorie || "Suggestion",
+        titre: f.titre || "",
+        description: f.description || "",
+        statut: f.statut || "En attente",
+        reponse_admin: f.reponse_admin || f.reponse || ""
+      }));
+
+      return Object.assign({}, raw, {
+        meta,
+        candidats,
+        duels_tour2,
+        features,
+        benchmarks: Array.isArray(raw.benchmarks) ? raw.benchmarks : [],
+        thinkTanks: Array.isArray(raw.thinkTanks) ? raw.thinkTanks : []
+      });
+    }
+
+    function appliquerDonneesChargees(raw, sourceLabel = "ok") {
+      state.data = normaliserDonneesImportees(raw);
+      state.syncStatus = sourceLabel;
+
+      const all = state.data.candidats || [];
+      const validIds = new Set(all.map(c => c.id));
+      state.selectedIds = new Set([...state.selectedIds].filter(id => validIds.has(id)));
+
+      if (state.selectedIds.size === 0 && all.length > 0) {
+        const preselected = all.filter(c => c.selected).map(c => c.id);
+        state.selectedIds = new Set(preselected.length > 0 ? preselected : all.slice(0, 8).map(c => c.id));
+      }
+
+      renderSelectionBar();
+      renderCurrentPage();
+    }
+
+    function chargerDonnees(forcerReseau = false) {
+      const cacheKeyData = "obs27_local_v7";
+      const cacheKeyTs = "obs27_local_ts_v7";
+      const cacheStr = localStorage.getItem(cacheKeyData);
+      let hasValidCache = false;
+
+      if (cacheStr) {
+        try {
+          const parsed = JSON.parse(cacheStr);
+          if (parsed && ((Array.isArray(parsed.candidates) && parsed.candidates.length > 0) || (Array.isArray(parsed.candidats) && parsed.candidats.length > 0))) {
+            appliquerDonneesChargees(parsed, "cache");
+            hasValidCache = true;
+          }
+        } catch (_) {}
+      }
+
+      const cacheTs = Number(localStorage.getItem(cacheKeyTs) || 0);
+      if (!forcerReseau && hasValidCache && (Date.now() - cacheTs < 15 * 60 * 1000)) {
+        state.syncStatus = "ok";
+        renderHeaderStatus();
+        return;
+      }
+
+      if (!URL_FLUX_JSON) {
+        state.syncStatus = "cache";
+        renderHeaderStatus();
+        return;
+      }
+
+      state.syncStatus = "loading";
+      renderHeaderStatus();
+
+      const nomCallback = "cbObs27_" + Date.now();
+      let settled = false;
+      const script = document.createElement("script");
+
+      const cleanup = () => {
+        try { delete window[nomCallback]; } catch (_) {}
+        if (script.parentNode) script.parentNode.removeChild(script);
+      };
+
+      const timeoutId = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        state.syncStatus = hasValidCache ? "cache" : "error";
+        renderHeaderStatus();
+      }, 12000);
+
+      window[nomCallback] = function(data) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutId);
+        cleanup();
+        try {
+          appliquerDonneesChargees(data, "ok");
+          try {
+            localStorage.setItem(cacheKeyData, JSON.stringify(data));
+            localStorage.setItem(cacheKeyTs, String(Date.now()));
+          } catch (_) {}
+        } catch (err) {
+          console.error("Erreur normalisation JSONP :", err);
+          state.syncStatus = hasValidCache ? "cache" : "error";
+          renderHeaderStatus();
+        }
+      };
+
+      const sep = URL_FLUX_JSON.includes("?") ? "&" : "?";
+      script.src = `${URL_FLUX_JSON}${sep}callback=${nomCallback}&_t=${Date.now()}`;
+      script.async = true;
+      script.onerror = function() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutId);
+        cleanup();
+        state.syncStatus = hasValidCache ? "cache" : "error";
+        renderHeaderStatus();
+      };
+      document.body.appendChild(script);
+    }
+
+    function forcerSynchronisation() {
+      try { localStorage.removeItem("obs27_local_ts_v7"); } catch (_) {}
+      chargerDonnees(true);
+    }
+
+    document.getElementById("btnForceSync").addEventListener("click", forcerSynchronisation);
 
     // Navigation & Auto-hide du bandeau
     function setActivePage(pageId) {
@@ -1002,7 +1237,6 @@
       document.querySelectorAll(".page-section").forEach(sec => {
         sec.classList.toggle("active", sec.id === `page-${pageId}`);
       });
-      // Auto-hide automatique lors d'un changement de page
       setSelectionExpanded(false);
       renderCurrentPage();
     }
@@ -1024,7 +1258,6 @@
       setSelectionExpanded(!state.isSelectionExpanded);
     });
 
-    // Clic en dehors du bandeau => repli automatique
     document.addEventListener("click", (e) => {
       const bar = document.getElementById("selectionBar");
       if (state.isSelectionExpanded && bar && !bar.contains(e.target)) {
@@ -1134,15 +1367,29 @@
     function renderHeaderStatus() {
       const meta = state.data.meta || {};
       const badge = document.getElementById("statusBadge");
-      if (meta.silence_electoral_actif) {
+      badge.classList.remove("silence", "error");
+
+      if (state.syncStatus === "loading") {
+        badge.textContent = "Synchro…";
+      } else if (state.syncStatus === "error") {
+        badge.textContent = "Mode hors-ligne (fallback)";
+        badge.classList.add("error");
+      } else if (meta.silence_electoral_actif) {
         badge.textContent = "Silence électoral actif";
         badge.classList.add("silence");
+      } else if (state.syncStatus === "cache") {
+        badge.textContent = "Cache local actif";
       } else {
         badge.textContent = "Veille active";
-        badge.classList.remove("silence");
       }
-      const maj = meta.derniere_mise_a_jour ? new Date(meta.derniere_mise_a_jour).toLocaleString("fr-FR") : "—";
-      document.getElementById("lastUpdateLabel").textContent = `Dernière mise à jour : ${maj}`;
+
+      const rawMaj = meta.derniere_mise_a_jour || "";
+      let majLabel = "—";
+      if (rawMaj) {
+        const parsedDate = new Date(rawMaj);
+        majLabel = isNaN(parsedDate.getTime()) ? rawMaj : parsedDate.toLocaleDateString("fr-FR");
+      }
+      document.getElementById("lastUpdateLabel").textContent = `Dernière mise à jour : ${majLabel}`;
     }
 
     function renderRadar() {
@@ -1151,11 +1398,12 @@
       tbody.innerHTML = selected.map(c => `
         <tr>
           <td><strong>${escapeHtml(c.nom)}</strong></td>
-          <td>${escapeHtml(c.parti || "—")}</td>
-          <td>${c.assiduite_parlement_pct ?? "—"} %</td>
-          <td>${c.arcom_temps_parole_min ?? "—"} min</td>
+          <td>${escapeHtml(c.parti || "—")} ${c.statut_candidature ? `<span class="tag-chip">${escapeHtml(c.statut_candidature)}</span>` : ""}</td>
+          <td>${c.sondage_t1 != null ? Number(c.sondage_t1).toFixed(1) + " %" : "—"}</td>
+          <td>${c.assiduite_parlement_pct != null ? c.assiduite_parlement_pct + " %" : "—"}</td>
+          <td>${c.arcom_temps_parole_min != null ? c.arcom_temps_parole_min + " min" : "—"}</td>
         </tr>
-      `).join("") || `<tr><td colspan="4">Aucun candidat sélectionné.</td></tr>`;
+      `).join("") || `<tr><td colspan="5">Aucun candidat sélectionné.</td></tr>`;
 
       const ctx = document.getElementById("radarChart");
       if (!ctx || typeof Chart === "undefined") return;
@@ -1163,36 +1411,43 @@
         try { state.charts.radar.destroy(); } catch (_) {}
       }
 
-      const labels = ["Assiduité (%)", "Temps parole (÷10)", "Sondage T1 (×2)", "Parrainages (÷10)"];
+      const has9Axes = selected.some(c => Array.isArray(c.axes) && c.axes.some(v => Number(v) > 0));
+      const labels = has9Axes
+        ? ["Économie", "Écologie", "Sécurité", "Europe", "Immigration", "Social", "Retraites", "Institutions", "Santé / Éduc."]
+        : ["Assiduité (%)", "Temps parole (÷10)", "Sondage T1 (×2)", "Parrainages (÷10)"];
+
       const palette = ["#1e40af", "#0f766e", "#b45309", "#7c3aed", "#be123c", "#0369a1", "#4d7c0f", "#4338ca"];
 
       try {
         state.charts.radar = new Chart(ctx, {
-        type: "radar",
-        data: {
-          labels,
-          datasets: selected.slice(0, 8).map((c, idx) => {
-            const color = palette[idx % palette.length];
-            return {
-              label: c.nom,
-              data: [
-                Number(c.assiduite_parlement_pct) || 0,
-                Math.min(100, (Number(c.arcom_temps_parole_min) || 0) / 10),
-                Math.min(100, (Number(c.sondage_t1) || 0) * 2),
-                Math.min(100, (Number(c.parrainages) || 0) / 10)
-              ],
-              borderColor: color,
-              backgroundColor: color + "22",
-              borderWidth: 2
-            };
-          })
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: { r: { beginAtZero: true, max: 100 } }
-        }
-      });
+          type: "radar",
+          data: {
+            labels,
+            datasets: selected.slice(0, 8).map((c, idx) => {
+              const color = palette[idx % palette.length];
+              const datasetValues = has9Axes
+                ? (c.axes || [0, 0, 0, 0, 0, 0, 0, 0, 0]).map(v => Number(v) || 0)
+                : [
+                    Number(c.assiduite_parlement_pct) || 0,
+                    Math.min(100, (Number(c.arcom_temps_parole_min) || 0) / 10),
+                    Math.min(100, (Number(c.sondage_t1) || 0) * 2),
+                    Math.min(100, (Number(c.parrainages) || 0) / 10)
+                  ];
+              return {
+                label: c.nom,
+                data: datasetValues,
+                borderColor: color,
+                backgroundColor: color + "22",
+                borderWidth: 2
+              };
+            })
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { r: { beginAtZero: true, max: 100 } }
+          }
+        });
       } catch (err) {
         console.warn("Erreur rendu radar Chart.js :", err);
       }
@@ -1206,12 +1461,16 @@
 
       const rows = [
         { label: "Parti / Mouvement", fn: c => escapeHtml(c.parti || "—") },
-        { label: "Âge", fn: c => `${c.age ?? "—"} ans` },
+        { label: "Statut candidature", fn: c => escapeHtml(c.statut_candidature || "—") },
+        { label: "Âge", fn: c => c.age ? `${escapeHtml(c.age)} ans` : "—" },
         { label: "Formation", fn: c => escapeHtml(c.formation || "—") },
         { label: "Métier d'origine", fn: c => escapeHtml(c.metier_origine || "—") },
         { label: "Mandats clés", fn: c => escapeHtml(c.mandats_cles || "—") },
-        { label: "Sondage 1er tour", fn: c => c.sondage_t1 != null ? `${c.sondage_t1} %` : "—" },
-        { label: "Parrainages", fn: c => c.parrainages ?? "—" }
+        { label: "Sondage 1er tour", fn: c => c.sondage_t1 != null ? `${Number(c.sondage_t1).toFixed(1)} %` : "—" },
+        { label: "Parrainages validés", fn: c => c.parrainages ?? "—" },
+        { label: "Score qualité éco", fn: c => c.ecoScore ? `${c.ecoScore} / 100` : "—" },
+        { label: "Solde budgétaire annuel", fn: c => c.solde ? `${c.solde} Md€` : "—" },
+        { label: "Dette / PIB 2032", fn: c => escapeHtml(c.dette2032 || "—") }
       ];
 
       tbody.innerHTML = rows.map(r => `
@@ -1230,22 +1489,44 @@
       const cand = all.find(c => c.id === select.value) || all[0];
       if (!cand) return;
 
+      const progHtml = cand.programme && (cand.programme.titre || cand.programme.pointsCles)
+        ? `<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+            <p><strong>Programme :</strong> ${escapeHtml(cand.programme.titre || "Synthèse programmatique")}</p>
+            <p class="page-subtitle" style="margin-top:4px;">${escapeHtml(cand.programme.pointsCles || "")}</p>
+           </div>`
+        : "";
+
       document.getElementById("ficheProfileContainer").innerHTML = `
         <div class="candidate-hero">
           <img class="candidate-avatar" src="${escapeAttr(cand.photo_url || "")}" alt="${escapeAttr(cand.nom)}" onerror="this.style.display='none'" />
           <div>
             <h2 style="font-size:17px;">${escapeHtml(cand.nom)}</h2>
-            <div class="page-subtitle">${escapeHtml(cand.parti || "")} • ${cand.age ? cand.age + " ans" : ""}</div>
+            <div class="page-subtitle">${escapeHtml(cand.parti || "")} ${cand.age ? "• " + cand.age + " ans" : ""} ${cand.statut_candidature ? "• " + escapeHtml(cand.statut_candidature) : ""}</div>
           </div>
         </div>
         <p><strong>Formation :</strong> ${escapeHtml(cand.formation || "—")}</p>
         <p><strong>Métier d'origine :</strong> ${escapeHtml(cand.metier_origine || "—")}</p>
         <p><strong>Mandats clés :</strong> ${escapeHtml(cand.mandats_cles || "—")}</p>
         <p style="margin-top:8px;"><strong>Transparence HATVP :</strong> <a href="${escapeAttr(cand.hatvp_url || "https://www.hatvp.fr")}" target="_blank" rel="noopener">Consulter HATVP</a></p>
+        ${progHtml}
       `;
 
+      let legalHtml = "";
+      if (Array.isArray(cand.juridiqueList) && cand.juridiqueList.length > 0) {
+        legalHtml = `<ul style="padding-left:16px; margin-bottom:10px; display:flex; flex-direction:column; gap:6px;">` +
+          cand.juridiqueList.map(j => `
+            <li>
+              <strong>${escapeHtml(j.type_dossier || j.statut || "Dossier")}</strong>
+              ${j.date_fait ? `(${escapeHtml(j.date_fait)})` : ""} :
+              ${escapeHtml(j.description || j.resume || j.details || JSON.stringify(j))}
+            </li>
+          `).join("") + `</ul>`;
+      } else {
+        legalHtml = `<p style="margin-bottom:8px;">${escapeHtml(cand.juridique || "Aucun suivi juridique spécifique renseigné dans l'export.")}</p>`;
+      }
+
       document.getElementById("ficheLegalContainer").innerHTML = `
-        <p style="margin-bottom:8px;">${escapeHtml(cand.juridique || "Aucun suivi juridique spécifique renseigné dans l'export.")}</p>
+        ${legalHtml}
         <div class="alert-box alert-info">
           <strong>Contrôle des comptes &amp; campagnes :</strong> Suivi des déclarations patrimoniales (HATVP), comptes de campagne (CNCCFP) et procédures judiciaires publiques.
         </div>
@@ -1260,23 +1541,39 @@
       (state.data.candidats || []).forEach(c => {
         if (selectedIds.size > 0 && !selectedIds.has(c.id)) return;
         (c.polemiques || []).forEach(p => {
-          rows.push({ date: p.date || "—", candidat: c.nom, sujet: p.sujet || "—", detail: p.detail || "—" });
+          rows.push({
+            date: p.date || "—",
+            candidat: c.nom,
+            type: p.type || "",
+            sujet: p.sujet || "—",
+            detail: p.detail || "—",
+            source: p.source || "",
+            lien: p.lien || ""
+          });
         });
       });
+      rows.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
       document.querySelector("#polemiquesTable tbody").innerHTML = rows.map(r => `
         <tr>
-          <td>${escapeHtml(r.date)}</td>
+          <td style="white-space:nowrap;">${escapeHtml(r.date)}</td>
           <td><strong>${escapeHtml(r.candidat)}</strong></td>
-          <td>${escapeHtml(r.sujet)}</td>
-          <td>${escapeHtml(r.detail)}</td>
+          <td>
+            ${r.type ? `<span class="tag-chip">${escapeHtml(r.type)}</span> ` : ""}
+            <strong>${escapeHtml(r.sujet)}</strong>
+          </td>
+          <td>
+            ${escapeHtml(r.detail)}
+            ${r.source ? `<br/><span class="page-subtitle">Source : ${r.lien ? `<a href="${escapeAttr(r.lien)}" target="_blank" rel="noopener">${escapeHtml(r.source)}</a>` : escapeHtml(r.source)}</span>` : ""}
+          </td>
         </tr>
-      `).join("") || `<tr><td colspan="4">Aucune polémique enregistrée pour la sélection courante.</td></tr>`;
+      `).join("") || `<tr><td colspan="4">Aucune polémique ou déclaration enregistrée pour la sélection courante.</td></tr>`;
     }
 
     const QUIZ_ITEMS = [
-      { id: "q1", question: "Priorité budgétaire : redresser les comptes publics avant de nouvelles baisses d'impôts ?", choices: ["Oui, priorité absolue", "Équilibre progressif", "Non, soutenir le pouvoir d'achat d'abord"] },
-      { id: "q2", question: "Transition énergétique : développer conjointement le nucléaire et les renouvelables ?", choices: ["Oui, mix énergétique", "Priorité renouvelables", "Priorité nucléaire / souveraineté"] },
-      { id: "q3", question: "Institutions : renforcer la démocratie participative et les référendums ?", choices: ["Oui, élargir le RIC / référendums", "Améliorer le parlementarisme", "Maintenir le cadre actuel"] }
+      { id: "q1", axisIdx: 0, question: "Priorité budgétaire : redresser les comptes publics avant de nouvelles baisses d'impôts ?", choices: ["Oui, priorité absolue", "Équilibre progressif", "Non, soutenir le pouvoir d'achat d'abord"], weights: [25, 55, 85] },
+      { id: "q2", axisIdx: 1, question: "Transition énergétique : accélérer la planification écologique et les renouvelables ?", choices: ["Oui, priorité forte", "Mix équilibré nucléaire / ENR", "Priorité souveraineté / coûts"], weights: [85, 58, 30] },
+      { id: "q3", axisIdx: 7, question: "Institutions : renforcer la démocratie participative et les référendums ?", choices: ["Oui, élargir le RIC / référendums", "Améliorer le parlementarisme", "Maintenir le cadre actuel"], weights: [85, 60, 40] }
     ];
 
     function renderQuiz() {
@@ -1297,14 +1594,30 @@
     }
 
     document.getElementById("btnComputeQuiz").addEventListener("click", () => {
-      const answered = QUIZ_ITEMS.filter(q => document.querySelector(`input[name="${q.id}"]:checked`)).length;
-      const list = getSelectedCandidates().length ? getSelectedCandidates() : (state.data.candidats || []).slice(0, 5);
-      const html = list.map((c, idx) => {
-        const score = Math.max(35, Math.min(92, 65 + ((answered * 7 + idx * 11) % 26) - 10));
-        return `<div style="margin-bottom:8px;"><strong>${escapeHtml(c.nom)}</strong> : <span>${score} %</span></div>`;
-      }).join("");
+      const answers = QUIZ_ITEMS.map(q => {
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        return checked ? { axisIdx: q.axisIdx, target: q.weights[Number(checked.value)] } : null;
+      }).filter(Boolean);
+
+      const list = getSelectedCandidates().length ? getSelectedCandidates() : (state.data.candidats || []).slice(0, 8);
+      const scored = list.map((c, idx) => {
+        let score;
+        if (answers.length > 0 && Array.isArray(c.axes)) {
+          const diffs = answers.map(a => Math.abs((Number(c.axes[a.axisIdx]) || 50) - a.target));
+          const avgDiff = diffs.reduce((s, v) => s + v, 0) / diffs.length;
+          score = Math.round(Math.max(15, Math.min(98, 100 - avgDiff)));
+        } else {
+          score = Math.max(35, Math.min(92, 65 + ((answers.length * 7 + idx * 11) % 26) - 10));
+        }
+        return { nom: c.nom, score };
+      }).sort((a, b) => b.score - a.score);
+
+      const html = scored.map(item =>
+        `<div style="margin-bottom:8px;"><strong>${escapeHtml(item.nom)}</strong> : <span>${item.score} %</span></div>`
+      ).join("");
+
       document.getElementById("quizResultsContainer").innerHTML =
-        `<p class="page-subtitle" style="margin-bottom:10px;">${answered} / ${QUIZ_ITEMS.length} questions renseignées.</p>` + html;
+        `<p class="page-subtitle" style="margin-bottom:10px;">${answers.length} / ${QUIZ_ITEMS.length} questions renseignées.</p>` + html;
     });
 
     function renderSondages() {
@@ -1316,15 +1629,18 @@
         banner.innerHTML = "";
       }
 
-      const cands = [...(state.data.candidats || [])].filter(c => c.sondage_t1 != null);
+      const cands = [...(state.data.candidats || [])]
+        .filter(c => c.sondage_t1 != null && Number(c.sondage_t1) > 0)
+        .sort((a, b) => Number(b.sondage_t1) - Number(a.sondage_t1));
+
       document.querySelector("#sondagesTour1Table tbody").innerHTML = cands.map(c => `
         <tr>
           <td><strong>${escapeHtml(c.nom)}</strong></td>
           <td>${Number(c.sondage_t1).toFixed(1)} %</td>
-          <td>Agrégat / Source</td>
-          <td>${(meta.derniere_mise_a_jour || "").slice(0, 10)}</td>
+          <td>${escapeHtml(c.pollInstitut || "Agrégat / Source")} ${c.pollMarge ? `(±${escapeHtml(c.pollMarge)})` : ""}</td>
+          <td>${escapeHtml(c.pollDate || (meta.derniere_mise_a_jour || "").slice(0, 10))}</td>
         </tr>
-      `).join("");
+      `).join("") || `<tr><td colspan="4">Aucune intention de vote renseignée.</td></tr>`;
 
       const ctx = document.getElementById("sondagesTour1Chart");
       if (ctx && typeof Chart !== "undefined") {
@@ -1333,21 +1649,21 @@
         }
         try {
           state.charts.sondages = new Chart(ctx, {
-          type: "bar",
-          data: {
-            labels: cands.map(c => c.nom),
-            datasets: [{
-              label: "Intentions 1er tour (%)",
-              data: cands.map(c => Number(c.sondage_t1) || 0),
-              backgroundColor: "#1e40af"
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } }
-          }
-        });
+            type: "bar",
+            data: {
+              labels: cands.map(c => c.nom),
+              datasets: [{
+                label: "Intentions 1er tour (%)",
+                data: cands.map(c => Number(c.sondage_t1) || 0),
+                backgroundColor: "#1e40af"
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } }
+            }
+          });
         } catch (err) {
           console.warn("Erreur rendu sondages Chart.js :", err);
         }
@@ -1371,7 +1687,9 @@
         <tr>
           <td><strong>${escapeHtml(c.nom)}</strong></td>
           <td>${c.parrainages ?? "—"}</td>
-          <td>${escapeHtml(c.parti || "—")}</td>
+          <td>${c.parrainagesRevendiques ?? "—"}</td>
+          <td>${c.nbDepartements ?? "—"}</td>
+          <td>${escapeHtml(c.parrainagesStatut || c.parti || "—")}</td>
         </tr>
       `).join("");
 
@@ -1460,6 +1778,7 @@
           });
           feedback.style.color = "var(--success)";
           feedback.textContent = `Proposition envoyée (${localId}) et notification déclenchée.`;
+          try { localStorage.removeItem("obs27_local_ts_v7"); } catch (_) {}
         } catch (err) {
           feedback.style.color = "var(--warning)";
           feedback.textContent = `Ajouté localement (${localId}). Erreur réseau vers Apps Script.`;
@@ -1473,6 +1792,28 @@
       renderParrainagesAndFeatures();
     });
 
+    function renderMethodo() {
+      const card = document.getElementById("benchmarksCard");
+      const content = document.getElementById("benchmarksContent");
+      const bms = state.data.benchmarks || [];
+      const tts = state.data.thinkTanks || [];
+      if (bms.length === 0 && tts.length === 0) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      let html = "";
+      if (bms.length > 0) {
+        html += `<table style="margin-bottom:12px;"><thead><tr><th>Indicateur</th><th>Valeur</th><th>Unité / Source</th></tr></thead><tbody>` +
+          bms.map(b => `<tr><td><strong>${escapeHtml(b.indicateur || b.nom || "")}</strong></td><td>${escapeHtml(b.valeur ?? "")}</td><td>${escapeHtml(b.unite || b.source || "")}</td></tr>`).join("") +
+          `</tbody></table>`;
+      }
+      if (tts.length > 0) {
+        html += `<p class="page-subtitle"><strong>Think Tanks référencés :</strong> ${tts.map(t => escapeHtml(t.nom || t.organisme || "")).filter(Boolean).join(", ")}</p>`;
+      }
+      content.innerHTML = html;
+    }
+
     function renderCurrentPage() {
       renderHeaderStatus();
       switch (state.activePage) {
@@ -1483,7 +1824,7 @@
         case "quiz": renderQuiz(); break;
         case "sondages": renderSondages(); break;
         case "parrainages": renderParrainagesAndFeatures(); break;
-        case "methodo": break;
+        case "methodo": renderMethodo(); break;
       }
     }
 
@@ -1495,7 +1836,6 @@
       return escapeHtml(str);
     }
 
-    // Initialisation : bandeau replié par défaut (isSelectionExpanded = false)
     (function init() {
       renderHeaderStatus();
       state.selectedIds = new Set((state.data.candidats || []).slice(0, 8).map(c => c.id));
