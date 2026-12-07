@@ -21,6 +21,16 @@
       z-index: 60; pointer-events: none; white-space: normal;
     }
     .has-tooltip:hover .tooltip-box { display: block; }
+
+    /* Mode Sombre optionnel (Style Tableau de Bord) */
+    body.theme-sombre { background-color: #0b1120; color: #f1f5f9; }
+    body.theme-sombre .bg-white { background-color: #111827 !important; color: #f1f5f9 !important; border-color: #1f2937 !important; }
+    body.theme-sombre .bg-slate-50 { background-color: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+    body.theme-sombre .bg-slate-100 { background-color: #1f2937 !important; color: #e2e8f0 !important; }
+    body.theme-sombre .text-slate-900, body.theme-sombre .text-slate-800 { color: #f8fafc !important; }
+    body.theme-sombre .text-slate-700, body.theme-sombre .text-slate-600 { color: #cbd5e1 !important; }
+    body.theme-sombre .border-slate-200, body.theme-sombre .border-slate-100, body.theme-sombre .border-slate-300 { border-color: #334155 !important; }
+    body.theme-sombre input, body.theme-sombre select, body.theme-sombre textarea { background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased">
@@ -48,8 +58,12 @@
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <div class="bg-blue-950/90 border border-blue-700/60 px-3 py-1 rounded-lg flex items-center gap-2">
           <span class="text-blue-300 font-bold" id="texte-decompte">Décompte...</span>
-          <span class="text-slate-300 hidden sm:inline" id="texte-dates-scrutin">(1er tour : 18/04/2027)</span>
+          <span class="text-slate-300 hidden sm:inline">(1er tour : 18/04/2027)</span>
         </div>
+        <select id="selecteur-style-rapide" onchange="appliquerStylePreference(this.value)" title="Préférence de style" class="bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-full text-slate-200 text-xs cursor-pointer">
+          <option value="clair">☀️ Style Éditorial (Défaut)</option>
+          <option value="sombre">🌙 Style Sombre</option>
+        </select>
         <button onclick="forcerSynchronisation()" id="badge-maj" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1 rounded-full text-slate-300">↻ Actualiser</button>
         <span id="badge-silence" class="hidden bg-amber-600 text-white font-semibold px-3 py-1 rounded-full">Silence Électoral</span>
       </div>
@@ -59,20 +73,22 @@
       <a href="#accueil" id="nav-accueil" class="pb-2 whitespace-nowrap tab-active">1. Vue d'ensemble & 9 Axes</a>
       <a href="#clivages" id="nav-clivages" class="pb-2 whitespace-nowrap tab-inactive">2. Clivages & Radar</a>
       <a href="#scopes" id="nav-scopes" class="pb-2 whitespace-nowrap tab-inactive">3. Économie & 9 Thèmes</a>
-      <a href="#sondages" id="nav-sondages" class="pb-2 whitespace-nowrap tab-inactive">4. Sondages & Parrainages</a>
+      <a href="#sondages" id="nav-sondages" class="pb-2 whitespace-nowrap tab-inactive">4. Sondages (T1 / T2)</a>
       <a href="#fiche" id="nav-fiche" class="pb-2 whitespace-nowrap tab-inactive">5. Fiche Candidat</a>
       <a href="#duel" id="nav-duel" class="pb-2 whitespace-nowrap tab-inactive">6. Comparer 2 Candidats</a>
       <a href="#affinite" id="nav-affinite" class="pb-2 whitespace-nowrap tab-inactive">7. Test d'Affinité</a>
-      <a href="#aide" id="nav-aide" class="pb-2 whitespace-nowrap tab-inactive">8. Méthodologie & Admin</a>
+      <a href="#aide" id="nav-aide" class="pb-2 whitespace-nowrap tab-inactive">8. Préférences, Méthodo & Admin</a>
     </nav>
   </header>
 
-  <!-- BARRE DE FILTRAGE -->
+  <!-- BANDEAU DE FILTRAGE GLOBAL DES CANDIDATS -->
   <div class="bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 py-2 flex flex-col md:flex-row md:items-center justify-between gap-2">
       <div class="flex items-center gap-2 shrink-0 text-xs">
-        <span class="font-bold text-slate-700 uppercase">Affichés (<span id="compteur-visibles">0</span>) :</span>
+        <span class="font-bold text-slate-700 uppercase">Sélectionnés (<span id="compteur-visibles">0</span>) :</span>
         <button onclick="selectionnerTousCandidats(true)" class="text-blue-600 hover:underline font-medium">Tous</button>
+        <span class="text-slate-300">|</span>
+        <button onclick="selectionnerTopNCandidats(8)" class="text-blue-600 hover:underline font-medium">Top 8</button>
         <span class="text-slate-300">|</span>
         <button onclick="selectionnerTousCandidats(false)" class="text-slate-500 hover:underline">Aucun</button>
       </div>
@@ -84,37 +100,31 @@
 
   <main class="max-w-7xl mx-auto px-4 py-6">
 
-    <!-- PAGE 1 : VUE D'ENSEMBLE + LISTE DES 9 AXES + DÉTAIL GRAPHIQUE PAR AXE -->
+    <!-- PAGE 1 : VUE D'ENSEMBLE + LISTE DES 9 AXES -->
     <section id="page-accueil" class="space-y-6">
 
-      <!-- BLOC 1 : SYNTHÈSE GRAPHIQUE ET LISTE COMPLÈTE DES 9 AXES -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Panorama Programmatique</span>
             <h2 class="text-base font-bold text-slate-900">Les 9 Axes de Clivage (-2 à +2) : Vue Globale & Détails</h2>
           </div>
-          <div class="flex flex-wrap gap-1.5 text-xs">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="badge-limite-widget" class="hidden px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold"></span>
             <button onclick="selectionnerAxeWidget('SYNTHESE_9')" id="btn-widget-SYNTHESE_9" class="px-3 py-1 rounded-lg font-bold border">📊 Graphe des 9 axes</button>
           </div>
         </div>
 
-        <!-- Boutons d'accès direct aux 9 axes -->
         <div id="widget-boutons-axes" class="flex flex-wrap gap-1.5"></div>
-
-        <!-- Zone graphique dynamique (Radar 9 axes OU Barres horizontales de l'axe sélectionné) -->
         <div id="widget-contenu-axe" class="bg-slate-50 rounded-xl border border-slate-200 p-4"></div>
 
-        <!-- Liste permanente des 9 axes avec leurs pôles -2 et +2 et classement rapide -->
         <div class="pt-2">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold uppercase text-slate-700">Liste complète des 9 axes (cliquez sur un axe pour afficher son graphique détaillé)</h3>
-          </div>
+          <h3 class="text-xs font-bold uppercase text-slate-700 mb-2">Liste complète des 9 axes (cliquez sur un axe pour afficher son graphique détaillé)</h3>
           <div id="grille-liste-9-axes-accueil" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
         </div>
       </div>
 
-      <!-- BLOC 2 : RECHERCHE PLEIN TEXTE DANS LES DÉCLARATIONS -->
+      <!-- RECHERCHE PLEIN TEXTE DANS LES DÉCLARATIONS -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
           <div>
@@ -122,16 +132,16 @@
             <h3 class="text-sm font-bold text-slate-900">Rechercher un mot ou une prise de position sur un ou tous les candidats</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <input type="text" id="recherche-decl-globale" oninput="filtrerDeclarationsGlobales()" placeholder="Ex : retraite, nucléaire, dette, Ukraine, SMIC..." class="border border-slate-300 rounded-lg px-3 py-1.5 w-64 sm:w-72 bg-slate-50 focus:bg-white">
+            <input type="text" id="recherche-decl-globale" oninput="filtrerDeclarationsGlobales()" placeholder="Ex : retraite, nucléaire, dette, Ukraine, SMIC..." class="border border-slate-300 rounded-lg px-3 py-1.5 w-64 sm:w-72 bg-slate-50">
             <select id="filtre-cand-decl-globale" onchange="filtrerDeclarationsGlobales()" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
-              <option value="TOUS">Tous les candidats</option>
+              <option value="TOUS">Tous les candidats sélectionnés</option>
             </select>
           </div>
         </div>
         <div id="resultats-decl-globales" class="hidden max-h-72 overflow-y-auto space-y-2 border-t border-slate-100 pt-3 text-xs"></div>
       </div>
 
-      <!-- BLOC 3 : FILTRES & GRILLE DES CANDIDATS -->
+      <!-- FILTRES & GRILLE DES CANDIDATS -->
       <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2 flex-1">
           <input type="text" id="recherche-accueil" placeholder="Filtrer les fiches (nom, parti, mesure)..." class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs w-full sm:w-60">
@@ -166,7 +176,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <h2 class="text-lg font-bold text-slate-800">Positionnement sur les 9 Axes (-2 à +2)</h2>
-            <p class="text-xs text-slate-500">Chaque axe mesure un clivage précis entre deux pôles opposés (-2 et +2).</p>
+            <p class="text-xs text-slate-500">Affiche uniquement les candidats sélectionnés dans le bandeau supérieur.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="filtre-statut-clivages" class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white">
@@ -196,7 +206,7 @@
         </div>
 
         <div id="controles-radar" class="hidden bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs space-y-2">
-          <div class="font-semibold text-slate-600 uppercase">Jusqu'à 4 candidats sur le Radar :</div>
+          <div class="font-semibold text-slate-600 uppercase">Jusqu'à 4 candidats parmi ceux sélectionnés en haut :</div>
           <div id="selecteurs-radar" class="flex flex-wrap gap-1.5"></div>
         </div>
 
@@ -229,7 +239,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
           <div>
             <h2 class="text-lg font-bold text-slate-800">Comparateur Thématique & Audit Budgétaire</h2>
-            <p class="text-xs text-slate-500">Graphique dédié et tableau comparatif détaillé pour chacun des 9 thèmes.</p>
+            <p class="text-xs text-slate-500">Graphique dédié (Top 10 si plus de 10 sélectionnés) et tableau complet des candidats sélectionnés.</p>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
             <input type="text" id="filtre-texte-scope" placeholder="Rechercher..." class="border border-slate-300 rounded-lg px-3 py-1.5">
@@ -245,28 +255,88 @@
       </div>
     </section>
 
-    <!-- PAGE 4 : SONDAGES & PARRAINAGES -->
+    <!-- PAGE 4 : SONDAGES (2 SOUS-PAGES INTERACTIVES : TOUR 1 ET TOUR 2) + PARRAINAGES -->
     <section id="page-sondages" class="hidden space-y-5">
-      <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="flex flex-wrap gap-2">
-          <input type="text" id="filtre-texte-sondages" placeholder="Filtrer candidat ou parti..." class="border border-slate-300 rounded-lg px-3 py-1.5">
-          <select id="filtre-statut-sondages" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
-            <option value="TOUS">Tous les statuts</option>
-            <option value="Officiel">Officiels</option>
-            <option value="Déclaré">Déclarés</option>
-          </select>
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Baromètre des Sondages & Parrainages</h2>
+            <p class="text-xs text-slate-500">Explorez les intentions de vote au 1er tour et simulez interactivement les duels de 2nd tour.</p>
+          </div>
+          <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 text-xs font-semibold">
+            <button onclick="changerSousPageSondages('T1')" id="btn-sond-T1" class="px-3.5 py-1.5 rounded-md bg-white text-slate-900 shadow-2xs">1er Tour (Intentions)</button>
+            <button onclick="changerSousPageSondages('T2')" id="btn-sond-T2" class="px-3.5 py-1.5 rounded-md text-slate-600">2nd Tour (Duels Interactifs)</button>
+            <button onclick="changerSousPageSondages('PARR')" id="btn-sond-PARR" class="px-3.5 py-1.5 rounded-md text-slate-600">500 Parrainages</button>
+          </div>
         </div>
-      </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-          <h2 class="text-base font-bold text-slate-800">Intentions de Vote (1er Tour)</h2>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 h-60"><canvas id="chart-sondages-bar"></canvas></div>
+        <!-- SOUS-PAGE 4A : TOUR 1 -->
+        <div id="souspage-sond-T1" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap gap-2">
+              <input type="text" id="filtre-texte-sondages" oninput="afficherSousPageTour1()" placeholder="Filtrer candidat ou parti..." class="border border-slate-300 rounded-lg px-3 py-1.5">
+              <select id="filtre-statut-sondages" onchange="afficherSousPageTour1()" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
+                <option value="TOUS">Tous les statuts</option>
+                <option value="Officiel">Officiels</option>
+                <option value="Déclaré">Déclarés</option>
+              </select>
+            </div>
+            <span id="info-plafond-sondages-t1" class="text-[11px] font-semibold text-blue-700"></span>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 h-64">
+            <canvas id="chart-sondages-bar"></canvas>
+          </div>
           <div id="contenu-page-sondages"></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-          <h2 class="text-base font-bold text-slate-800">Suivi des 500 Parrainages</h2>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 h-60"><canvas id="chart-parrainages-bar"></canvas></div>
+
+        <!-- SOUS-PAGE 4B : TOUR 2 INTERACTIF -->
+        <div id="souspage-sond-T2" class="hidden space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs items-end">
+            <div>
+              <label class="block font-bold uppercase text-slate-600 mb-1">Finaliste A (parmi sélectionnés)</label>
+              <select id="select-t2-candA" onchange="afficherSousPageTour2()" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white font-bold"></select>
+            </div>
+            <div class="flex justify-center">
+              <button onclick="inverserFinalistesT2()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-semibold">⇄ Inverser A / B</button>
+            </div>
+            <div>
+              <label class="block font-bold uppercase text-slate-600 mb-1">Finaliste B (parmi sélectionnés)</label>
+              <select id="select-t2-candB" onchange="afficherSousPageTour2()" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white font-bold"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
+            <div class="lg:col-span-2 bg-slate-50 p-4 rounded-xl border border-slate-200 h-64">
+              <canvas id="chart-sondages-t2"></canvas>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-xs">
+              <div class="font-bold text-slate-900 uppercase">Simulateur Interactif de Report</div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span>Report des voix vers <strong id="lbl-rep-A">A</strong> :</span>
+                  <span id="val-rep-A" class="font-mono font-bold text-blue-700">50%</span>
+                </div>
+                <input type="range" id="slider-report-t2" min="20" max="80" value="50" oninput="afficherSousPageTour2()" class="w-full accent-blue-600">
+                <div class="flex justify-between text-[10px] text-slate-500 mt-0.5">
+                  <span>Avantage B</span>
+                  <span>Équilibre (50/50)</span>
+                  <span>Avantage A</span>
+                </div>
+              </div>
+              <div id="resume-duel-t2" class="p-3 rounded-lg bg-white border border-slate-200 space-y-1.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOUS-PAGE 4C : PARRAINAGES -->
+        <div id="souspage-sond-PARR" class="hidden space-y-4">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold text-slate-700">Seuil constitutionnel requis : 500 parrainages validés</span>
+            <span id="info-plafond-parrainages" class="text-[11px] font-semibold text-emerald-700"></span>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 h-64">
+            <canvas id="chart-parrainages-bar"></canvas>
+          </div>
           <div id="contenu-page-parrainages"></div>
         </div>
       </div>
@@ -288,7 +358,7 @@
     <section id="page-duel" class="hidden space-y-5">
       <div class="bg-white rounded-xl border border-slate-200 p-5">
         <div class="border-b border-slate-100 pb-4 mb-5">
-          <h2 class="text-lg font-bold text-slate-800">Comparateur Face-à-Face</h2>
+          <h2 class="text-lg font-bold text-slate-800">Comparateur Face-à-Face (Candidats Sélectionnés)</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div class="text-[10px] font-bold uppercase text-slate-500 mb-1.5">Candidat A :</div>
@@ -310,14 +380,14 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Test d'Affinité sur 13 Propositions</h2>
-            <p class="text-xs text-slate-500">Survolez une réponse pour voir les candidats alignés.</p>
+            <p class="text-xs text-slate-500">Compare uniquement les candidats sélectionnés dans le bandeau supérieur.</p>
           </div>
           <button onclick="reinitialiserTestAffinite()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50">Réinitialiser</button>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
           <div id="liste-questions-affinite" class="lg:col-span-2 space-y-3"></div>
           <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 sticky top-24 space-y-3">
-            <h3 class="font-bold text-xs uppercase text-slate-800">Proximité par Candidat</h3>
+            <h3 class="font-bold text-xs uppercase text-slate-800">Proximité (Top 8 sélectionnés)</h3>
             <div class="bg-white p-2 rounded-lg border border-slate-200 h-44"><canvas id="chart-affinite-bar"></canvas></div>
             <div id="resultats-affinite" class="space-y-2"></div>
           </div>
@@ -325,8 +395,26 @@
       </div>
     </section>
 
-    <!-- PAGE 8 : MÉTHODOLOGIE & ADMIN -->
+    <!-- PAGE 8 : PRÉFÉRENCES, MÉTHODOLOGIE & ADMIN -->
     <section id="page-aide" class="hidden space-y-5">
+      <!-- PRÉFÉRENCES D'AFFICHAGE -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
+        <div class="border-b border-slate-100 pb-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Personnalisation</span>
+          <h2 class="text-lg font-bold text-slate-900">Préférences d'Affichage & Style</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div onclick="appliquerStylePreference('clair')" id="card-style-clair" class="p-4 rounded-xl border-2 cursor-pointer transition space-y-1">
+            <div class="font-bold text-sm">☀️ Style Éditorial Clair (Par défaut)</div>
+            <p class="text-slate-600">Fond clair haute lisibilité, contrastes éditoriaux et cartes blanches épurées.</p>
+          </div>
+          <div onclick="appliquerStylePreference('sombre')" id="card-style-sombre" class="p-4 rounded-xl border-2 cursor-pointer transition space-y-1">
+            <div class="font-bold text-sm">🌙 Style Tableau de Bord Sombre</div>
+            <p class="text-slate-600">Interface sombre reposante pour la lecture prolongée des graphiques et tableaux.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
         <h2 class="text-lg font-bold text-slate-900">Méthodologie, Arcom & Référentiels</h2>
         <div id="liste-lexique-complet" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
@@ -392,6 +480,7 @@
   </div>
 
   <script>
+    const MAX_CANDIDATS_GRAPHE = 10;
     const AXES_LISTE = ["Economie", "Ecologie", "Securite", "Europe", "Immigration", "Social", "Retraites", "Institutions", "Sante_Education"];
 
     const AXES_CONFIG = {
@@ -525,7 +614,7 @@
 
     const LEXIQUE_COMPLET = [
       { titre: "Qu'est-ce que l'Arcom ?", texte: "Autorité de régulation de la communication audiovisuelle et numérique (ex-CSA). Elle contrôle le temps de parole des candidats à la radio et à la télévision : principe d'équité jusqu'à la liste officielle du Conseil constitutionnel, puis égalité stricte pendant la campagne officielle." },
-      { titre: "Grille des 9 Axes (-2 à +2)", texte: "Chaque axe oppose deux pôles explicites (-2 et +2) : Interventionnisme/Libéralisme, Nucléaire/Renouvelables, Prévention/Fermeté, Souveraineté/Europe, Accueil/Restriction, Droits universels/Conditionnalité, 60-62 ans/64-65 ans, VIe Rép./Ve Rép., Service public/Autonomie." },
+      { titre: "Règle d'affichage des Graphiques", texte: "Seuls les candidats cochés dans le bandeau supérieur apparaissent dans les graphiques. Si plus de 10 candidats sont sélectionnés, les graphiques en barres affichent automatiquement les Top 10 les plus représentatifs pour garantir la lisibilité." },
       { titre: "Convention budgétaire (- Dépenses / + Recettes)", texte: "Dépenses nouvelles en négatif (- Md€), recettes et économies en positif (+ Md€)." },
       { titre: "Indice de Qualité Économique (/10)", texte: "Évalue le réalisme face aux prévisions de la Commission européenne (1,2 %) et la soutenabilité de la dette à 2032." }
     ];
@@ -533,6 +622,7 @@
     let appData = null;
     let candidatsVisibles = new Set();
     let axeWidgetActif = "SYNTHESE_9";
+    let sousPageSondagesActif = "T1";
     let duelCand1 = "";
     let duelCand2 = "";
     let reponsesAffinite = {};
@@ -547,6 +637,7 @@
     let chartBudgetGlobal = null;
     let chartHypothesesUE = null;
     let chartSondagesBar = null;
+    let chartSondagesT2 = null;
     let chartParrainagesBar = null;
     let chartFicheRadar = null;
     let chartDuelRadar = null;
@@ -562,6 +653,35 @@
     let triScope = { col: "nom", asc: true };
     let triSond = { col: "pct", asc: false };
     let triParr = { col: "valides", asc: false };
+
+    // GESTION DES PRÉFÉRENCES DE STYLE (Clair par défaut)
+    function appliquerStylePreference(styleChoisi) {
+      const style = (styleChoisi === "sombre") ? "sombre" : "clair";
+      localStorage.setItem("obs27_theme_style", style);
+      document.body.classList.toggle("theme-sombre", style === "sombre");
+
+      const sel = document.getElementById("selecteur-style-rapide");
+      if (sel) sel.value = style;
+
+      const cClair = document.getElementById("card-style-clair");
+      const cSombre = document.getElementById("card-style-sombre");
+      if (cClair && cSombre) {
+        cClair.className = style === "clair"
+          ? "p-4 rounded-xl border-2 border-blue-600 bg-blue-50/40 cursor-pointer transition space-y-1"
+          : "p-4 rounded-xl border border-slate-200 cursor-pointer transition space-y-1";
+        cSombre.className = style === "sombre"
+          ? "p-4 rounded-xl border-2 border-blue-500 bg-slate-800 cursor-pointer transition space-y-1"
+          : "p-4 rounded-xl border border-slate-200 cursor-pointer transition space-y-1";
+      }
+    }
+
+    // Plafonne intelligemment une liste de candidats pour les graphiques tout en respectant strictement la sélection du bandeau
+    function plafonnerPourGraphe(listeTriee, maxItems = MAX_CANDIDATS_GRAPHE) {
+      if (listeTriee.length <= maxItems) {
+        return { items: listeTriee, estPlafonne: false, totalSelectionnes: listeTriee.length };
+      }
+      return { items: listeTriee.slice(0, maxItems), estPlafonne: true, totalSelectionnes: listeTriee.length };
+    }
 
     function getCouleurCandidat(cid) {
       return COULEURS_PARTIS[cid] || { hex: "#3b82f6", bgSoft: "rgba(59, 130, 246, 0.14)" };
@@ -620,7 +740,9 @@
     }
 
     function chargerDonnees(forcerReseau = false) {
-      const cacheStr = localStorage.getItem("obs27_local_v7");
+      appliquerStylePreference(localStorage.getItem("obs27_theme_style") || "clair");
+
+      const cacheStr = localStorage.getItem("obs27_local_v8");
       if (cacheStr) {
         try {
           appData = JSON.parse(cacheStr);
@@ -628,7 +750,7 @@
         } catch (e) {}
       }
 
-      const cacheTs = Number(localStorage.getItem("obs27_local_ts_v7") || 0);
+      const cacheTs = Number(localStorage.getItem("obs27_local_ts_v8") || 0);
       if (!forcerReseau && appData && (Date.now() - cacheTs < 15 * 60 * 1000)) return;
 
       document.getElementById("badge-maj").textContent = "↻ Synchro...";
@@ -638,8 +760,8 @@
         appData = data;
         appData.candidats.sort(() => Math.random() - 0.5);
         try {
-          localStorage.setItem("obs27_local_v7", JSON.stringify(appData));
-          localStorage.setItem("obs27_local_ts_v7", String(Date.now()));
+          localStorage.setItem("obs27_local_v8", JSON.stringify(appData));
+          localStorage.setItem("obs27_local_ts_v8", String(Date.now()));
         } catch (e) {}
         initialiserApresChargement();
       };
@@ -652,7 +774,7 @@
     }
 
     function forcerSynchronisation() {
-      localStorage.removeItem("obs27_local_ts_v7");
+      localStorage.removeItem("obs27_local_ts_v8");
       chargerDonnees(true);
     }
 
@@ -690,11 +812,12 @@
         afficherWidgetAxesPrincipaux();
         afficherPageAccueil();
       } else if (cible === "clivages") {
+        construireSelecteursRadar();
         afficherPageClivages();
       } else if (cible === "scopes") {
         changerScope(scopeActif);
       } else if (cible === "sondages") {
-        afficherPageSondages();
+        changerSousPageSondages(sousPageSondagesActif);
       } else if (cible === "fiche") {
         const params = new URLSearchParams(queryStr || "");
         const cid = params.get("id") || document.getElementById("selecteur-fiche-candidat").value;
@@ -705,6 +828,7 @@
         construireTestAffinite();
         calculerResultatsAffinite();
       } else if (cible === "aide") {
+        appliquerStylePreference(localStorage.getItem("obs27_theme_style") || "clair");
         afficherLexiqueComplet();
         afficherBenchmarks();
         afficherDemandesFeatures();
@@ -745,7 +869,7 @@
       const tries = [...appData.candidats].sort((a, b) => a.nom.localeCompare(b.nom));
       const optionsCands = tries.map(c => `<option value="${c.id}">${c.nom} (${c.parti})</option>`).join("");
       document.getElementById("selecteur-fiche-candidat").innerHTML = optionsCands;
-      document.getElementById("filtre-cand-decl-globale").innerHTML = `<option value="TOUS">Tous les candidats (${tries.length})</option>` + optionsCands;
+      document.getElementById("filtre-cand-decl-globale").innerHTML = `<option value="TOUS">Tous les candidats sélectionnés</option>` + optionsCands;
 
       document.getElementById("recherche-accueil").oninput = afficherPageAccueil;
       document.getElementById("filtre-statut-accueil").onchange = afficherPageAccueil;
@@ -770,10 +894,6 @@
 
       document.getElementById("filtre-texte-scope").oninput = () => changerScope(scopeActif);
       document.getElementById("filtre-statut-scope").onchange = () => changerScope(scopeActif);
-      document.getElementById("filtre-texte-sondages").oninput = afficherPageSondages;
-      document.getElementById("filtre-statut-sondages").onchange = afficherPageSondages;
-
-      construireSelecteursRadar();
     }
 
     function initialiserSelecteursAxes9() {
@@ -832,7 +952,7 @@
         ? AXES_ETENDUS_FALLBACK[candidatId][axe] : 0;
     }
 
-    // PAGE 1 : GRAPHIQUE 9 AXES + LISTE PERMANENTE DES 9 AXES + DÉTAIL PAR AXE
+    // PAGE 1 : GRAPHIQUE 9 AXES + LISTE PERMANENTE DES 9 AXES
     function selectionnerAxeWidget(axe) {
       axeWidgetActif = axe;
       afficherWidgetAxesPrincipaux();
@@ -852,8 +972,8 @@
 
       const visibles = appData.candidats.filter(c => candidatsVisibles.has(c.id));
       const zone = document.getElementById("widget-contenu-axe");
+      const badgeLim = document.getElementById("badge-limite-widget");
 
-      // Liste permanente des 9 axes affichée en permanence sous le graphique
       document.getElementById("grille-liste-9-axes-accueil").innerHTML = AXES_LISTE.map(axe => {
         const cfg = AXES_CONFIG[axe];
         const actif = axe === axeWidgetActif;
@@ -874,8 +994,8 @@
             </div>
             ${minC && maxC ? `
               <div class="pt-1.5 border-t border-slate-200/80 flex justify-between text-[10px] text-slate-600">
-                <span>Pôle -2 : <strong>${extraireNomFamille(minC.c.nom)} (${minC.s})</strong></span>
-                <span>Pôle +2 : <strong>${extraireNomFamille(maxC.c.nom)} (+${maxC.s})</strong></span>
+                <span>Min : <strong>${extraireNomFamille(minC.c.nom)} (${minC.s})</strong></span>
+                <span>Max : <strong>${extraireNomFamille(maxC.c.nom)} (+${maxC.s})</strong></span>
               </div>
             ` : ''}
           </div>
@@ -883,6 +1003,7 @@
       }).join("");
 
       if (axeWidgetActif === "SYNTHESE_9") {
+        badgeLim.classList.add("hidden");
         const moyennes = AXES_LISTE.map(axe => {
           if (!visibles.length) return 0;
           const sum = visibles.reduce((acc, c) => acc + getScoreAxe9(c.id, axe), 0);
@@ -897,8 +1018,8 @@
               <canvas id="chart-widget-axe"></canvas>
             </div>
             <div class="space-y-2 text-xs">
-              <div class="font-bold text-slate-900">Graphique global des 9 axes (${visibles.length} candidats)</div>
-              <p class="text-slate-600 leading-relaxed">Visualisation simultanée de la moyenne et des extrêmes (-2 à +2) sur les 9 thèmes. Cliquez sur l'un des 9 axes ci-dessous pour afficher le graphique détaillé de tous les candidats sur cet axe.</p>
+              <div class="font-bold text-slate-900">Graphique global des 9 axes (${visibles.length} sélectionnés)</div>
+              <p class="text-slate-600 leading-relaxed">Calculé exclusivement sur les <strong>${visibles.length} candidats sélectionnés</strong> dans le bandeau supérieur. Cliquez sur l'un des 9 axes pour inspecter le détail.</p>
             </div>
           </div>
         `;
@@ -909,7 +1030,7 @@
           data: {
             labels: AXES_LISTE.map(a => AXES_CONFIG[a].label),
             datasets: [
-              { label: "Moyenne des candidats affichés", data: moyennes, borderColor: "#2563eb", backgroundColor: "rgba(37, 99, 235, 0.18)", borderWidth: 2 },
+              { label: `Moyenne (${visibles.length} sélectionnés)`, data: moyennes, borderColor: "#2563eb", backgroundColor: "rgba(37, 99, 235, 0.18)", borderWidth: 2 },
               { label: "Maximum (+2)", data: maxs, borderColor: "#d97706", borderDash: [4, 4], fill: false, pointRadius: 2 },
               { label: "Minimum (-2)", data: mins, borderColor: "#4f46e5", borderDash: [4, 4], fill: false, pointRadius: 2 }
             ]
@@ -918,24 +1039,36 @@
         });
       } else {
         const cfg = AXES_CONFIG[axeWidgetActif];
-        const classes = visibles
+        // Tri par polarisation (écart absolu à 0) si plafonnement nécessaire, puis tri de -2 à +2 pour le graphique
+        const parPolarisation = visibles
           .map(c => ({ c, score: getScoreAxe9(c.id, axeWidgetActif) }))
-          .sort((a, b) => a.score - b.score);
+          .sort((a, b) => Math.abs(b.score) - Math.abs(a.score));
 
+        const { items: pourGraphe, estPlafonne, totalSelectionnes } = plafonnerPourGraphe(parPolarisation, MAX_CANDIDATS_GRAPHE);
+        pourGraphe.sort((a, b) => a.score - b.score);
+
+        if (estPlafonne) {
+          badgeLim.textContent = `Graphe limité aux Top ${MAX_CANDIDATS_GRAPHE} les plus clivants (sur ${totalSelectionnes} sélectionnés)`;
+          badgeLim.classList.remove("hidden");
+        } else {
+          badgeLim.classList.add("hidden");
+        }
+
+        const tousTries = [...parPolarisation].sort((a, b) => a.score - b.score);
         zone.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 text-xs">
             <div><strong class="text-slate-900">${cfg.label}</strong> — <span class="text-slate-600">${cfg.desc}</span></div>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold shrink-0">
               <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">${cfg.poleNeg}</span>
               <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900">${cfg.polePos}</span>
-              <button onclick="selectionnerAxeWidget('SYNTHESE_9')" class="px-2 py-0.5 rounded bg-slate-800 text-white">↩ Retour graphe 9 axes</button>
+              <button onclick="selectionnerAxeWidget('SYNTHESE_9')" class="px-2 py-0.5 rounded bg-slate-800 text-white">↩ Graphe 9 axes</button>
             </div>
           </div>
           <div class="bg-white p-3 rounded-xl border border-slate-200 h-72 mb-3">
             <canvas id="chart-widget-axe"></canvas>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs">
-            ${classes.map(item => {
+            ${tousTries.map(item => {
               const coul = getCouleurCandidat(item.c.id).hex;
               const affaire = aUneAffaireActive(item.c.id);
               return `
@@ -952,18 +1085,11 @@
         chartWidgetAxe = new Chart(document.getElementById("chart-widget-axe").getContext("2d"), {
           type: "bar",
           data: {
-            labels: classes.map(i => i.c.nom),
-            datasets: [{
-              label: cfg.label,
-              data: classes.map(i => i.score),
-              backgroundColor: classes.map(i => getCouleurCandidat(i.c.id).hex)
-            }]
+            labels: pourGraphe.map(i => i.c.nom),
+            datasets: [{ label: cfg.label, data: pourGraphe.map(i => i.score), backgroundColor: pourGraphe.map(i => getCouleurCandidat(i.c.id).hex) }]
           },
           options: {
-            indexAxis: "y",
-            animation: false,
-            responsive: true,
-            maintainAspectRatio: false,
+            indexAxis: "y", animation: false, responsive: true, maintainAspectRatio: false,
             scales: { x: { min: -2.2, max: 2.2, ticks: { stepSize: 1 } } },
             plugins: { legend: { display: false } }
           }
@@ -971,35 +1097,23 @@
       }
     }
 
-    // RECHERCHE DANS TOUTES LES DÉCLARATIONS (PAGE 1)
     function filtrerDeclarationsGlobales() {
       const q = document.getElementById("recherche-decl-globale").value.toLowerCase().trim();
       const candId = document.getElementById("filtre-cand-decl-globale").value;
       const zone = document.getElementById("resultats-decl-globales");
 
-      if (!q && candId === "TOUS") {
-        zone.classList.add("hidden");
-        return;
-      }
+      if (!q && candId === "TOUS") { zone.classList.add("hidden"); return; }
 
       const toutes = (appData.polemiques_declarations || []).filter(d => {
         if (!candidatsVisibles.has(d.candidat_id)) return false;
         if (candId !== "TOUS" && d.candidat_id !== candId) return false;
         if (!q) return true;
         const cand = appData.candidats.find(c => c.id === d.candidat_id) || {};
-        return (
-          String(d.titre || "").toLowerCase().includes(q) ||
-          String(d.description || "").toLowerCase().includes(q) ||
-          String(d.contexte_source || "").toLowerCase().includes(q) ||
-          String(cand.nom || "").toLowerCase().includes(q)
-        );
+        return String(d.titre || "").toLowerCase().includes(q) || String(d.description || "").toLowerCase().includes(q) || String(d.contexte_source || "").toLowerCase().includes(q) || String(cand.nom || "").toLowerCase().includes(q);
       }).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 
       zone.classList.remove("hidden");
-      if (toutes.length === 0) {
-        zone.innerHTML = `<div class="text-slate-500 italic">Aucune déclaration trouvée pour « ${q} ».</div>`;
-        return;
-      }
+      if (toutes.length === 0) { zone.innerHTML = `<div class="text-slate-500 italic">Aucune déclaration trouvée pour « ${q} » parmi les candidats sélectionnés.</div>`; return; }
 
       zone.innerHTML = `<div class="font-bold text-slate-700 mb-1">${toutes.length} déclaration(s) correspondante(s) :</div>` + toutes.map(d => {
         const cand = appData.candidats.find(c => c.id === d.candidat_id) || { nom: d.candidat_id, id: d.candidat_id };
@@ -1040,6 +1154,15 @@
     function selectionnerTousCandidats(etat) {
       if (etat) appData.candidats.forEach(c => candidatsVisibles.add(c.id));
       else candidatsVisibles.clear();
+      construireBarrePillsCandidats();
+      gererNavigationHash();
+    }
+
+    function selectionnerTopNCandidats(n) {
+      const top = [...appData.candidats]
+        .sort((a, b) => ((appData.sondages.find(s => s.candidat_id === b.id) || {}).intention_tour_1_pct || 0) - ((appData.sondages.find(s => s.candidat_id === a.id) || {}).intention_tour_1_pct || 0))
+        .slice(0, n);
+      candidatsVisibles = new Set(top.map(c => c.id));
       construireBarrePillsCandidats();
       gererNavigationHash();
     }
@@ -1198,7 +1321,13 @@
 
     function construireSelecteursRadar() {
       const zone = document.getElementById("selecteurs-radar");
-      zone.innerHTML = appData.candidats.map(c => {
+      const visibles = appData.candidats.filter(c => candidatsVisibles.has(c.id));
+      candidatsRadarSelectionnes = candidatsRadarSelectionnes.filter(id => candidatsVisibles.has(id));
+      if (candidatsRadarSelectionnes.length === 0 && visibles.length > 0) {
+        candidatsRadarSelectionnes = visibles.slice(0, 3).map(c => c.id);
+      }
+
+      zone.innerHTML = visibles.map(c => {
         const actif = candidatsRadarSelectionnes.includes(c.id);
         const coul = getCouleurCandidat(c.id).hex;
         const styleBtn = actif ? `background-color:${coul}; color:#fff; border-color:${coul};` : `background-color:#fff; color:#334155; border-color:#cbd5e1;`;
@@ -1331,9 +1460,13 @@
       const cfg = AXES_CONFIG[scope];
 
       if (scope === "Economie") {
+        const parQualite = [...lignes].sort((a, b) => b.qualite - a.qualite);
+        const { items: pourGraphe, estPlafonne, totalSelectionnes } = plafonnerPourGraphe(parQualite, MAX_CANDIDATS_GRAPHE);
+
         conteneur.innerHTML = `
-          <div class="mb-3 p-3 rounded-lg bg-blue-50/70 border border-blue-200 text-xs">
-            <strong>${cfg.label} :</strong> ${cfg.desc} (<span class="text-indigo-800 font-semibold">${cfg.poleNeg}</span> | <span class="text-amber-800 font-semibold">${cfg.polePos}</span>)
+          <div class="mb-3 p-3 rounded-lg bg-blue-50/70 border border-blue-200 text-xs flex flex-wrap justify-between items-center gap-2">
+            <div><strong>${cfg.label} :</strong> ${cfg.desc}</div>
+            ${estPlafonne ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">Graphes : Top ${MAX_CANDIDATS_GRAPHE} sur ${totalSelectionnes} sélectionnés</span>` : ''}
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 h-60"><canvas id="chart-budget-global"></canvas></div>
@@ -1373,11 +1506,11 @@
         chartBudgetGlobal = new Chart(document.getElementById("chart-budget-global").getContext("2d"), {
           type: "bar",
           data: {
-            labels: lignes.map(l => extraireNomFamille(l.nom)),
+            labels: pourGraphe.map(l => extraireNomFamille(l.nom)),
             datasets: [
-              { label: "Dépenses (-)", data: lignes.map(l => l.depenses), backgroundColor: "#e11d48" },
-              { label: "Recettes (+)", data: lignes.map(l => l.recettes), backgroundColor: "#10b981" },
-              { label: "Solde net", data: lignes.map(l => l.solde), backgroundColor: "#334155" }
+              { label: "Dépenses (-)", data: pourGraphe.map(l => l.depenses), backgroundColor: "#e11d48" },
+              { label: "Recettes (+)", data: pourGraphe.map(l => l.recettes), backgroundColor: "#10b981" },
+              { label: "Solde net", data: pourGraphe.map(l => l.solde), backgroundColor: "#334155" }
             ]
           },
           options: { animation: false, responsive: true, maintainAspectRatio: false }
@@ -1387,19 +1520,23 @@
         chartHypothesesUE = new Chart(document.getElementById("chart-hypotheses-ue").getContext("2d"), {
           type: "bar",
           data: {
-            labels: lignes.map(l => extraireNomFamille(l.nom)),
+            labels: pourGraphe.map(l => extraireNomFamille(l.nom)),
             datasets: [
-              { type: "line", label: "Réf. UE (1.2%)", data: lignes.map(() => 1.2), borderColor: "#2563eb", borderDash: [5, 5], pointRadius: 0 },
-              { type: "bar", label: "Croissance (%)", data: lignes.map(l => l.croiss), backgroundColor: lignes.map(l => getCouleurCandidat(l.c.id).hex) }
+              { type: "line", label: "Réf. UE (1.2%)", data: pourGraphe.map(() => 1.2), borderColor: "#2563eb", borderDash: [5, 5], pointRadius: 0 },
+              { type: "bar", label: "Croissance (%)", data: pourGraphe.map(l => l.croiss), backgroundColor: pourGraphe.map(l => getCouleurCandidat(l.c.id).hex) }
             ]
           },
           options: { animation: false, responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 3 } } }
         });
       } else {
-        const triesGraph = [...lignes].sort((a, b) => a.score - b.score);
+        const parPolarisation = [...lignes].sort((a, b) => Math.abs(b.score) - Math.abs(a.score));
+        const { items: pourGraphe, estPlafonne, totalSelectionnes } = plafonnerPourGraphe(parPolarisation, MAX_CANDIDATS_GRAPHE);
+        pourGraphe.sort((a, b) => a.score - b.score);
+
         conteneur.innerHTML = `
-          <div class="mb-4 p-3 rounded-lg bg-blue-50/70 border border-blue-200 text-xs">
-            <strong>${cfg.label} :</strong> ${cfg.desc} (<span class="text-indigo-800 font-semibold">${cfg.poleNeg}</span> | <span class="text-amber-800 font-semibold">${cfg.polePos}</span>)
+          <div class="mb-4 p-3 rounded-lg bg-blue-50/70 border border-blue-200 text-xs flex flex-wrap justify-between items-center gap-2">
+            <div><strong>${cfg.label} :</strong> ${cfg.desc} (<span class="text-indigo-800 font-semibold">${cfg.poleNeg}</span> | <span class="text-amber-800 font-semibold">${cfg.polePos}</span>)</div>
+            ${estPlafonne ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">Graphe : Top ${MAX_CANDIDATS_GRAPHE} sur ${totalSelectionnes} sélectionnés</span>` : ''}
           </div>
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 h-72 mb-5">
             <canvas id="chart-scope-theme"></canvas>
@@ -1428,8 +1565,8 @@
         chartScopeTheme = new Chart(document.getElementById("chart-scope-theme").getContext("2d"), {
           type: "bar",
           data: {
-            labels: triesGraph.map(i => i.nom),
-            datasets: [{ label: cfg.label, data: triesGraph.map(i => i.score), backgroundColor: triesGraph.map(i => getCouleurCandidat(i.c.id).hex) }]
+            labels: pourGraphe.map(i => i.nom),
+            datasets: [{ label: cfg.label, data: pourGraphe.map(i => i.score), backgroundColor: pourGraphe.map(i => getCouleurCandidat(i.c.id).hex) }]
           },
           options: {
             indexAxis: "y", animation: false, responsive: true, maintainAspectRatio: false,
@@ -1440,65 +1577,199 @@
       }
     }
 
-    function trierSond(col) { if (triSond.col === col) triSond.asc = !triSond.asc; else { triSond.col = col; triSond.asc = false; } afficherPageSondages(); }
-    function trierParr(col) { if (triParr.col === col) triParr.asc = !triParr.asc; else { triParr.col = col; triParr.asc = false; } afficherPageSondages(); }
+    // PAGE 4 : SONDAGES (SOUS-PAGES TOUR 1, TOUR 2 INTERACTIF, PARRAINAGES)
+    function changerSousPageSondages(sousPage) {
+      sousPageSondagesActif = sousPage;
+      ["T1", "T2", "PARR"].forEach(sp => {
+        document.getElementById("souspage-sond-" + sp).classList.toggle("hidden", sp !== sousPage);
+        document.getElementById("btn-sond-" + sp).className = sp === sousPage
+          ? "px-3.5 py-1.5 rounded-md bg-white text-slate-900 shadow-2xs"
+          : "px-3.5 py-1.5 rounded-md text-slate-600";
+      });
 
-    function afficherPageSondages() {
+      if (sousPage === "T1") afficherSousPageTour1();
+      else if (sousPage === "T2") initialiserEtAfficherTour2();
+      else if (sousPage === "PARR") afficherSousPageParrainages();
+    }
+
+    function trierSond(col) { if (triSond.col === col) triSond.asc = !triSond.asc; else { triSond.col = col; triSond.asc = false; } afficherSousPageTour1(); }
+    function trierParr(col) { if (triParr.col === col) triParr.asc = !triParr.asc; else { triParr.col = col; triParr.asc = false; } afficherSousPageParrainages(); }
+
+    function afficherSousPageTour1() {
       const q = document.getElementById("filtre-texte-sondages").value.toLowerCase().trim();
       const statut = document.getElementById("filtre-statut-sondages").value;
       const candidatsFiltres = appData.candidats.filter(c => candidatsVisibles.has(c.id) && (statut === "TOUS" || c.statut_candidature === statut) && (!q || c.nom.toLowerCase().includes(q) || c.parti.toLowerCase().includes(q)));
 
-      const zoneSond = document.getElementById("contenu-page-sondages");
       const flecheS = col => triSond.col === col ? (triSond.asc ? " ▲" : " ▼") : " ⇅";
       const lignesSond = candidatsFiltres.map(c => {
         const s = appData.sondages.find(x => x.candidat_id === c.id) || {};
-        return { c, nom: c.nom, pct: parseFloat(s.intention_tour_1_pct || 0), marge: s.marge_erreur_pct || 0, certitude: parseFloat(s.certitude_choix_pct || 0) };
+        return { c, nom: c.nom, pct: parseFloat(s.intention_tour_1_pct || 0), marge: s.marge_erreur_pct || 0, certitude: parseFloat(s.certitude_choix_pct || 0), institut: s.institut_source || "Agrégat" };
       }).sort((a, b) => typeof a[triSond.col] === "string" ? (triSond.asc ? a[triSond.col].localeCompare(b[triSond.col]) : b[triSond.col].localeCompare(a[triSond.col])) : (triSond.asc ? a[triSond.col] - b[triSond.col] : b[triSond.col] - a[triSond.col]));
+
+      const parScore = [...lignesSond].sort((a, b) => b.pct - a.pct);
+      const { items: pourGraphe, estPlafonne, totalSelectionnes } = plafonnerPourGraphe(parScore, MAX_CANDIDATS_GRAPHE);
+      document.getElementById("info-plafond-sondages-t1").textContent = estPlafonne
+        ? `Graphe limité aux Top ${MAX_CANDIDATS_GRAPHE} sur ${totalSelectionnes} sélectionnés`
+        : `${totalSelectionnes} candidat(s) affiché(s)`;
 
       if (chartSondagesBar) chartSondagesBar.destroy();
       chartSondagesBar = new Chart(document.getElementById("chart-sondages-bar").getContext("2d"), {
         type: "bar",
         data: {
-          labels: lignesSond.slice(0, 12).map(l => extraireNomFamille(l.nom)),
-          datasets: [{ label: "Intentions T1 (%)", data: lignesSond.slice(0, 12).map(l => appData.meta.silence_electoral_actif ? 0 : l.pct), backgroundColor: lignesSond.slice(0, 12).map(l => getCouleurCandidat(l.c.id).hex) }]
+          labels: pourGraphe.map(l => extraireNomFamille(l.nom)),
+          datasets: [{ label: "Intentions T1 (%)", data: pourGraphe.map(l => appData.meta.silence_electoral_actif ? 0 : l.pct), backgroundColor: pourGraphe.map(l => getCouleurCandidat(l.c.id).hex) }]
         },
         options: { animation: false, responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
+      const zoneSond = document.getElementById("contenu-page-sondages");
       if (appData.meta.silence_electoral_actif) {
         zoneSond.innerHTML = `<div class="p-3 bg-amber-50 border border-amber-300 rounded text-amber-900 text-xs">${appData.meta.message_legal}</div>`;
       } else {
         zoneSond.innerHTML = `
           <table class="w-full text-left border-collapse text-xs">
-            <thead><tr class="bg-slate-100 border-b"><th onclick="trierSond('pct')" class="p-2 sortable">Intentions${flecheS('pct')}</th><th onclick="trierSond('certitude')" class="p-2 sortable">Certitude${flecheS('certitude')}</th><th onclick="trierSond('nom')" class="p-2 sortable">Candidat${flecheS('nom')}</th></tr></thead>
+            <thead><tr class="bg-slate-100 border-b"><th onclick="trierSond('pct')" class="p-2.5 sortable">Intentions T1${flecheS('pct')}</th><th onclick="trierSond('certitude')" class="p-2.5 sortable">Certitude${flecheS('certitude')}</th><th onclick="trierSond('nom')" class="p-2.5 sortable">Candidat${flecheS('nom')}</th><th class="p-2.5">Parti</th></tr></thead>
             <tbody class="divide-y divide-slate-100">
-              ${lignesSond.map(i => `<tr onclick="ouvrirMenuCandidat('${i.c.id}')" class="hover:bg-blue-50/60 cursor-pointer"><td class="p-2 font-bold">${i.pct}% <span class="text-slate-400 font-normal">(±${i.marge}%)</span></td><td class="p-2">${i.certitude}%</td><td class="p-2 font-semibold">${i.nom}</td></tr>`).join("")}
+              ${lignesSond.map(i => `<tr onclick="ouvrirMenuCandidat('${i.c.id}')" class="hover:bg-blue-50/60 cursor-pointer"><td class="p-2.5 font-bold">${i.pct}% <span class="text-slate-400 font-normal">(±${i.marge}%)</span></td><td class="p-2.5">${i.certitude}%</td><td class="p-2.5 font-semibold">${i.nom}</td><td class="p-2.5 text-slate-600">${i.c.parti}</td></tr>`).join("")}
             </tbody>
           </table>
         `;
       }
+    }
 
+    function initialiserEtAfficherTour2() {
+      const visibles = appData.candidats
+        .filter(c => candidatsVisibles.has(c.id))
+        .sort((a, b) => ((appData.sondages.find(s => s.candidat_id === b.id) || {}).intention_tour_1_pct || 0) - ((appData.sondages.find(s => s.candidat_id === a.id) || {}).intention_tour_1_pct || 0));
+
+      const selA = document.getElementById("select-t2-candA");
+      const selB = document.getElementById("select-t2-candB");
+      const valA = selA.value;
+      const valB = selB.value;
+
+      const opts = visibles.map(c => `<option value="${c.id}">${c.nom} (${c.parti})</option>`).join("");
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+
+      if (visibles.some(c => c.id === valA)) selA.value = valA;
+      else if (visibles[0]) selA.value = visibles[0].id;
+
+      if (visibles.some(c => c.id === valB && c.id !== selA.value)) selB.value = valB;
+      else if (visibles[1]) selB.value = visibles[1].id;
+
+      afficherSousPageTour2();
+    }
+
+    function inverserFinalistesT2() {
+      const selA = document.getElementById("select-t2-candA");
+      const selB = document.getElementById("select-t2-candB");
+      const tmp = selA.value;
+      selA.value = selB.value;
+      selB.value = tmp;
+      afficherSousPageTour2();
+    }
+
+    function afficherSousPageTour2() {
+      const idA = document.getElementById("select-t2-candA").value;
+      const idB = document.getElementById("select-t2-candB").value;
+      const cA = appData.candidats.find(c => c.id === idA);
+      const cB = appData.candidats.find(c => c.id === idB);
+      if (!cA || !cB) return;
+
+      document.getElementById("lbl-rep-A").textContent = extraireNomFamille(cA.nom);
+      const reportPctA = parseInt(document.getElementById("slider-report-t2").value, 10);
+      document.getElementById("val-rep-A").textContent = reportPctA + "%";
+
+      // Recherche d'un sondage T2 dédié dans appData.sondages_tour2 s'il existe, sinon projection interactive basée sur T1 + reports
+      const duelSheet = (appData.sondages_tour2 || []).find(d =>
+        (d.candidat_a_id === idA && d.candidat_b_id === idB) || (d.candidat_a_id === idB && d.candidat_b_id === idA)
+      );
+
+      let scoreA = 50, scoreB = 50, sourceInfo = "";
+      if (duelSheet && reportPctA === 50) {
+        if (duelSheet.candidat_a_id === idA) {
+          scoreA = parseFloat(duelSheet.score_a_pct || 50);
+          scoreB = parseFloat(duelSheet.score_b_pct || 50);
+        } else {
+          scoreA = parseFloat(duelSheet.score_b_pct || 50);
+          scoreB = parseFloat(duelSheet.score_a_pct || 50);
+        }
+        sourceInfo = `Sondage mesuré (${duelSheet.institut_source || "Agrégat"})`;
+      } else {
+        const t1A = parseFloat((appData.sondages.find(s => s.candidat_id === idA) || {}).intention_tour_1_pct || 10);
+        const t1B = parseFloat((appData.sondages.find(s => s.candidat_id === idB) || {}).intention_tour_1_pct || 10);
+        const reserve = Math.max(0, 100 - t1A - t1B);
+        const totalA = t1A + reserve * (reportPctA / 100);
+        const totalB = t1B + reserve * ((100 - reportPctA) / 100);
+        scoreA = Number(((totalA / (totalA + totalB)) * 100).toFixed(1));
+        scoreB = Number((100 - scoreA).toFixed(1));
+        sourceInfo = `Simulation interactive (Socles T1 : ${t1A}% vs ${t1B}% + report ${reportPctA}/${100 - reportPctA})`;
+      }
+
+      if (appData.meta.silence_electoral_actif) {
+        scoreA = 50; scoreB = 50;
+        sourceInfo = appData.meta.message_legal;
+      }
+
+      const coulA = getCouleurCandidat(cA.id).hex;
+      const coulB = getCouleurCandidat(cB.id).hex;
+
+      document.getElementById("resume-duel-t2").innerHTML = `
+        <div class="flex justify-between font-bold text-sm">
+          <span style="color:${coulA};">${cA.nom} : ${scoreA}%</span>
+          <span style="color:${coulB};">${cB.nom} : ${scoreB}%</span>
+        </div>
+        <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-200">
+          <div style="width:${scoreA}%; background-color:${coulA};"></div>
+          <div style="width:${scoreB}%; background-color:${coulB};"></div>
+        </div>
+        <div class="text-[11px] text-slate-600">${sourceInfo}</div>
+      `;
+
+      if (chartSondagesT2) chartSondagesT2.destroy();
+      chartSondagesT2 = new Chart(document.getElementById("chart-sondages-t2").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: [cA.nom, cB.nom],
+          datasets: [{ label: "Intentions 2nd Tour (%)", data: [scoreA, scoreB], backgroundColor: [coulA, coulB] }]
+        },
+        options: {
+          indexAxis: "y", animation: false, responsive: true, maintainAspectRatio: false,
+          scales: { x: { min: 0, max: 100 } },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    function afficherSousPageParrainages() {
+      const candidatsFiltres = appData.candidats.filter(c => candidatsVisibles.has(c.id));
       const flecheP = col => triParr.col === col ? (triParr.asc ? " ▲" : " ▼") : " ⇅";
       const lignesParr = candidatsFiltres.map(c => {
         const p = appData.parrainages.find(x => x.candidat_id === c.id) || {};
         return { c, nom: c.nom, valides: parseInt(p.parrainages_valides_cc || 0, 10), revendiques: parseInt(p.parrainages_revendiques || 0, 10) };
       }).sort((a, b) => typeof a[triParr.col] === "string" ? (triParr.asc ? a[triParr.col].localeCompare(b[triParr.col]) : b[triParr.col].localeCompare(a[triParr.col])) : (triParr.asc ? a[triParr.col] - b[triParr.col] : b[triParr.col] - a[triParr.col]));
 
+      const parValides = [...lignesParr].sort((a, b) => b.valides - a.valides);
+      const { items: pourGraphe, estPlafonne, totalSelectionnes } = plafonnerPourGraphe(parValides, MAX_CANDIDATS_GRAPHE);
+      document.getElementById("info-plafond-parrainages").textContent = estPlafonne
+        ? `Graphe : Top ${MAX_CANDIDATS_GRAPHE} sur ${totalSelectionnes} sélectionnés`
+        : `${totalSelectionnes} candidat(s) affiché(s)`;
+
       if (chartParrainagesBar) chartParrainagesBar.destroy();
       chartParrainagesBar = new Chart(document.getElementById("chart-parrainages-bar").getContext("2d"), {
         type: "bar",
         data: {
-          labels: lignesParr.slice(0, 12).map(l => extraireNomFamille(l.nom)),
-          datasets: [{ label: "Parrainages validés", data: lignesParr.slice(0, 12).map(l => l.valides), backgroundColor: "#10b981" }]
+          labels: pourGraphe.map(l => extraireNomFamille(l.nom)),
+          datasets: [{ label: "Parrainages validés", data: pourGraphe.map(l => l.valides), backgroundColor: pourGraphe.map(l => getCouleurCandidat(l.c.id).hex) }]
         },
         options: { animation: false, responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
       document.getElementById("contenu-page-parrainages").innerHTML = `
         <table class="w-full text-left border-collapse text-xs">
-          <thead><tr class="bg-slate-100 border-b"><th onclick="trierParr('nom')" class="p-2 sortable">Candidat${flecheP('nom')}</th><th onclick="trierParr('valides')" class="p-2 text-right sortable">Validés CC${flecheP('valides')}</th><th onclick="trierParr('revendiques')" class="p-2 text-right sortable">Revendiqués${flecheP('revendiques')}</th></tr></thead>
+          <thead><tr class="bg-slate-100 border-b"><th onclick="trierParr('nom')" class="p-2.5 sortable">Candidat${flecheP('nom')}</th><th onclick="trierParr('valides')" class="p-2.5 text-right sortable">Validés CC${flecheP('valides')}</th><th onclick="trierParr('revendiques')" class="p-2.5 text-right sortable">Revendiqués${flecheP('revendiques')}</th></tr></thead>
           <tbody class="divide-y divide-slate-100">
-            ${lignesParr.map(i => `<tr onclick="ouvrirMenuCandidat('${i.c.id}')" class="hover:bg-blue-50/60 cursor-pointer"><td class="p-2 font-semibold">${i.nom}</td><td class="p-2 text-right font-bold text-emerald-700">${i.valides}/500</td><td class="p-2 text-right">${i.revendiques}</td></tr>`).join("")}
+            ${lignesParr.map(i => `<tr onclick="ouvrirMenuCandidat('${i.c.id}')" class="hover:bg-blue-50/60 cursor-pointer"><td class="p-2.5 font-semibold">${i.nom}</td><td class="p-2.5 text-right font-bold text-emerald-700">${i.valides}/500</td><td class="p-2.5 text-right">${i.revendiques}</td></tr>`).join("")}
           </tbody>
         </table>
       `;
@@ -1649,7 +1920,10 @@
     }
 
     function afficherPageDuel() {
-      const tries = [...appData.candidats].sort((a, b) => a.nom.localeCompare(b.nom));
+      const tries = [...appData.candidats].filter(c => candidatsVisibles.has(c.id)).sort((a, b) => a.nom.localeCompare(b.nom));
+      if (tries.length && !tries.some(c => c.id === duelCand1)) duelCand1 = tries[0].id;
+      if (tries.length > 1 && !tries.some(c => c.id === duelCand2)) duelCand2 = tries[1].id;
+
       const renderBoutons = (slot, actifId) => tries.map(c => {
         const estActif = c.id === actifId;
         const coul = getCouleurCandidat(c.id).hex;
@@ -1755,12 +2029,13 @@
         return { c, pct: Math.round((points / maxPoints) * 100) };
       }).sort((a, b) => b.pct - a.pct);
 
+      const { items: pourGraphe } = plafonnerPourGraphe(scores, 8);
       if (chartAffiniteBar) chartAffiniteBar.destroy();
       chartAffiniteBar = new Chart(document.getElementById("chart-affinite-bar").getContext("2d"), {
         type: "bar",
         data: {
-          labels: scores.slice(0, 6).map(s => extraireNomFamille(s.c.nom)),
-          datasets: [{ label: "Affinité (%)", data: scores.slice(0, 6).map(s => s.pct), backgroundColor: scores.slice(0, 6).map(s => getCouleurCandidat(s.c.id).hex) }]
+          labels: pourGraphe.map(s => extraireNomFamille(s.c.nom)),
+          datasets: [{ label: "Affinité (%)", data: pourGraphe.map(s => s.pct), backgroundColor: pourGraphe.map(s => getCouleurCandidat(s.c.id).hex) }]
         },
         options: { animation: false, responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } }, plugins: { legend: { display: false } } }
       });
