@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatoire Analytique — Présidentielle 2027</title>
 
   <!-- Icône iOS & Android haute définition générée automatiquement -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -56,10 +60,7 @@
       document.getElementById("favicon-link").href = dataUrl;
     })();
   </script>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observatoire Analytique — Présidentielle 2027</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -710,7 +711,6 @@
     let triSond = { col: "pct", asc: false };
     let triParr = { col: "valides", asc: false };
 
-    // GESTION DES PRÉFÉRENCES DE STYLE (Clair par défaut)
     function appliquerStylePreference(styleChoisi) {
       const style = (styleChoisi === "sombre") ? "sombre" : "clair";
       localStorage.setItem("obs27_theme_style", style);
@@ -731,7 +731,6 @@
       }
     }
 
-    // Plafonne intelligemment une liste de candidats pour les graphiques tout en respectant strictement la sélection du bandeau
     function plafonnerPourGraphe(listeTriee, maxItems = MAX_CANDIDATS_GRAPHE) {
       if (listeTriee.length <= maxItems) {
         return { items: listeTriee, estPlafonne: false, totalSelectionnes: listeTriee.length };
@@ -823,7 +822,7 @@
       };
 
       const script = document.createElement("script");
-      script.src = URL_FLUX_JSON + "?callback=" + nomCallback;
+      script.src = URL_FLUX_JSON + "?callback=" + nomCallback + (forcerReseau ? "&force=1" : "");
       script.async = true;
       script.onerror = function() { document.getElementById("badge-maj").textContent = "Hors-ligne"; };
       document.body.appendChild(script);
@@ -1008,7 +1007,6 @@
         ? AXES_ETENDUS_FALLBACK[candidatId][axe] : 0;
     }
 
-    // PAGE 1 : GRAPHIQUE 9 AXES + LISTE PERMANENTE DES 9 AXES
     function selectionnerAxeWidget(axe) {
       axeWidgetActif = axe;
       afficherWidgetAxesPrincipaux();
@@ -1095,7 +1093,6 @@
         });
       } else {
         const cfg = AXES_CONFIG[axeWidgetActif];
-        // Tri par polarisation (écart absolu à 0) si plafonnement nécessaire, puis tri de -2 à +2 pour le graphique
         const parPolarisation = visibles
           .map(c => ({ c, score: getScoreAxe9(c.id, axeWidgetActif) }))
           .sort((a, b) => Math.abs(b.score) - Math.abs(a.score));
@@ -1633,7 +1630,6 @@
       }
     }
 
-    // PAGE 4 : SONDAGES (SOUS-PAGES TOUR 1, TOUR 2 INTERACTIF, PARRAINAGES)
     function changerSousPageSondages(sousPage) {
       sousPageSondagesActif = sousPage;
       ["T1", "T2", "PARR"].forEach(sp => {
@@ -1736,7 +1732,6 @@
       const reportPctA = parseInt(document.getElementById("slider-report-t2").value, 10);
       document.getElementById("val-rep-A").textContent = reportPctA + "%";
 
-      // Recherche d'un sondage T2 dédié dans appData.sondages_tour2 s'il existe, sinon projection interactive basée sur T1 + reports
       const duelSheet = (appData.sondages_tour2 || []).find(d =>
         (d.candidat_a_id === idA && d.candidat_b_id === idB) || (d.candidat_a_id === idB && d.candidat_b_id === idA)
       );
@@ -1750,7 +1745,7 @@
           scoreA = parseFloat(duelSheet.score_b_pct || 50);
           scoreB = parseFloat(duelSheet.score_a_pct || 50);
         }
-        sourceInfo = `Sondage mesuré (${duelSheet.institut_source || "Agrégat"})`;
+        sourceInfo = `Sondage mesuré (${duelSheet.institut_source || "Agrégat"}${duelSheet.date_sondage ? " • " + duelSheet.date_sondage : ""})`;
       } else {
         const t1A = parseFloat((appData.sondages.find(s => s.candidat_id === idA) || {}).intention_tour_1_pct || 10);
         const t1B = parseFloat((appData.sondages.find(s => s.candidat_id === idB) || {}).intention_tour_1_pct || 10);
