@@ -56,7 +56,7 @@
     </div>
 
     <nav class="max-w-7xl mx-auto px-4 flex gap-4 overflow-x-auto text-xs sm:text-sm mt-1 border-t border-slate-800 pt-2">
-      <a href="#accueil" id="nav-accueil" class="pb-2 whitespace-nowrap tab-active">1. Vue d'ensemble</a>
+      <a href="#accueil" id="nav-accueil" class="pb-2 whitespace-nowrap tab-active">1. Vue d'ensemble & 9 Axes</a>
       <a href="#clivages" id="nav-clivages" class="pb-2 whitespace-nowrap tab-inactive">2. Clivages & Radar</a>
       <a href="#scopes" id="nav-scopes" class="pb-2 whitespace-nowrap tab-inactive">3. Économie & 9 Thèmes</a>
       <a href="#sondages" id="nav-sondages" class="pb-2 whitespace-nowrap tab-inactive">4. Sondages & Parrainages</a>
@@ -84,31 +84,42 @@
 
   <main class="max-w-7xl mx-auto px-4 py-6">
 
-    <!-- PAGE 1 : VUE D'ENSEMBLE (9 AXES + DÉTAILS GRAPHIQUES + RECHERCHE DÉCLARATIONS) -->
+    <!-- PAGE 1 : VUE D'ENSEMBLE + LISTE DES 9 AXES + DÉTAIL GRAPHIQUE PAR AXE -->
     <section id="page-accueil" class="space-y-6">
 
-      <!-- BLOC 1 : PANORAMA DES 9 AXES (VUE GLOBALE + DÉTAIL PAR AXE) -->
+      <!-- BLOC 1 : SYNTHÈSE GRAPHIQUE ET LISTE COMPLÈTE DES 9 AXES -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Panorama Programmatique</span>
-            <h2 class="text-base font-bold text-slate-900">Synthèse des 9 Axes & Détail par Thème (-2 à +2)</h2>
+            <h2 class="text-base font-bold text-slate-900">Les 9 Axes de Clivage (-2 à +2) : Vue Globale & Détails</h2>
           </div>
           <div class="flex flex-wrap gap-1.5 text-xs">
-            <button onclick="selectionnerAxeWidget('SYNTHESE_9')" id="btn-widget-SYNTHESE_9" class="px-3 py-1 rounded-lg font-bold border">📊 Vue globale 9 axes</button>
+            <button onclick="selectionnerAxeWidget('SYNTHESE_9')" id="btn-widget-SYNTHESE_9" class="px-3 py-1 rounded-lg font-bold border">📊 Graphe des 9 axes</button>
           </div>
         </div>
 
+        <!-- Boutons d'accès direct aux 9 axes -->
         <div id="widget-boutons-axes" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Zone graphique dynamique (Radar 9 axes OU Barres horizontales de l'axe sélectionné) -->
         <div id="widget-contenu-axe" class="bg-slate-50 rounded-xl border border-slate-200 p-4"></div>
+
+        <!-- Liste permanente des 9 axes avec leurs pôles -2 et +2 et classement rapide -->
+        <div class="pt-2">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase text-slate-700">Liste complète des 9 axes (cliquez sur un axe pour afficher son graphique détaillé)</h3>
+          </div>
+          <div id="grille-liste-9-axes-accueil" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
       </div>
 
-      <!-- BLOC 2 : RECHERCHE PLEIN TEXTE DANS LES DÉCLARATIONS DE TOUS LES CANDIDATS -->
+      <!-- BLOC 2 : RECHERCHE PLEIN TEXTE DANS LES DÉCLARATIONS -->
       <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-3">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-purple-600">Veille & Verbatim</span>
-            <h3 class="text-sm font-bold text-slate-900">Rechercher un mot ou une prise de position sur tous les candidats</h3>
+            <h3 class="text-sm font-bold text-slate-900">Rechercher un mot ou une prise de position sur un ou tous les candidats</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <input type="text" id="recherche-decl-globale" oninput="filtrerDeclarationsGlobales()" placeholder="Ex : retraite, nucléaire, dette, Ukraine, SMIC..." class="border border-slate-300 rounded-lg px-3 py-1.5 w-64 sm:w-72 bg-slate-50 focus:bg-white">
@@ -149,7 +160,7 @@
       <div id="grille-cartes-courtes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- PAGE 2 : CLIVAGES & RADAR (AVEC SIGNIFICATION EXPLICITE DE -2 ET +2) -->
+    <!-- PAGE 2 : CLIVAGES & RADAR -->
     <section id="page-clivages" class="hidden space-y-6">
       <div class="bg-white rounded-xl border border-slate-200 p-5 space-y-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
@@ -181,7 +192,6 @@
               <select id="select-axe-y" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-semibold"></select>
             </div>
           </div>
-          <!-- Légende explicite des pôles -2 et +2 -->
           <div id="legende-poles-2d" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200"></div>
         </div>
 
@@ -206,7 +216,6 @@
           </div>
         </div>
 
-        <!-- Référentiel complet des 9 axes toujours lisible -->
         <div class="pt-3 border-t border-slate-100">
           <h3 class="text-xs font-bold uppercase text-slate-600 mb-2.5">Signification des pôles (-2 et +2) pour chaque axe</h3>
           <div id="grille-explication-9-axes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
@@ -214,13 +223,13 @@
       </div>
     </section>
 
-    <!-- PAGE 3 : ÉCONOMIE & 9 THÈMES (UN GRAPHIQUE SUR CHAQUE SOUS-ONGLET) -->
+    <!-- PAGE 3 : ÉCONOMIE & 9 THÈMES -->
     <section id="page-scopes" class="hidden space-y-6">
       <div class="bg-white rounded-xl border border-slate-200 p-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
           <div>
             <h2 class="text-lg font-bold text-slate-800">Comparateur Thématique & Audit Budgétaire</h2>
-            <p class="text-xs text-slate-500">Visualisation graphique et tableau comparatif détaillé pour chacun des 9 thèmes.</p>
+            <p class="text-xs text-slate-500">Graphique dédié et tableau comparatif détaillé pour chacun des 9 thèmes.</p>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
             <input type="text" id="filtre-texte-scope" placeholder="Rechercher..." class="border border-slate-300 rounded-lg px-3 py-1.5">
@@ -236,7 +245,7 @@
       </div>
     </section>
 
-    <!-- PAGE 4 : SONDAGES & PARRAINAGES (AVEC GRAPHIQUES) -->
+    <!-- PAGE 4 : SONDAGES & PARRAINAGES -->
     <section id="page-sondages" class="hidden space-y-5">
       <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex flex-wrap gap-2">
@@ -385,61 +394,60 @@
   <script>
     const AXES_LISTE = ["Economie", "Ecologie", "Securite", "Europe", "Immigration", "Social", "Retraites", "Institutions", "Sante_Education"];
 
-    // Définitions univoques de chaque axe et de ses deux pôles (-2 et +2)
     const AXES_CONFIG = {
       Economie: {
-        label: "Interventionnisme vs Libéralisme",
+        label: "1. Interventionnisme vs Libéralisme",
         poleNeg: "-2 : Interventionnisme & hausse impôts",
         polePos: "+2 : Libéralisme & baisse dépenses",
-        desc: "Mesure le rôle de l'État dans l'économie : hausses d'impôts ciblées et dépenses publiques (-2) vs baisse des prélèvements et réduction des dépenses (+2)."
+        desc: "Rôle de l'État dans l'économie : hausses d'impôts ciblées et dépenses publiques (-2) vs baisse des prélèvements et réduction des dépenses (+2)."
       },
       Ecologie: {
-        label: "Mix Énergétique (Nucléaire vs EnR)",
+        label: "2. Mix Énergétique (Nucléaire vs EnR)",
         poleNeg: "-2 : Priorité au Nucléaire (EPR2)",
         polePos: "+2 : Priorité aux Renouvelables & Sobriété",
-        desc: "Mesure la stratégie de décarbonation : relance massive du nucléaire et levée des normes (-2) vs sortie du nucléaire, éolien/solaire et sobriété écologique (+2)."
+        desc: "Stratégie de décarbonation : relance massive du nucléaire et levée des normes (-2) vs sortie du nucléaire, éolien/solaire et sobriété écologique (+2)."
       },
       Securite: {
-        label: "Prévention vs Fermeté Pénale",
+        label: "3. Prévention vs Fermeté Pénale",
         poleNeg: "-2 : Prévention & réinsertion",
         polePos: "+2 : Fermeté pénale & peines planchers",
-        desc: "Mesure la politique de sécurité et de justice : prévention sociale et alternatives à la prison (-2) vs peines planchers, places de prison et pouvoirs policiers accrus (+2)."
+        desc: "Politique de sécurité et de justice : prévention sociale et alternatives à la prison (-2) vs peines planchers, places de prison et pouvoirs policiers accrus (+2)."
       },
       Europe: {
-        label: "Souveraineté vs Intégration UE",
+        label: "4. Souveraineté vs Intégration UE",
         poleNeg: "-2 : Primauté nationale / Rupture traités",
         polePos: "+2 : Intégration & défense européenne",
-        desc: "Mesure le rapport à l'Union européenne : primauté du droit français et désobéissance aux traités (-2) vs fédéralisme budgétaire et défense commune (+2)."
+        desc: "Rapport à l'Union européenne : primauté du droit français et désobéissance aux traités (-2) vs fédéralisme budgétaire et défense commune (+2)."
       },
       Immigration: {
-        label: "Accueil vs Restriction Migratoire",
+        label: "5. Accueil vs Restriction Migratoire",
         poleNeg: "-2 : Régularisation & accueil",
         polePos: "+2 : Quotas stricts & priorité nationale",
-        desc: "Mesure la politique migratoire : régularisation des travailleurs et droit du sol (-2) vs plafonds annuels, fin du droit du sol et restriction des aides (+2)."
+        desc: "Politique migratoire : régularisation des travailleurs et droit du sol (-2) vs plafonds annuels, fin du droit du sol et restriction des aides (+2)."
       },
       Social: {
-        label: "Protection Sociale vs Conditionnalité",
+        label: "6. Protection Sociale vs Conditionnalité",
         poleNeg: "-2 : Hausse SMIC & droits universels",
         polePos: "+2 : Flexibilité & contreparties RSA",
-        desc: "Mesure la politique du travail et des solidarités : hausse forte du SMIC et baisse du temps de travail (-2) vs flexibilité du marché et heures d'activité obligatoires pour le RSA (+2)."
+        desc: "Politique du travail et des solidarités : hausse forte du SMIC et baisse du temps de travail (-2) vs flexibilité du marché et heures d'activité obligatoires pour le RSA (+2)."
       },
       Retraites: {
-        label: "Retraite à 60-62 ans vs 64-65 ans",
+        label: "7. Retraite à 60-62 ans vs 64-65 ans",
         poleNeg: "-2 : Retour à 60 ou 62 ans",
         polePos: "+2 : Maintien 64 ans / Capitalisation",
-        desc: "Mesure l'âge légal de départ à la retraite : abrogation de la réforme et retour à 60-62 ans (-2) vs maintien à 64 ans ou recul à 65 ans avec dose de capitalisation (+2)."
+        desc: "Âge légal de départ à la retraite : abrogation de la réforme et retour à 60-62 ans (-2) vs maintien à 64 ans ou recul à 65 ans avec dose de capitalisation (+2)."
       },
       Institutions: {
-        label: "VIe République & RIC vs Ve République",
+        label: "8. VIe République & RIC vs Ve République",
         poleNeg: "-2 : VIe République, RIC & proportionnelle",
         polePos: "+2 : Stabilité de la Ve République",
-        desc: "Mesure l'organisation des pouvoirs : assemblée constituante, Référendum d'Initiative Citoyenne et proportionnelle intégrale (-2) vs maintien des institutions actuelles (+2)."
+        desc: "Organisation des pouvoirs : assemblée constituante, Référendum d'Initiative Citoyenne et proportionnelle intégrale (-2) vs maintien des institutions actuelles (+2)."
       },
       Sante_Education: {
-        label: "Service Public Unifié vs Autonomie",
+        label: "9. Service Public Unifié vs Autonomie",
         poleNeg: "-2 : Service public & régulation d'État",
         polePos: "+2 : Autonomie & rémunération au mérite",
-        desc: "Mesure la gestion de l'hôpital et de l'école : recrutements publics massifs et régulation de l'installation des médecins (-2) vs autonomie des établissements et mérite (+2)."
+        desc: "Gestion de l'hôpital et de l'école : recrutements publics massifs et régulation de l'installation des médecins (-2) vs autonomie des établissements et mérite (+2)."
       }
     };
 
@@ -612,7 +620,7 @@
     }
 
     function chargerDonnees(forcerReseau = false) {
-      const cacheStr = localStorage.getItem("obs27_local_v6");
+      const cacheStr = localStorage.getItem("obs27_local_v7");
       if (cacheStr) {
         try {
           appData = JSON.parse(cacheStr);
@@ -620,7 +628,7 @@
         } catch (e) {}
       }
 
-      const cacheTs = Number(localStorage.getItem("obs27_local_ts_v6") || 0);
+      const cacheTs = Number(localStorage.getItem("obs27_local_ts_v7") || 0);
       if (!forcerReseau && appData && (Date.now() - cacheTs < 15 * 60 * 1000)) return;
 
       document.getElementById("badge-maj").textContent = "↻ Synchro...";
@@ -630,8 +638,8 @@
         appData = data;
         appData.candidats.sort(() => Math.random() - 0.5);
         try {
-          localStorage.setItem("obs27_local_v6", JSON.stringify(appData));
-          localStorage.setItem("obs27_local_ts_v6", String(Date.now()));
+          localStorage.setItem("obs27_local_v7", JSON.stringify(appData));
+          localStorage.setItem("obs27_local_ts_v7", String(Date.now()));
         } catch (e) {}
         initialiserApresChargement();
       };
@@ -644,7 +652,7 @@
     }
 
     function forcerSynchronisation() {
-      localStorage.removeItem("obs27_local_ts_v6");
+      localStorage.removeItem("obs27_local_ts_v7");
       chargerDonnees(true);
     }
 
@@ -824,7 +832,7 @@
         ? AXES_ETENDUS_FALLBACK[candidatId][axe] : 0;
     }
 
-    // PAGE 1 : WIDGET 9 AXES (SYNTHÈSE GLOBALE + GRAPHIQUE PAR AXE)
+    // PAGE 1 : GRAPHIQUE 9 AXES + LISTE PERMANENTE DES 9 AXES + DÉTAIL PAR AXE
     function selectionnerAxeWidget(axe) {
       axeWidgetActif = axe;
       afficherWidgetAxesPrincipaux();
@@ -845,8 +853,36 @@
       const visibles = appData.candidats.filter(c => candidatsVisibles.has(c.id));
       const zone = document.getElementById("widget-contenu-axe");
 
+      // Liste permanente des 9 axes affichée en permanence sous le graphique
+      document.getElementById("grille-liste-9-axes-accueil").innerHTML = AXES_LISTE.map(axe => {
+        const cfg = AXES_CONFIG[axe];
+        const actif = axe === axeWidgetActif;
+        const classes = visibles.map(c => ({ c, s: getScoreAxe9(c.id, axe) })).sort((a, b) => a.s - b.s);
+        const minC = classes[0];
+        const maxC = classes[classes.length - 1];
+        return `
+          <div onclick="selectionnerAxeWidget('${axe}')" class="p-3 rounded-xl border ${actif ? 'border-blue-600 bg-blue-50/40 ring-1 ring-blue-500' : 'border-slate-200 bg-slate-50 hover:border-blue-400'} cursor-pointer transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="font-bold text-slate-900">${cfg.label}</span>
+                <span class="text-[10px] font-bold text-blue-600">Voir graphe →</span>
+              </div>
+              <div class="text-[11px] space-y-0.5 mb-2">
+                <div class="text-indigo-800 font-semibold">${cfg.poleNeg}</div>
+                <div class="text-amber-800 font-semibold">${cfg.polePos}</div>
+              </div>
+            </div>
+            ${minC && maxC ? `
+              <div class="pt-1.5 border-t border-slate-200/80 flex justify-between text-[10px] text-slate-600">
+                <span>Pôle -2 : <strong>${extraireNomFamille(minC.c.nom)} (${minC.s})</strong></span>
+                <span>Pôle +2 : <strong>${extraireNomFamille(maxC.c.nom)} (+${maxC.s})</strong></span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+
       if (axeWidgetActif === "SYNTHESE_9") {
-        // Vue globale sur les 9 axes simultanément (Graphique Radar / Amplitude des 9 axes)
         const moyennes = AXES_LISTE.map(axe => {
           if (!visibles.length) return 0;
           const sum = visibles.reduce((acc, c) => acc + getScoreAxe9(c.id, axe), 0);
@@ -861,16 +897,8 @@
               <canvas id="chart-widget-axe"></canvas>
             </div>
             <div class="space-y-2 text-xs">
-              <div class="font-bold text-slate-900">Dispersion des ${visibles.length} candidats affichés sur les 9 axes</div>
-              <p class="text-slate-600 leading-relaxed">Le graphique montre la moyenne des candidats sélectionnés ainsi que l'amplitude entre les positions les plus basses (-2) et les plus hautes (+2). Cliquez sur un des 9 boutons ci-dessus pour inspecter chaque axe candidat par candidat.</p>
-              <div class="grid grid-cols-1 gap-1 pt-1">
-                ${AXES_LISTE.map((axe, i) => `
-                  <div onclick="selectionnerAxeWidget('${axe}')" class="flex justify-between px-2 py-1 rounded bg-white border border-slate-200 hover:border-blue-400 cursor-pointer">
-                    <span class="font-medium text-slate-700">${AXES_CONFIG[axe].label}</span>
-                    <span class="font-mono font-bold text-blue-700">Moy. ${moyennes[i] > 0 ? '+' + moyennes[i] : moyennes[i]}</span>
-                  </div>
-                `).join("")}
-              </div>
+              <div class="font-bold text-slate-900">Graphique global des 9 axes (${visibles.length} candidats)</div>
+              <p class="text-slate-600 leading-relaxed">Visualisation simultanée de la moyenne et des extrêmes (-2 à +2) sur les 9 thèmes. Cliquez sur l'un des 9 axes ci-dessous pour afficher le graphique détaillé de tous les candidats sur cet axe.</p>
             </div>
           </div>
         `;
@@ -881,15 +909,14 @@
           data: {
             labels: AXES_LISTE.map(a => AXES_CONFIG[a].label),
             datasets: [
-              { label: "Moyenne des candidats visibles", data: moyennes, borderColor: "#2563eb", backgroundColor: "rgba(37, 99, 235, 0.18)", borderWidth: 2 },
-              { label: "Max (+2)", data: maxs, borderColor: "#d97706", borderDash: [4, 4], fill: false, pointRadius: 2 },
-              { label: "Min (-2)", data: mins, borderColor: "#4f46e5", borderDash: [4, 4], fill: false, pointRadius: 2 }
+              { label: "Moyenne des candidats affichés", data: moyennes, borderColor: "#2563eb", backgroundColor: "rgba(37, 99, 235, 0.18)", borderWidth: 2 },
+              { label: "Maximum (+2)", data: maxs, borderColor: "#d97706", borderDash: [4, 4], fill: false, pointRadius: 2 },
+              { label: "Minimum (-2)", data: mins, borderColor: "#4f46e5", borderDash: [4, 4], fill: false, pointRadius: 2 }
             ]
           },
           options: { animation: false, responsive: true, maintainAspectRatio: false, scales: { r: { min: -2, max: 2, ticks: { stepSize: 1 } } } }
         });
       } else {
-        // Vue détaillée sur 1 axe : Graphique en barres horizontales + cartes cliquables
         const cfg = AXES_CONFIG[axeWidgetActif];
         const classes = visibles
           .map(c => ({ c, score: getScoreAxe9(c.id, axeWidgetActif) }))
@@ -901,6 +928,7 @@
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold shrink-0">
               <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">${cfg.poleNeg}</span>
               <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900">${cfg.polePos}</span>
+              <button onclick="selectionnerAxeWidget('SYNTHESE_9')" class="px-2 py-0.5 rounded bg-slate-800 text-white">↩ Retour graphe 9 axes</button>
             </div>
           </div>
           <div class="bg-white p-3 rounded-xl border border-slate-200 h-72 mb-3">
@@ -1267,7 +1295,6 @@
       changerScope(scopeActif);
     }
 
-    // PAGE 3 : UN GRAPHIQUE SUR CHACUN DES 9 SOUS-ONGLETS THÉMATIQUES
     function changerScope(scope) {
       scopeActif = scope;
       document.querySelectorAll(".scope-btn").forEach(b => b.className = "scope-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700");
