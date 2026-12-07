@@ -1,5 +1,61 @@
 <!DOCTYPE html>
 <html lang="fr">
+
+  <!-- Icône iOS & Android haute définition générée automatiquement -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Obs. 2027" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="favicon-link" rel="icon" type="image/png" href="" />
+
+  <script>
+    (function genererIconeApp() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 180;
+      canvas.height = 180;
+      const ctx = canvas.getContext("2d");
+
+      // Fond dégradé bleu nuit institutionnel
+      const grad = ctx.createLinearGradient(0, 0, 180, 180);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(1, "#1e3a8a");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 180, 180);
+
+      // Liseré tricolore discret en haut
+      ctx.fillStyle = "#2563eb";
+      ctx.fillRect(0, 0, 60, 10);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(60, 0, 60, 10);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(120, 0, 60, 10);
+
+      // Cercle central lumineux
+      ctx.beginPath();
+      ctx.arc(90, 84, 52, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(37, 99, 235, 0.25)";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#60a5fa";
+      ctx.stroke();
+
+      // Texte "27"
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 56px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("27", 90, 86);
+
+      // Mention sous le cercle
+      ctx.fillStyle = "#93c5fd";
+      ctx.font = "bold 14px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("PRÉSIDENTIELLE", 90, 154);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      document.getElementById("apple-touch-icon-link").href = dataUrl;
+      document.getElementById("favicon-link").href = dataUrl;
+    })();
+  </script>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
