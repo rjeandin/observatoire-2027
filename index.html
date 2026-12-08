@@ -38,7 +38,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
   <title>Observatoire Présidentielle 2027 — v2.2</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=2.2" />
+  <link rel="stylesheet" href="assets/css/app.css?v=2.2.1" />
 </head>
 <body>
 
@@ -298,23 +298,39 @@
     <div class="panel-box">
       <h2>Chiffrages des programmes & sensibilité de la dette (croissance, taux OAT 10 ans)</h2>
       <p class="panel-desc">Montants de l'onglet <code>Audit_Budgetaire</code> (source du chiffrage à compléter dans la base). La colonne « simulée » est un <strong>calcul mécanique de sensibilité</strong>, pas une prévision : chaque point de croissance en moins par rapport à l'hypothèse du candidat ajoute 3,2 points de dette/PIB, chaque point de taux OAT au-dessus de 3,1 % en ajoute 2,5. Références : <code>UE_CROISS</code>, <code>OAT_10A</code> (onglet Benchmarks).</p>
+      <div class="bi-card" id="bi-hyp"></div>
+
+      <!-- v2.2.1 : curseurs placés juste au-dessus du graphique qu'ils modifient -->
+      <div class="bi-card bi-sim">
+        <h3>2. Dette publique 2032 : annoncée vs recalculée</h3>
+        <p class="bi-note">Choisissez une conjoncture : la dette 2032 de chaque candidat est recalculée en direct (point orange) et comparée à son annonce (rond vide).</p>
+        <div class="bi-presets" role="group" aria-label="Scénarios rapides">
+          <button type="button" class="btn" id="bi-preset-cand" onclick="setBudgetPreset('candidat')">Hypothèse de chaque candidat</button>
+          <button type="button" class="btn" id="bi-preset-ref" onclick="setBudgetPreset('reference')">Référence Commission européenne</button>
+        </div>
       <div class="grid-2">
         <div class="slider-group">
           <div class="slider-header">
             <span>Taux de croissance annuel du PIB (Réf. UE : 1,2 %)</span>
             <span id="sim-growth-val">1,2 %</span>
           </div>
-          <input type="range" id="sim-growth" min="0.5" max="2.5" step="0.1" value="1.2" oninput="renderBudgetTable()" />
+          <input type="range" id="sim-growth" min="0.5" max="2.5" step="0.1" value="1.2" oninput="BUDGET_MODE='slider'; renderBudgetTable()" />
         </div>
         <div class="slider-group">
           <div class="slider-header">
             <span>Taux souverain France OAT 10 ans (Réf. AFT : 3,1 %)</span>
             <span id="sim-oat-val">3,1 %</span>
           </div>
-          <input type="range" id="sim-oat" min="2.0" max="5.5" step="0.1" value="3.1" oninput="renderBudgetTable()" />
+          <input type="range" id="sim-oat" min="2.0" max="5.5" step="0.1" value="3.1" oninput="BUDGET_MODE='slider'; renderBudgetTable()" />
         </div>
       </div>
-      <div id="budget-insights" class="budget-insights"></div>
+        <div class="bi-summary" id="bi-summary" aria-live="polite"></div>
+        <div id="bi-debt"></div>
+      </div>
+
+      <div class="bi-card" id="bi-solde"></div>
+      <p class="bi-warn" id="bi-warn"></p>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -629,7 +645,7 @@
 <script src="assets/js/selection.js?v=2.0"></script>
 <script src="assets/js/hemicycle.js?v=2.0"></script>
 <script src="assets/js/questions.js?v=2.1.1"></script>
-<script src="assets/js/app.js?v=2.2"></script>
+<script src="assets/js/app.js?v=2.2.1"></script>
 <script src="assets/js/mobile.js?v=2.1"></script>
 </body>
 </html>

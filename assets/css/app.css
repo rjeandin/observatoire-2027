@@ -1098,3 +1098,9 @@ header.header-collapsed .header-meta { display: none; }
   .bi-row { grid-template-columns: 1fr 1fr; }
   .bi-row .bi-val { grid-column: 1 / -1; padding-left: 14px; }
 }
+/* v2.2.1 — curseurs au-dessus du graphique dette */
+.bi-sim, #bi-hyp, #bi-solde { margin-bottom: 12px; }
+.bi-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.bi-presets .btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.bi-summary { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 0.86rem; margin: 4px 0 10px; }
+input[type=range].dimmed { opacity: 0.4; }
