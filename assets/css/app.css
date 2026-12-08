@@ -1,6 +1,7 @@
 /* ==========================================================================
    Observatoire Présidentielle 2027 — Feuille de style
-   Version : v1.5 (2026-12-08)
+   Version : v2.0 (2026-12-08)
+   v2.0 : onglet Questions & Mon match, réglage de la taille du texte.
    v1.5 : extraction du CSS hors de index.html, menu défilable avec flèches,
           barre de sélection globale, hémicycle 5 arcs, barre de progression.
    ========================================================================== */
@@ -810,4 +811,87 @@ svg#hemicycleSvg { width: 100%; height: auto; display: block; }
   background: var(--surface-alt);
   border: 1px dashed var(--line);
   border-radius: 8px;
+}
+
+/* ==========================================================================
+   v2.0 — Taille du texte, Questions & Mon match
+   ========================================================================== */
+.font-ctrl { display: inline-flex; border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; overflow: hidden; }
+.font-ctrl button {
+  background: rgba(255,255,255,0.08); color: #fff; border: 0; padding: 6px 10px;
+  font-weight: 800; cursor: pointer; font-size: 0.82rem; line-height: 1;
+}
+.font-ctrl button + button { border-left: 1px solid rgba(255,255,255,0.25); }
+.font-ctrl button:hover, .font-ctrl button:focus-visible { background: rgba(255,255,255,0.22); outline: none; }
+.btn-small {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+  border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.btn-small:hover { border-color: var(--accent); color: var(--accent); }
+.notice-box {
+  background: var(--accent-soft); border: 1px solid #bfdbfe; border-radius: 10px;
+  padding: 12px 14px; font-size: 0.86rem; color: var(--ink-soft);
+}
+.q-layout { align-items: start; }
+.q-sticky { position: sticky; top: 120px; max-height: calc(100vh - 140px); overflow: auto; }
+.q-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; font-size: 0.85rem; }
+.q-toolbar select { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.85rem; }
+.q-count { color: var(--ink-muted); font-weight: 600; margin-right: auto; }
+.q-list { display: grid; gap: 12px; }
+.q-card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--surface); }
+.q-card.answered { border-color: #93c5fd; box-shadow: inset 3px 0 0 var(--accent); }
+.q-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.74rem; color: var(--ink-muted); }
+.q-id { background: var(--navy); color: #fff; border-radius: 6px; padding: 1px 6px; font-weight: 800; }
+.q-npos { margin-left: auto; }
+.q-title { font-size: 0.98rem; margin: 6px 0 4px; }
+.q-enjeu { font-size: 0.8rem; color: var(--ink-soft); margin: 0 0 8px; }
+.q-opts { display: grid; gap: 6px; }
+.q-opt {
+  display: flex; gap: 8px; align-items: flex-start; padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: 8px; cursor: pointer; font-size: 0.86rem; background: var(--surface-alt);
+}
+.q-opt input { margin-top: 3px; }
+.q-opt.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.q-opt.q-none { color: var(--ink-muted); font-style: italic; }
+.q-opt.q-none.on { background: var(--surface-alt); border-color: var(--ink-muted); font-weight: 400; }
+.q-weight { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 0.78rem; color: var(--ink-muted); }
+.q-w { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 2px 10px; font-size: 0.76rem; cursor: pointer; }
+.q-w.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.q-w:disabled { opacity: 0.45; cursor: not-allowed; }
+.q-quote { color: var(--ink-soft); font-style: italic; }
+.q-method { margin-top: 12px; font-size: 0.8rem; color: var(--ink-soft); }
+.q-method summary { cursor: pointer; font-weight: 700; }
+.match-row { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: var(--surface); }
+.match-row summary {
+  display: grid; grid-template-columns: 26px 34px minmax(110px, 1fr) minmax(90px, 1.2fr) auto;
+  gap: 10px; align-items: center; padding: 8px 10px; cursor: pointer; list-style: none;
+}
+.match-row summary::-webkit-details-marker { display: none; }
+.match-rank { font-weight: 800; color: var(--navy); text-align: center; }
+.match-name { display: flex; flex-direction: column; line-height: 1.2; font-size: 0.86rem; }
+.match-name small { color: var(--ink-muted); font-size: 0.72rem; }
+.match-bar { position: relative; height: 20px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.match-fill { position: absolute; inset: 0 auto 0 0; background: #3b82f6; }
+.match-bar b { position: relative; display: block; text-align: center; font-size: 0.74rem; line-height: 18px; color: var(--ink); }
+.match-bar b.muted { color: var(--ink-muted); font-weight: 500; }
+.match-cov { font-size: 0.72rem; color: var(--ink-muted); white-space: nowrap; }
+.match-sub { font-size: 0.82rem; color: var(--ink-muted); margin: 14px 0 6px; }
+.q-why { font-size: 0.78rem; }
+.q-why .num, .q-matrix-table .num { text-align: right; white-space: nowrap; }
+.q-matrix-table { font-size: 0.78rem; }
+.q-matrix-table th.mx-q { text-align: left; font-weight: 500; min-width: 240px; text-transform: none; letter-spacing: 0; color: var(--ink); background: var(--surface); }
+.q-matrix-table th.mx-q span { font-weight: 800; color: var(--navy); }
+.q-matrix-table th.mx-cand { text-align: center; min-width: 44px; }
+.q-matrix-table th.mx-cand small { display: block; font-weight: 500; color: var(--ink-muted); font-size: 0.66rem; }
+.mx-cell { text-align: center; font-weight: 800; border: 1px solid #fff; }
+.mx-empty { color: #94a3b8; background: var(--surface-alt); font-weight: 400; }
+.cliv-row { margin-bottom: 10px; }
+.cliv-head { display: flex; gap: 6px; align-items: baseline; font-size: 0.84rem; }
+.cliv-head small { color: var(--ink-muted); }
+.cliv-score { margin-left: auto; font-weight: 800; color: var(--navy); }
+.cliv-dist { display: flex; height: 12px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); margin-top: 4px; }
+@media (max-width: 900px) {
+  .q-sticky { position: static; max-height: none; }
+  .match-row summary { grid-template-columns: 22px 34px 1fr; }
+  .match-bar, .match-cov { grid-column: 1 / -1; }
 }

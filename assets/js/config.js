@@ -10,7 +10,7 @@
    ========================================================================== */
 
 const APP_CONFIG = {
-  VERSION: "v1.6",
+  VERSION: "v2.0",
   BUILD_DATE: "2026-12-08",
 
   // Web App Apps Script (déploiement public). Renvoie le JSON à jour avec ?format=json
@@ -18,6 +18,7 @@ const APP_CONFIG = {
 
   // Instantané versionné dans GitHub (rafraîchi automatiquement par .github/workflows/refresh-data.yml)
   SNAPSHOT_URL: "data/Export_Public.json",
+  QUESTIONS_URL: "data/questions.json",
 
   // Délai maximal d'attente de la Web App (ms) avant de rester sur l'instantané
   WEBAPP_TIMEOUT_MS: 25000,

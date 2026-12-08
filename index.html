@@ -2,7 +2,7 @@
 <!--
   ==========================================================================
   Observatoire Présidentielle 2027 — page d'accueil (GitHub Pages)
-  Version : v1.6 (2026-12-08)
+  Version : v2.0 (2026-12-08)
 
   Architecture :
     index.html                 structure de la page (ce fichier, sans données)
@@ -12,11 +12,15 @@
     assets/js/data.js          chargement : data/Export_Public.json puis Web App
     assets/js/selection.js     barre de sélection globale + mini-fiche
     assets/js/hemicycle.js     hémicycle 5 arcs
+    assets/js/questions.js     banque de questions, Mon match, matrice, clivantes
     assets/js/app.js           rendu des onglets
     data/Export_Public.json    instantané des données (mis à jour par GitHub Actions)
+    data/questions.json        instantané de la banque de questions (secours)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v1.6 neutralité (plus de notes internes, ordre tiré au sort,
+  Historique : v2.0 onglet « Questions & Mon match », taille du texte réglable,
+               hémicycle plus contrasté.
+               v1.6 neutralité (plus de notes internes, ordre tiré au sort,
                charte, complétude des sources, signalement d'erreur).
                v1.5 menu défilable + flèches, barre de sélection globale,
                hémicycle 5 arcs, barre de progression, code et données séparés.
@@ -27,8 +31,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
-  <title>Observatoire Présidentielle 2027 — v1.6</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=1.6" />
+  <title>Observatoire Présidentielle 2027 — v2.0</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=2.0" />
 </head>
 <body>
 
@@ -38,7 +42,7 @@
     <div class="brand">
       <div class="tricolore"></div>
       <div>
-        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v1.6</span></h1>
+        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.0</span></h1>
         <p id="header-subtitle">Chargement des données…</p>
         <p id="sync-status" class="sync-status" aria-live="polite"></p>
       </div>
@@ -52,6 +56,11 @@
         <span>Données du :</span>
         <b id="last-sync-label">—</b>
       </div>
+      <div class="font-ctrl" role="group" aria-label="Taille du texte">
+        <button type="button" onclick="setFontScale(-1)" title="Réduire la taille du texte" aria-label="Réduire la taille du texte">A−</button>
+        <button type="button" onclick="setFontScale(0)" title="Taille normale" aria-label="Taille du texte normale" id="font-reset">A</button>
+        <button type="button" onclick="setFontScale(1)" title="Agrandir la taille du texte" aria-label="Agrandir la taille du texte">A+</button>
+      </div>
       <button class="sync-btn" id="sync-btn" onclick="manualRefresh()" title="Recharger les données en direct depuis la base (Web App)">↻ Actualiser</button>
     </div>
   </div>
@@ -62,6 +71,7 @@
   <button type="button" class="nav-arrow" id="nav-left" aria-label="Faire défiler le menu vers la gauche">‹</button>
   <div class="nav-inner" id="main-nav-tabs" role="tablist">
     <button class="nav-tab active" data-tab="candidats">👥 Candidats & Programmes <span class="tab-badge" id="badge-cand">–</span></button>
+    <button class="nav-tab" data-tab="questions">❓ Questions & Mon match</button>
     <button class="nav-tab" data-tab="sondages">📊 Sondages & Parrainages</button>
     <button class="nav-tab" data-tab="budget">💶 Chiffrages & Sensibilité</button>
     <button class="nav-tab" data-tab="positionnement">🧭 Radar 9 Axes & Boussole</button>
@@ -157,6 +167,68 @@
   </section>
 
   <!-- TAB 2: SONDAGES & PARRAINAGES -->
+  <!-- v2.0 — QUESTIONS & MON MATCH -->
+  <section class="section-panel" id="panel-questions">
+    <div class="panel-box">
+      <h2>❓ Questions & Mon match</h2>
+      <p class="panel-desc">
+        35 questions factuelles réparties sur 9 thèmes, chacune avec des options ordonnées et un rappel neutre de l'enjeu.
+        Répondez à celles qui vous concernent (ou passez), indiquez leur importance : l'observatoire compare vos réponses aux
+        <strong>positions sourcées</strong> des candidats (citation + lien vers le document). Aucune position n'est déduite ni estimée.
+        Vos réponses restent dans votre navigateur et ne sont envoyées nulle part.
+      </p>
+      <p class="sync-status" id="q-source"></p>
+    </div>
+
+    <div class="grid-2 q-layout">
+      <div class="panel-box">
+        <div class="q-toolbar">
+          <select id="q-axe-filter" onchange="setQuestionAxe(this.value)" aria-label="Filtrer par thème"></select>
+          <span id="q-count" class="q-count"></span>
+          <button type="button" class="btn-small" onclick="resetAnswers()">Effacer mes réponses</button>
+        </div>
+        <div id="q-list" class="q-list"></div>
+      </div>
+      <div class="panel-box q-sticky">
+        <h2>🎯 Candidats les plus proches de vos réponses</h2>
+        <div class="q-toolbar">
+          <label><input type="radio" name="q-scope" value="all" checked onchange="setMatchScope(this.value)" /> Tous les candidats</label>
+          <label><input type="radio" name="q-scope" value="selection" onchange="setMatchScope(this.value)" /> Ma sélection</label>
+        </div>
+        <div id="q-match"></div>
+        <details class="q-method">
+          <summary>Comment est calculé le score ?</summary>
+          <p>Pour chaque question où vous avez répondu et où le candidat a une position sourcée : accord = 1 − écart entre les deux options / (nombre d'options − 1).
+          Le score est la moyenne de ces accords, pondérée par l'importance que vous avez choisie (1, 2 ou 3). Les questions sans position sourcée du candidat sont ignorées
+          et la couverture est affichée. En dessous de 3 questions comparables, aucun score n'est calculé.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h2>🧮 Matrice des positions (candidats sélectionnés)</h2>
+      <div id="q-matrix"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel-box">
+        <h2>⚡ Questions les plus clivantes</h2>
+        <p class="panel-desc">Classées par dispersion des positions sourcées des candidats (écart-type normalisé). Barre = répartition des candidats sur les options.</p>
+        <div id="q-clivantes"></div>
+      </div>
+      <div class="panel-box">
+        <h2>📋 Mesures de programme (onglet <code>Mesures</code>)</h2>
+        <p class="panel-desc">Une ligne par mesure, avec sa source et son statut de vérification. « à vérifier » = source à préciser (lien vers une page d'accueil).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Candidat</th><th>Thème</th><th>Mesure</th><th>Source</th><th>Statut</th></tr></thead>
+            <tbody id="q-mesures-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section-panel" id="panel-sondages">
     <div class="grid-2">
       <div class="panel-box">
@@ -509,14 +581,15 @@
 </div>
 
 <footer>
-  Observatoire Présidentielle 2027 — site v1.6 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
+  Observatoire Présidentielle 2027 — site v2.0 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
 </footer>
 
-<script src="assets/js/config.js?v=1.6"></script>
-<script src="assets/js/utils.js?v=1.6"></script>
-<script src="assets/js/data.js?v=1.6"></script>
-<script src="assets/js/selection.js?v=1.6"></script>
-<script src="assets/js/hemicycle.js?v=1.6"></script>
-<script src="assets/js/app.js?v=1.6"></script>
+<script src="assets/js/config.js?v=2.0"></script>
+<script src="assets/js/utils.js?v=2.0"></script>
+<script src="assets/js/data.js?v=2.0"></script>
+<script src="assets/js/selection.js?v=2.0"></script>
+<script src="assets/js/hemicycle.js?v=2.0"></script>
+<script src="assets/js/questions.js?v=2.0"></script>
+<script src="assets/js/app.js?v=2.0"></script>
 </body>
 </html>

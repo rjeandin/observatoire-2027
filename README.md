@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v1.6)
+## Architecture (v2.0)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v1.7)
+Apps Script  apps-script/Code.gs  (v1.8)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -51,8 +51,16 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v1.6 | 2026-12-08 |
-| Apps Script (Code.gs) | v1.7 | 2026-12-08 |
+| Site (index.html + assets) | v2.0 | 2026-12-08 |
+| Apps Script (Code.gs) | v1.8 | 2026-12-08 |
+
+### Site v2.0 — Questions & Mon match
+- Nouvel onglet **Questions & Mon match** : 35 questions sur 9 thèmes (onglet `Questions`), options ordonnées, rappel neutre de l'enjeu, « sans avis », importance 1 à 3 ; réponses gardées dans le navigateur uniquement.
+- Classement de proximité calculé sur les seules **positions sourcées** (onglet `Positions`, `source_url` obligatoire) ; couverture affichée ; pas de score sous 3 questions comparables ; détail « pourquoi » question par question avec citation et lien.
+- Matrice questions × candidats sélectionnés (teinte unique), questions les plus clivantes (dispersion), tableau des mesures (onglet `Mesures`) avec statut de vérification.
+- `data/questions.json` : instantané de secours de la banque tant que la Web App n'exporte pas encore les questions.
+- Réglage de la taille du texte (A− / A / A+, 87,5 % à 140 %), mémorisé dans le navigateur.
+- Hémicycle plus contrasté : fond et arcs pleins, pastilles hors sélection à 55 % avec contour gris, pastilles plus grandes, initiales sur toutes les pastilles.
 
 ### Site v1.6 — neutralité
 - Charte de neutralité publiée (onglet Méthodologie).
@@ -62,6 +70,11 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 - Tableau de complétude des sources par candidat ; indicateur « sources précises ».
 - Formulaire « Signaler une erreur » (enregistré dans Demandes_Features).
 - Radar 9 axes et boussole signalés comme cotations d'analystes.
+
+### Apps Script v1.8
+- Lit les nouveaux onglets `Questions`, `Positions`, `Mesures`, `Evaluations` et les ajoute au JSON (`questions`, `positions`, `mesures`, `evaluations`).
+- Une position n'est publiée que si elle a une `source_url` et un `position_index` dans l'échelle de la question ; la colonne `saisi_par` n'est jamais publiée.
+- Menu « ❓ Vérifier la banque de questions » : liste les lignes de `Positions` qui ne seraient pas publiées.
 
 ### Apps Script v1.7
 - Veille presse : type « Veille presse » (plus de classement par mots-clés) ; StressTest sans niveau de risque calculé ; statut de candidature jamais déduit ; notes internes retirées du JSON public.

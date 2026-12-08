@@ -792,6 +792,7 @@ function renderSelectionDependent() {
   renderMarqueursTable();
   renderJuridiqueAndEquipes();
   renderNewsFeed();
+  if (typeof renderQuestionsSelectionDependent === "function") renderQuestionsSelectionDependent();
 }
 
 function refreshAll() {
@@ -801,6 +802,7 @@ function refreshAll() {
   renderSelectionDependent();
   renderTour2Sim();
   renderMethodologie();
+  if (typeof renderQuestionsTab === "function") renderQuestionsTab();
 }
 
 let SELECTION_LOADED = false;
@@ -859,6 +861,26 @@ function initNav() {
   const fromHash = location.hash.replace("#", "");
   if (fromHash) showTab(fromHash, false);
 }
+
+/* ---------- v2.0 : taille du texte (A− / A / A+), mémorisée dans le navigateur ---------- */
+const FONT_SCALES = [87.5, 100, 112.5, 125, 140];
+const FONT_KEY = "obs2027.fontScale.v1";
+function currentFontIdx() {
+  let i = 1;
+  try { const raw = localStorage.getItem(FONT_KEY); const v = Number(raw); if (raw !== null && Number.isInteger(v) && FONT_SCALES[v]) i = v; } catch (e) { /* navigation privée */ }
+  return i;
+}
+function applyFontScale(i) {
+  document.documentElement.style.fontSize = FONT_SCALES[i] + "%";
+  const reset = document.getElementById("font-reset");
+  if (reset) reset.title = `Taille normale (actuelle : ${FONT_SCALES[i]} %)`;
+}
+function setFontScale(step) {
+  let i = step === 0 ? 1 : Math.min(FONT_SCALES.length - 1, Math.max(0, currentFontIdx() + step));
+  try { localStorage.setItem(FONT_KEY, String(i)); } catch (e) { /* navigation privée */ }
+  applyFontScale(i);
+}
+applyFontScale(currentFontIdx());
 
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeModal(); closeCompModal(); hideHoverCard(); }

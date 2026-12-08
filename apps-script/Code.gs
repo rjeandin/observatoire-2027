@@ -1,8 +1,13 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.7
- * Synchronisation des 19 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.8
+ * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Historique :
+ *  v1.8 (2026-12-08) — banque de questions (accompagne le site v2.0)
+ *    - nouveaux onglets lus : Questions, Positions, Mesures, Evaluations
+ *    - JSON : questions (actives), positions (sourcées uniquement), mesures, evaluations
+ *    - JSON public : colonne saisi_par jamais publiée
+ *    - menu : « Vérifier la banque de questions » (positions sans source, index hors échelle)
  *  v1.7 (2026-12-08) — neutralité (accompagne le site v1.6)
  *    - veille presse : type « Veille presse » au lieu d'un classement Polémique/Déclaration par mots-clés
  *    - StressTest : plus de niveau de risque calculé par mots-clés (colonne laissée vide = non évalué)
@@ -23,12 +28,12 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v1.7',
+  VERSION: 'v1.8',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
   // Colonnes jamais publiées (données personnelles)
-  PRIVATE_FIELDS: ['auteur_email']
+  PRIVATE_FIELDS: ['auteur_email', 'saisi_par']
 };
 
 /**
@@ -36,7 +41,7 @@ const APP_CONFIG = {
  */
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('🗳️ Observatoire 2027 (v1.7)')
+    .createMenu('🗳️ Observatoire 2027 (v1.8)')
     .addItem('🔄 Tout mettre à jour + Générer JSON', 'toutMettreAJour')
     .addSeparator()
     .addItem('1. Synchroniser Candidats & Arcom', 'synchroniserCandidats')
@@ -51,6 +56,7 @@ function onOpen() {
     .addItem('📦 Générer uniquement Export_Public.json', 'genererExportJSON')
     .addSeparator()
     .addItem('🎨 Ajouter les colonnes d\'affichage (nuance, couleur, spectre)', 'ajouterColonnesAffichage')
+    .addItem('❓ Vérifier la banque de questions', 'verifierBanqueQuestions')
     .addToUi();
 }
 
@@ -629,6 +635,7 @@ function buildObservatoirePayload_(ssOpt) {
   const polemiques = getSheetData_(ss, 'Polemiques_Declarations');
   const benchmarks = getSheetData_(ss, 'Benchmarks_Macros');
   const features = getSheetData_(ss, 'Demandes_Features');
+  const banque = lireBanqueQuestions_(ss);
 
   const sondagesTries = [...sondages].sort((a, b) => {
     const da = a.date_sondage ? new Date(a.date_sondage).getTime() : 0;
@@ -722,8 +729,73 @@ function buildObservatoirePayload_(ssOpt) {
     benchmarks,
     features: featuresPubliques,
     thinkTanks,
-    changelog
+    changelog,
+    questions: banque.questions,
+    positions: banque.positions,
+    mesures: banque.mesures,
+    evaluations: banque.evaluations
   });
+}
+
+/**
+ * v1.8 — Banque de questions.
+ *  - Questions   : question_id, axe, theme, intitule, options (séparées par « | », échelle ordonnée), enjeu, actif, date_maj
+ *  - Positions   : candidat_id, question_id, position_index (1 = première option), position_libelle, citation_exacte,
+ *                  source_url, date_source, niveau_preuve, statut_verification, saisi_par (privé), date_saisie
+ *  - Mesures     : une ligne par mesure de programme, avec source et statut de vérification
+ *  - Evaluations : chiffrages / analyses attribuées à un organisme nommé (jamais une note interne)
+ * Une position sans source_url n'est pas publiée : on ne publie pas de position non documentée.
+ */
+function lireBanqueQuestions_(ss) {
+  const nettoyer = rows => rows.map(r => {
+    const copie = Object.assign({}, r);
+    APP_CONFIG.PRIVATE_FIELDS.forEach(k => delete copie[k]);
+    return copie;
+  });
+  const questions = getSheetData_(ss, 'Questions')
+    .filter(q => q.question_id && String(q.actif || 'oui').trim().toLowerCase() !== 'non')
+    .map(q => ({
+      question_id: String(q.question_id).trim(),
+      axe: q.axe || '',
+      theme: q.theme || '',
+      intitule: q.intitule || '',
+      options: String(q.options || '').split('|').map(o => o.trim()).filter(Boolean),
+      enjeu: q.enjeu || '',
+      date_maj: q.date_maj || ''
+    }));
+  const ids = {};
+  questions.forEach(q => { ids[q.question_id] = q.options.length; });
+  const positions = nettoyer(getSheetData_(ss, 'Positions')).filter(p => {
+    const n = ids[String(p.question_id).trim()];
+    const idx = parseFirstNumber_(p.position_index);
+    return n && p.candidat_id && String(p.source_url || '').trim() && idx >= 1 && idx <= n;
+  }).map(p => Object.assign(p, { position_index: parseFirstNumber_(p.position_index) }));
+  return {
+    questions,
+    positions,
+    mesures: nettoyer(getSheetData_(ss, 'Mesures')),
+    evaluations: nettoyer(getSheetData_(ss, 'Evaluations'))
+  };
+}
+
+/** Menu : signale les lignes de Positions qui ne seront pas publiées. */
+function verifierBanqueQuestions() {
+  const ss = getSpreadsheet_();
+  const questions = getSheetData_(ss, 'Questions');
+  const n = {};
+  questions.forEach(q => { n[String(q.question_id).trim()] = String(q.options || '').split('|').filter(o => o.trim()).length; });
+  const anomalies = [];
+  getSheetData_(ss, 'Positions').forEach((p, i) => {
+    const ligne = i + 2;
+    const qid = String(p.question_id).trim();
+    const idx = parseFirstNumber_(p.position_index);
+    if (!n[qid]) anomalies.push(`ligne ${ligne} : question ${qid} inconnue`);
+    else if (!(idx >= 1 && idx <= n[qid])) anomalies.push(`ligne ${ligne} : position_index hors échelle (1 à ${n[qid]})`);
+    if (!String(p.source_url || '').trim()) anomalies.push(`ligne ${ligne} : pas de source_url (non publiée)`);
+  });
+  const msg = `${questions.length} question(s). ` + (anomalies.length ? `${anomalies.length} anomalie(s) :\n` + anomalies.slice(0, 30).join('\n') : 'Aucune anomalie dans Positions.');
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) { Logger.log(msg); }
+  return msg;
 }
 
 /**

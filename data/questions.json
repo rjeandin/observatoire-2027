@@ -1,0 +1,888 @@
+{
+ "meta": {
+  "source": "BDD_Candidats_2027 (onglets Questions, Positions, Mesures, Evaluations)",
+  "generated_at": "2026-12-08"
+ },
+ "questions": [
+  {
+   "question_id": "Q01",
+   "axe": "Economie",
+   "theme": "Fiscalité du patrimoine",
+   "intitule": "Imposition du patrimoine",
+   "options": [
+    "Réduire ou supprimer l'IFI",
+    "Conserver l'IFI tel quel",
+    "Rétablir un impôt sur la fortune (ISF)",
+    "Rétablir l'ISF et ajouter un impôt minimum sur les très grandes fortunes"
+   ],
+   "enjeu": "Le patrimoine immobilier est taxé par l'impôt sur la fortune immobilière (IFI) ; le débat porte sur sa suppression, son maintien ou l'extension à l'ensemble du patrimoine.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q02",
+   "axe": "Economie",
+   "theme": "Fiscalité de la consommation",
+   "intitule": "TVA sur l'énergie (électricité, gaz, carburants)",
+   "options": [
+    "Maintenir les taux actuels",
+    "Baisse ciblée sur certains produits",
+    "Baisse générale au taux réduit"
+   ],
+   "enjeu": "Le taux de TVA appliqué aux produits énergétiques influe sur le prix payé par les ménages et sur les recettes de l'État.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q03",
+   "axe": "Economie",
+   "theme": "Dépenses publiques",
+   "intitule": "Évolution des dépenses publiques sur le quinquennat",
+   "options": [
+    "Baisse en valeur",
+    "Stabilisation en volume",
+    "Hausse modérée",
+    "Hausse importante"
+   ],
+   "enjeu": "Le niveau des dépenses publiques conditionne le déficit et la dette, ainsi que le financement des services publics.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q04",
+   "axe": "Economie",
+   "theme": "Salaires",
+   "intitule": "Salaire minimum (Smic)",
+   "options": [
+    "Revalorisation automatique légale uniquement",
+    "Coup de pouce modéré",
+    "Hausse forte et rapide"
+   ],
+   "enjeu": "Le Smic est revalorisé chaque année selon une règle légale ; le gouvernement peut décider une hausse supplémentaire.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q05",
+   "axe": "Economie",
+   "theme": "Temps de travail",
+   "intitule": "Durée légale du travail",
+   "options": [
+    "Supprimer ou assouplir fortement les 35 heures",
+    "Maintenir les 35 heures",
+    "Passer à 32 heures"
+   ],
+   "enjeu": "La durée légale déclenche le paiement des heures supplémentaires ; son niveau touche à la fois la compétitivité et le partage du travail.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q06",
+   "axe": "Economie",
+   "theme": "Entreprises publiques",
+   "intitule": "Place de l'État dans les entreprises stratégiques (énergie, transports, autoroutes)",
+   "options": [
+    "Privatisations supplémentaires",
+    "Statu quo",
+    "Nationalisations ou renationalisations"
+   ],
+   "enjeu": "La part de l'État au capital des entreprises de réseau détermine leur mode de gestion et de tarification.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q07",
+   "axe": "Retraites",
+   "theme": "Âge de départ",
+   "intitule": "Âge légal de départ à la retraite",
+   "options": [
+    "60 ans",
+    "62 ans",
+    "64 ans",
+    "65 ans ou plus"
+   ],
+   "enjeu": "L'âge légal est l'âge minimal de départ ; il conditionne l'équilibre financier du système et la durée de la retraite.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q08",
+   "axe": "Retraites",
+   "theme": "Financement",
+   "intitule": "Financement des retraites",
+   "options": [
+    "Répartition uniquement",
+    "Répartition avec une part de capitalisation"
+   ],
+   "enjeu": "Aujourd'hui les cotisations des actifs financent les pensions (répartition) ; une part de capitalisation placerait une partie des cotisations sur des marchés financiers.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q09",
+   "axe": "Social",
+   "theme": "Prestations sociales",
+   "intitule": "Accès des étrangers en situation régulière aux prestations sociales non contributives",
+   "options": [
+    "Conditions actuelles",
+    "Durée de résidence ou de travail minimale allongée",
+    "Réservées aux ressortissants français"
+   ],
+   "enjeu": "Les prestations non contributives (allocations familiales, aides au logement, RSA…) sont aujourd'hui ouvertes sous conditions de séjour régulier.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q10",
+   "axe": "Social",
+   "theme": "Assurance chômage",
+   "intitule": "Règles d'indemnisation du chômage",
+   "options": [
+    "Durcir les règles",
+    "Statu quo",
+    "Améliorer l'indemnisation"
+   ],
+   "enjeu": "Les règles (durée, montant, conditions) arbitrent entre protection des demandeurs d'emploi, incitation au retour à l'emploi et coût.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q11",
+   "axe": "Social",
+   "theme": "Minima sociaux",
+   "intitule": "Minima sociaux (RSA)",
+   "options": [
+    "Conditionner davantage à une activité",
+    "Statu quo",
+    "Augmenter les montants ou créer un revenu universel"
+   ],
+   "enjeu": "Le RSA garantit un revenu minimum ; son montant et ses conditions d'accès sont débattus.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q12",
+   "axe": "Ecologie",
+   "theme": "Énergie",
+   "intitule": "Énergie nucléaire",
+   "options": [
+    "Sortie progressive du nucléaire",
+    "Maintien du parc sans nouveaux réacteurs",
+    "Construction de nouveaux réacteurs"
+   ],
+   "enjeu": "Le nucléaire produit la majorité de l'électricité française ; la question porte sur le renouvellement du parc.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q13",
+   "axe": "Ecologie",
+   "theme": "Énergie",
+   "intitule": "Énergie éolienne",
+   "options": [
+    "Moratoire ou arrêt des nouveaux projets",
+    "Rythme actuel",
+    "Accélération (terrestre et en mer)"
+   ],
+   "enjeu": "Le développement de l'éolien conditionne la part des renouvelables dans le mix électrique.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q14",
+   "axe": "Ecologie",
+   "theme": "Climat",
+   "intitule": "Objectifs climatiques européens (Pacte vert, neutralité carbone 2050)",
+   "options": [
+    "Remettre en cause",
+    "Maintenir",
+    "Renforcer ou accélérer"
+   ],
+   "enjeu": "Les objectifs européens de réduction des émissions encadrent les politiques nationales.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q15",
+   "axe": "Ecologie",
+   "theme": "Transports",
+   "intitule": "Fin de la vente des voitures thermiques neuves en 2035 (règlement européen)",
+   "options": [
+    "Abroger",
+    "Assouplir ou reporter",
+    "Maintenir"
+   ],
+   "enjeu": "Le règlement européen prévoit la fin de la vente des voitures neuves émettant du CO2 en 2035.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q16",
+   "axe": "Securite",
+   "theme": "Justice pénale",
+   "intitule": "Peines minimales (peines planchers)",
+   "options": [
+    "Opposé",
+    "Pour certains délits ou en récidive",
+    "Généralisation"
+   ],
+   "enjeu": "Les peines planchers fixent un minimum de peine que le juge doit prononcer, sauf décision motivée.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q17",
+   "axe": "Securite",
+   "theme": "Prisons",
+   "intitule": "Capacité pénitentiaire",
+   "options": [
+    "Privilégier les peines alternatives à de nouvelles places",
+    "Programme de construction en cours",
+    "Forte hausse du nombre de places"
+   ],
+   "enjeu": "La surpopulation carcérale pose la question de la construction de places ou du développement des alternatives à l'incarcération.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q18",
+   "axe": "Securite",
+   "theme": "Mineurs",
+   "intitule": "Justice des mineurs",
+   "options": [
+    "Maintenir le principe d'atténuation de la responsabilité",
+    "Exceptions élargies (dès 16 ans)",
+    "Abaisser la majorité pénale"
+   ],
+   "enjeu": "Le droit des mineurs prévoit une responsabilité atténuée ; des exceptions existent à partir de 16 ans.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q19",
+   "axe": "Immigration",
+   "theme": "Immigration légale",
+   "intitule": "Nombre de titres de séjour délivrés",
+   "options": [
+    "Augmenter ou faciliter",
+    "Stabiliser",
+    "Réduire",
+    "Réduire fortement (quotas ou moratoire)"
+   ],
+   "enjeu": "Les titres de séjour couvrent notamment la famille, le travail, les études et l'asile.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q20",
+   "axe": "Immigration",
+   "theme": "Nationalité",
+   "intitule": "Droit du sol",
+   "options": [
+    "Maintenir",
+    "Restreindre",
+    "Supprimer"
+   ],
+   "enjeu": "Un enfant né en France de parents étrangers peut devenir français sous conditions de résidence ; des règles spécifiques existent à Mayotte.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q21",
+   "axe": "Immigration",
+   "theme": "Santé",
+   "intitule": "Aide médicale d'État (AME)",
+   "options": [
+    "Maintenir ou élargir",
+    "Réduire le panier de soins",
+    "Supprimer (remplacer par une aide d'urgence)"
+   ],
+   "enjeu": "L'AME prend en charge les soins des étrangers en situation irrégulière sous conditions de ressources et de résidence.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q22",
+   "axe": "Immigration",
+   "theme": "Famille",
+   "intitule": "Regroupement familial",
+   "options": [
+    "Maintenir les règles actuelles",
+    "Durcir les conditions",
+    "Suspendre ou supprimer"
+   ],
+   "enjeu": "Le regroupement familial permet à un étranger en séjour régulier de faire venir sa famille sous conditions de ressources et de logement.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q23",
+   "axe": "Europe",
+   "theme": "Union européenne",
+   "intitule": "Relation de la France à l'Union européenne",
+   "options": [
+    "Sortie de l'UE",
+    "Rester en reprenant des compétences nationales",
+    "Statu quo",
+    "Davantage d'intégration européenne"
+   ],
+   "enjeu": "La question porte sur le partage des compétences entre la France et l'Union européenne.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q24",
+   "axe": "Europe",
+   "theme": "Droit",
+   "intitule": "Rapport entre droit européen et droit national",
+   "options": [
+    "Primauté de la Constitution française sur le droit européen",
+    "Statu quo"
+   ],
+   "enjeu": "Les traités et la jurisprudence européenne posent la primauté du droit de l'Union ; certains proposent de l'encadrer par la Constitution.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q25",
+   "axe": "Europe",
+   "theme": "Monnaie",
+   "intitule": "Euro",
+   "options": [
+    "Sortir de l'euro",
+    "Rester dans l'euro"
+   ],
+   "enjeu": "La France partage l'euro avec les autres pays de la zone euro ; la politique monétaire est conduite par la BCE.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q26",
+   "axe": "Europe",
+   "theme": "Défense",
+   "intitule": "Appartenance à l'OTAN",
+   "options": [
+    "Quitter l'OTAN",
+    "Quitter le commandement intégré",
+    "Rester"
+   ],
+   "enjeu": "La France est membre de l'OTAN et de son commandement militaire intégré.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q27",
+   "axe": "Europe",
+   "theme": "Défense",
+   "intitule": "Soutien militaire à l'Ukraine",
+   "options": [
+    "Arrêter",
+    "Maintenir",
+    "Accroître"
+   ],
+   "enjeu": "Le soutien comprend des livraisons d'armes, des financements et de la formation.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q28",
+   "axe": "Europe",
+   "theme": "Défense",
+   "intitule": "Budget de la défense",
+   "options": [
+    "Réduire",
+    "Maintenir la trajectoire votée",
+    "Augmenter au-delà"
+   ],
+   "enjeu": "La loi de programmation militaire fixe la trajectoire du budget des armées.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q29",
+   "axe": "Institutions",
+   "theme": "Démocratie directe",
+   "intitule": "Référendum d'initiative citoyenne (RIC)",
+   "options": [
+    "Opposé",
+    "Favorable sous conditions",
+    "Favorable en toutes matières"
+   ],
+   "enjeu": "Le RIC permettrait à des citoyens de déclencher un référendum ; il n'existe pas aujourd'hui sous cette forme.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q30",
+   "axe": "Institutions",
+   "theme": "Élections",
+   "intitule": "Mode de scrutin des élections législatives",
+   "options": [
+    "Scrutin majoritaire actuel",
+    "Introduire une part de proportionnelle",
+    "Proportionnelle intégrale"
+   ],
+   "enjeu": "Les députés sont élus au scrutin majoritaire uninominal à deux tours par circonscription.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q31",
+   "axe": "Institutions",
+   "theme": "Constitution",
+   "intitule": "Changement de régime",
+   "options": [
+    "Maintenir la Ve République",
+    "Réviser la Constitution sur des points ciblés",
+    "Passer à une VIe République"
+   ],
+   "enjeu": "La question porte sur l'équilibre des pouvoirs entre Président, gouvernement et Parlement.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q32",
+   "axe": "Sante_Education",
+   "theme": "Fin de vie",
+   "intitule": "Aide active à mourir",
+   "options": [
+    "Opposé",
+    "Favorable dans un cadre strict"
+   ],
+   "enjeu": "Le débat porte sur l'ouverture d'une aide à mourir pour des personnes majeures atteintes de maladies graves et incurables.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q33",
+   "axe": "Sante_Education",
+   "theme": "Accès aux soins",
+   "intitule": "Installation des médecins (déserts médicaux)",
+   "options": [
+    "Liberté d'installation",
+    "Incitations financières",
+    "Régulation de l'installation"
+   ],
+   "enjeu": "Les médecins libéraux s'installent aujourd'hui librement ; certaines zones manquent de praticiens.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q34",
+   "axe": "Sante_Education",
+   "theme": "École",
+   "intitule": "Tenue unique à l'école",
+   "options": [
+    "Opposé",
+    "Expérimentation",
+    "Généralisation"
+   ],
+   "enjeu": "Des expérimentations de tenue unique ont été lancées dans certains établissements.",
+   "date_maj": "2026-12-08"
+  },
+  {
+   "question_id": "Q35",
+   "axe": "Sante_Education",
+   "theme": "École",
+   "intitule": "Effectifs et rémunération des enseignants",
+   "options": [
+    "Stabiliser",
+    "Revaloriser les salaires",
+    "Revaloriser et recruter massivement"
+   ],
+   "enjeu": "La rémunération et le recrutement des enseignants influent sur l'attractivité du métier et l'encadrement des élèves.",
+   "date_maj": "2026-12-08"
+  }
+ ],
+ "positions": [],
+ "mesures": [
+  {
+   "mesure_id": "M-cand_01-001",
+   "candidat_id": "cand_01",
+   "theme": "Régalien",
+   "sous_theme": "",
+   "intitule": "Référendum sur l'immigration",
+   "description": "Restriction du regroupement familial et suppression du droit du sol",
+   "citation_exacte": "",
+   "source_url": "https://rassemblementnational.fr",
+   "page": "",
+   "date_source": "2026-09-15",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Révision constitutionnelle requise",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_02-001",
+   "candidat_id": "cand_02",
+   "theme": "Social",
+   "sous_theme": "",
+   "intitule": "Retraite à 60 ans et SMIC à 1 600 €",
+   "description": "Abrogation de la réforme des retraites et revalorisation du SMIC par décret",
+   "citation_exacte": "",
+   "source_url": "https://lafranceinsoumise.fr",
+   "page": "",
+   "date_source": "2026-10-02",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_03-001",
+   "candidat_id": "cand_03",
+   "theme": "Économie",
+   "sous_theme": "",
+   "intitule": "Réduction du déficit sous 3 %",
+   "description": "Gel des dépenses publiques et réforme structurelle du système de retraite",
+   "citation_exacte": "",
+   "source_url": "https://horizonsleparti.fr",
+   "page": "",
+   "date_source": "2026-10-18",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_04-001",
+   "candidat_id": "cand_04",
+   "theme": "Europe",
+   "sous_theme": "",
+   "intitule": "Emprunt européen pour la défense",
+   "description": "Création d'un fonds souverain européen financé par dette commune",
+   "citation_exacte": "",
+   "source_url": "https://place-publique.eu",
+   "page": "",
+   "date_source": "2026-10-25",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Incompatibilité européenne",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_05-001",
+   "candidat_id": "cand_05",
+   "theme": "Économie",
+   "sous_theme": "",
+   "intitule": "Réduction des impôts et capitalisation",
+   "description": "Baisse de 100 Md€ de dépenses publiques et dose de retraite par capitalisation",
+   "citation_exacte": "",
+   "source_url": "https://nouvelleenergie.org",
+   "page": "",
+   "date_source": "2026-09-28",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_06-001",
+   "candidat_id": "cand_06",
+   "theme": "Économie",
+   "sous_theme": "",
+   "intitule": "Exonération de charges sur le travail",
+   "description": "Poursuite de la baisse des impôts de production et plein-emploi",
+   "citation_exacte": "",
+   "source_url": "https://parti-renaissance.fr",
+   "page": "",
+   "date_source": "2026-10-12",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_07-001",
+   "candidat_id": "cand_07",
+   "theme": "Régalien",
+   "sous_theme": "",
+   "intitule": "Fin de l'Aide Médicale d'État (AME)",
+   "description": "Transformation de l'AME en aide médicale d'urgence strictement limitée",
+   "citation_exacte": "",
+   "source_url": "https://republicains.fr",
+   "page": "",
+   "date_source": "2026-09-20",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_08-001",
+   "candidat_id": "cand_08",
+   "theme": "Régalien",
+   "sous_theme": "",
+   "intitule": "Suppression des allocations aux étrangers",
+   "description": "Réservation des prestations sociales non contributives aux citoyens français",
+   "citation_exacte": "",
+   "source_url": "https://parti-reconquete.fr",
+   "page": "",
+   "date_source": "2026-10-05",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Révision constitutionnelle requise",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_09-001",
+   "candidat_id": "cand_09",
+   "theme": "Économie",
+   "sous_theme": "",
+   "intitule": "Nationalisation d'EDF et du rail",
+   "description": "Création d'un pôle public de l'énergie avec tarifs réglementés",
+   "citation_exacte": "",
+   "source_url": "https://www.pcf.fr",
+   "page": "",
+   "date_source": "2026-10-10",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_10-001",
+   "candidat_id": "cand_10",
+   "theme": "International",
+   "sous_theme": "",
+   "intitule": "Diplomatie d'équilibre et souveraineté",
+   "description": "Réaffirmation d'une voix indépendante au Conseil de sécurité de l'ONU",
+   "citation_exacte": "",
+   "source_url": "https://lafrancehumaniste.fr",
+   "page": "",
+   "date_source": "2026-11-22",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie réglementaire",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_11-001",
+   "candidat_id": "cand_11",
+   "theme": "Économie",
+   "sous_theme": "",
+   "intitule": "Défiscalisation et désocialisation des heures au-delà de 35h",
+   "description": "Exonération intégrale de cotisations salariales et patronales sur les heures supplémentaires travaillées au-delà du forfait légal",
+   "citation_exacte": "",
+   "source_url": "https://lafrancequonveut.fr",
+   "page": "",
+   "date_source": "2026-11-20",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_12-001",
+   "candidat_id": "cand_12",
+   "theme": "Fiscalité",
+   "sous_theme": "",
+   "intitule": "Impôt sur la fortune climatique et taxe sur les superprofits",
+   "description": "Création d'un impôt progressif ciblant le patrimoine financier et les actifs à forte intensité carbone des ménages les plus aisés",
+   "citation_exacte": "",
+   "source_url": "https://lesecologistes.fr",
+   "page": "",
+   "date_source": "2026-10-15",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_13-001",
+   "candidat_id": "cand_13",
+   "theme": "Régalien",
+   "sous_theme": "",
+   "intitule": "Peines planchers automatiques dès la récidive et courtes peines",
+   "description": "Rétablissement d'un quantum minimal obligatoire de peine de prison ferme dès la première récidive pour tout acte de violence",
+   "citation_exacte": "",
+   "source_url": "https://republicains.fr",
+   "page": "",
+   "date_source": "2026-09-12",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_14-001",
+   "candidat_id": "cand_14",
+   "theme": "Économie",
+   "sous_theme": "",
+   "intitule": "Conditionnalité stricte des aides publiques aux entreprises",
+   "description": "Interdiction des licenciements économiques et obligation de remboursement de toutes les subventions publiques en cas de délocalisation",
+   "citation_exacte": "",
+   "source_url": "https://debout-la-france-insoumise.fr",
+   "page": "",
+   "date_source": "2026-10-08",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_15-001",
+   "candidat_id": "cand_15",
+   "theme": "Social",
+   "sous_theme": "",
+   "intitule": "Prime au travail et baisse des cotisations salariales",
+   "description": "Majoration pérenne du salaire net par prise en charge par l'État d'une fraction des cotisations sociales ouvrières",
+   "citation_exacte": "",
+   "source_url": "https://nousfrance.fr",
+   "page": "",
+   "date_source": "2026-09-30",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_16-001",
+   "candidat_id": "cand_16",
+   "theme": "Régalien",
+   "sous_theme": "",
+   "intitule": "Rétablissement du contrôle permanent aux frontières nationales",
+   "description": "Suspension unilatérale des accords de Schengen pour réinstaurer des contrôles douaniers et policiers systématiques",
+   "citation_exacte": "",
+   "source_url": "https://debout-la-france.fr",
+   "page": "",
+   "date_source": "2026-10-14",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Incompatibilité européenne",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_17-001",
+   "candidat_id": "cand_17",
+   "theme": "Social",
+   "sous_theme": "",
+   "intitule": "Interdiction légale des licenciements et SMIC à 2 000 €",
+   "description": "Prohibition absolue de tout licenciement dans les entreprises bénéficiaires et indexation mensuelle des rémunérations",
+   "citation_exacte": "",
+   "source_url": "https://lutte-ouvriere.org",
+   "page": "",
+   "date_source": "2026-11-15",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_18-001",
+   "candidat_id": "cand_18",
+   "theme": "Institutions",
+   "sous_theme": "",
+   "intitule": "Référendum d'Initiative Citoyenne (RIC) en toutes matières",
+   "description": "Possibilité pour 500 000 citoyens de soumettre une proposition de loi ou une abrogation directement au suffrage universel",
+   "citation_exacte": "",
+   "source_url": "https://www.npolony.fr",
+   "page": "",
+   "date_source": "2026-11-10",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Révision constitutionnelle requise",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_19-001",
+   "candidat_id": "cand_19",
+   "theme": "Écologie",
+   "sous_theme": "",
+   "intitule": "Sanctuarisation constitutionnelle de la ressource en eau",
+   "description": "Déclaration de l'eau comme patrimoine commun inaliénable et interdiction des prélèvements massifs pour mégabassines",
+   "citation_exacte": "",
+   "source_url": "https://generationecologie.fr",
+   "page": "",
+   "date_source": "2026-09-22",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Révision constitutionnelle requise",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_20-001",
+   "candidat_id": "cand_20",
+   "theme": "Europe",
+   "sous_theme": "",
+   "intitule": "Déclenchement immédiat de l'article 50 du TUE pour le Frexit",
+   "description": "Notification officielle au Conseil européen du retrait unilatéral et immédiat de la France de l'Union européenne",
+   "citation_exacte": "",
+   "source_url": "https://les-patriotes.fr",
+   "page": "",
+   "date_source": "2026-10-18",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie réglementaire",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  },
+  {
+   "mesure_id": "M-cand_21-001",
+   "candidat_id": "cand_21",
+   "theme": "Économie",
+   "sous_theme": "",
+   "intitule": "Nationalisation intégrale d'EDF, de la SNCF et des autoroutes",
+   "description": "Expropriation pour cause d'utilité publique et reprise en main à 100 % par l'État des monopoles stratégiques",
+   "citation_exacte": "",
+   "source_url": "https://upr.fr",
+   "page": "",
+   "date_source": "2026-11-05",
+   "precision": "",
+   "cout_annonce_md": "",
+   "financement_annonce": "",
+   "calendrier_annonce": "",
+   "vehicule_juridique": "Voie législative",
+   "priorite_candidat": "",
+   "statut_verification": "à vérifier",
+   "origine": "migré depuis Propositions (v1.x)"
+  }
+ ],
+ "evaluations": []
+}

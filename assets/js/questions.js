@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Observatoire Présidentielle 2027 — Questions & Mon match
+   Version : v2.0 (2026-12-08)
+
+   Données : onglets Questions / Positions / Mesures (Web App, champ
+   `questions`…), sinon data/questions.json (instantané de la banque).
+   Règles de neutralité :
+     - une position n'est affichée que si elle est sourcée (source_url) ;
+     - aucune position n'est déduite ni estimée par l'observatoire ;
+     - accord sur une question = 1 − |réponse − position| / (nb options − 1) ;
+     - score = moyenne pondérée par l'importance choisie par l'utilisateur,
+       calculée uniquement sur les questions où le candidat a une position ;
+     - la couverture (questions comparables / questions répondues) est
+       toujours affichée ; en dessous de MIN_COMMON questions, pas de score.
+   ========================================================================== */
+
+const QSTORE_KEY = "obs2027.questionnaire.v1";
+const MIN_COMMON = 3;
+const AXE_LABELS = {
+  Economie: "Économie", Retraites: "Retraites", Social: "Social", Ecologie: "Écologie",
+  Securite: "Sécurité & justice", Immigration: "Immigration", Europe: "Europe & défense",
+  Institutions: "Institutions", Sante_Education: "Santé & éducation"
+};
+const IMPORTANCE = [
+  { v: 1, label: "Normal" },
+  { v: 2, label: "Important" },
+  { v: 3, label: "Très important" }
+];
+
+let QBANK = { questions: [], positions: [], mesures: [], source: "" };
+let QANSWERS = {};      // { Q01: { idx: 2, w: 1 } }
+let QFILTER_AXE = "";
+let QMATCH_SCOPE = "all"; // all | selection
+let QBANK_FALLBACK = null;
+
+function loadAnswers() {
+  try { QANSWERS = JSON.parse(localStorage.getItem(QSTORE_KEY) || "{}") || {}; } catch (e) { QANSWERS = {}; }
+}
+function saveAnswers() {
+  try { localStorage.setItem(QSTORE_KEY, JSON.stringify(QANSWERS)); } catch (e) { /* navigation privée */ }
+}
+
+function normalizeQuestion(q) {
+  const opts = Array.isArray(q.options) ? q.options : String(q.options || "").split("|");
+  return {
+    id: String(q.question_id || q.id || "").trim(),
+    axe: q.axe || "",
+    theme: q.theme || "",
+    intitule: q.intitule || "",
+    enjeu: q.enjeu || "",
+    options: opts.map(o => String(o).trim()).filter(Boolean)
+  };
+}
+
+/** Assemble la banque : données en direct si présentes, sinon instantané data/questions.json. */
+async function ensureQuestionBank() {
+  const live = APP_DATA && Array.isArray(APP_DATA.questions) && APP_DATA.questions.length ? APP_DATA : null;
+  let src = live;
+  let label = "base en direct";
+  if (!src) {
+    if (!QBANK_FALLBACK) {
+      try { QBANK_FALLBACK = await fetchJsonWithTimeout(APP_CONFIG.QUESTIONS_URL + "?t=" + Date.now(), 15000); }
+      catch (e) { QBANK_FALLBACK = { questions: [], positions: [], mesures: [] }; }
+    }
+    src = QBANK_FALLBACK;
+    label = "instantané de la banque de questions";
+  }
+  const questions = (src.questions || []).map(normalizeQuestion).filter(q => q.id && q.options.length >= 2);
+  const nOpts = Object.fromEntries(questions.map(q => [q.id, q.options.length]));
+  const positions = (src.positions || []).map(p => ({
+    cid: String(p.candidat_id || "").trim(),
+    qid: String(p.question_id || "").trim(),
+    idx: Number(p.position_index),
+    libelle: p.position_libelle || "",
+    citation: p.citation_exacte || "",
+    url: p.source_url || "",
+    date: p.date_source || "",
+    preuve: p.niveau_preuve || "",
+    statut: p.statut_verification || ""
+  })).filter(p => p.cid && nOpts[p.qid] && String(p.url).trim() && p.idx >= 1 && p.idx <= nOpts[p.qid]);
+  const mesures = Array.isArray(src.mesures) ? src.mesures : [];
+  QBANK = { questions, positions, mesures, source: label };
+}
+
+function positionOf(cid, qid) {
+  return QBANK.positions.find(p => p.cid === cid && p.qid === qid) || null;
+}
+function axeLabel(a) { return AXE_LABELS[a] || a || "—"; }
+
+/* ---------- Questionnaire ---------- */
+function renderQuestionnaire() {
+  const box = document.getElementById("q-list");
+  if (!box) return;
+  const axes = [...new Set(QBANK.questions.map(q => q.axe))];
+  const sel = document.getElementById("q-axe-filter");
+  if (sel) {
+    sel.innerHTML = `<option value="">Tous les thèmes (${QBANK.questions.length})</option>` +
+      axes.map(a => `<option value="${esc(a)}" ${a === QFILTER_AXE ? "selected" : ""}>${esc(axeLabel(a))} (${QBANK.questions.filter(q => q.axe === a).length})</option>`).join("");
+  }
+  const list = QBANK.questions.filter(q => !QFILTER_AXE || q.axe === QFILTER_AXE);
+  if (!list.length) { box.innerHTML = `<div class="empty-selection">Banque de questions indisponible.</div>`; return; }
+
+  box.innerHTML = list.map(q => {
+    const a = QANSWERS[q.id] || {};
+    const nPos = QBANK.positions.filter(p => p.qid === q.id).length;
+    const opts = q.options.map((o, i) => `
+      <label class="q-opt ${a.idx === i + 1 ? "on" : ""}">
+        <input type="radio" name="q-${esc(q.id)}" value="${i + 1}" ${a.idx === i + 1 ? "checked" : ""} onchange="setAnswer('${esc(q.id)}', ${i + 1})" />
+        <span>${esc(o)}</span>
+      </label>`).join("");
+    return `
+      <article class="q-card ${a.idx ? "answered" : ""}" id="qcard-${esc(q.id)}">
+        <div class="q-head">
+          <span class="q-id">${esc(q.id)}</span>
+          <span class="q-axe">${esc(axeLabel(q.axe))} · ${esc(q.theme)}</span>
+          <span class="q-npos" title="Nombre de candidats dont la position sur cette question est sourcée">${nPos} position(s) sourcée(s)</span>
+        </div>
+        <h3 class="q-title">${esc(q.intitule)}</h3>
+        <p class="q-enjeu">${esc(q.enjeu)}</p>
+        <div class="q-opts" role="radiogroup" aria-label="${esc(q.intitule)}">
+          ${opts}
+          <label class="q-opt q-none ${!a.idx ? "on" : ""}">
+            <input type="radio" name="q-${esc(q.id)}" value="0" ${!a.idx ? "checked" : ""} onchange="setAnswer('${esc(q.id)}', 0)" />
+            <span>Sans avis / passer</span>
+          </label>
+        </div>
+        <div class="q-weight">
+          Importance pour moi :
+          ${IMPORTANCE.map(w => `<button type="button" class="q-w ${(a.w || 1) === w.v ? "on" : ""}" ${a.idx ? "" : "disabled"} onclick="setWeight('${esc(q.id)}', ${w.v})">${w.label}</button>`).join("")}
+        </div>
+      </article>`;
+  }).join("");
+  updateAnswerCount();
+}
+
+function setAnswer(qid, idx) {
+  if (idx) QANSWERS[qid] = { idx, w: (QANSWERS[qid] && QANSWERS[qid].w) || 1 };
+  else delete QANSWERS[qid];
+  saveAnswers();
+  const card = document.getElementById("qcard-" + qid);
+  if (card) {
+    card.classList.toggle("answered", !!idx);
+    card.querySelectorAll(".q-opt").forEach(l => l.classList.toggle("on", Number(l.querySelector("input").value) === idx));
+    card.querySelectorAll(".q-w").forEach(b => { b.disabled = !idx; });
+  }
+  updateAnswerCount();
+  renderMatch();
+}
+
+function setWeight(qid, w) {
+  if (!QANSWERS[qid]) return;
+  QANSWERS[qid].w = w;
+  saveAnswers();
+  const card = document.getElementById("qcard-" + qid);
+  if (card) card.querySelectorAll(".q-w").forEach((b, i) => b.classList.toggle("on", IMPORTANCE[i].v === w));
+  renderMatch();
+}
+
+function resetAnswers() {
+  if (!confirm("Effacer toutes vos réponses ? (elles ne sont stockées que dans ce navigateur)")) return;
+  QANSWERS = {};
+  saveAnswers();
+  renderQuestionnaire();
+  renderMatch();
+}
+
+function updateAnswerCount() {
+  const n = Object.keys(QANSWERS).filter(k => QBANK.questions.some(q => q.id === k)).length;
+  const el = document.getElementById("q-count");
+  if (el) el.textContent = `${n} / ${QBANK.questions.length} question(s) répondue(s)`;
+}
+
+/* ---------- Calcul de proximité ---------- */
+function computeMatch(c) {
+  const answered = QBANK.questions.filter(q => QANSWERS[q.id]);
+  let sw = 0, sa = 0;
+  const details = [];
+  answered.forEach(q => {
+    const a = QANSWERS[q.id];
+    const p = positionOf(c.id, q.id);
+    if (!p) { details.push({ q, a, p: null }); return; }
+    const agree = 1 - Math.abs(a.idx - p.idx) / (q.options.length - 1);
+    sw += a.w; sa += a.w * agree;
+    details.push({ q, a, p, agree });
+  });
+  const common = details.filter(d => d.p).length;
+  return {
+    c, answered: answered.length, common,
+    coverage: answered.length ? common / answered.length : 0,
+    score: common >= MIN_COMMON && sw ? sa / sw : null,
+    details
+  };
+}
+
+function renderMatch() {
+  const box = document.getElementById("q-match");
+  if (!box) return;
+  const nAnswered = QBANK.questions.filter(q => QANSWERS[q.id]).length;
+  const pool = QMATCH_SCOPE === "selection" ? selectedCandidates() : allCandidates();
+  const nPositions = QBANK.positions.length;
+
+  if (!nAnswered) {
+    box.innerHTML = `<div class="empty-selection">Répondez à au moins ${MIN_COMMON} questions pour voir les candidats dont les positions sourcées sont les plus proches des vôtres.</div>`;
+    return;
+  }
+  if (!nPositions) {
+    box.innerHTML = `<div class="notice-box">
+        <strong>Aucune position de candidat n'est encore sourcée dans la base.</strong>
+        Vos ${nAnswered} réponse(s) sont enregistrées dans ce navigateur. Le classement s'affichera dès que des positions
+        documentées (citation + lien vers le document) auront été saisies dans l'onglet <code>Positions</code>.
+        L'observatoire ne déduit ni n'estime aucune position.
+      </div>`;
+    return;
+  }
+
+  const results = pool.map(computeMatch);
+  const scored = results.filter(r => r.score !== null)
+    .sort((a, b) => b.score - a.score || b.common - a.common || drawRank(a.c.id) - drawRank(b.c.id));
+  const insufficient = results.filter(r => r.score === null)
+    .sort((a, b) => drawRank(a.c.id) - drawRank(b.c.id));
+
+  const row = (r, rank) => {
+    const pct = r.score !== null ? Math.round(r.score * 100) : null;
+    const why = r.details.filter(d => d.p).sort((a, b) => b.a.w - a.a.w || (a.agree ?? 0) - (b.agree ?? 0)).map(d => `
+        <tr>
+          <td><strong>${esc(d.q.id)}</strong> ${esc(d.q.intitule)}</td>
+          <td>${esc(d.q.options[d.a.idx - 1])}${d.a.w > 1 ? ` <small>(${esc(IMPORTANCE[d.a.w - 1].label.toLowerCase())})</small>` : ""}</td>
+          <td>${esc(d.q.options[d.p.idx - 1])}${d.p.citation ? `<br><small class="q-quote">« ${esc(d.p.citation)} »</small>` : ""}
+              <br><a href="${safeUrl(d.p.url)}" target="_blank" rel="noopener">source</a>${d.p.date ? ` · ${formatDateFr(d.p.date)}` : ""}${d.p.statut ? ` · ${esc(d.p.statut)}` : ""}</td>
+          <td class="num">${Math.round(d.agree * 100)} %</td>
+        </tr>`).join("");
+    return `
+      <details class="match-row">
+        <summary>
+          <span class="match-rank">${rank ? rank : "–"}</span>
+          ${avatarHtml(r.c, 34)}
+          <span class="match-name"><strong>${esc(r.c.name)}</strong><small>${esc(r.c.parti)}</small></span>
+          <span class="match-bar" title="Accord pondéré sur les questions comparables">
+            ${pct !== null ? `<span class="match-fill" style="width:${pct}%"></span><b>${pct} %</b>` : `<b class="muted">données insuffisantes</b>`}
+          </span>
+          <span class="match-cov" title="Questions où le candidat a une position sourcée / questions auxquelles vous avez répondu">
+            ${r.common}/${r.answered} comparables
+          </span>
+        </summary>
+        ${r.common ? `<div class="table-wrap"><table class="q-why">
+          <thead><tr><th>Question</th><th>Votre réponse</th><th>Position sourcée du candidat</th><th>Accord</th></tr></thead>
+          <tbody>${why}</tbody></table></div>` : `<p class="panel-desc">Aucune position sourcée de ce candidat sur les questions auxquelles vous avez répondu.</p>`}
+      </details>`;
+  };
+
+  box.innerHTML = `
+    <p class="panel-desc">Classement calculé dans votre navigateur sur ${nAnswered} réponse(s), à partir de ${nPositions} position(s) sourcée(s).
+      Un score n'est affiché qu'à partir de ${MIN_COMMON} questions comparables. À score égal : ordre tiré au sort.</p>
+    ${scored.map((r, i) => row(r, i + 1)).join("")}
+    ${insufficient.length ? `<h4 class="match-sub">Positions sourcées insuffisantes pour comparer (${insufficient.length})</h4>${insufficient.map(r => row(r, 0)).join("")}` : ""}`;
+}
+
+function setMatchScope(v) { QMATCH_SCOPE = v; renderMatch(); }
+function setQuestionAxe(v) { QFILTER_AXE = v; renderQuestionnaire(); }
+
+/* ---------- Matrice questions × candidats sélectionnés ---------- */
+const MATRIX_SHADES = ["#eff6ff", "#bfdbfe", "#60a5fa", "#2563eb", "#1e3a8a"];
+function shadeFor(idx, n) {
+  const t = n > 1 ? (idx - 1) / (n - 1) : 0;
+  return MATRIX_SHADES[Math.round(t * (MATRIX_SHADES.length - 1))];
+}
+
+function renderPositionMatrix() {
+  const box = document.getElementById("q-matrix");
+  if (!box) return;
+  const cands = sortCandidates(selectedCandidates(), document.getElementById("drawer-sort") ? document.getElementById("drawer-sort").value : "spectre");
+  if (!cands.length) { box.innerHTML = emptySelectionHtml(0); return; }
+  const qs = QBANK.questions.filter(q => !QFILTER_AXE || q.axe === QFILTER_AXE);
+  const head = cands.map(c => `<th class="mx-cand" title="${esc(c.name)} — ${esc(c.parti)}">${esc(getInitials(c.name))}<small>${esc(c.name.split(" ").slice(-1)[0])}</small></th>`).join("");
+  const rows = qs.map(q => {
+    const cells = cands.map(c => {
+      const p = positionOf(c.id, q.id);
+      if (!p) return `<td class="mx-cell mx-empty" title="${esc(c.name)} : non renseigné">·</td>`;
+      const bg = shadeFor(p.idx, q.options.length);
+      const dark = p.idx / q.options.length > 0.5;
+      return `<td class="mx-cell" style="background:${bg}; color:${dark ? "#fff" : "#0f172a"}" title="${esc(c.name)} : ${esc(q.options[p.idx - 1])}">
+          <a href="${safeUrl(p.url)}" target="_blank" rel="noopener" style="color:inherit">${p.idx}</a></td>`;
+    }).join("");
+    return `<tr><th class="mx-q" title="${esc(q.options.map((o, i) => `${i + 1} = ${o}`).join("\n"))}"><span>${esc(q.id)}</span> ${esc(q.intitule)}</th>${cells}</tr>`;
+  }).join("");
+  box.innerHTML = `
+    <div class="table-wrap"><table class="q-matrix-table">
+      <thead><tr><th>Question (survoler pour l'échelle)</th>${head}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <p class="hemi-note">Chiffre = numéro de l'option retenue dans l'échelle de la question (1 = première option). Teinte unique, sans valeur de jugement · « · » = non renseigné · clic = source.</p>`;
+}
+
+/* ---------- Questions clivantes ---------- */
+function renderClivantes() {
+  const box = document.getElementById("q-clivantes");
+  if (!box) return;
+  const stats = QBANK.questions.map(q => {
+    const ps = QBANK.positions.filter(p => p.qid === q.id);
+    if (ps.length < 2) return { q, n: ps.length, disp: null };
+    const xs = ps.map(p => (p.idx - 1) / (q.options.length - 1));
+    const m = xs.reduce((s, x) => s + x, 0) / xs.length;
+    const sd = Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / xs.length);
+    const counts = q.options.map((_, i) => ps.filter(p => p.idx === i + 1).length);
+    return { q, n: ps.length, disp: sd / 0.5, counts };
+  });
+  const ranked = stats.filter(s => s.disp !== null).sort((a, b) => b.disp - a.disp);
+  if (!ranked.length) {
+    box.innerHTML = `<div class="notice-box">Le classement des questions les plus clivantes se calcule à partir des positions sourcées
+      (dispersion des réponses des candidats). Il faut au moins 2 positions sourcées par question ; aucune question n'atteint ce seuil pour l'instant.</div>`;
+    return;
+  }
+  box.innerHTML = ranked.slice(0, 12).map(s => `
+    <div class="cliv-row">
+      <div class="cliv-head"><strong>${esc(s.q.id)}</strong> ${esc(s.q.intitule)} <small>(${s.n} positions)</small>
+        <span class="cliv-score" title="Écart-type normalisé des positions (0 = consensus, 1 = partage maximal)">${fmtNum(Math.min(s.disp, 1), 2)}</span></div>
+      <div class="cliv-dist">${s.q.options.map((o, i) => `<span class="cliv-seg" style="flex:${Math.max(s.counts[i], 0.0001)}; background:${shadeFor(i + 1, s.q.options.length)}" title="${esc(o)} : ${s.counts[i]}"></span>`).join("")}</div>
+    </div>`).join("");
+}
+
+/* ---------- Mesures de programme ---------- */
+function renderMesures() {
+  const tbody = document.getElementById("q-mesures-tbody");
+  if (!tbody) return;
+  const ids = new Set(selectedCandidates().map(c => c.id));
+  const list = QBANK.mesures.filter(m => ids.has(m.candidat_id));
+  if (!ids.size) { tbody.innerHTML = emptySelectionHtml(5); return; }
+  if (!list.length) { tbody.innerHTML = `<tr><td colspan="5" class="muted">Aucune mesure saisie pour la sélection.</td></tr>`; return; }
+  tbody.innerHTML = list.map(m => {
+    const c = candById(m.candidat_id) || { name: m.candidat_id };
+    const st = String(m.statut_verification || "").toLowerCase();
+    const cls = st.startsWith("vérifi") ? "badge-ok" : "badge-warn";
+    return `<tr>
+      <td><strong>${esc(c.name)}</strong></td>
+      <td>${esc(m.theme)}</td>
+      <td><strong>${esc(m.intitule)}</strong><br><small>${esc(m.description)}</small>${m.citation_exacte ? `<br><small class="q-quote">« ${esc(m.citation_exacte)} »</small>` : ""}</td>
+      <td>${m.source_url ? `<a href="${safeUrl(m.source_url)}" target="_blank" rel="noopener">${isPreciseUrl(m.source_url) ? "document" : "site (page d'accueil)"}</a>` : "—"}${m.date_source ? `<br><small>${formatDateFr(m.date_source)}</small>` : ""}</td>
+      <td><span class="badge ${cls}">${esc(m.statut_verification || "non renseigné")}</span></td>
+    </tr>`;
+  }).join("");
+}
+
+/* ---------- Point d'entrée ---------- */
+async function renderQuestionsTab() {
+  if (!document.getElementById("panel-questions")) return;
+  await ensureQuestionBank();
+  const src = document.getElementById("q-source");
+  if (src) src.textContent = `Source : ${QBANK.source} · ${QBANK.questions.length} questions · ${QBANK.positions.length} position(s) sourcée(s) · ${QBANK.mesures.length} mesure(s)`;
+  renderQuestionnaire();
+  renderMatch();
+  renderPositionMatrix();
+  renderClivantes();
+  renderMesures();
+}
+
+function renderQuestionsSelectionDependent() {
+  if (!QBANK.questions.length) return;
+  renderPositionMatrix();
+  renderMesures();
+  if (QMATCH_SCOPE === "selection") renderMatch();
+}
+
+loadAnswers();

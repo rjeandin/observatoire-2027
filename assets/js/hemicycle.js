@@ -1,11 +1,13 @@
 /* ==========================================================================
    Observatoire Présidentielle 2027 — Hémicycle 5 arcs
-   Version : v1.5 (2026-12-08)
+   Version : v2.0 (2026-12-08)
+   v2.0 : contraste renforcé (fond de l'hémicycle, arcs pleins, pastilles
+          hors sélection à 55 % avec contour gris, pastilles plus grandes).
 
    Rétablit la vue de la v1.3 : les candidats sont placés de gauche à droite
    selon leur position `spectre` (colonne de l'onglet Candidats, sinon ordre de
    la grille des nuances), sur 5 arcs comme à l'Assemblée nationale.
-   Rayon des pastilles : r = 6.5 + (sondage T1 / 40) × 11.
+   Rayon des pastilles : r = 9 + (sondage T1 / 40) × 12.
    Survol : mini-fiche. Clic / Entrée : fiche complète.
    Légende : filtre par nuance (clic pour isoler, re-clic pour tout afficher).
    ========================================================================== */
@@ -19,7 +21,7 @@ const HEMI = {
 
 function seatRadius(c) {
   const p = isElectoralSilenceActive() ? 0 : (Number(c.poll) || 0);
-  return 6.5 + (Math.min(p, 40) / 40) * 11;
+  return 9 + (Math.min(p, 40) / 40) * 12;
 }
 
 /** Calcule n positions réparties sur les 5 arcs, triées de gauche à droite. */
@@ -47,8 +49,12 @@ function renderHemicycle() {
   const cands = sortCandidates(allCandidates(), "spectre");
   const seats = computeSeats(cands.length);
 
-  const arcs = HEMI.RADII.map(r =>
-    `<path d="M ${HEMI.CX - r} ${HEMI.CY} A ${r} ${r} 0 0 1 ${HEMI.CX + r} ${HEMI.CY}" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 5" />`
+  const rIn = HEMI.RADII[0] - 26, rOut = HEMI.RADII[HEMI.RADII.length - 1] + 26;
+  const band = `<path d="M ${HEMI.CX - rOut} ${HEMI.CY} A ${rOut} ${rOut} 0 0 1 ${HEMI.CX + rOut} ${HEMI.CY}
+      L ${HEMI.CX + rIn} ${HEMI.CY} A ${rIn} ${rIn} 0 0 0 ${HEMI.CX - rIn} ${HEMI.CY} Z"
+      fill="#e8eef6" stroke="#94a3b8" stroke-width="1.5" />`;
+  const arcs = band + HEMI.RADII.map(r =>
+    `<path d="M ${HEMI.CX - r} ${HEMI.CY} A ${r} ${r} 0 0 1 ${HEMI.CX + r} ${HEMI.CY}" fill="none" stroke="#a8b6c8" stroke-width="1.2" />`
   ).join("");
 
   const seatsSvg = cands.map((c, i) => {
@@ -56,9 +62,9 @@ function renderHemicycle() {
     const r = seatRadius(c);
     const sel = isSelected(c.id);
     const filtered = HEMI_FILTER && c.nuance !== HEMI_FILTER;
-    const opacity = filtered ? 0.12 : (sel ? 1 : 0.28);
+    const opacity = filtered ? 0.2 : (sel ? 1 : 0.55);
     const retired = !isDeclared(c);
-    const initials = r >= 11 ? `<text x="${s.x.toFixed(1)}" y="${(s.y + 3.5).toFixed(1)}" font-size="${r >= 14 ? 10 : 8.5}" font-weight="800" fill="#fff" text-anchor="middle" pointer-events="none">${esc(getInitials(c.name))}</text>` : "";
+    const initials = r >= 9 ? `<text x="${s.x.toFixed(1)}" y="${(s.y + 3.5).toFixed(1)}" font-size="${r >= 14 ? 10.5 : 9}" font-weight="800" fill="#fff" text-anchor="middle" pointer-events="none">${esc(getInitials(c.name))}</text>` : "";
     return `<g class="hemi-seat" tabindex="0" role="button" opacity="${opacity}"
               aria-label="${esc(c.name)} — ${esc(c.parti)} — ${esc(pollText(c))}"
               onmouseenter="showHoverCard('${esc(c.id)}', event)" onmousemove="moveHoverCard(event)" onmouseleave="hideHoverCard()"
@@ -66,16 +72,16 @@ function renderHemicycle() {
               onclick="openCandidateModal('${esc(c.id)}')"
               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCandidateModal('${esc(c.id)}');}">
         <circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${esc(c.color)}"
-                stroke="${retired ? "#64748b" : "#ffffff"}" stroke-width="${retired ? 2 : 1.5}" ${retired ? 'stroke-dasharray="3 2"' : ""} />
+                stroke="${retired ? "#334155" : (sel ? "#0f172a" : "#64748b")}" stroke-width="${sel ? 2 : 1.5}" ${retired ? 'stroke-dasharray="3 2"' : ""} />
         ${initials}
       </g>`;
   }).join("");
 
   svg.innerHTML = `
     ${arcs}
-    <line x1="${HEMI.CX - 300}" y1="${HEMI.CY + 1}" x2="${HEMI.CX + 300}" y2="${HEMI.CY + 1}" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="${HEMI.CX - 298}" y="${HEMI.CY + 22}" font-size="12" font-weight="700" fill="#475569">◀ Gauche</text>
-    <text x="${HEMI.CX + 298}" y="${HEMI.CY + 22}" font-size="12" font-weight="700" fill="#475569" text-anchor="end">Droite ▶</text>
+    <line x1="${HEMI.CX - 300}" y1="${HEMI.CY + 1}" x2="${HEMI.CX + 300}" y2="${HEMI.CY + 1}" stroke="#475569" stroke-width="2" />
+    <text x="${HEMI.CX - 298}" y="${HEMI.CY + 22}" font-size="12" font-weight="700" fill="#1e293b">◀ Gauche</text>
+    <text x="${HEMI.CX + 298}" y="${HEMI.CY + 22}" font-size="12" font-weight="700" fill="#1e293b" text-anchor="end">Droite ▶</text>
     ${seatsSvg}`;
 
   renderHemicycleLegend(cands);
@@ -110,8 +116,8 @@ function renderHemicycleLegend(cands) {
   const note = document.getElementById("hemiNote");
   if (note) {
     note.textContent = fromGrid
-      ? `Position gauche → droite : ordre de la grille des nuances politiques du ministère de l'Intérieur pour ${fromGrid} candidat(s) (colonne « spectre » non renseignée dans la BDD). Pastilles pâles = hors sélection · contour pointillé = candidature retirée.`
-      : "Position gauche → droite : colonne « spectre » de la BDD. Pastilles pâles = hors sélection · contour pointillé = candidature retirée.";
+      ? `Position gauche → droite : ordre de la grille des nuances politiques du ministère de l'Intérieur pour ${fromGrid} candidat(s) (colonne « spectre » non renseignée dans la BDD). Pastilles atténuées à contour gris = hors sélection · contour pointillé = candidature retirée.`
+      : "Position gauche → droite : colonne « spectre » de la BDD. Pastilles atténuées à contour gris = hors sélection · contour pointillé = candidature retirée.";
   }
 }
 
