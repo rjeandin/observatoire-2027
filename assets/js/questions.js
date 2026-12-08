@@ -16,6 +16,7 @@
 
 const QSTORE_KEY = "obs2027.questionnaire.v1";
 const MIN_COMMON = 3;
+const Q_PRIOR = 2;
 const AXE_LABELS = {
   Economie: "Économie", Retraites: "Retraites", Social: "Social", Ecologie: "Écologie",
   Securite: "Sécurité & justice", Immigration: "Immigration", Europe: "Europe & défense",
@@ -274,7 +275,9 @@ function computeMatch(c) {
   return {
     c, answered: answered.length, common,
     coverage: answered.length ? common / answered.length : 0,
-    score: common >= MIN_COMMON && sw ? sa / sw : null,
+    // v2.6 : lissage vers 50 % (Q_PRIOR questions fictives à 50 %) pour ne pas favoriser les candidats avec peu de positions comparables
+    score: common >= MIN_COMMON && sw ? (sa + Q_PRIOR * 0.5) / (sw + Q_PRIOR) : null,
+    raw: sw ? sa / sw : null,
     details
   };
 }
@@ -303,6 +306,7 @@ function renderMatch() {
   const results = pool.map(computeMatch);
   const scored = results.filter(r => r.score !== null)
     .sort((a, b) => b.score - a.score || b.common - a.common || drawRank(a.c.id) - drawRank(b.c.id));
+  QLAST_SCORED = scored;
   const insufficient = results.filter(r => r.score === null)
     .sort((a, b) => drawRank(a.c.id) - drawRank(b.c.id));
 
@@ -337,9 +341,27 @@ function renderMatch() {
 
   box.innerHTML = `
     <p class="panel-desc">Classement calculé dans votre navigateur sur ${nAnswered} réponse(s), à partir de ${nPositions} position(s) sourcée(s).
-      Un score n'est affiché qu'à partir de ${MIN_COMMON} questions comparables. À score égal : ordre tiré au sort.</p>
+      Un score n'est affiché qu'à partir de ${MIN_COMMON} questions comparables ; il est lissé vers 50 % (comme si ${Q_PRIOR} questions supplémentaires étaient à 50 %) pour qu'un candidat comparé sur peu de questions ne soit pas avantagé. À score égal : ordre tiré au sort.</p>
     ${scored.map((r, i) => row(r, i + 1)).join("")}
+    ${renderQNext(scored)}
     ${insufficient.length ? `<h4 class="match-sub">Positions sourcées insuffisantes pour comparer (${insufficient.length})</h4>${insufficient.map(r => row(r, 0)).join("")}` : ""}`;
+}
+
+/** Passage à l'étape 2 : les N premiers du match deviennent la sélection, puis revue fiche par fiche. */
+function renderQNext(scored) {
+  if (!scored || scored.length < 2) return "";
+  const ns = [3, 4, 5].filter(n => n <= scored.length);
+  return `<div class="q-next-box"><strong>Étape suivante :</strong> départagez vos premiers en passant leurs fiches une par une.
+    <div class="q-next-btns">${ns.map(n => `<button type="button" class="btn ${n === 3 ? "btn-primary" : ""}" onclick="goStep2(${n})">⚖️ Étape 2 avec mes ${n} premiers</button>`).join("")}</div>
+    <small>Votre sélection actuelle sera remplacée par ces candidats. Vos réponses servent de point de départ à l'étape 2.</small></div>`;
+}
+let QLAST_SCORED = [];
+function goStep2(n) {
+  const ids = QLAST_SCORED.slice(0, n).map(r => r.c.id);
+  if (!ids.length) return;
+  SELECTION.clear(); ids.forEach(id => SELECTION.add(id)); onSelectionChanged();
+  if (typeof rvSetScope === "function") { RV.useQ = true; RV.order = null; rvSetScope("selection"); }
+  goTab("revue");
 }
 
 function setMatchScope(v) { QMATCH_SCOPE = v; renderMatch(); }

@@ -1245,3 +1245,32 @@ input[type=range].dimmed { opacity: 0.4; }
 .rv-check input { margin-top: 3px; }
 .rv-save { font-size: .85rem; color: #475569; margin: 8px 0 0; }
 .rv-import { cursor: pointer; }
+
+/* v2.6 — propositions ciblées et graduation */
+.rv-prop { font-weight: 700; font-size: 1.02rem; margin-bottom: 4px; }
+.rv-ladder { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; padding: 0; margin: 4px 0 8px; counter-reset: lad; }
+.rv-ladder li { font-size: .78rem; padding: 2px 8px; border: 1px solid #cbd5e1; border-radius: 999px; color: #475569; background: #f8fafc; }
+.rv-ladder li + li::before { content: "→ "; color: #94a3b8; }
+.rv-ladder li.cur { background: #1e3a8a; color: #fff; border-color: #1e3a8a; font-weight: 600; }
+.rv-ladder li.cur::before { color: #cbd5e1; }
+.rv-tag.est { background: #f1f5f9; color: #475569; border: 1px dashed #94a3b8; }
+.rv-method { font-size: .82rem; }
+.rv-grad > summary { cursor: pointer; font-size: .8rem; color: #475569; margin: 2px 0 4px; }
+.rv-dots { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 4px; }
+.rv-dots i { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
+.rv-dots i.on { background: #1e3a8a; }
+@media (max-width: 640px) { .rv-ladder li { font-size: .72rem; padding: 1px 6px; } }
+
+/* v2.7 — parcours en étapes */
+.h2-sub { font-size: .8rem; font-weight: 500; color: #64748b; margin-left: 6px; }
+.steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 10px 0 12px; flex-wrap: wrap; }
+.steps li { flex: 1 1 180px; }
+.steps button { width: 100%; text-align: left; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; font-weight: 600; color: #1e293b; }
+.steps b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #cbd5e1; color: #1e293b; margin-right: 6px; font-size: .8rem; }
+.steps small { display: block; font-weight: 400; color: #64748b; font-size: .78rem; margin-top: 2px; }
+.steps li.on button { border-color: #1e3a8a; background: #eff6ff; }
+.steps li.on b { background: #1e3a8a; color: #fff; }
+.q-next-box { margin-top: 12px; padding: 12px; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 10px; }
+.q-next-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.q-next-box small { color: #475569; }
+@media (max-width: 640px) { .steps { flex-wrap: nowrap; gap: 4px; } .steps li { flex: 1 1 0; } .steps small { display: none; } .steps button { padding: 6px; font-size: .78rem; } }

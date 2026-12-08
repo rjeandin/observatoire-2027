@@ -2,7 +2,7 @@
 <!--
   ==========================================================================
   Observatoire Présidentielle 2027 — page d'accueil (GitHub Pages)
-  Version : v2.5 (2026-12-08)
+  Version : v2.7 (2026-12-08)
 
   Architecture :
     index.html                 structure de la page (ce fichier, sans données)
@@ -19,7 +19,9 @@
     data/questions.json        instantané de la banque de questions (secours)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v2.5 avis candidat calculé ou choisi, option « sans avis = neutre », avis forcés visibles en rapide, export/import des choix,
+  Historique : v2.7 parcours en étapes (1 Trouver / 2 Départager / 3 Vérifier), étape 2 reprend l'étape 1, export horodaté,
+  v2.6 propositions ciblées + graduation (avis estimés), score lissé (chaque avis compte pour un), match lissé,
+  v2.5 avis candidat calculé ou choisi, option « sans avis = neutre », avis forcés visibles en rapide, export/import des choix,
   v2.4 revue fiche par fiche (avis candidat/positions/programme, avis repris, podium, classement modifiable) + questionnaire rapide/complet,
   v2.3 données vérifiées (sondages réels par institut, 2nd tour, 11 candidats ajoutés),
                bandeau « Par où commencer ? », onglet « Calendrier & voter ».
@@ -45,8 +47,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
-  <title>Observatoire Présidentielle 2027 — v2.5</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=2.5" />
+  <title>Observatoire Présidentielle 2027 — v2.7</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=2.7" />
 </head>
 <body>
 
@@ -56,7 +58,7 @@
     <div class="brand">
       <div class="tricolore"></div>
       <div>
-        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.5</span></h1>
+        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.7</span></h1>
         <p id="header-subtitle">Chargement des données…</p>
         <p id="sync-status" class="sync-status" aria-live="polite"></p>
       </div>
@@ -93,8 +95,8 @@
     <button class="nav-tab active" data-tab="candidats">👥 Candidats & Programmes <span class="tab-badge" id="badge-cand">–</span></button>
     <button class="nav-tab" data-tab="fiches">🪪 Fiches candidats</button>
     <button class="nav-tab" data-tab="calendrier">🗓️ Calendrier & voter</button>
-    <button class="nav-tab" data-tab="questions">❓ Questions & Mon match</button>
-    <button class="nav-tab" data-tab="revue">🃏 Revue fiche par fiche</button>
+    <button class="nav-tab" data-tab="questions">🧭 Étape 1 · Trouver mes candidats</button>
+    <button class="nav-tab" data-tab="revue">⚖️ Étape 2 · Départager</button>
     <button class="nav-tab" data-tab="sondages">📊 Sondages & Parrainages</button>
     <button class="nav-tab" data-tab="budget">💶 Chiffrages & Sensibilité</button>
     <button class="nav-tab" data-tab="positionnement">🧭 Radar 9 Axes & Boussole</button>
@@ -124,14 +126,14 @@
       <button type="button" class="guide-card" onclick="guidePath('decouvrir')">
         <span class="guide-ico" aria-hidden="true">🧭</span>
         <strong>Je ne sais pas pour qui voter</strong>
-        <small>Répondez à 12 questions (ou 35) : le site calcule votre proximité avec chaque candidat, à partir de leurs positions sourcées.</small>
-        <span class="guide-go">Mon match →</span>
+        <small>Étape 1 : répondez à 12 questions (ou 35) sur les sujets, sans voir les noms. Vous obtenez les candidats les plus proches de vous.</small>
+        <span class="guide-go">Étape 1 · Trouver mes candidats →</span>
       </button>
       <button type="button" class="guide-card" onclick="guidePath('hesiter')">
         <span class="guide-ico" aria-hidden="true">⚖️</span>
         <strong>J'hésite entre quelques candidats</strong>
-        <small>Gardez 2 à 4 noms dans la sélection ci-dessous, puis passez leurs fiches une par une : vous notez le candidat, ses positions et son programme, et obtenez votre podium.</small>
-        <span class="guide-go">Revue fiche par fiche →</span>
+        <small>Étape 2 : mettez 2 à 5 noms dans la sélection (ou venez de l'étape 1), puis passez leurs fiches une par une : candidat, propositions, programme → votre podium.</small>
+        <span class="guide-go">Étape 2 · Départager →</span>
       </button>
       <button type="button" class="guide-card" onclick="guidePath('decide')">
         <span class="guide-ico" aria-hidden="true">🪪</span>
@@ -230,8 +232,14 @@
   <!-- v2.0 — QUESTIONS & MON MATCH -->
   <section class="section-panel" id="panel-questions">
     <div class="panel-box">
-      <h2>❓ Questions & Mon match</h2>
-      <p class="panel-desc">
+      <h2>🧭 Étape 1 · Trouver mes candidats <small class="h2-sub">questionnaire & mon match</small></h2>
+      <ol class="steps" aria-label="Parcours pour choisir">
+        <li class="on"><button type="button" onclick="goTab('questions')"><b>1</b> Trouver mes candidats<small>Je ne sais pas pour qui voter : je réponds sur les sujets, sans voir les noms</small></button></li>
+        <li class=""><button type="button" onclick="goTab('revue')"><b>2</b> Départager ma short-list<small>J'hésite entre quelques noms : je passe leurs fiches une par une</small></button></li>
+        <li><button type="button" onclick="goTab('fiches')"><b>3</b> Vérifier<small>Programme, chiffrages et sources de mon candidat</small></button></li>
+      </ol>
+      <p class="panel-desc"><strong>Objectif : partir des sujets, pas des personnes.</strong> Vous ne voyez aucun nom en répondant ; le site vous indique ensuite quels candidats ont les positions sourcées les plus proches des vôtres.
+        Gardez les 3 à 5 premiers et passez à l'étape 2 pour les départager.<br>
         35 questions factuelles réparties sur 9 thèmes, chacune avec des options ordonnées et un rappel neutre de l'enjeu.
         Répondez à celles qui vous concernent (ou passez), indiquez leur importance : l'observatoire compare vos réponses aux
         <strong>positions sourcées</strong> des candidats (citation + lien vers le document). Aucune position n'est déduite ni estimée.
@@ -321,10 +329,15 @@
   <!-- v2.4 — REVUE FICHE PAR FICHE -->
   <section class="section-panel" id="panel-revue">
     <div class="panel-box">
-      <h2>🃏 Revue fiche par fiche</h2>
-      <p class="panel-desc">Passez les candidats un par un, dans un ordre tiré au sort. Donnez votre avis sur le candidat, sur ses prises de position sourcées et sur les points clés de son programme.
-        Un avis sur une position est repris automatiquement pour les autres candidats qui ont la même ; vous pouvez le changer pour l'un d'eux. À la fin : un podium et votre classement, que vous pouvez corriger.
-        Vos avis restent dans votre navigateur.</p>
+      <h2>⚖️ Étape 2 · Départager ma short-list <small class="h2-sub">revue fiche par fiche</small></h2>
+      <ol class="steps" aria-label="Parcours pour choisir">
+        <li class=""><button type="button" onclick="goTab('questions')"><b>1</b> Trouver mes candidats<small>Je ne sais pas pour qui voter : je réponds sur les sujets, sans voir les noms</small></button></li>
+        <li class="on"><button type="button" onclick="goTab('revue')"><b>2</b> Départager ma short-list<small>J'hésite entre quelques noms : je passe leurs fiches une par une</small></button></li>
+        <li><button type="button" onclick="goTab('fiches')"><b>3</b> Vérifier<small>Programme, chiffrages et sources de mon candidat</small></button></li>
+      </ol>
+      <p class="panel-desc"><strong>Objectif : choisir entre quelques noms.</strong> Votre short-list vient de l'étape 1 (bouton « Étape 2 avec mes 3 premiers ») ou de la barre « Sélection » en haut.
+        Pour chaque candidat, dans un ordre tiré au sort, vous donnez votre avis sur la personne, sur chacune de ses propositions sourcées et sur son programme. Un avis sur une proposition vaut pour tous les candidats qui la soutiennent.
+        À la fin : un podium et un classement que vous pouvez corriger.</p>
       <div class="rv-toolbar">
         <div class="q-mode" role="group" aria-label="Durée">
           <button type="button" class="q-mode-btn rv-mode-btn" data-mode="rapide" onclick="rvSetMode('rapide')">⚡ Mode rapide <small>(5 positions)</small></button>
@@ -337,6 +350,7 @@
         <button type="button" class="btn-small" onclick="rvReset()">Effacer mes avis</button>
       </div>
       <div class="rv-toolbar rv-opts">
+        <label class="rv-check"><input type="checkbox" id="rv-useq" onchange="rvSetUseQ(this.checked)"> Partir de mes réponses de l'<strong>étape 1</strong> (option choisie = « j'aime beaucoup », options voisines estimées)</label>
         <label class="rv-check"><input type="checkbox" id="rv-blank" onchange="rvSetBlank(this.checked)"> Compter les positions et points de programme <strong>sans avis</strong> comme <strong>neutres</strong></label>
       </div>
       <p class="rv-save">💾 Vos avis, réponses et sélection sont enregistrés automatiquement <strong>sur cet appareil</strong> (stockage local du navigateur, rien n'est envoyé). Pour changer d'appareil ou garder une copie :
@@ -769,18 +783,19 @@
 </div>
 
 <footer>
-  Observatoire Présidentielle 2027 — site v2.5 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
+  Observatoire Présidentielle 2027 — site v2.7 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
 </footer>
 
-<script src="assets/js/config.js?v=2.5"></script>
+<script src="assets/js/config.js?v=2.7"></script>
 <script src="assets/js/utils.js?v=2.0.1"></script>
-<script src="assets/js/data.js?v=2.5"></script>
-<script src="assets/js/selection.js?v=2.5"></script>
+<script src="assets/js/data.js?v=2.7"></script>
+<script src="assets/js/selection.js?v=2.7"></script>
 <script src="assets/js/hemicycle.js?v=2.0"></script>
-<script src="assets/js/questions.js?v=2.5"></script>
-<script src="assets/js/app.js?v=2.5"></script>
-<script src="assets/js/calendrier.js?v=2.5"></script>
-<script src="assets/js/revue.js?v=2.5"></script>
+<script src="assets/js/questions.js?v=2.7"></script>
+<script src="assets/js/app.js?v=2.7"></script>
+<script src="assets/js/calendrier.js?v=2.7"></script>
+<script src="assets/js/propositions.js?v=2.7"></script>
+<script src="assets/js/revue.js?v=2.7"></script>
 <script src="assets/js/mobile.js?v=2.1"></script>
 </body>
 </html>
