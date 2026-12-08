@@ -31,6 +31,9 @@ let QBANK = { questions: [], positions: [], mesures: [], source: "" };
 let QANSWERS = {};      // { Q01: { idx: 2, w: 1 } }
 let QFILTER_AXE = "";
 let QMATCH_SCOPE = "all"; // all | selection
+// v2.1 : « perso » = je réponds seul ; « eclaire » = je vois sous chaque option les candidats sélectionnés qui l'ont choisie
+const QMODE_KEY = "obs2027.qmode.v1";
+let QMODE = (() => { try { return localStorage.getItem(QMODE_KEY) === "eclaire" ? "eclaire" : "perso"; } catch (e) { return "perso"; } })();
 let QBANK_FALLBACK = null;
 
 function loadAnswers() {
@@ -103,11 +106,14 @@ function renderQuestionnaire() {
   box.innerHTML = list.map(q => {
     const a = QANSWERS[q.id] || {};
     const nPos = QBANK.positions.filter(p => p.qid === q.id).length;
+    const eclaire = QMODE === "eclaire";
+    const selC = eclaire ? selectedCandidates() : [];
     const opts = q.options.map((o, i) => `
       <label class="q-opt ${a.idx === i + 1 ? "on" : ""}">
         <input type="radio" name="q-${esc(q.id)}" value="${i + 1}" ${a.idx === i + 1 ? "checked" : ""} onchange="setAnswer('${esc(q.id)}', ${i + 1})" />
         <span>${esc(o)}</span>
-      </label>`).join("");
+      </label>${eclaire ? qCandPills(q, selC.filter(c => { const p = positionOf(c.id, q.id); return p && p.idx === i + 1; })) : ""}`).join("");
+    const sansPos = eclaire ? selC.filter(c => !positionOf(c.id, q.id)) : [];
     return `
       <article class="q-card ${a.idx ? "answered" : ""}" id="qcard-${esc(q.id)}">
         <div class="q-head">
@@ -124,6 +130,8 @@ function renderQuestionnaire() {
             <span>Sans avis / passer</span>
           </label>
         </div>
+        ${eclaire ? `<div class="q-quote" id="qquote-${esc(q.id)}" hidden></div>
+        <p class="q-nopos">${sansPos.length ? `Sans position sourcée sur cette question : ${sansPos.map(c => esc(shortName(c))).join(", ")}` : "Tous les candidats sélectionnés ont une position sourcée."}</p>` : ""}
         <div class="q-weight">
           Importance pour moi :
           ${IMPORTANCE.map(w => `<button type="button" class="q-w ${(a.w || 1) === w.v ? "on" : ""}" ${a.idx ? "" : "disabled"} onclick="setWeight('${esc(q.id)}', ${w.v})">${w.label}</button>`).join("")}
@@ -131,6 +139,57 @@ function renderQuestionnaire() {
       </article>`;
   }).join("");
   updateAnswerCount();
+}
+
+/* ---------- v2.1 : mode éclairé ---------- */
+function shortName(c) {
+  const parts = String(c.name || "").trim().split(/\s+/);
+  return parts.length > 1 ? parts.slice(1).join(" ").replace(/^(de|d'|du)\s+/i, "") : c.name;
+}
+function qCandPills(q, cands) {
+  if (!cands.length) return "";
+  return `<div class="q-cands">${cands.map(c => `
+    <button type="button" class="q-cand" style="background:${esc(c.color)};"
+            onmouseenter="showPositionCard('${esc(c.id)}','${esc(q.id)}', event)" onmousemove="moveHoverCard(event)" onmouseleave="hideHoverCard()"
+            onclick="showPositionQuote('${esc(c.id)}','${esc(q.id)}')"
+            aria-label="${esc(c.name)} : voir sa position et la source">${esc(shortName(c))}</button>`).join("")}</div>`;
+}
+function showPositionCard(cid, qid, ev) {
+  const c = candById(cid), p = positionOf(cid, qid);
+  const card = document.getElementById("hemicycleHoverCard");
+  if (!c || !p || !card) return;
+  card.style.borderLeftColor = c.color;
+  card.innerHTML = `
+    <div class="hemi-hover-head">${avatarHtml(c, 40)}
+      <div><div style="font-weight:800; color:var(--navy);">${esc(c.name)}</div>
+      <div style="font-size:0.76rem; color:var(--ink-soft);">${esc(c.parti)}</div></div></div>
+    <div style="font-size:0.82rem; font-weight:700; margin:6px 0 4px;">${esc(p.libelle)}</div>
+    <div style="font-size:0.78rem; font-style:italic; color:var(--ink-soft);">« ${esc(p.citation)} »</div>
+    <div style="font-size:0.72rem; color:var(--ink-muted); margin-top:6px;">${p.date ? esc(formatDateFr(p.date)) + " · " : ""}Clic : afficher la citation et le lien vers la source</div>`;
+  card.classList.add("visible");
+  moveHoverCard(ev);
+}
+function showPositionQuote(cid, qid) {
+  hideHoverCard();
+  const c = candById(cid), p = positionOf(cid, qid);
+  const box = document.getElementById("qquote-" + qid);
+  if (!c || !p || !box) return;
+  if (!box.hidden && box.dataset.cid === cid) { box.hidden = true; return; }
+  box.dataset.cid = cid;
+  box.style.borderLeftColor = c.color;
+  box.innerHTML = `<strong>${esc(c.name)}</strong> — ${esc(p.libelle)}
+    <blockquote>« ${esc(p.citation)} »</blockquote>
+    <a href="${safeUrl(p.url)}" target="_blank" rel="noopener">Source</a>${p.date ? ` · ${formatDateFr(p.date)}` : ""}${p.preuve ? ` · ${esc(p.preuve)}` : ""}
+    <button type="button" class="btn-small" style="float:right;" onclick="this.parentElement.hidden=true">Fermer</button>`;
+  box.hidden = false;
+}
+function setQuestionMode(m) {
+  QMODE = m === "eclaire" ? "eclaire" : "perso";
+  try { localStorage.setItem(QMODE_KEY, QMODE); } catch (e) { /* navigation privée */ }
+  document.querySelectorAll(".q-mode-btn").forEach(b => b.classList.toggle("on", b.dataset.mode === QMODE));
+  const hint = document.getElementById("q-mode-hint");
+  if (hint) hint.hidden = QMODE !== "eclaire";
+  renderQuestionnaire();
 }
 
 function setAnswer(qid, idx) {
@@ -345,8 +404,12 @@ async function renderQuestionsTab() {
   if (!document.getElementById("panel-questions")) return;
   await ensureQuestionBank();
   const src = document.getElementById("q-source");
+  document.querySelectorAll(".q-mode-btn").forEach(b => b.classList.toggle("on", b.dataset.mode === QMODE));
+  const hint = document.getElementById("q-mode-hint");
+  if (hint) hint.hidden = QMODE !== "eclaire";
   if (src) src.textContent = `Source : ${QBANK.source} · ${QBANK.questions.length} questions · ${QBANK.positions.length} position(s) sourcée(s) · ${QBANK.mesures.length} mesure(s)`;
   renderQuestionnaire();
+  if (typeof renderFichesTab === "function") renderFichesTab(); // compteurs de positions sourcées
   renderMatch();
   renderPositionMatrix();
   renderClivantes();
@@ -355,6 +418,7 @@ async function renderQuestionsTab() {
 
 function renderQuestionsSelectionDependent() {
   if (!QBANK.questions.length) return;
+  if (QMODE === "eclaire") renderQuestionnaire();
   renderPositionMatrix();
   renderMesures();
   if (QMATCH_SCOPE === "selection") renderMatch();

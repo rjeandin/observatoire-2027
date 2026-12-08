@@ -802,7 +802,39 @@ function refreshAll() {
   renderSelectionDependent();
   renderTour2Sim();
   renderMethodologie();
+  renderFichesTab();
   if (typeof renderQuestionsTab === "function") renderQuestionsTab();
+  openFicheFromHash();
+}
+
+/* ---------- v2.1 : onglet « Fiches candidats » ---------- */
+function renderFichesTab() {
+  const grid = document.getElementById("fiches-grid");
+  if (!grid) return;
+  const mode = document.getElementById("fiches-sort")?.value || "name";
+  const nPos = id => (typeof QBANK !== "undefined" ? QBANK.positions.filter(p => p.cid === id).length : 0);
+  grid.innerHTML = sortCandidates(allCandidates(), mode).map(c => `
+    <a class="fiche-card ${isDeclared(c) ? "" : "retired"}" href="#fiche-${esc(c.id)}" style="border-left-color:${esc(c.color)};"
+       onclick="event.preventDefault(); openFiche('${esc(c.id)}')">
+      ${avatarHtml(c, 48)}
+      <span class="fiche-txt">
+        <strong>${esc(c.name)}</strong>
+        <small>${esc(c.parti || "")}</small>
+        <small class="fiche-meta">${isDeclared(c) ? esc(c.nuance || c.statut || "") : "Candidature retirée"}${nPos(c.id) ? ` · ${nPos(c.id)} position(s) sourcée(s)` : ""}</small>
+      </span>
+    </a>`).join("");
+}
+function openFiche(id) {
+  history.replaceState(null, "", "#fiche-" + id);
+  openCandidateModal(id);
+}
+window.addEventListener("hashchange", () => { if (APP_DATA) openFicheFromHash(); });
+function openFicheFromHash() {
+  const m = location.hash.match(/^#fiche-(cand_\d+)$/);
+  if (!m || !candById(m[1])) return;
+  document.querySelector('.nav-tab[data-tab="fiches"]')?.click();
+  history.replaceState(null, "", "#fiche-" + m[1]);
+  openCandidateModal(m[1]);
 }
 
 let SELECTION_LOADED = false;

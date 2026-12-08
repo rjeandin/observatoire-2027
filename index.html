@@ -2,7 +2,7 @@
 <!--
   ==========================================================================
   Observatoire Présidentielle 2027 — page d'accueil (GitHub Pages)
-  Version : v2.1 (2026-12-08)
+  Version : v2.2 (2026-12-08)
 
   Architecture :
     index.html                 structure de la page (ce fichier, sans données)
@@ -19,7 +19,9 @@
     data/questions.json        instantané de la banque de questions (secours)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v2.1 affichage smartphone : en-tête, menu, sélection, chiffres clés
+  Historique : v2.2 « Mon match » : vote perso ou mode éclairé (positions des candidats
+               sélectionnés sous chaque option) ; onglet « Fiches candidats » (lien #fiche-cand_xx).
+               v2.1 affichage smartphone : en-tête, menu, sélection, chiffres clés
                et textes d'introduction repliables (repliés par défaut sur mobile).
                v2.0 onglet « Questions & Mon match », taille du texte réglable,
                hémicycle plus contrasté.
@@ -34,8 +36,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
-  <title>Observatoire Présidentielle 2027 — v2.1</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=2.1" />
+  <title>Observatoire Présidentielle 2027 — v2.2</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=2.2" />
 </head>
 <body>
 
@@ -45,7 +47,7 @@
     <div class="brand">
       <div class="tricolore"></div>
       <div>
-        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.1</span></h1>
+        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.2</span></h1>
         <p id="header-subtitle">Chargement des données…</p>
         <p id="sync-status" class="sync-status" aria-live="polite"></p>
       </div>
@@ -80,6 +82,7 @@
   <button type="button" class="nav-arrow" id="nav-left" aria-label="Faire défiler le menu vers la gauche">‹</button>
   <div class="nav-inner" id="main-nav-tabs" role="tablist">
     <button class="nav-tab active" data-tab="candidats">👥 Candidats & Programmes <span class="tab-badge" id="badge-cand">–</span></button>
+    <button class="nav-tab" data-tab="fiches">🪪 Fiches candidats</button>
     <button class="nav-tab" data-tab="questions">❓ Questions & Mon match</button>
     <button class="nav-tab" data-tab="sondages">📊 Sondages & Parrainages</button>
     <button class="nav-tab" data-tab="budget">💶 Chiffrages & Sensibilité</button>
@@ -193,6 +196,12 @@
 
     <div class="grid-2 q-layout">
       <div class="panel-box">
+        <div class="q-mode" role="group" aria-label="Mode de réponse">
+          <button type="button" class="q-mode-btn" data-mode="perso" onclick="setQuestionMode('perso')">🗳️ Vote perso</button>
+          <button type="button" class="q-mode-btn" data-mode="eclaire" onclick="setQuestionMode('eclaire')">💡 Mode éclairé</button>
+        </div>
+        <p class="q-mode-hint" id="q-mode-hint" hidden>Sous chaque option apparaissent les candidats sélectionnés dont la position sourcée correspond.
+          Survolez un nom pour lire sa citation, cliquez pour afficher la source. La sélection se modifie dans la barre « Sélection » en haut.</p>
         <div class="q-toolbar">
           <select id="q-axe-filter" onchange="setQuestionAxe(this.value)" aria-label="Filtrer par thème"></select>
           <span id="q-count" class="q-count"></span>
@@ -237,6 +246,23 @@
           </table>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- v2.1 — FICHES CANDIDATS : accès direct à la fiche de chaque personnalité -->
+  <section class="section-panel" id="panel-fiches">
+    <div class="panel-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0;">🪪 Fiches candidats</h2>
+        <select id="fiches-sort" class="filter-select" onchange="renderFichesTab()" aria-label="Ordre des fiches">
+          <option value="name">Ordre alphabétique (A–Z)</option>
+          <option value="spectre">Spectre gauche → droite</option>
+          <option value="draw">Tirage au sort</option>
+        </select>
+      </div>
+      <p class="panel-desc">Toutes les personnalités suivies, y compris les candidatures retirées. Cliquez sur une fiche pour ouvrir le dossier complet :
+        programme, propositions, positions sourcées, équipe, déclarations. Chaque fiche a sa propre adresse (lien partageable).</p>
+      <div id="fiches-grid" class="fiches-grid"></div>
     </div>
   </section>
 
@@ -592,16 +618,16 @@
 </div>
 
 <footer>
-  Observatoire Présidentielle 2027 — site v2.1 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
+  Observatoire Présidentielle 2027 — site v2.2 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
 </footer>
 
-<script src="assets/js/config.js?v=2.1"></script>
+<script src="assets/js/config.js?v=2.2"></script>
 <script src="assets/js/utils.js?v=2.0.1"></script>
 <script src="assets/js/data.js?v=2.0"></script>
 <script src="assets/js/selection.js?v=2.0"></script>
 <script src="assets/js/hemicycle.js?v=2.0"></script>
-<script src="assets/js/questions.js?v=2.0"></script>
-<script src="assets/js/app.js?v=2.1"></script>
+<script src="assets/js/questions.js?v=2.1.1"></script>
+<script src="assets/js/app.js?v=2.1.1"></script>
 <script src="assets/js/mobile.js?v=2.1"></script>
 </body>
 </html>
