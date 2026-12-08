@@ -35,6 +35,30 @@ let QMATCH_SCOPE = "all"; // all | selection
 const QMODE_KEY = "obs2027.qmode.v1";
 let QMODE = (() => { try { return localStorage.getItem(QMODE_KEY) === "eclaire" ? "eclaire" : "perso"; } catch (e) { return "perso"; } })();
 let QBANK_FALLBACK = null;
+// v2.4 : questionnaire rapide (12 questions : la plus documentée de chaque thème, puis les plus documentées) ou complet
+const QLEN_KEY = "obs2027.qlen.v1";
+const QUICK_N = 12;
+let QLEN = (() => { try { return localStorage.getItem(QLEN_KEY) === "long" ? "long" : "rapide"; } catch (e) { return "rapide"; } })();
+function quickQuestionIds() {
+  const n = q => QBANK.positions.filter(p => p.qid === q.id).length;
+  const byCov = [...QBANK.questions].sort((a, b) => n(b) - n(a) || a.id.localeCompare(b.id));
+  const ids = [];
+  [...new Set(QBANK.questions.map(q => q.axe))].forEach(ax => { const q = byCov.find(x => x.axe === ax); if (q) ids.push(q.id); });
+  byCov.forEach(q => { if (ids.length < QUICK_N && !ids.includes(q.id)) ids.push(q.id); });
+  return new Set(ids.slice(0, QUICK_N));
+}
+function activeQuestions() {
+  if (QLEN === "long") return QBANK.questions;
+  const ids = quickQuestionIds();
+  return QBANK.questions.filter(q => ids.has(q.id));
+}
+function setQuestionLength(m) {
+  QLEN = m === "long" ? "long" : "rapide";
+  try { localStorage.setItem(QLEN_KEY, QLEN); } catch (e) { /* */ }
+  document.querySelectorAll(".q-len-btn").forEach(b => b.classList.toggle("on", b.dataset.len === QLEN));
+  QFILTER_AXE = "";
+  renderQuestionnaire(); updateAnswerCount();
+}
 
 function loadAnswers() {
   try { QANSWERS = JSON.parse(localStorage.getItem(QSTORE_KEY) || "{}") || {}; } catch (e) { QANSWERS = {}; }
@@ -94,13 +118,15 @@ function axeLabel(a) { return AXE_LABELS[a] || a || "—"; }
 function renderQuestionnaire() {
   const box = document.getElementById("q-list");
   if (!box) return;
-  const axes = [...new Set(QBANK.questions.map(q => q.axe))];
+  const QS = activeQuestions();
+  document.querySelectorAll(".q-len-btn").forEach(b => b.classList.toggle("on", b.dataset.len === QLEN));
+  const axes = [...new Set(QS.map(q => q.axe))];
   const sel = document.getElementById("q-axe-filter");
   if (sel) {
-    sel.innerHTML = `<option value="">Tous les thèmes (${QBANK.questions.length})</option>` +
-      axes.map(a => `<option value="${esc(a)}" ${a === QFILTER_AXE ? "selected" : ""}>${esc(axeLabel(a))} (${QBANK.questions.filter(q => q.axe === a).length})</option>`).join("");
+    sel.innerHTML = `<option value="">Tous les thèmes (${QS.length})</option>` +
+      axes.map(a => `<option value="${esc(a)}" ${a === QFILTER_AXE ? "selected" : ""}>${esc(axeLabel(a))} (${QS.filter(q => q.axe === a).length})</option>`).join("");
   }
-  const list = QBANK.questions.filter(q => !QFILTER_AXE || q.axe === QFILTER_AXE);
+  const list = QS.filter(q => !QFILTER_AXE || q.axe === QFILTER_AXE);
   if (!list.length) { box.innerHTML = `<div class="empty-selection">Banque de questions indisponible.</div>`; return; }
 
   box.innerHTML = list.map(q => {
@@ -226,7 +252,9 @@ function resetAnswers() {
 function updateAnswerCount() {
   const n = Object.keys(QANSWERS).filter(k => QBANK.questions.some(q => q.id === k)).length;
   const el = document.getElementById("q-count");
-  if (el) el.textContent = `${n} / ${QBANK.questions.length} question(s) répondue(s)`;
+  const QS = activeQuestions();
+  const nIn = Object.keys(QANSWERS).filter(k => QS.some(q => q.id === k)).length;
+  if (el) el.textContent = QLEN === "long" ? `${n} / ${QBANK.questions.length} question(s) répondue(s)` : `${nIn} / ${QS.length} en mode rapide (${n} au total)`;
 }
 
 /* ---------- Calcul de proximité ---------- */

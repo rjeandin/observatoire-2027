@@ -115,8 +115,8 @@ function guidePath(p) {
     if (typeof setQuestionMode === "function") setQuestionMode("perso");
     goTab("questions");
   } else if (p === "hesiter") {
-    if (typeof setQuestionMode === "function") setQuestionMode("eclaire");
-    goTab("questions");
+    if (typeof rvSetScope === "function") rvSetScope("selection");
+    goTab("revue");
     const bar = document.getElementById("selectionBar");
     bar?.classList.add("pulse"); setTimeout(() => bar?.classList.remove("pulse"), 2400);
   } else if (p === "decide") {

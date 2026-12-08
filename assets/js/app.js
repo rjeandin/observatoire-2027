@@ -922,6 +922,7 @@ function renderSelectionDependent() {
   renderJuridiqueAndEquipes();
   renderNewsFeed();
   if (typeof renderQuestionsSelectionDependent === "function") renderQuestionsSelectionDependent();
+  if (typeof renderRevue === "function" && typeof RV !== "undefined" && RV.scope === "selection") renderRevue();
 }
 
 function refreshAll() {
@@ -934,6 +935,7 @@ function refreshAll() {
   renderMethodologie();
   renderFichesTab();
   if (typeof renderCalendrier === "function") renderCalendrier();
+  if (typeof renderRevue === "function") renderRevue();
   if (typeof renderQuestionsTab === "function") renderQuestionsTab();
   openFicheFromHash();
 }

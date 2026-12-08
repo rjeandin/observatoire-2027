@@ -1181,3 +1181,57 @@ input[type=range].dimmed { opacity: 0.4; }
   .cal-item.next::after { position: static; display: block; margin-top: 2px; }
 }
 .parr-info ul { margin: 8px 0; padding-left: 18px; font-size: 0.86rem; display: grid; gap: 4px; } .parr-info p { font-size: 0.88rem; margin: 0 0 6px; }
+
+/* =========================================================================
+   v2.4 — Revue fiche par fiche, questionnaire rapide / complet
+   ========================================================================= */
+.q-mode-btn small { font-weight: 500; opacity: .75; }
+.rv-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.rv-toolbar .q-mode { margin: 0; }
+.rv-progress { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 12px; flex-wrap: wrap; }
+.rv-pbar { flex: 1; min-width: 100px; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.rv-pbar i { display: block; height: 100%; background: var(--accent); }
+.rv-head { display: flex; gap: 14px; align-items: center; border-left: 5px solid var(--accent); padding: 6px 0 6px 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.rv-id { flex: 1; min-width: 180px; }
+.rv-id h3 { margin: 0; font-size: 1.2rem; }
+.rv-id p { margin: 2px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.rv-id .rv-meta { color: var(--ink-muted); font-size: 0.78rem; }
+.rv-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.rv-block { border-top: 1px solid var(--line); padding: 12px 0; }
+.rv-block h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--navy); }
+.rv-block h4 small { font-weight: 500; color: var(--ink-muted); }
+.rv-hint { font-size: 0.78rem; color: var(--ink-muted); margin: -2px 0 8px; }
+.rv-item { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+.rv-q { font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+.rv-pos { font-size: 0.84rem; margin-bottom: 6px; }
+.rv-pos blockquote { margin: 4px 0; padding-left: 8px; border-left: 3px solid var(--line); color: var(--ink-soft); font-style: italic; font-size: 0.8rem; }
+.rv-pos small { color: var(--ink-muted); }
+.rv-scale { display: flex; gap: 4px; flex-wrap: wrap; }
+.rv-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+.rv-btn:hover { border-color: var(--accent); }
+.rv-btn.on.v0 { background: #fee2e2; border-color: #dc2626; }
+.rv-btn.on.v1 { background: #ffedd5; border-color: #ea580c; }
+.rv-btn.on.v2 { background: #f1f5f9; border-color: #475569; }
+.rv-btn.on.v3 { background: #dcfce7; border-color: #16a34a; }
+.rv-btn.on.v4 { background: #bbf7d0; border-color: #15803d; font-weight: 700; }
+.rv-scale.small .rv-btn span { display: none; }
+.rv-scale.small .rv-btn { font-size: 1.05rem; padding: 3px 9px; }
+.rv-tag { display: inline-block; font-size: 0.74rem; margin-top: 4px; padding: 1px 8px; border-radius: 999px; }
+.rv-tag.rep { background: var(--accent-soft); color: var(--accent); }
+.rv-tag.frc { background: var(--amber-soft); color: var(--amber); }
+.link-btn { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
+.rv-nav { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 12px; }
+.rv-podium { display: flex; justify-content: center; align-items: flex-end; gap: 8px; margin: 6px 0 14px; }
+.rv-step { display: flex; flex-direction: column; align-items: center; width: 31%; max-width: 130px; }
+.rv-step-top { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; font-size: 0.82rem; margin-bottom: 6px; }
+.rv-step-top span { font-weight: 800; color: var(--navy); }
+.rv-step-base { width: 100%; text-align: center; color: #fff; font-weight: 800; font-size: 1.3rem; border-radius: 8px 8px 0 0; padding-top: 8px; }
+.rv-step.s1 .rv-step-base { height: 90px; background: #d4a017; }
+.rv-step.s2 .rv-step-base { height: 64px; background: #94a3b8; }
+.rv-step.s3 .rv-step-base { height: 46px; background: #b87333; }
+.rv-move { display: inline-flex; gap: 2px; margin-left: 6px; }
+@media (max-width: 720px) {
+  .rv-scale:not(.small) .rv-btn span { display: none; }
+  .rv-scale:not(.small) .rv-btn { font-size: 1.2rem; padding: 6px 12px; }
+  .rv-actions { width: 100%; }
+}
