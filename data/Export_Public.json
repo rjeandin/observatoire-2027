@@ -2,8 +2,8 @@
  "ok": true,
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
-  "version": "v1.5",
-  "generated_at": "2026-12-08T13:59:53.431Z",
+  "version": "v1.6",
+  "generated_at": "2026-12-08T14:38:01.389Z",
   "derniere_mise_a_jour": "2026-12-08"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-08T13:59:48.000Z",
+   "Valeur": "2026-12-08 15:37",
    "Description": "Horodatage automatique de la dernière synchronisation"
   }
  ],
@@ -57,6 +57,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Rassemblement_National.svg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 32.5,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -191,7 +193,7 @@
     "points_cles_court": "• Référendum immigration & fin du droit du sol • Priorité nationale et baisse TVA énergie • Retraite 60-62 ans carrières longues • Relance massive du nucléaire",
     "programme_complet": "1. Économie & Fiscalité : Baisse de la TVA de 20 % à 5,5 % sur les carburants, l'électricité et le gaz ; exonération totale d'impôt sur le revenu pour les actifs de moins de 30 ans ; suppression des impôts de production pesant sur les PME. 2. Retraites & Pouvoir d'achat : Abrogation de la réforme des 64 ans avec départ à 60 ans pour ceux ayant cotisé 40 annuités avant 20 ans, et 62 ans pour les autres ; incitation à des hausses de salaires de 10 % via exonération patronale. 3. Écologie & Énergie : Moratoire immédiat sur les nouvelles éoliennes et démantèlement progressif des parcs existants ; relance accélérée du parc nucléaire historique et construction de nouveaux réacteurs EPR2. 4. Sécurité & Justice : Rétablissement des peines planchers automatiques pour tous les crimes et délits avec violences ; création de 20 000 places de prison supplémentaires et majorité pénale abaissée à 16 ans. 5. Immigration : Référendum constitutionnel dès l'été 2027 pour inscrire la priorité nationale dans l'attribution des logements sociaux et aides ; suppression intégrale du droit du sol et du regroupement familial. 6. Europe : Primauté formelle de la Constitution française sur les traités européens et la CJUE ; réduction substantielle de la contribution nette de la France au budget de l'Union européenne. 7. Social & Services publics : Réouverture des urgences et maternités de proximité, suppression de la taxe carbone intérieure et grand plan pour le pouvoir d'achat des familles monoparentales. 8. Institutions : Instauration du Référendum d'Initiative Citoyenne (RIC), passage à la proportionnelle intégrale aux législatives et réduction d'un tiers du nombre de parlementaires.",
     "source_url": "https://rassemblementnational.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -202,7 +204,7 @@
      "badge_juridique": "Révision constitutionnelle requise",
      "explication_juridique": "Nécessite le recours à l'article 11 ou 89 de la Constitution",
      "source_url": "https://rassemblementnational.fr",
-     "date_publication": "2026-09-14T22:00:00.000Z"
+     "date_publication": "2026-09-15"
     }
    ],
    "juridique": [
@@ -210,7 +212,7 @@
      "candidat_id": "cand_01",
      "type_info": "Judiciaire",
      "statut_exact": "Condamnation en appel - Pourvoi en cassation en cours",
-     "date_fait": "2026-07-06T22:00:00.000Z",
+     "date_fait": "2026-07-07",
      "resume_factuel": "Affaire des assistants parlementaires européens (recours suspensif en cassation sur la peine d'inéligibilité)",
      "ineligibilite": "En cassation",
      "cnccfp_plafond_ok": "Oui",
@@ -263,7 +265,7 @@
     {
      "candidat_id": "cand_01",
      "type": "Polémique",
-     "date": "2026-07-06T22:00:00.000Z",
+     "date": "2026-07-07",
      "titre": "Maintien de candidature malgré le procès en appel",
      "description": "Décision de maintenir sa candidature à la présidentielle tout en formant un pourvoi en cassation contre sa peine d'inéligibilité dans l'affaire des assistants parlementaires.",
      "contexte_source": "Débat constitutionnel sur la portée suspensive du pourvoi en cassation",
@@ -272,7 +274,7 @@
     {
      "candidat_id": "cand_01",
      "type": "Déclaration",
-     "date": "2026-09-14T22:00:00.000Z",
+     "date": "2026-09-15",
      "titre": "« La souveraineté populaire doit primer sur les blocages supranationaux »",
      "description": "Déclaration lors de la rentrée politique du RN annonçant un référendum immédiat sur l'immigration dès l'élection.",
      "contexte_source": "Discours de rentrée politique",
@@ -281,7 +283,7 @@
     {
      "candidat_id": "cand_01",
      "type": "Déclaration",
-     "date": "2025-10-11T22:00:00.000Z",
+     "date": "2025-10-12",
      "titre": "« Nous protégerons le pouvoir d'achat des classes populaires par la baisse de la TVA »",
      "description": "Annonce lors d'un déplacement à Hénin-Beaumont des mesures fiscales d'urgence sur les carburants et l'énergie.",
      "contexte_source": "Déplacement de terrain",
@@ -290,7 +292,7 @@
     {
      "candidat_id": "cand_01",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Marine Le Pen ne se représentera pas si elle perd la présidentielle",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
@@ -299,7 +301,7 @@
     {
      "candidat_id": "cand_01",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : que disent les derniers sondages ?",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
@@ -308,7 +310,7 @@
     {
      "candidat_id": "cand_01",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Sondage présidentielle 2027 : Lisnard à égalité avec Le Pen au second tour",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La Provence",
@@ -317,7 +319,7 @@
     {
      "candidat_id": "cand_01",
      "type": "Polémique",
-     "date": "2026-12-07T23:00:00.000Z",
+     "date": "2026-12-08",
      "titre": "SONDAGE Présidentielle 2027 : David Lisnard donné cette fois gagnant face à Marine Le Pen dans une nouvelle enquête",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
@@ -326,7 +328,7 @@
     {
      "candidat_id": "cand_01",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Marine Le Pen, menacée d’inéligibilité, envisage de renoncer à son pourvoi en cassation",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
@@ -335,7 +337,7 @@
     {
      "candidat_id": "cand_01",
      "type": "Déclaration",
-     "date": "2026-12-07T23:00:00.000Z",
+     "date": "2026-12-08",
      "titre": "EN DIRECT - Présidentielle 2027 : un nouveau sondage donne David Lisnard vainqueur au second tour face à Marine Le Pen",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
@@ -344,11 +346,20 @@
     {
      "candidat_id": "cand_01",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Sondage présidentielle 2027 : la moitié des électeurs de Marine Le Pen opposés au principe de « préférence nationale",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQbHRqNURwd0QwU0dFUkF2NWpUdXNlRVljdFZEUW5wVnhBd2w3UTZnaHk2R2lkdGlnOVR4UDhoSmFNR3Yxd3RZNWdMS19odXh0T1cxcmpBZk13NV9LdE9PT1lZZVh0ZTFBQWlSV0hHR3VwSFRSU2E4am9HUlpScXNRRWtqVlJqSGRYZVJUcEp5X3ZBRDh3VlBWVFlMU1lZclc2VXRURUwtRkhrQ2dLQ01qd3E1YUZNa3ZiZDVGY1dVenBYSldfWFJvM0lkcVBmeFFLQlRfbGxXYWZCanJrOGIyMFBGaUxiV0ZVVEJzUGE0UlUza1dIUWhOUTNYdDJ0Y1VRU3dwd0RUR1M4NjFRWXdmRzVvMkNVMXQzMkF5bXJXSVFOWXRhTldCdGNSYXBUQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Déclaration",
+     "date": "2026-12-08",
+     "titre": "Présidentielle 2027 : Marine Le Pen battue au second tour dans un sondage ? Voici la réaction de David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQNkpPaEtTdVllc0NOcllxV2F1aC1IR0pCSEtCZVF5emdEMTVfM21EQWo2MldEZTl3bWJWOFNKVS12cUtKbHlPbU1kVi1OTzU3VzZJM0lHZURFT1NmWXczbDloSVpMNHAtZ05rT0xIVGVLd2hHQVUyeXlNX2ItekFnMEtkMjNMSE5WVGVYM1Etemd5eXpkS3oxMDVmUVpCTkNYQkZ0WDgyYWU3b0F4by11c05pX2txMWNiN3dUNVU5VmZzVVJ4MHdzWEF6aVd6bmNOSERhZ2VXeFBpODVSYVM0R1JTcE9icURHMXpN?oc=5"
     }
    ]
   },
@@ -370,6 +381,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/LOGO-LFI-2026.png",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 18,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -504,7 +517,7 @@
     "points_cles_court": "• Retraite à 60 ans & SMIC à 1 600 € • Assemblée constituante pour la VIe République • 100 % renouvelables & sortie nucléaire • Blocage des prix de première nécessité",
     "programme_complet": "1. Économie & Fiscalité : Revalorisation immédiate du SMIC à 1 600 € nets par décret, blocage des prix des biens de première nécessité (alimentation, énergie), impôt sur le revenu à 14 tranches avec taux marginal à 90 % et ISF renforcé avec volet climatique et taxe sur les superprofits. 2. Retraites & Pouvoir d'achat : Abrogation immédiate de la loi à 64 ans et rétablissement de la retraite à 60 ans à taux plein avec 40 annuités ; garantie d'autonomie jeunesse de 1 100 € par mois et revalorisation générale des salaires. 3. Écologie & Énergie : Planification écologique d'État, bifurcation vers 100 % d'énergies renouvelables, sortie programmée du nucléaire civil et interdiction immédiate du glyphosate et des néonicotinoïdes. 4. Sécurité & Justice : Démilitarisation du maintien de l'ordre, rétablissement d'une police républicaine de proximité non armée de LBD, renforcement massif des effectifs de la justice et gratuité de l'aide juridictionnelle. 5. Immigration : Régularisation globale de tous les travailleurs sans-papiers, fermeture de l'agence Frontex, suppression des accords du Touquet et création d'un statut pour réfugiés climatiques. 6. Europe : Désobéissance ciblée aux traités européens austéritaires et aux règles du pacte de stabilité budgétaire pour appliquer le programme social et écologique. 7. Social & Services publics : Rétablissement de l'hôpital public avec 100 000 soignants supplémentaires, prise en charge à 100 % par la Sécurité sociale intégrale et gratuité de l'école publique. 8. Institutions : Élection d'une Assemblée constituante pour fonder la VIe République, référendum d'initiative citoyenne (RIC) en toutes matières et droit de révocation des élus.",
     "source_url": "https://lafranceinsoumise.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -515,7 +528,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Applicable par loi de financement de la sécurité sociale et décret",
      "source_url": "https://lafranceinsoumise.fr",
-     "date_publication": "2026-10-01T22:00:00.000Z"
+     "date_publication": "2026-10-02"
     }
    ],
    "juridique": [
@@ -523,7 +536,7 @@
      "candidat_id": "cand_02",
      "type_info": "CNCCFP",
      "statut_exact": "Comptes validés (2022)",
-     "date_fait": "2023-02-09T23:00:00.000Z",
+     "date_fait": "2023-02-10",
      "resume_factuel": "Compte de campagne 2022 approuvé après réformations mineures",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Oui",
@@ -576,7 +589,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Polémique",
-     "date": "2026-06-11T22:00:00.000Z",
+     "date": "2026-06-12",
      "titre": "Tensions sur la stratégie d'union à gauche",
      "description": "Refus de participer à une primaire commune avec les sociaux-démocrates, entraînant des critiques d'anciens alliés du NFP.",
      "contexte_source": "Débats internes à la gauche",
@@ -585,7 +598,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Déclaration",
-     "date": "2026-10-01T22:00:00.000Z",
+     "date": "2026-10-02",
      "titre": "« Nous ne céderons ni sur la retraite à 60 ans ni sur la VIe République »",
      "description": "Affirmation de la ligne de rupture programmatique lors d'un meeting national.",
      "contexte_source": "Meeting de lancement",
@@ -594,7 +607,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Polémique",
-     "date": "2025-05-13T22:00:00.000Z",
+     "date": "2025-05-14",
      "titre": "Débats vifs sur la politique internationale et le Proche-Orient",
      "description": "Vives controverses à l'Assemblée et dans les médias suite à des prises de position tranchées sur les conflits internationaux.",
      "contexte_source": "Débat médiatique et parlementaire",
@@ -603,7 +616,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027 : au Havre, Jean-Luc Mélenchon veut faire le match avec l’extrême droite libertarienne",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Humanité",
@@ -612,7 +625,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Déclaration",
-     "date": "2026-12-03T23:00:00.000Z",
+     "date": "2026-12-04",
      "titre": "SONDAGE Présidentielle 2027 : faire barrage à LFI plutôt qu’au RN ? L’écart se resserre, la défiance vis-à-vis de Jean-Luc Mélenchon en baisse",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
@@ -621,7 +634,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle: un nouveau sondage place David Lisnard au coude-à-coude avec Jean-Luc Mélenchon au premier tour et à égalité avec Marine Le Pen au second",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
@@ -630,7 +643,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : \"Il ne faut pas qu'il dirige la France\", estime Raphaël Glucksmann au sujet de Jean-Luc Mélenchon",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
@@ -639,7 +652,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027 : au Havre, Jean-Luc Mélenchon s’attaque à l’ultralibéralisme du duo David Lisnard-Marine Le Pen",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -648,7 +661,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Jean-Luc Mélenchon, s'il est élu à la présidentielle, veut \"briser\" les grands groupes et qualifie CNews de \"scandale public\"",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
@@ -657,7 +670,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : David Lisnard au coude-à-coude avec Jean-Luc Mélenchon au premier tour et avec Marine Le Pen au second selon un nouveau sondage",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Touteleurope.eu",
@@ -666,7 +679,7 @@
     {
      "candidat_id": "cand_02",
      "type": "Polémique",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "EN DIRECT, présidentielle 2027 | Posez vos questions sur notre enquête électorale à Adélaïde Zulfikarpasic, directrice générale du pôle société d’Ipsos BVA",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -692,6 +705,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Horizons.svg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 12,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -826,7 +841,7 @@
     "points_cles_court": "• Retour du déficit public sous 3 % d'ici 2030 • Préservation des 64 ans & durée de cotisation • Relance de 14 réacteurs nucléaires EPR2 • Défense européenne et maîtrise migratoire",
     "programme_complet": "1. Économie & Fiscalité : Trajectoire budgétaire stricte pour ramener le déficit sous les 3 % du PIB d'ici 2030 via 35 Md€ d'économies structurelles sur les agences publiques et les dépenses de fonctionnement, sans hausse d'impôts sur les ménages. 2. Retraites & Pouvoir d'achat : Préservation du cadre des 64 ans et relèvement progressif de la durée de cotisation pour assurer la viabilité financière de la répartition ; incitation financière majeure au cumul emploi-retraite. 3. Écologie & Énergie : Accélération majeure du programme nucléaire avec la commande ferme de 14 réacteurs EPR2, soutien pragmatique aux filières renouvelables et investissement massif dans la décarbonation industrielle. 4. Sécurité & Justice : Réarmement judiciaire, fermeté pénale avec peines exécutées sans délai, soutien inconditionnel aux forces de police et de gendarmerie et modernisation des établissements pénitentiaires. 5. Immigration : Instauration de plafonds migratoires annuels votés par le Parlement, conditionnement des aides au développement et visas à la délivrance des laissez-passer consulaires pour l'exécution intégrale des OQTF. 6. Europe : Renforcement de la souveraineté stratégique et de l'industrie d'armement européenne, consolidation de la compétitivité du marché unique face aux États-Unis et à la Chine. 7. Social & Services publics : Modernisation de l'hôpital public par la simplification managériale, autonomie accrue accordée aux établissements scolaires et revalorisation du mérite enseignant. 8. Institutions : Préservation de la stabilité des institutions de la Ve République, Acte III de la décentralisation transférant des blocs de compétences clairs aux collectivités territoriales.",
     "source_url": "https://horizonsleparti.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -837,7 +852,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Mise en œuvre via les lois de finances annuelles",
      "source_url": "https://horizonsleparti.fr",
-     "date_publication": "2026-10-17T22:00:00.000Z"
+     "date_publication": "2026-10-18"
     }
    ],
    "juridique": [
@@ -845,7 +860,7 @@
      "candidat_id": "cand_03",
      "type_info": "Judiciaire",
      "statut_exact": "Enquête préliminaire en cours (Le Havre)",
-     "date_fait": "2026-10-14T22:00:00.000Z",
+     "date_fait": "2026-10-15",
      "resume_factuel": "Enquête préliminaire du parquet du Havre visant des frais d'avocats de la communauté urbaine Le Havre Seine Métropole (aucune mise en cause personnelle à ce stade, présumé innocent)",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -898,7 +913,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Polémique",
-     "date": "2025-11-17T23:00:00.000Z",
+     "date": "2025-11-18",
      "titre": "Critiques sur le bilan budgétaire 2017-2020",
      "description": "Mise en cause par l'opposition de sa gestion des finances publiques lorsqu'il était à Matignon, l'amenant à prôner désormais une cure d'austérité.",
      "contexte_source": "Audition et débats budgétaires",
@@ -907,7 +922,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-10-17T22:00:00.000Z",
+     "date": "2026-10-18",
      "titre": "« L'urgence absolue du pays est de restaurer notre crédibilité financière »",
      "description": "Présentation de son plan de réduction de la dépense publique et de réforme des retraites.",
      "contexte_source": "Entretien presse nationale",
@@ -916,7 +931,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2025-09-02T22:00:00.000Z",
+     "date": "2025-09-03",
      "titre": "« Je serai candidat à la prochaine élection présidentielle »",
      "description": "Confirmation formelle dans la presse de son intention de briguer l'Élysée dès la fin du mandat présidentiel.",
      "contexte_source": "Interview Le Point",
@@ -925,7 +940,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-11-19T23:00:00.000Z",
+     "date": "2026-11-20",
      "titre": "« Ramener le déficit sous 3 % sans augmenter les impôts des ménages »",
      "description": "Présentation du chiffrage budgétaire d'Horizons prévoyant 35 Md€ d'économies structurelles et la relance de 14 EPR2.",
      "contexte_source": "Conférence budgétaire Horizons",
@@ -934,7 +949,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : un nouveau sondage bouscule la droite, David Lisnard s’impose en troisième homme devant Édouard Philippe",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Ouest",
@@ -943,7 +958,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : Édouard Philippe, Gabriel Attal et Bruno Retailleau ont donné leur accord pour un débat",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La Voix du Nord",
@@ -952,7 +967,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : Édouard Philippe ne renonce pas face à la percée de David Lisnard dans les sondages",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Europe 1",
@@ -961,7 +976,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Lent gadin ou percée éclair, les tendances spectaculaires de notre compilateur de sondages",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le HuffPost",
@@ -970,7 +985,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Édouard Philippe admet traverser «des sondages qui ne sont pas très bons»",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
@@ -979,7 +994,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : Philippe, Attal et Retailleau d'accord pour débattre devant les parlementaires, la pression monte sur Lisnard",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Les Echos",
@@ -988,7 +1003,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-12-07T23:00:00.000Z",
+     "date": "2026-12-08",
      "titre": "DIRECT. Présidentielle 2027 : Édouard Philippe, Fabien Roussel et les représentants d’autres candidats débattent de la question du logement",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -997,7 +1012,7 @@
     {
      "candidat_id": "cand_03",
      "type": "Déclaration",
-     "date": "2026-12-07T23:00:00.000Z",
+     "date": "2026-12-08",
      "titre": "Présidentielle 2027 : «Plus de clash et plus de trash» ? Édouard Philippe refuse d’appliquer ce conseil donné par son entourage",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
@@ -1023,6 +1038,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Place_publique.svg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 11.5,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -1157,7 +1174,7 @@
     "points_cles_court": "• Emprunt européen commun climat et défense • Impôt européen sur la fortune des ultra-riches • Abrogation des 64 ans via conférence sociale • Accélération massive des renouvelables",
     "programme_complet": "1. Économie & Fiscalité : Création d'un emprunt solidaire européen de 500 Md€ pour la défense et la réindustrialisation verte ; instauration d'un impôt européen sur la fortune des ultra-riches et taxation des superprofits pétroliers et financiers. 2. Retraites & Pouvoir d'achat : Abrogation du report brutal à 64 ans et convocation immédiate d'une conférence sociale tripartite réévaluant la pénibilité et les carrières hachées ; valorisation des salaires de première ligne. 3. Écologie & Énergie : Sortie rapide des énergies fossiles, accélération massive de l'éolien et du photovoltaïque, plan universel d'isolation des logements tout en maintenant le parc nucléaire en exploitation. 4. Sécurité & Justice : Justice de proximité renforcée, lutte prioritaire contre les réseaux de narcotrafic et la cybercriminalité, amélioration drastique des moyens des tribunaux et des conditions de détention. 5. Immigration : Mise en œuvre solidaire du Pacte européen sur la migration et l'asile, voies légales sécurisées d'immigration de travail, régularisation des métiers en tension et respect strict du droit d'asile. 6. Europe : Passage au vote à la majorité qualifiée en politique étrangère et fiscale de l'UE, création d'une défense commune européenne intégrée et indépendance stratégique. 7. Social & Services publics : Investissement d'urgence dans la santé mentale des jeunes, sanctuarisation du financement de l'hôpital public et soutien fort à la recherche universitaire et à la culture. 8. Institutions : Renforcement substantiel des pouvoirs de contrôle et d'initiative du Parlement, moralisation de la vie publique et encadrement strict du lobbying d'affaires.",
     "source_url": "https://place-publique.eu",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -1168,7 +1185,7 @@
      "badge_juridique": "Incompatibilité européenne",
      "explication_juridique": "Requiert l'unanimité des 27 États membres du Conseil européen",
      "source_url": "https://place-publique.eu",
-     "date_publication": "2026-10-24T22:00:00.000Z"
+     "date_publication": "2026-10-25"
     }
    ],
    "juridique": [
@@ -1176,7 +1193,7 @@
      "candidat_id": "cand_04",
      "type_info": "CNCCFP",
      "statut_exact": "Aucune procédure en cours",
-     "date_fait": "2026-10-31T23:00:00.000Z",
+     "date_fait": "2026-11-01",
      "resume_factuel": "Déclaration d'intérêts validée au Parlement européen",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -1229,7 +1246,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-10-24T22:00:00.000Z",
+     "date": "2026-10-25",
      "titre": "« L'Europe doit devenir une puissance souveraine dotée d'une défense commune »",
      "description": "Plaidoyer pour un emprunt européen massif consacré à la défense et à la transition écologique.",
      "contexte_source": "Convention Place Publique",
@@ -1238,7 +1255,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Polémique",
-     "date": "2026-05-03T22:00:00.000Z",
+     "date": "2026-05-04",
      "titre": "Débats sur le positionnement atlantiste",
      "description": "Critiques de l'aile gauche sur son alignement jugé trop proche de l'OTAN et des institutions bruxelloises.",
      "contexte_source": "Tribunes politiques",
@@ -1247,7 +1264,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2025-06-17T22:00:00.000Z",
+     "date": "2025-06-18",
      "titre": "« La social-démocratie doit porter une écologie de combat et de souveraineté »",
      "description": "Discours d'orientation stratégique fixant la ligne d'indépendance vis-à-vis des populismes.",
      "contexte_source": "Discours aux Journées de Place Publique",
@@ -1256,7 +1273,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-11-24T23:00:00.000Z",
+     "date": "2026-11-25",
      "titre": "« Construire une défense européenne autonome et taxer les superprofits »",
      "description": "Grand meeting parisien de Place Publique après la primaire social-démocrate.",
      "contexte_source": "Meeting de Paris",
@@ -1265,7 +1282,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : Raphaël Glucksmann clame son identité personnelle et politique et tente d'embarquer la jeunesse",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Les Echos",
@@ -1274,7 +1291,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "DIRECT. Présidentielle 2027 : Manuel Bompard dénonce une « faute morale » de Raphaël Glucksmann, qui a mis RN et LFI dos à dos - Ouest-France",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -1283,7 +1300,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle : Raphaël Glucksmann, un candidat pas très «jupitérien»",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
@@ -1292,7 +1309,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "DIRECT. Présidentielle 2027 : huit candidats défilent face à la presse, LFI accuse Raphaël Glucksmann d'avoir commis une « faute morale » - Ouest-France",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -1301,7 +1318,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle : Raphaël Glucksmann réunit 12 000 personnes à Paris pour tenter de relancer sa campagne",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
@@ -1310,7 +1327,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027: Raphaël Glucksmann promet la proportionnelle avant de dissoudre l’Assemblée - LCP-Assemblée nationale",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "LCP-Assemblée nationale",
@@ -1319,7 +1336,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : \"Je suis en train d'atteindre les 300 parrainages\", annonce la journaliste Natacha Polony",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
@@ -1328,7 +1345,7 @@
     {
      "candidat_id": "cand_04",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : à Paris, Raphaël Glucksmann impose sa gauche",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La Croix",
@@ -1354,6 +1371,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Nouvelle_%C3%89nergie.png",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 10,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -1488,7 +1507,7 @@
     "points_cles_court": "• 100 Md€ d'économies sur la dépense publique • Retraite par capitalisation en complément • Décentralisation radicale vers les maires • Quotas d'immigration votés par le Parlement",
     "programme_complet": "1. Économie & Fiscalité : Choc de compétitivité historique avec 100 Md€ d'économies de dépenses publiques sur le quinquennat, suppression de pans entiers de la bureaucratie centrale et baisse massive des impôts de production et charges sociales. 2. Retraites & Pouvoir d'achat : Maintien de l'âge de 64 ans complété par une dose obligatoire de retraite par capitalisation pour diversifier l'épargne des Français ; flexibilité accrue des contrats de travail et défiscalisation des heures supplémentaires. 3. Écologie & Énergie : Écologie du progrès et de l'innovation sans décroissance, soutien inconditionnel au nucléaire et allègement drastique des normes environnementales superflues sur les entreprises et exploitants agricoles. 4. Sécurité & Justice : Sanctions effectives dès le premier délit, fin des aménagements de peines automatiques, décentralisation des pouvoirs de police municipale et armement généralisé des agents locaux. 5. Immigration : Fixation de quotas migratoires stricts par branche professionnelle votés annuellement par le Parlement, durcissement du regroupement familial et restriction de l'AME aux soins d'urgence. 6. Europe : Europe subsidiaire recentrée sur ses missions régaliennes et le marché unique, refus de la surréglementation normative bruxelloise et protection commerciale réciproque. 7. Social & Services publics : Débureaucratisation radicale de l'hôpital et de l'Éducation nationale, liberté pédagogique pour les équipes enseignantes et recentrage de l'État sur ses fonctions régaliennes. 8. Institutions : Acte III de la décentralisation redonnant pleine autonomie financière et normative aux communes et aux maires de France.",
     "source_url": "https://nouvelleenergie.org",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -1499,7 +1518,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Applicable via loi de finances et réforme du Code de la sécurité sociale",
      "source_url": "https://nouvelleenergie.org",
-     "date_publication": "2026-09-27T22:00:00.000Z"
+     "date_publication": "2026-09-28"
     }
    ],
    "juridique": [
@@ -1507,7 +1526,7 @@
      "candidat_id": "cand_05",
      "type_info": "CNCCFP",
      "statut_exact": "Aucune procédure en cours",
-     "date_fait": "2026-10-31T23:00:00.000Z",
+     "date_fait": "2026-11-01",
      "resume_factuel": "Déclaration de patrimoine validée par la HATVP",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -1553,7 +1572,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Déclaration",
-     "date": "2026-09-27T22:00:00.000Z",
+     "date": "2026-09-28",
      "titre": "« Il faut libérer la France de la suradministration et baisser la dépense de 100 milliards »",
      "description": "Appel à une décentralisation massive et à une réduction drastique du périmètre de l'État.",
      "contexte_source": "Congrès Nouvelle Énergie",
@@ -1562,7 +1581,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Polémique",
-     "date": "2025-11-19T23:00:00.000Z",
+     "date": "2025-11-20",
      "titre": "Prises de position contre la prolifération des normes d'État",
      "description": "Dénonciation véhémente de la tutelle bureaucratique exercée sur les maires lors du Congrès de l'AMF.",
      "contexte_source": "Congrès des maires de France",
@@ -1571,7 +1590,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Déclaration",
-     "date": "2026-04-14T22:00:00.000Z",
+     "date": "2026-04-15",
      "titre": "« Une dose de capitalisation est indispensable pour sauver les retraites »",
      "description": "Plaidoyer dans les médias économiques pour une diversification des sources de financement de nos pensions.",
      "contexte_source": "Tribune Les Échos",
@@ -1580,7 +1599,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027 : David Lisnard envisage de mettre la Sécu en concurrence, quels risques pour les officines ?",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Moniteur des pharmacies",
@@ -1589,7 +1608,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "«Désordre» et «destruction» : François Bayrou attaque le programme de David Lisnard",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
@@ -1598,7 +1617,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Sondage présidentielle 2027 : David Lisnard confirme sa percée, le socle de Marine Le Pen s’effrite",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -1607,7 +1626,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : David Lisnard au coude-à-coude avec Jean-Luc Mélenchon au premier tour et avec Marine Le Pen au second selon un nouveau sondage",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Touteleurope.eu",
@@ -1616,7 +1635,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Déclaration",
-     "date": "2026-12-07T23:00:00.000Z",
+     "date": "2026-12-08",
      "titre": "Présidentielle 2027 : un sondage Odoxa donne David Lisnard vainqueur au second tour face à Marine Le Pen, le premier depuis mars à donner le RN potentiellement perdant",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
@@ -1625,7 +1644,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Polémique",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Le parti de David Lisnard accusé de s’inventer des militants par IA",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
@@ -1634,7 +1653,7 @@
     {
      "candidat_id": "cand_05",
      "type": "Déclaration",
-     "date": "2026-12-07T23:00:00.000Z",
+     "date": "2026-12-08",
      "titre": "Présidentielle 2027: David Lisnard donné gagnant au second tour face à Marine Le Pen selon un sondage, une première en neuf mois",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
@@ -1643,11 +1662,20 @@
     {
      "candidat_id": "cand_05",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "SONDAGE Présidentielle 2027 : qui monte et qui baisse ? On fait le point sur les dernières évolutions",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
      "source_url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQZWJjWTZyT2JOVHBWbXdGQmkybzVrT0dMekpzZl9haC05LThYX1pza2FPSWVhNzBoQXVsZjJIbmsyMF9FRm9rbG4tS2NGNS1XZGY2MGZQTjJwWjFLRFRPYkt5eXBQbTFfQ25UZlowODVJWnBJLU5WVGJzM1JuQlVHMUtxVTQweG1yRGZRcUlpeFVIanpCQlpna1hSQmhNS3c1QklLMGZ6WXAybWVMN01VLUxqSndabFh3ckF2X18zaEMyR2lVMTB1dDhiS2JWR09VLWItb0tDbE5DVzMxWDBEY1NPUF9WcUFNT1dEd3VzRDc3MlAyTHZYN1c5Uzl2Z0pjYUpZb25PN0V6RHR1RTRzRTV0QUFDdGR1N0RJ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Déclaration",
+     "date": "2026-12-08",
+     "titre": "EN DIRECT Présidentielle 2027 : La BCE tacle la proposition de Mélenchon d’…",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPR2xPVlMxZ1B3X2tWODlVY0s3dVFBVmVEMHdkOXNUUTZDeEoxMjMzRl9yTW9jR1cyQ2pZeWM4cThaODZxTVBqMkZuV1JzYlpuYXVFY19vRnJzbDl6TW12R2RJNVdNQjhEVDRQamM1Ti1hSk5lUUVhYWlyMlhPTlhXamVuLXdfbXpwcFZVS1pxeVQyRmo4aFE4LWlsWDZtMXl5M0haWmM3NXFuaG80WDhiX3VMUzY3NXJ0Y1lDLTFuWUpOeXVMV1UzUg?oc=5"
     }
    ]
   },
@@ -1669,6 +1697,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-LREM-noir.svg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 7,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -1803,7 +1833,7 @@
     "points_cles_court": "• Baisse de cotisations sur les classes moyennes • Défense stricte de la retraite à 64 ans • Mix énergétique nucléaire et renouvelables • Autorité républicaine et respect de la laïcité",
     "programme_complet": "1. Économie & Fiscalité : Désmicardisation par la refonte des allègements de cotisations pour redonner du pouvoir d'achat aux classes moyennes, incitation au travail et maintien d'une politique de l'offre attractive pour les investissements. 2. Retraites & Pouvoir d'achat : Préservation rigoureuse de la réforme des 64 ans indispensable à l'équilibre financier des régimes ; conditionnement du RSA à 15 heures d'activité hebdomadaire obligatoire. 3. Écologie & Énergie : Planification écologique souveraine associant le lancement de 6 à 14 nouveaux réacteurs nucléaires EPR2 et le déploiement accéléré des énergies renouvelables et du véhicule électrique. 4. Sécurité & Justice : Réarmement de l'autorité républicaine à l'école et dans l'espace public, responsabilisation civile et financière des parents de mineurs délinquants, peines d'intérêt général rapides et visibles. 5. Immigration : Application stricte de la loi immigration 2024, expulsion effective des délinquants étrangers, conditionnement des aides sociales de solidarité et renforcement de Frontex aux frontières de l'Europe. 6. Europe : Approfondissement du marché unique et de l'Union des capitaux, création d'une souveraineté technologique et militaire européenne face aux crises internationales. 7. Social & Services publics : Choc des savoirs à l'école avec refonte des programmes et de l'instruction civique, investissement prioritaire dans la médecine de ville et réduction des déserts médicaux. 8. Institutions : Modernisation de l'État par la numérisation et l'IA dans les services publics, préservation des équilibres institutionnels de la Ve République et recours à la démocratie délibérative citoyenne.",
     "source_url": "https://parti-renaissance.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -1814,7 +1844,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Applicable via le Projet de Loi de Finances (PLF)",
      "source_url": "https://parti-renaissance.fr",
-     "date_publication": "2026-10-11T22:00:00.000Z"
+     "date_publication": "2026-10-12"
     }
    ],
    "juridique": [
@@ -1822,7 +1852,7 @@
      "candidat_id": "cand_06",
      "type_info": "CNCCFP",
      "statut_exact": "Aucune procédure en cours",
-     "date_fait": "2026-10-31T23:00:00.000Z",
+     "date_fait": "2026-11-01",
      "resume_factuel": "Déclaration de patrimoine validée par la HATVP",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -1875,7 +1905,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Polémique",
-     "date": "2026-03-13T23:00:00.000Z",
+     "date": "2026-03-14",
      "titre": "Positionnement vis-à-vis du bilan du second quinquennat",
      "description": "Tensions au sein du bloc central sur la prise de distance avec certaines réformes de l'exécutif sortant.",
      "contexte_source": "Conseil national Renaissance",
@@ -1884,7 +1914,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Déclaration",
-     "date": "2026-10-11T22:00:00.000Z",
+     "date": "2026-10-12",
      "titre": "« Le travail doit toujours payer davantage que l'inactivité »",
      "description": "Défense de la baisse des charges sur les salaires moyens et de la conditionnalité des aides.",
      "contexte_source": "Intervention parlementaire",
@@ -1893,7 +1923,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Déclaration",
-     "date": "2025-08-24T22:00:00.000Z",
+     "date": "2025-08-25",
      "titre": "« Notre boussole reste l'école républicaine, le mérite et le civisme »",
      "description": "Intervention de rentrée réaffirmant la priorité nationale donnée à l'exigence éducative et à l'autorité.",
      "contexte_source": "Discours de rentrée politique",
@@ -1902,7 +1932,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Déclaration",
-     "date": "2026-11-09T23:00:00.000Z",
+     "date": "2026-11-10",
      "titre": "« Instaurer des quotas migratoires votés par le Parlement et accélérer le nucléaire »",
      "description": "Présentation des propositions de Renaissance sur la maîtrise des flux migratoires et la souveraineté énergétique.",
      "contexte_source": "Convention Renaissance",
@@ -1911,7 +1941,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Déclaration",
-     "date": "2026-12-03T23:00:00.000Z",
+     "date": "2026-12-04",
      "titre": "Présidentielle 2027 : après Édouard Philippe et Gabriel Attal, David Lisnard sera l’invité de « L’Heure de vérité » sur France 2",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
@@ -1920,7 +1950,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : Philippe, Attal et Retailleau d'accord pour débattre devant les parlementaires, la pression monte sur Lisnard",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Les Echos",
@@ -1929,7 +1959,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027 : avec deux visites et un apéritif de campagne, le candidat Gabriel Attal sera dans la Manche jeudi 10 décembre - Ouest-France",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -1938,7 +1968,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Deux députés macronistes annoncent soutenir la candidature à la présidentielle de David Lisnard plutôt que celle de Gabriel Attal, président de leur groupe à l'Assemblée",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
@@ -1947,7 +1977,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : «Ça paraît très compliqué», Gabriel Attal reconnaît l’impasse d’une primaire de la droite et du centre",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
@@ -1956,7 +1986,7 @@
     {
      "candidat_id": "cand_06",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : Gabriel Attal attendu dans la Manche cette semaine",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Actu.fr",
@@ -1982,6 +2012,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-Les-R%C3%A9publicains-2024.jpg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 6,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -2116,7 +2148,7 @@
     "points_cles_court": "• Référendum sur l'immigration et fin du droit du sol • Peines planchers et 15 000 places de prison • 40 Md€ d'économies budgétaires • Maintien et allongement des retraites",
     "programme_complet": "1. Économie & Fiscalité : Baisse de 40 Md€ de la dépense publique par la révision des missions de l'État, allègement des cotisations sur les salaires nets et suppression de la fiscalité sur les transmissions d'entreprises familiales et successions. 2. Retraites & Pouvoir d'achat : Maintien ferme du cap des 64 ans avec allongement progressif de la durée de cotisation à mesure de l'espérance de vie, fin de l'assistanat et revalorisation intangible de la valeur travail. 3. Écologie & Énergie : Relance prioritaire du parc électronucléaire français, moratoire sur les contraintes et normes environnementales étouffant le monde paysan, refus catégorique de l'écologie punitive et fin des ZFE. 4. Sécurité & Justice : Rétablissement de peines planchers automatiques dès la récidive, abaissement de la majorité pénale à 16 ans pour crimes graves, construction de 15 000 places de prison fermées et fermeté totale contre le narcotrafic. 5. Immigration : Référendum constitutionnel dès la prise de fonction, suppression intégrale du droit du sol, transformation de l'AME en aide médicale d'urgence stricte et fin du regroupement familial. 6. Europe : Primauté de la Constitution sur les arrêts de la CEDH et de la CJUE dans le domaine régalien et migratoire, défense des frontières extérieures de l'Union européenne. 7. Social & Services publics : Réhabilitation de l'autorité des maîtres à l'école, rétablissement de l'examen d'entrée en 6e, recentrage des aides sociales sur les cotisants et soutien aux familles traditionnelles. 8. Institutions : Révision constitutionnelle pour restaurer la souveraineté populaire face au « gouvernement des juges », défense intransigeante de la laïcité et de l'identité nationale.",
     "source_url": "https://republicains.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -2127,7 +2159,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Applicable par loi ordinaire sous réserve du contrôle du Conseil constitutionnel",
      "source_url": "https://republicains.fr",
-     "date_publication": "2026-09-19T22:00:00.000Z"
+     "date_publication": "2026-09-20"
     }
    ],
    "juridique": [
@@ -2135,7 +2167,7 @@
      "candidat_id": "cand_07",
      "type_info": "CNCCFP",
      "statut_exact": "Aucune procédure en cours",
-     "date_fait": "2026-10-31T23:00:00.000Z",
+     "date_fait": "2026-11-01",
      "resume_factuel": "Déclaration de patrimoine validée par la HATVP",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -2188,7 +2220,7 @@
     {
      "candidat_id": "cand_07",
      "type": "Polémique",
-     "date": "2025-04-21T22:00:00.000Z",
+     "date": "2025-04-22",
      "titre": "Propos sur l'État de droit",
      "description": "Déclaration affirmant que « l'État de droit n'est pas intangible ni sacré », suscitant de vives réactions de magistrats et constitutionnalistes.",
      "contexte_source": "Entretien presse quotidienne",
@@ -2197,7 +2229,7 @@
     {
      "candidat_id": "cand_07",
      "type": "Déclaration",
-     "date": "2026-09-19T22:00:00.000Z",
+     "date": "2026-09-20",
      "titre": "« L'ordre républicain et la maîtrise migratoire sont la condition de la cohésion nationale »",
      "description": "Présentation de son triptyque régalien.",
      "contexte_source": "Discours politique",
@@ -2206,7 +2238,7 @@
     {
      "candidat_id": "cand_07",
      "type": "Déclaration",
-     "date": "2026-02-13T23:00:00.000Z",
+     "date": "2026-02-14",
      "titre": "« La fermeté judiciaire doit être rétablie avec des peines planchers effectives »",
      "description": "Proposition législative au Sénat pour contraindre les tribunaux à appliquer des peines minimales dès la première récidive.",
      "contexte_source": "Débat au Sénat",
@@ -2215,7 +2247,7 @@
     {
      "candidat_id": "cand_07",
      "type": "Déclaration",
-     "date": "2026-11-18T23:00:00.000Z",
+     "date": "2026-11-19",
      "titre": "« Rétablir l'autorité pénale et diviser l'immigration légale par deux »",
      "description": "Intervention devant les cadres des Républicains sur la sécurité intérieure et la réforme constitutionnelle.",
      "contexte_source": "Conseil national LR",
@@ -2224,7 +2256,7 @@
     {
      "candidat_id": "cand_07",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027 : Bruno Retailleau saisit le Conseil Constitutionnel pour contester les dates de l’élection, par crainte d’« expressions politiques » lors du 1er-Mai",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -2233,7 +2265,7 @@
     {
      "candidat_id": "cand_07",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027 : « Nous verrons, mais les jeux ne sont pas faits », Bruno Retailleau n’exclut pas de se ranger derrière David Lisnard",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
@@ -2242,7 +2274,7 @@
     {
      "candidat_id": "cand_07",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027: Édouard Philippe, Gabriel Attal et Bruno Retailleau d'accord pour débattre",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
@@ -2251,7 +2283,7 @@
     {
      "candidat_id": "cand_07",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027. Edouard Philippe, Gabriel Attal et Bruno Retailleau d’accord pour débattre selon leurs entourages - Ouest-France",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -2260,7 +2292,7 @@
     {
      "candidat_id": "cand_07",
      "type": "Déclaration",
-     "date": "2026-12-07T23:00:00.000Z",
+     "date": "2026-12-08",
      "titre": "DIRECT. Présidentielle 2027 : Bruno Retailleau relance ses adversaires pour une candidature unique à droite et au centre",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -2286,6 +2318,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_du_parti_Reconqu%C3%AAte.svg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 3.5,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -2420,7 +2454,7 @@
     "points_cles_court": "• Immigration zéro et remigration des clandestins • Préférence nationale intégrale sur le logement et aides • Arrêt des subventions EnR et grand plan nucléaire • Fin des droits de succession",
     "programme_complet": "1. Économie & Fiscalité : Suppression intégrale des droits de succession en ligne directe, baisse de l'impôt sur les sociétés à 15 % pour les PME et économie de 30 Md€ par an via la suppression de toutes les prestations sociales versées aux étrangers non européens. 2. Retraites & Pouvoir d'achat : Recul progressif de l'âge légal de départ à la retraite à 64-65 ans, suppression des régimes spéciaux résiduels, bourse de naissance de 10 000 € en zone rurale et réservation exclusive des allocations aux familles françaises. 3. Écologie & Énergie : Arrêt immédiat de toutes les subventions publiques accordées à l'éolien et au solaire, démantèlement des parcs éoliens et investissement exclusif dans le nucléaire de nouvelle génération. 4. Sécurité & Justice : Création d'une justice d'exception pour les délinquants dangereux, peines incompressibles sans possibilité de libération conditionnelle et réhabilitation de prisons isolées en outre-mer pour criminels. 5. Immigration : Objectif d'immigration zéro, remigration systématique des clandestins et délinquants binationaux déchus de nationalité, suppression intégrale du droit du sol et du regroupement familial. 6. Europe : Rétablissement du contrôle permanent aux frontières nationales, primauté absolue de la loi française sur les traités européens et refus de toute souveraineté bruxelloise. 7. Social & Services publics : Refondation de l'école axée sur l'histoire nationale et l'excellence académique, élimination de l'idéologie des manuels scolaires et sanctuarisation de la médecine rurale. 8. Institutions : Recours régulier au référendum populaire sur l'immigration et la justice, réécriture du préambule de la Constitution pour graver les racines civilisationnelles de la France.",
     "source_url": "https://parti-reconquete.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -2431,7 +2465,7 @@
      "badge_juridique": "Révision constitutionnelle requise",
      "explication_juridique": "Contrariété avec le principe constitutionnel d'égalité et traités UE",
      "source_url": "https://parti-reconquete.fr",
-     "date_publication": "2026-10-04T22:00:00.000Z"
+     "date_publication": "2026-10-05"
     }
    ],
    "juridique": [
@@ -2439,7 +2473,7 @@
      "candidat_id": "cand_08",
      "type_info": "Judiciaire",
      "statut_exact": "Témoin assisté / Signalements Arcom (2026)",
-     "date_fait": "2026-11-26T23:00:00.000Z",
+     "date_fait": "2026-11-27",
      "resume_factuel": "Placé sous statut de témoin assisté dans l'enquête sur le financement de Reconquête (prêts de particuliers) et visé par plusieurs condamnations/signalements pour propos discriminatoires (présumé innocent sur les procédures en cours)",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Oui",
@@ -2485,7 +2519,7 @@
     {
      "candidat_id": "cand_08",
      "type": "Polémique",
-     "date": "2023-08-31T22:00:00.000Z",
+     "date": "2023-09-01",
      "titre": "Condamnations judiciaires pour propos sur l'immigration",
      "description": "Rappel par ses opposants de ses condamnations définitives pour provocation à la haine raciale.",
      "contexte_source": "Jurisprudence judiciaire",
@@ -2494,7 +2528,7 @@
     {
      "candidat_id": "cand_08",
      "type": "Déclaration",
-     "date": "2026-10-04T22:00:00.000Z",
+     "date": "2026-10-05",
      "titre": "« La préférence nationale doit s'appliquer à toutes les aides sociales non contributives »",
      "description": "Reprise de son programme civilisationnel pour 2027.",
      "contexte_source": "Convention Reconquête",
@@ -2503,7 +2537,7 @@
     {
      "candidat_id": "cand_08",
      "type": "Polémique",
-     "date": "2025-06-09T22:00:00.000Z",
+     "date": "2025-06-10",
      "titre": "Tensions et scissions internes au sein de la droite nationale",
      "description": "Polémiques publiques et départs de plusieurs cadres de Reconquête vers le Rassemblement National avant les échéances électorales.",
      "contexte_source": "Débat politique interne",
@@ -2512,7 +2546,7 @@
     {
      "candidat_id": "cand_08",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027 : jets d’œufs et projectiles, Éric Zemmour chassé par des manifestants à Amiens, il se réfugie dans une cathédrale",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
@@ -2521,7 +2555,7 @@
     {
      "candidat_id": "cand_08",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027: Éric Zemmour chahuté lors d'un déplacement sur le marché de Noël d'Amiens",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
@@ -2530,7 +2564,7 @@
     {
      "candidat_id": "cand_08",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027 : le candidat d’extrême droite Éric Zemmour, chahuté lors d’un déplacement à Amiens, se réfugie dans la cathédrale - Ouest-France",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -2539,7 +2573,7 @@
     {
      "candidat_id": "cand_08",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027 : Éric Zemmour chahuté lors d’un déplacement à Amiens",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Télégramme",
@@ -2565,6 +2599,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Parti_communiste_fran%C3%A7ais.svg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 2,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -2699,7 +2735,7 @@
     "points_cles_court": "• Nationalisation d'EDF, Engie et du rail • Retraite à 60 ans à taux plein • Mix nucléaire public & énergies renouvelables • Revalorisation générale des salaires et SMIC",
     "programme_complet": "1. Économie & Fiscalité : Création d'un pôle public de l'énergie par la nationalisation intégrale d'EDF et Engie avec retour immédiat aux tarifs réglementés, nationalisation du fret ferroviaire et autoroutes, taxation exceptionnelle des dividendes boursiers. 2. Retraites & Pouvoir d'achat : Abrogation de la réforme Macron et retour à la retraite à 60 ans à taux plein pour 40 annuités (55 ans pour métiers pénibles) ; hausse du SMIC à 1 600 € nets, indexation générale des salaires et baisse de la TVA sur l'alimentation. 3. Écologie & Énergie : Mix énergétique souverain et décarboné associant construction de nouveaux réacteurs nucléaires publics et développement maîtrisé des énergies renouvelables sous statut public ; fret ferroviaire public obligatoire. 4. Sécurité & Justice : Renforcement massif de la police de proximité républicaine, doublement des effectifs des tribunaux, des greffiers et des éducateurs de la protection judiciaire de la jeunesse. 5. Immigration : Régularisation des travailleurs sans-papiers participant à l'économie, lutte déterminée contre le patronat voyou et coopération internationale pour le codéveloppement économique équitable. 6. Europe : Réorientation sociale et démocratique des traités européens contre le libre-échange généralisé, dénonciation des règles de concurrence déloyale et rupture avec les directives de libéralisation. 7. Social & Services publics : Plan d'urgence pour l'hôpital public avec 100 000 recrutements et réouverture de lits, gratuité des fournitures scolaires et cantines à 1 € pour toutes les familles. 8. Institutions : Passage à la proportionnelle intégrale aux législatives, limitation des pouvoirs présidentiels au profit du Parlement et suppression de l'article 49 alinéa 3.",
     "source_url": "https://www.pcf.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -2710,7 +2746,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Applicable par loi de nationalisation avec indemnisation juste et préalable",
      "source_url": "https://www.pcf.fr",
-     "date_publication": "2026-10-09T22:00:00.000Z"
+     "date_publication": "2026-10-10"
     }
    ],
    "juridique": [
@@ -2718,7 +2754,7 @@
      "candidat_id": "cand_09",
      "type_info": "Judiciaire",
      "statut_exact": "Relaxe définitive",
-     "date_fait": "2024-02-19T23:00:00.000Z",
+     "date_fait": "2024-02-20",
      "resume_factuel": "Relaxe dans le dossier d'assistant parlementaire européen",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Oui",
@@ -2764,7 +2800,7 @@
     {
      "candidat_id": "cand_09",
      "type": "Déclaration",
-     "date": "2026-10-09T22:00:00.000Z",
+     "date": "2026-10-10",
      "titre": "« Reconquérir notre souveraineté industrielle et énergétique par le pôle public »",
      "description": "Défense du mix nucléaire-renouvelables et des nationalisations stratégiques.",
      "contexte_source": "Fête de l'Humanité",
@@ -2773,7 +2809,7 @@
     {
      "candidat_id": "cand_09",
      "type": "Polémique",
-     "date": "2025-03-11T23:00:00.000Z",
+     "date": "2025-03-12",
      "titre": "Vifs désaccords sur le nucléaire au sein de la gauche",
      "description": "Affirmation vigoureuse du soutien au parc nucléaire français provoquant la contestation d'Europe Écologie Les Verts.",
      "contexte_source": "Interview matinale radio",
@@ -2782,7 +2818,7 @@
     {
      "candidat_id": "cand_09",
      "type": "Déclaration",
-     "date": "2026-04-30T22:00:00.000Z",
+     "date": "2026-05-01",
      "titre": "« Le pouvoir d'achat exige une hausse immédiate du SMIC et des pensions »",
      "description": "Allocution lors du défilé syndical du 1er mai réclamant une indexation générale sur l'inflation.",
      "contexte_source": "Discours du 1er mai",
@@ -2791,7 +2827,7 @@
     {
      "candidat_id": "cand_09",
      "type": "Polémique",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "EN DIRECT, présidentielle 2027 | Enseignements de notre enquête électorale, « grand oral » des candidats sur la liberté d’informer… Suivez la campagne",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -2800,7 +2836,7 @@
     {
      "candidat_id": "cand_09",
      "type": "Polémique",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "EN DIRECT, présidentielle 2027 | Enquête électorale : « David Lisnard mord un peu sur l’électorat de Marine Le Pen mais surtout sur celui d’Edouard Philippe et encore plus de Bruno Retailleau »",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -2809,7 +2845,7 @@
     {
      "candidat_id": "cand_09",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "EN DIRECT, présidentielle 2027 | Raphaël Glucksmann compte instaurer la proportionnelle avant de dissoudre l’Assemblée nationale s’il est élu à l’Elysée",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -2818,7 +2854,7 @@
     {
      "candidat_id": "cand_09",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle : Fabien Roussel maintient sa candidature et attaque le RN qui «vote comme le Medef",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
@@ -2827,7 +2863,7 @@
     {
      "candidat_id": "cand_09",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "EN DIRECT, présidentielle 2027 | Raphaël Glucksmann ambitionne de dynamiser sa campagne lors d’un meeting à Paris, Fabien Roussel tient un discours dans le Pas-de-Calais : suivez la campagne",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -2853,6 +2889,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-LFH-2026.jpg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 2,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -2987,7 +3025,7 @@
     "points_cles_court": "• Diplomatie gaullienne d'équilibre et respect du droit international • Capitalisme régulé et justice fiscale • Concertation tripartite sur les retraites • Respect strict de l'État de droit",
     "programme_complet": "1. Économie & Fiscalité : Soutien à un capitalisme productif régulé protégeant les fleurons industriels nationaux face aux prédations étrangères, contribution de justice fiscale demandée aux plus hauts patrimoines et pacte national de réindustrialisation. 2. Retraites & Pouvoir d'achat : Réouverture sans délai d'un dialogue social tripartite entre partenaires sociaux et État pour réaménager de manière équitable l'âge de départ et prendre en compte les carrières longues et la pénibilité. 3. Écologie & Énergie : Transition écologique souveraine fondée sur le maintien de l'excellence nucléaire française, l'innovation hydrogène et des accords multilatéraux ambitieux de protection de la biodiversité. 4. Sécurité & Justice : Respect intransigeant de l'État de droit et des libertés publiques fondamentales, renforcement des effectifs des magistrats et modernisation de l'outil de police judiciaire. 5. Immigration : Politique migratoire humaine et ordonnée, respect strict des conventions internationales de Genève sur le droit d'asile et partenariat renouvelé avec les pays du pourtour méditerranéen. 6. Europe : Diplomatie gaullienne d'équilibre et de non-alignement, renforcement de l'autonomie stratégique et de la défense européenne et réaffirmation de la voix indépendante de la France à l'ONU. 7. Social & Services publics : Plan de sauvetage des services publics de proximité en zone rurale et périurbaine, revalorisation du statut d'enseignant et plan décennal pour la psychiatrie et la santé publique. 8. Institutions : Consolidation de la démocratie sociale et de la séparation des pouvoirs, modération de la pratique présidentielle de la Ve République et dialogue institutionnel renouvelé avec les corps intermédiaires.",
     "source_url": "https://lafrancehumaniste.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -2998,7 +3036,7 @@
      "badge_juridique": "Voie réglementaire",
      "explication_juridique": "Relève du domaine réservé présidentiel (art. 5 et 15 de la Constitution)",
      "source_url": "https://lafrancehumaniste.fr",
-     "date_publication": "2026-11-21T23:00:00.000Z"
+     "date_publication": "2026-11-22"
     }
    ],
    "juridique": [
@@ -3006,7 +3044,7 @@
      "candidat_id": "cand_10",
      "type_info": "Judiciaire",
      "statut_exact": "Relaxe définitive (Clearstream)",
-     "date_fait": "2011-09-13T22:00:00.000Z",
+     "date_fait": "2011-09-14",
      "resume_factuel": "Relaxé en appel dans l'affaire Clearstream",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -3052,7 +3090,7 @@
     {
      "candidat_id": "cand_10",
      "type": "Déclaration",
-     "date": "2026-11-19T23:00:00.000Z",
+     "date": "2026-11-20",
      "titre": "« La France doit retrouver une voix indépendante, fidèle au droit international »",
      "description": "Discours de lancement de sa candidature centré sur la diplomatie d'équilibre et la cohésion sociale.",
      "contexte_source": "Déclaration de candidature",
@@ -3061,7 +3099,7 @@
     {
      "candidat_id": "cand_10",
      "type": "Polémique",
-     "date": "2025-10-29T23:00:00.000Z",
+     "date": "2025-10-30",
      "titre": "Prises de position iconoclastes sur la géopolitique proche-orientale",
      "description": "Multiples interventions médiatiques critiquant la diplomatie occidentale et plaidant pour une stricte neutralité gaullienne.",
      "contexte_source": "Émissions d'actualité",
@@ -3070,7 +3108,7 @@
     {
      "candidat_id": "cand_10",
      "type": "Déclaration",
-     "date": "2026-06-07T22:00:00.000Z",
+     "date": "2026-06-08",
      "titre": "« L'esprit républicain exige de refuser les extrêmes et l'affaissement moral »",
      "description": "Conférence publique à Paris appelant à un sursaut humaniste et démocratique de la société française.",
      "contexte_source": "Conférence de presse",
@@ -3079,7 +3117,7 @@
     {
      "candidat_id": "cand_10",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Présidentielle 2027: Dominique de Villepin accuse David Lisnard de vouloir \"démanteler l'Etat\", le maire de Cannes lui répond",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
@@ -3088,7 +3126,7 @@
     {
      "candidat_id": "cand_10",
      "type": "Polémique",
-     "date": "2026-12-03T23:00:00.000Z",
+     "date": "2026-12-04",
      "titre": "Présidentielle 2027 : l’enquête visant Dominique de Villepin dans l’affaire des statuettes classée sans suite",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Ouest",
@@ -3097,7 +3135,7 @@
     {
      "candidat_id": "cand_10",
      "type": "Polémique",
-     "date": "2026-12-03T23:00:00.000Z",
+     "date": "2026-12-04",
      "titre": "Présidentielle 2027 : l’enquête qui visait Dominique de Villepin dans l’affaire des statuettes classée sans suites",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
@@ -3106,7 +3144,7 @@
     {
      "candidat_id": "cand_10",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "EN DIRECT - Présidentielle 2027 : Dominique de Villepin réclame des «contrôles» sur des comptes liés à David Lisnard sur les réseaux sociaux",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
@@ -3115,7 +3153,7 @@
     {
      "candidat_id": "cand_10",
      "type": "Déclaration",
-     "date": "2026-12-07T23:00:00.000Z",
+     "date": "2026-12-08",
      "titre": "Présidentielle 2027 : «C’est un vrai gaulliste», Mathieu Kassovitz votera pour Dominique de Villepin",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
@@ -3124,11 +3162,20 @@
     {
      "candidat_id": "cand_10",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : \"Je vais voter pour Dominique de Villepin\", annonce sur LCI l'acteur et réalisateur Mathieu Kassovitz",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "TF1 Info",
      "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOejRDRnFOV25ld1hoNERXS1hNaU0wNkcyMzYzOGhhTFlGT0JNdkRvb0VmdlJ0REd1UlZsb0xCaDZRdXlvRlotZGVNMDM2dW1UcWFWUUdaeFRmSW1HZ1BGOUJlclpYTmVtZjh0V2V2OURyelRrVDZZSDI1WjhtZjhzQlB1Z0E1aFNFeUJ5Wk1sZ2NFX2ZPZnNoNWRFNmtlOTlwVnlEVnR0bERqVFBMb0NMTlJPTHc0MGhvUV94MnVQbDhxeWxvVWN3YUtlVmJpcU1tYzg1clhUeTRqcGlYeWsySDQ4WndwX0cwUTJfanRGSncyWklkekU1dHBSNUdlYjNIaGswM3BGMTh0Q3lXWkJGcFFBVjg4cEkt?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Déclaration",
+     "date": "2026-12-08",
+     "titre": "«On a besoin d’allure» : Mathieu Kassovitz choisit Dominique de Villepin pour 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "lejdd.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcVJRMTlXNE9xZmQtMWlESEZybGU4WnZLcG85aW5IRXl5SUdWNmhJQzE5dThCV2RKMDJYRm12WGE3VGhuVTJabWZJLXk3dlN4WnM3RDVXVEdZYVJDbnBnTW5yZDNTOF84U0lSRXVzZzZiWnZoMVV1anphRnZZa3lOemZqUDlPamZaaXBlRFk4M282RElwb2ZaZURUMTJBaUE1cHJFNHR4MWhNNjYwSlNHeXdETHkyZw?oc=5"
     }
    ]
   },
@@ -3150,6 +3197,8 @@
    "logoPartiUrl": "",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 2.5,
    "pollInstitut": "Moyenne Nov-Déc 2026 (Cluster17/OpinionWay)",
@@ -3158,7 +3207,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_11",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026 (Cluster17/OpinionWay)",
      "intention_tour_1_pct": 2.5,
      "marge_erreur_pct": 1,
@@ -3284,7 +3333,7 @@
     "points_cles_court": "• Rapprocher le salaire net du brut et assouplir les 35h • Maintien retraite par répartition + dose de capitalisation • Plan d'urgence hôpital public et soutien au Made in France • Politique étrangère d'équilibre et cohésion républicaine",
     "programme_complet": "1. Économie & Fiscalité : Réduction des cotisations salariales pour rapprocher le salaire net du salaire brut ; soutien ciblé aux PME et au « Made in France » ; maîtrise ciblée des dépenses administratives. 2. Retraites & Pouvoir d'achat : Maintien du socle de la retraite par répartition avec prise en compte de la pénibilité des métiers et ouverture à une épargne retraite par capitalisation facultative ; liberté d'effectuer davantage d'heures supplémentaires défiscalisées autour du cadre des 35h. 3. Écologie & Énergie : Transition énergétique pragmatique sans pénaliser les ménages ruraux, soutien à la rénovation thermique et mix équilibré. 4. Sécurité & Justice : Renforcement de la prévention, des moyens de police de proximité et de la lutte contre les violences du quotidien. 5. Immigration : Maîtrise des flux migratoires associée à une politique ferme d'intégration par le travail et la langue française. 6. Europe : Défense des intérêts industriels français en Europe et réciprocité commerciale. 7. Social & Services publics : Plan d'investissement dans l'hôpital public, revalorisation des soignants et lutte contre le racisme et les fractures territoriales. 8. Institutions : Dépasser les clivages droite-gauche et associer davantage la société civile aux décisions publiques.",
     "source_url": "https://lafrancequonveut.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -3295,7 +3344,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Applicable par loi de finances ou loi de financement de la sécurité sociale (LFSS)",
      "source_url": "https://lafrancequonveut.fr",
-     "date_publication": "2026-11-19T23:00:00.000Z"
+     "date_publication": "2026-11-20"
     }
    ],
    "juridique": [
@@ -3303,7 +3352,7 @@
      "candidat_id": "cand_11",
      "type_info": "Judiciaire",
      "statut_exact": "Contentieux fiscal confirmé en appel administratif (sans condamnation pénale)",
-     "date_fait": "2026-10-14T22:00:00.000Z",
+     "date_fait": "2026-10-15",
      "resume_factuel": "Confirmation par la CAA de Versailles d'un redressement fiscal (bases 2016-2017) sur l'usage de véhicules de société avec majoration de 40 % (contentieux fiscal administratif, aucune condamnation pénale).",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -3342,7 +3391,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Polémique",
-     "date": "2026-11-28T23:00:00.000Z",
+     "date": "2026-11-29",
      "titre": "Polémique et rectification sur le soutien militaire à l'Ukraine",
      "description": "Après avoir déclaré au Salon des maires que le conflit en Ukraine n'était « pas notre guerre » (entraînant le départ de plusieurs soutiens dont François Braun), il rectifie le 29 novembre sur France 2 en affirmant que la France continuera d'aider l'Ukraine.",
      "contexte_source": "Interview France 2",
@@ -3351,7 +3400,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Déclaration",
-     "date": "2026-11-08T23:00:00.000Z",
+     "date": "2026-11-09",
      "titre": "« J'annonce ma candidature à l'élection présidentielle de 2027 »",
      "description": "Annonce officielle au JT de 20h : volonté de dépasser les clivages droite-gauche et d'éviter le face-à-face des extrêmes.",
      "contexte_source": "Journal télévisé de 20h",
@@ -3360,7 +3409,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Déclaration",
-     "date": "2026-12-01T23:00:00.000Z",
+     "date": "2026-12-02",
      "titre": "« Rapprocher le salaire net du salaire brut pour que le travail paie »",
      "description": "Présentation de ses mesures sur le pouvoir d'achat des actifs et l'assouplissement volontaire des 35 heures.",
      "contexte_source": "Déplacement Seine-Saint-Denis",
@@ -3369,7 +3418,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Déclaration",
-     "date": "2026-11-08T23:00:00.000Z",
+     "date": "2026-11-09",
      "titre": "« Sortir du carcan figé des 35 heures pour ceux qui veulent travailler plus »",
      "description": "Annonce officielle de candidature au Parisien : proposition de rapprocher salaire brut et salaire net, de réformer les retraites en gardant la répartition avec une part de capitalisation et d'assouplir les 35h.",
      "contexte_source": "Entretien au Parisien (annonce de candidature)",
@@ -3378,7 +3427,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Déclaration",
-     "date": "2026-10-07T22:00:00.000Z",
+     "date": "2026-10-08",
      "titre": "« Refuser qu'on laisse la rue aux voyous sans faire le procès de toute une génération »",
      "description": "Prise de position lors des incidents en marge des mobilisations lycéennes appelant à sanctionner les auteurs de violences tout en écoutant les difficultés de la jeunesse.",
      "contexte_source": "Déclaration publique sur X",
@@ -3387,7 +3436,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Déclaration",
-     "date": "2026-11-12T23:00:00.000Z",
+     "date": "2026-11-13",
      "titre": "« L'hôpital public et le Made in France sont nos priorités concrètes »",
      "description": "Premiers déplacements de campagne dans un centre hospitalier puis au salon du Made in France ; défense de la retraite par répartition avec prise en compte de la pénibilité.",
      "contexte_source": "Déplacements de terrain",
@@ -3396,7 +3445,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Sondage présidentielle 2027 : Teddy Riner donné à 1 % des intentions de vote dans toutes les configurations",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
@@ -3405,7 +3454,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : « Ça va être très difficile »… En eaux troubles, Teddy Riner face au défi « d’aller jusqu’au bout »",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
@@ -3414,7 +3463,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Déclaration",
-     "date": "2026-12-02T23:00:00.000Z",
+     "date": "2026-12-03",
      "titre": "\"J'irai au bout de cette campagne\": Teddy Riner dément tout retrait de candidature à l'élection présidentielle",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
@@ -3423,7 +3472,7 @@
     {
      "candidat_id": "cand_11",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : Teddy Riner tombe à 1 % dans un nouveau sondage, un mois après sa candidature",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Tribunal du Net",
@@ -3449,6 +3498,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Les_%C3%89cologistes_2023.svg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 5.5,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -3457,7 +3508,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_12",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
      "intention_tour_1_pct": 5.5,
      "marge_erreur_pct": 1.2,
@@ -3583,7 +3634,7 @@
     "points_cles_court": "• 100 Md€ pour la bifurcation écologique et 100% EnR • Rétablissement de l'ISF climatique et garantie jeunesse • Abrogation des 64 ans et semaine de 32 heures • Accueil digne et justice environnementale",
     "programme_complet": "1. Économie & Fiscalité : Plan pluriannuel de bifurcation écologique de 100 Md€ par an, rétablissement de l'ISF climatique, taxation à 50 % des superprofits des multinationales polluantes et conditionnalité verte stricte des aides publiques. 2. Retraites & Pouvoir d'achat : Abrogation immédiate de la loi à 64 ans et retour au droit à la retraite à 60-62 ans à taux plein ; passage progressif à la semaine de 32 heures sans perte de salaire et création d'un revenu d'autonomie jeunesse dès 18 ans. 3. Écologie & Énergie : Sortie programmée et sécurisée du nucléaire d'ici 2045, déploiement massif et citoyen du 100 % énergies renouvelables (éolien, solaire), interdiction définitive des pesticides de synthèse et moratoire sur les mégabassines. 4. Sécurité & Justice : Création d'un pôle judiciaire spécialisé dans la répression de l'écocide et de la délinquance environnementale, refonte des doctrines de maintien de l'ordre et police de proximité désarmée d'armes de guerre. 5. Immigration : Accueil digne et inconditionnel des demandeurs d'asile, reconnaissance du statut international de réfugié climatique, régularisation des sans-papiers et fermeture de l'agence Frontex. 6. Europe : Pacte vert européen contraignant, harmonisation fiscale et sociale par le haut, fin de la règle de l'unanimité au Conseil européen et fin des accords de libre-échange néfastes au climat. 7. Social & Services publics : Sécurité sociale de l'alimentation durable, accès universel et gratuit aux transports publics locaux, plan Marshall de rénovation thermique des écoles et hôpitaux. 8. Institutions : Transition vers une VIe République parlementaire et citoyenne, reconnaissance du vote blanc, référendum d'initiative citoyenne et décentralisation participative renforcée.",
     "source_url": "https://lesecologistes.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -3594,7 +3645,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Mise en œuvre par la loi de finances, sous réserve du respect du principe d'égalité devant les charges publiques et de non-confiscatorieté",
      "source_url": "https://lesecologistes.fr",
-     "date_publication": "2026-10-14T22:00:00.000Z"
+     "date_publication": "2026-10-15"
     }
    ],
    "juridique": [
@@ -3602,7 +3653,7 @@
      "candidat_id": "cand_12",
      "type_info": "Judiciaire",
      "statut_exact": "Relaxe définitive en diffamation",
-     "date_fait": "2024-11-28T23:00:00.000Z",
+     "date_fait": "2024-11-29",
      "resume_factuel": "Poursuivie pour diffamation par deux viticulteurs de l'Aude en 2024, relaxée par le tribunal correctionnel de Narbonne",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -3641,7 +3692,7 @@
     {
      "candidat_id": "cand_12",
      "type": "Déclaration",
-     "date": "2025-09-13T22:00:00.000Z",
+     "date": "2025-09-14",
      "titre": "« La crise climatique exige un plan d'investissement de 100 milliards d'euros »",
      "description": "Discours lors des Journées d'été des Écologistes plaidant pour une bifurcation écologique d'envergure.",
      "contexte_source": "Journées d'été des Écologistes",
@@ -3650,7 +3701,7 @@
     {
      "candidat_id": "cand_12",
      "type": "Polémique",
-     "date": "2026-04-17T22:00:00.000Z",
+     "date": "2026-04-18",
      "titre": "Vives tensions sur les mégabassines et la gestion de l'eau",
      "description": "Présence en première ligne lors des manifestations contre les retenues agricoles contestées, suscitant les critiques de la FNSEA.",
      "contexte_source": "Manifestations environnementales",
@@ -3659,7 +3710,7 @@
     {
      "candidat_id": "cand_12",
      "type": "Déclaration",
-     "date": "2026-10-14T22:00:00.000Z",
+     "date": "2026-10-15",
      "titre": "« L'écologie populaire est la seule réponse durable face à la vie chère »",
      "description": "Présentation du contre-budget écologiste et de l'ISF climatique à l'Assemblée.",
      "contexte_source": "Conférence de presse",
@@ -3668,7 +3719,7 @@
     {
      "candidat_id": "cand_12",
      "type": "Déclaration",
-     "date": "2026-12-03T23:00:00.000Z",
+     "date": "2026-12-04",
      "titre": "Présidentielle 2027 : \"On est tombé de l’armoire\"… pourquoi Raphaël Glucksmann ne pensait pas que Marine Tondelier se tournerait vers Jean-Luc Mélenchon",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
@@ -3677,7 +3728,7 @@
     {
      "candidat_id": "cand_12",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "DIRECT. Présidentielle 2027 : Raphaël Glucksmann charge « la gauche qui capitule devant la haine », LFI et Marine Tondelier répliquent - Ouest-France",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -3686,7 +3737,7 @@
     {
      "candidat_id": "cand_12",
      "type": "Déclaration",
-     "date": "2026-12-03T23:00:00.000Z",
+     "date": "2026-12-04",
      "titre": "Présidentielle 2027 : les tensions internes chez les Écologistes pourraient-elles faire capoter l’accord entre le parti de Marine Tondelier et LFI",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
@@ -3695,7 +3746,7 @@
     {
      "candidat_id": "cand_12",
      "type": "Polémique",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : \"Immature\", \"faute morale\", Ségolène Royal, Marine Tondelier et les Insoumis critiquent vivement Raphaël Glucksmann après son premier meeting",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
@@ -3704,7 +3755,7 @@
     {
      "candidat_id": "cand_12",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "DIRECT. Présidentielle 2027 : Raphaël Glucksmann charge « la gauche qui capitule devant la haine », LFI et Marine Tondelier répliquent",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -3730,6 +3781,8 @@
    "logoPartiUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo-Les-R%C3%A9publicains-2024.jpg",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 8.5,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -3738,7 +3791,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_13",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
      "intention_tour_1_pct": 8.5,
      "marge_erreur_pct": 1.4,
@@ -3864,7 +3917,7 @@
     "points_cles_court": "• 40 Md€ d'économies budgétaires et baisse d'impôts • Maintien ferme des 64 ans et carrières longues • Relance accélérée du nucléaire EPR2 et fin de l'éolien • Tolérance zéro et peines planchers obligatoires",
     "programme_complet": "1. Économie & Fiscalité : Choc d'économies de 40 Md€ sur la dépense publique par la suppression de la bureaucratie intermédiaire, allègement drastique des impôts de production et suppression des charges sur les transmissions d'entreprises artisanales. 2. Retraites & Pouvoir d'achat : Maintien résolu de la réforme des 64 ans pour préserver les finances de l'État, valorisation accrue des carrières longues commencées avant 20 ans et conditionnement des minimas sociaux à des devoirs d'activité. 3. Écologie & Énergie : Priorité absolue donnée à l'atome avec la construction sans délai de 14 réacteurs EPR2, moratoire immédiat sur les parcs éoliens terrestres et rejet catégorique de l'écologie punitive et de la décroissance. 4. Sécurité & Justice : Tolérance zéro pénale, sanctions immédiates dès le premier acte délictueux, rétablissement des peines planchers obligatoires et interdiction des aides sociales aux délinquants récidivistes. 5. Immigration : Plafonds d'immigration drastiques votés chaque année par le Parlement, suppression du droit du sol, transformation de l'AME en aide d'urgence et expulsion systématique de tout délinquant étranger. 6. Europe : Primauté de la Constitution nationale sur les cours européennes en matière sécuritaire et migratoire, protectionnisme commercial européen contre la concurrence déloyale. 7. Social & Services publics : Revalorisation prioritaire des filières professionnelles et de l'apprentissage, soutien financier renforcé à la ruralité et revalorisation des soignants à l'hôpital. 8. Institutions : Restauration de l'autorité de l'État républicain, lutte sans concession contre le communautarisme et l'islamisme, et défense résolue de l'identité et du patrimoine français.",
     "source_url": "https://republicains.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -3875,7 +3928,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Admissible par loi pénale ordinaire sous réserve de préserver le pouvoir d'individualisation des peines du juge constitutionnel",
      "source_url": "https://republicains.fr",
-     "date_publication": "2026-09-11T22:00:00.000Z"
+     "date_publication": "2026-09-12"
     }
    ],
    "juridique": [
@@ -3883,7 +3936,7 @@
      "candidat_id": "cand_13",
      "type_info": "Judiciaire",
      "statut_exact": "Enquête préliminaire / Information judiciaire en cours (sans condamnation)",
-     "date_fait": "2024-06-11T22:00:00.000Z",
+     "date_fait": "2024-06-12",
      "resume_factuel": "Enquête du PNF sur les dépenses du dîner des sommets de la Région Auvergne-Rhône-Alpes en 2022 ; présomption d'innocence totale, aucune condamnation ni inéligibilité",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Oui",
@@ -3922,7 +3975,7 @@
     {
      "candidat_id": "cand_13",
      "type": "Polémique",
-     "date": "2025-06-21T22:00:00.000Z",
+     "date": "2025-06-22",
      "titre": "Polémique sur les dépenses de communication et réceptions régionales",
      "description": "Critiques récurrentes de l'opposition régionale et rapports de la Chambre régionale des comptes sur les événements institutionnels.",
      "contexte_source": "Débats au Conseil régional",
@@ -3931,7 +3984,7 @@
     {
      "candidat_id": "cand_13",
      "type": "Déclaration",
-     "date": "2026-01-19T23:00:00.000Z",
+     "date": "2026-01-20",
      "titre": "« La droite doit restaurer l'autorité de l'État et la fierté d'être français »",
      "description": "Discours fondateur devant les militants appelant à un sursaut sécuritaire et à des sanctions pénales immédiates.",
      "contexte_source": "Rentrée des Républicains",
@@ -3940,7 +3993,7 @@
     {
      "candidat_id": "cand_13",
      "type": "Déclaration",
-     "date": "2026-09-11T22:00:00.000Z",
+     "date": "2026-09-12",
      "titre": "« Retrait de candidature présidentielle pour préserver le rassemblement »",
      "description": "Annonce officielle de son retrait de la course élyséenne pour soutenir une dynamique unitaire de la droite.",
      "contexte_source": "Déclaration politique",
@@ -3966,6 +4019,8 @@
    "logoPartiUrl": "",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 6.5,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -3974,7 +4029,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_14",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
      "intention_tour_1_pct": 6.5,
      "marge_erreur_pct": 1.3,
@@ -4100,7 +4155,7 @@
     "points_cles_court": "• SMIC revalorisé et indexation des salaires sur l'inflation • Abrogation immédiate des 64 ans et départ à 60 ans • Protectionnisme solidaire et conditionnalité des aides • RIC et encadrement strict du lobbying",
     "programme_complet": "1. Économie & Fiscalité : Revalorisation immédiate du SMIC à 1 600 € nets, blocage des prix de l'énergie et des denrées alimentaires de base, indexation de tous les salaires sur l'inflation et conditionnement des aides publiques à l'interdiction stricte des délocalisations. 2. Retraites & Pouvoir d'achat : Abrogation immédiate du recul de l'âge légal à 64 ans, retour au droit à la retraite à 60 ans pour les métiers pénibles et carrières longues, et revalorisation générale des salaires des métiers du lien et du soin. 3. Écologie & Énergie : Plan massif d'isolation thermique intégrale des passoires énergétiques, priorité absolue donnée au rail et fret ferroviaire sur le tout-routier, et protectionnisme écologique aux frontières. 4. Sécurité & Justice : Rétablissement d'une police de quartier réconciliée avec les citoyens, justice intransigeante contre la délinquance en col blanc et triplement des moyens de l'aide sociale à l'enfance. 5. Immigration : Régularisation des travailleurs étrangers des secteurs sous tension (bâtiment, propreté, restauration), lutte contre le dumping social patronal et régulation concertée des flux économiques. 6. Europe : Désobéissance assumée aux règles budgétaires européennes ultra-libérales, taxation des flux financiers spéculatifs et protection de l'industrie manufacturière européenne. 7. Social & Services publics : Statut protecteur et revalorisation salariale pour les auxiliaires de vie, AESH et soignants, réouverture des lits d'hôpitaux et gratuité de la cantine scolaire. 8. Institutions : Instauration du Référendum d'Initiative Citoyenne (RIC), limitation stricte du pantouflage et de l'influence des lobbys, et encadrement démocratique des décisions exécutives.",
     "source_url": "https://debout-la-france-insoumise.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -4111,7 +4166,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Applicable par voie législative modifiant le Code du travail et encadrant les contrats d'aide publique",
      "source_url": "https://debout-la-france-insoumise.fr",
-     "date_publication": "2026-10-07T22:00:00.000Z"
+     "date_publication": "2026-10-08"
     }
    ],
    "juridique": [
@@ -4119,7 +4174,7 @@
      "candidat_id": "cand_14",
      "type_info": "CNCCFP",
      "statut_exact": "Comptes validés (législatives 2024) / Aucune condamnation",
-     "date_fait": "2024-11-19T23:00:00.000Z",
+     "date_fait": "2024-11-20",
      "resume_factuel": "Comptes de campagne des élections législatives 2024 validés par la CNCCFP ; déclaration HATVP de député conforme sans anomalie",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Oui",
@@ -4158,7 +4213,7 @@
     {
      "candidat_id": "cand_14",
      "type": "Déclaration",
-     "date": "2025-04-30T22:00:00.000Z",
+     "date": "2025-05-01",
      "titre": "« L'urgence est d'apaiser le pays par la hausse du SMIC et des bas salaires »",
      "description": "Prise de parole lors du défilé des travailleurs réclamant la revalorisation du travail manuel et des soignants.",
      "contexte_source": "Défilé du 1er mai à Amiens",
@@ -4167,7 +4222,7 @@
     {
      "candidat_id": "cand_14",
      "type": "Polémique",
-     "date": "2026-06-17T22:00:00.000Z",
+     "date": "2026-06-18",
      "titre": "Rupture tactique avec la direction de La France Insoumise",
      "description": "Clarification des divergences stratégiques sur la ligne populaire et annonce d'une démarche politique autonome.",
      "contexte_source": "Entretien médiatique",
@@ -4176,7 +4231,7 @@
     {
      "candidat_id": "cand_14",
      "type": "Déclaration",
-     "date": "2026-10-07T22:00:00.000Z",
+     "date": "2026-10-08",
      "titre": "« Nous nous retirons pour laisser place à une candidature unitaire de la gauche populaire »",
      "description": "Décision de retrait de la compétition présidentielle pour privilégier la mobilisation sociale dans les bassins ouvriers.",
      "contexte_source": "Communiqué de presse",
@@ -4202,6 +4257,8 @@
    "logoPartiUrl": "",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 4.5,
    "pollInstitut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
@@ -4210,7 +4267,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_15",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026 (OpinionWay/Ipsos/Cluster17)",
      "intention_tour_1_pct": 4.5,
      "marge_erreur_pct": 1.1,
@@ -4336,7 +4393,7 @@
     "points_cles_court": "• Baisse ciblée des cotisations salariales pour le pouvoir d'achat • Maintien des 64 ans et valorisation des carrières hachées • Peines automatiques pour violences contre dépositaires de l'autorité • Pacte régional de réindustrialisation et zones franches",
     "programme_complet": "1. Économie & Fiscalité : Augmentation directe des salaires nets par un allègement ciblé des cotisations sociales salariales, pacte territorial de réindustrialisation instaurant des zones franches fiscales pour les bassins industriels sinistrés. 2. Retraites & Pouvoir d'achat : Maintien du seuil de 64 ans tout en élargissant les dispenses pour ceux ayant commencé à travailler avant 20 ans, révision des critères de pénibilité et réaffirmation solennelle que le travail doit rapporter plus que l'assistance. 3. Écologie & Énergie : Préservation et prolongation du parc nucléaire historique, accélération de la filière hydrogène vert et écologie incitative favorisant les mobilités douces sans taxer les ruraux. 4. Sécurité & Justice : Peines planchers automatiques contre toute personne agressant un policier, un gendarme ou un enseignant, rétablissement de l'autorité dans les quartiers sensibles et exécution rapide des sanctions. 5. Immigration : Établissement de quotas migratoires stricts par métier votés par les représentants de la Nation, refonte intégrale de l'AME et reconduite systématique aux frontières de toute personne sous OQTF. 6. Europe : Décentralisation économique majeure confiant les leviers d'emploi aux Régions, Europe pragmatique protégeant nos frontières et garantissant la juste réciprocité commerciale. 7. Social & Services publics : Plan de sauvetage des maternités et services d'urgence de proximité, soutien massif à l'apprentissage des jeunes et déploiement de bus de services publics dans les villages. 8. Institutions : Décentralisation profonde rééquilibrant les pouvoirs de l'État vers les collectivités régionales et renforcement des prérogatives des maires face aux préfectures.",
     "source_url": "https://nousfrance.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -4347,7 +4404,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Requiert une disposition en Loi de Financement de la Sécurité Sociale (LFSS) avec compensation par le budget général",
      "source_url": "https://nousfrance.fr",
-     "date_publication": "2026-09-29T22:00:00.000Z"
+     "date_publication": "2026-09-30"
     }
    ],
    "juridique": [
@@ -4355,7 +4412,7 @@
      "candidat_id": "cand_15",
      "type_info": "CNCCFP",
      "statut_exact": "Comptabilité CNCCFP validée / Aucune condamnation",
-     "date_fait": "2022-04-09T22:00:00.000Z",
+     "date_fait": "2022-04-10",
      "resume_factuel": "Comptes de campagne des régionales 2021 et primaires validés sans réserve par la CNCCFP ; aucune condamnation pénale ni procédure d'inéligibilité",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Oui",
@@ -4394,7 +4451,7 @@
     {
      "candidat_id": "cand_15",
      "type": "Déclaration",
-     "date": "2025-10-13T22:00:00.000Z",
+     "date": "2025-10-14",
      "titre": "« Le travail doit rapporter davantage que toutes les allocations d'assistance réunies »",
      "description": "Présentation de son plan de revalorisation du salaire net via des allègements de charges salariales.",
      "contexte_source": "Forum économique des Hauts-de-France",
@@ -4403,7 +4460,7 @@
     {
      "candidat_id": "cand_15",
      "type": "Polémique",
-     "date": "2026-02-27T23:00:00.000Z",
+     "date": "2026-02-28",
      "titre": "Débats sur la ligne de fermeté sécuritaire et l'aide médicale d'État",
      "description": "Confrontation dans les médias sur sa proposition de restreindre l'AME aux urgences vitales absolues.",
      "contexte_source": "Débat télévisé",
@@ -4412,7 +4469,7 @@
     {
      "candidat_id": "cand_15",
      "type": "Déclaration",
-     "date": "2026-09-29T22:00:00.000Z",
+     "date": "2026-09-30",
      "titre": "« Une République décentralisée qui fait confiance aux Régions pour créer de l'emploi »",
      "description": "Déclaration de candidature axée sur la réindustrialisation des territoires oubliés.",
      "contexte_source": "Déclaration Nous France",
@@ -4421,7 +4478,7 @@
     {
      "candidat_id": "cand_15",
      "type": "Déclaration",
-     "date": "2026-12-04T23:00:00.000Z",
+     "date": "2026-12-05",
      "titre": "Dans l’attente imminente de la candidature de Xavier Bertrand à l’Elysée",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Oise Hebdo",
@@ -4430,7 +4487,7 @@
     {
      "candidat_id": "cand_15",
      "type": "Déclaration",
-     "date": "2026-11-12T23:00:00.000Z",
+     "date": "2026-11-13",
      "titre": "Présidentielle 2027 : Christine Lagarde, François Hollande, Xavier Bertrand… les Français veulent-ils vraiment les voir candidats à l'Élysée ? Un nouveau sondage lève le voile",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
@@ -4439,7 +4496,7 @@
     {
      "candidat_id": "cand_15",
      "type": "Déclaration",
-     "date": "2026-11-02T23:00:00.000Z",
+     "date": "2026-11-03",
      "titre": "Présidentielle 2027 : Xavier Bertrand, « le “trou de souris” me sourit",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Canard enchaîné",
@@ -4448,7 +4505,7 @@
     {
      "candidat_id": "cand_15",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Présidentielle 2027 : Xavier Bertrand attend encore avant de se déclarer candidat",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Union",
@@ -4474,6 +4531,8 @@
    "logoPartiUrl": "",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 2.5,
    "pollInstitut": "Moyenne Nov-Déc 2026",
@@ -4482,7 +4541,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_16",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026",
      "intention_tour_1_pct": 2.5,
      "marge_erreur_pct": 1,
@@ -4608,7 +4667,7 @@
     "points_cles_court": "• Sortie des traités UE et rétablissement des frontières nationales • Buy French Act (75 % des marchés publics français) • Retraite à 62 ans et hausse des salaires nets de 8 % • Renationalisation d'EDF et suppression des ZFE",
     "programme_complet": "1. Économie & Fiscalité : « Buy French Act » réservant 75 % des marchés publics aux entreprises produisant en France ; baisse des charges patronales et impôts de production jusqu'à 3 SMIC ; impôt sur les très grandes fortunes (>10 M€) non investies en France ; suppression des droits de succession sur la résidence principale. 2. Retraites & Pouvoir d'achat : Abrogation de la réforme des 64 ans et retour à l'âge légal de 62 ans ; hausse de salaire net équivalente à un 13e mois (+8 %) jusqu'à 3 SMIC. 3. Écologie & Énergie : Renationalisation intégrale d'EDF, relance d'un plan nucléaire sur 30 ans, moratoire sur l'éolien et suppression immédiate des Zones à Faibles Émissions (ZFE). 4. Sécurité & Justice : Peines planchers automatiques, suppression des aménagements de peine pour les récidivistes et création de 30 000 places de prison. 5. Immigration : Moratoire sur l'immigration légale, suppression du droit du sol, restriction de l'AME aux urgences vitales et rétablissement des contrôles aux frontières nationales. 6. Europe : Sortie des traités européens contraignants pour rebâtir une Europe des nations libres et coopérantes ; primauté absolue du droit français. 7. Social & Services publics : Ouverture d'un établissement de santé de proximité par département (20 000 lits), revalorisation de 20 % des enseignants et renationalisation des autoroutes. 8. Institutions : Instauration du Référendum d'Initiative Citoyenne (RIC) en toutes matières et réduction du train de vie de l'État.",
     "source_url": "https://debout-la-france.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -4619,7 +4678,7 @@
      "badge_juridique": "Incompatibilité européenne",
      "explication_juridique": "Contrariété directe avec les traités de l'UE et le code frontières Schengen, nécessitant une renégociation ou révision constitutionnelle",
      "source_url": "https://debout-la-france.fr",
-     "date_publication": "2026-10-13T22:00:00.000Z"
+     "date_publication": "2026-10-14"
     }
    ],
    "juridique": [
@@ -4627,7 +4686,7 @@
      "candidat_id": "cand_16",
      "type_info": "CNCCFP",
      "statut_exact": "Comptes de campagne validés (2022)",
-     "date_fait": "2023-02-09T23:00:00.000Z",
+     "date_fait": "2023-02-10",
      "resume_factuel": "Comptes de campagne 2022 approuvés par la CNCCFP sans procédure pénale en cours",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Oui",
@@ -4666,7 +4725,7 @@
     {
      "candidat_id": "cand_16",
      "type": "Déclaration",
-     "date": "2025-11-10T23:00:00.000Z",
+     "date": "2025-11-11",
      "titre": "« Rétablir nos frontières nationales pour protéger nos concitoyens et nos entreprises »",
      "description": "Discours de commémoration appelant au rétablissement de la souveraineté territoriale de la France.",
      "contexte_source": "Cérémonie patriotique",
@@ -4675,7 +4734,7 @@
     {
      "candidat_id": "cand_16",
      "type": "Polémique",
-     "date": "2026-05-18T22:00:00.000Z",
+     "date": "2026-05-19",
      "titre": "Contestations contre les accords de libre-échange européens",
      "description": "Manifestation aux côtés des agriculteurs contre les accords UE-Mercosur et dénonciation des règles de Bruxelles.",
      "contexte_source": "Mobilisation agricole",
@@ -4684,7 +4743,7 @@
     {
      "candidat_id": "cand_16",
      "type": "Déclaration",
-     "date": "2026-10-13T22:00:00.000Z",
+     "date": "2026-10-14",
      "titre": "« Le référendum d'initiative citoyenne est la seule arme contre le mépris démocratique »",
      "description": "Proposition solennelle d'inscrire le RIC en toutes matières dans la Constitution.",
      "contexte_source": "Déclaration parlementaire",
@@ -4693,7 +4752,7 @@
     {
      "candidat_id": "cand_16",
      "type": "Déclaration",
-     "date": "2026-11-17T23:00:00.000Z",
+     "date": "2026-11-18",
      "titre": "« Rétablir la primauté du droit français et sortir du marché européen de l'électricité »",
      "description": "Présentation du plan d'urgence économique et énergétique de Debout la France devant les élus locaux.",
      "contexte_source": "Convention nationale DLF",
@@ -4702,7 +4761,7 @@
     {
      "candidat_id": "cand_16",
      "type": "Déclaration",
-     "date": "2026-11-26T23:00:00.000Z",
+     "date": "2026-11-27",
      "titre": "Présidentielle 2027 : Nicolas Dupont-Aignan veut arrêter l’aide française à l’Ukraine, accusée d’« alimenter le conflit »",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -4711,7 +4770,7 @@
     {
      "candidat_id": "cand_16",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Santé : les propositions des candidats à la présidentielle 2027",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Hémicycle",
@@ -4720,7 +4779,7 @@
     {
      "candidat_id": "cand_16",
      "type": "Déclaration",
-     "date": "2026-12-02T23:00:00.000Z",
+     "date": "2026-12-03",
      "titre": "Présidentielle 2027 : qui sont les principaux candidats déjà déclarés ?",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Touteleurope.eu",
@@ -4729,7 +4788,7 @@
     {
      "candidat_id": "cand_16",
      "type": "Déclaration",
-     "date": "2026-12-01T23:00:00.000Z",
+     "date": "2026-12-02",
      "titre": "Présidentielle 2027 : les axes programmatiques pour la construction et le logement de Nicolas Dupont-Aignan et François Ruffin",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Moniteur",
@@ -4755,6 +4814,8 @@
    "logoPartiUrl": "",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 1,
    "pollInstitut": "Moyenne Nov-Déc 2026",
@@ -4763,7 +4824,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_17",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026",
      "intention_tour_1_pct": 1,
      "marge_erreur_pct": 0.6,
@@ -4874,7 +4935,7 @@
     "Institutions": -2,
     "Sante_Education": -2
    },
-   "ecoScore": 2190016,
+   "ecoScore": null,
    "solde": 0,
    "depenses": 180,
    "recettes": 180,
@@ -4889,7 +4950,7 @@
     "points_cles_court": "• SMIC à 2 200 € nets et indexation automatique sur les prix • Interdiction des licenciements et réquisition des entreprises • Retraite à 60 ans à taux plein et répartition du travail • Liberté de circulation et droit de vote des résidents étrangers",
     "programme_complet": "1. Économie & Fiscalité : Expropriation sans indemnité des grands groupes monopolistiques, banques et industries de l'énergie/armement pour les placer sous contrôle des travailleurs ; abolition du secret des affaires ; confiscation des superprofits. 2. Retraites & Pouvoir d'achat : SMIC porté à 2 200 € nets minimum, indexation automatique de tous les salaires, pensions et allocations sur l'inflation réelle ; retour immédiat à la retraite à 60 ans à taux plein. 3. Écologie & Énergie : Planification démocratique de la production pour répondre aux besoins sociaux et écologiques sans faire payer les travailleurs ; refus de la fermeture brutale des sites nucléaires menaçant l'emploi ouvrier. 4. Sécurité & Justice : Développement des peines alternatives à l'emprisonnement et défense des libertés syndicales et de manifestation. 5. Immigration : Liberté de circulation et d'installation pour tous les travailleurs, régularisation de tous les sans-papiers et droit de vote à toutes les élections pour les résidents étrangers. 6. Europe : Rupture avec l'Union européenne capitaliste et perspective des États-Unis socialistes d'Europe des travailleurs. 7. Social & Services publics : Embauche massive dans les hôpitaux publics et l'Éducation nationale financée par la réquisition des profits financiers ; interdiction des licenciements. 8. Institutions : Rémunération des élus plafonnée au salaire moyen ouvrier et révocabilité permanente des élus par leurs électeurs.",
     "source_url": "https://lutte-ouvriere.org",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -4900,7 +4961,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Susceptible de censure constitutionnelle au titre de la liberté d'entreprendre (décision CC n° 2001-455 DC)",
      "source_url": "https://lutte-ouvriere.org",
-     "date_publication": "2026-11-14T23:00:00.000Z"
+     "date_publication": "2026-11-15"
     }
    ],
    "juridique": [
@@ -4908,7 +4969,7 @@
      "candidat_id": "cand_17",
      "type_info": "CNCCFP",
      "statut_exact": "Comptes de campagne validés (2022)",
-     "date_fait": "2023-02-09T23:00:00.000Z",
+     "date_fait": "2023-02-10",
      "resume_factuel": "Comptes de campagne 2022 approuvés par la CNCCFP, aucune procédure judiciaire",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Oui",
@@ -4947,7 +5008,7 @@
     {
      "candidat_id": "cand_17",
      "type": "Déclaration",
-     "date": "2025-09-19T22:00:00.000Z",
+     "date": "2025-09-20",
      "titre": "« Interdisons les licenciements et imposons le SMIC à 2 000 euros nets »",
      "description": "Prise de parole lors de la fête de Lutte Ouvrière appelant les travailleurs à la riposte collective contre le grand patronat.",
      "contexte_source": "Fête annuelle de Lutte Ouvrière",
@@ -4956,7 +5017,7 @@
     {
      "candidat_id": "cand_17",
      "type": "Polémique",
-     "date": "2026-03-07T23:00:00.000Z",
+     "date": "2026-03-08",
      "titre": "Appel à la grève générale et au boycott des réformes gouvernementales",
      "description": "Dénonciation du capitalisme financier et opposition radicale aux budgets d'austérité sociale.",
      "contexte_source": "Manifestation intersyndicale",
@@ -4965,7 +5026,7 @@
     {
      "candidat_id": "cand_17",
      "type": "Déclaration",
-     "date": "2026-11-14T23:00:00.000Z",
+     "date": "2026-11-15",
      "titre": "« Seule la mobilisation des exploités permettra de changer l'ordre social »",
      "description": "Déclaration de campagne réaffirmant l'objectif d'émancipation intégrale des travailleurs.",
      "contexte_source": "Meeting Lutte Ouvrière",
@@ -4974,7 +5035,7 @@
     {
      "candidat_id": "cand_17",
      "type": "Déclaration",
-     "date": "2026-11-21T23:00:00.000Z",
+     "date": "2026-11-22",
      "titre": "« Interdire les licenciements et imposer le contrôle des travailleurs sur les grands groupes »",
      "description": "Discours lors du meeting de campagne de Lutte Ouvrière dénonçant la hausse des dividendes face à la stagnation des salaires.",
      "contexte_source": "Meeting national Lutte Ouvrière",
@@ -4983,7 +5044,7 @@
     {
      "candidat_id": "cand_17",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : Nathalie Arthaud, candidate Lutte ouvrière, animera une réunion publique à Quimper, mardi 15 décembre",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Télégramme",
@@ -4992,7 +5053,7 @@
     {
      "candidat_id": "cand_17",
      "type": "Déclaration",
-     "date": "2026-12-02T23:00:00.000Z",
+     "date": "2026-12-03",
      "titre": "Présidentielle 2027 : qui est Nathalie Arthaud ? Parcours politique, prises de position, programme, soutiens… tout ce qu’il faut savoir sur la candidate Lutte ouvrière",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
@@ -5001,7 +5062,7 @@
     {
      "candidat_id": "cand_17",
      "type": "Déclaration",
-     "date": "2026-10-18T22:00:00.000Z",
+     "date": "2026-10-19",
      "titre": "Présidentielle 2027 : Nathalie Arthaud, candidate à une élection dont « il ne faut pas tout attendre », a démarré sa tournée des régions près de Toulouse",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
@@ -5010,7 +5071,7 @@
     {
      "candidat_id": "cand_17",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Nathalie ARTHAUD : programme, biographie et parcours - Présidentielle 2027 - mesinfos",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
@@ -5036,6 +5097,8 @@
    "logoPartiUrl": "",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 2,
    "pollInstitut": "Moyenne Nov-Déc 2026",
@@ -5044,7 +5107,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_18",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026",
      "intention_tour_1_pct": 2,
      "marge_erreur_pct": 0.9,
@@ -5170,7 +5233,7 @@
     "points_cles_court": "• Pacte pour la production, la réindustrialisation et les salaires • Défense intégrale d'EDF et sortie des règles européennes de l'énergie • Maîtrise de l'immigration et primauté de la souveraineté nationale • Refondation de l'école républicaine et instauration du RIC",
     "programme_complet": "1. Économie & Fiscalité : Pacte national pour la production et les salaires ; État stratège planifiant les filières vitales (énergie, numérique, santé, alimentation) ; protectionnisme ciblé et suppression des agences publiques redondantes. 2. Retraites & Pouvoir d'achat : Préservation du système par répartition et revalorisation du travail productif face à la rente financière. 3. Écologie & Énergie : Défense intégrale du parc nucléaire français et du monopole public d'EDF ; sortie du marché européen de l'électricité et de l'obligation de céder la production des futurs EPR2 à des opérateurs privés. 4. Sécurité & Justice : Restauration de l'autorité républicaine, laïcité stricte dans tous les services publics et moyens renforcés pour la justice de proximité. 5. Immigration : Fin de l'immigration « auto-alimentée », maîtrise souveraine des frontières et des conditions d'entrée et de séjour par le vote du Parlement. 6. Europe : Révision des traités européens pour restaurer la primauté du service public français (Préambule de 1946) et bâtir une défense européenne autonome vis-à-vis des États-Unis. 7. Social & Services publics : Priorité absolue à la reconstruction de l'école républicaine, à la transmission des savoirs et à la revalorisation des enseignants. 8. Institutions : Instauration du Référendum d'Initiative Citoyenne (RIC), lutte contre la dérive technocratique et réhabilitation de la souveraineté populaire.",
     "source_url": "https://www.npolony.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -5181,7 +5244,7 @@
      "badge_juridique": "Révision constitutionnelle requise",
      "explication_juridique": "Exige une modification formelle de l'article 11 et de l'article 89 de la Constitution de la Ve République",
      "source_url": "https://www.npolony.fr",
-     "date_publication": "2026-11-09T23:00:00.000Z"
+     "date_publication": "2026-11-10"
     }
    ],
    "juridique": [
@@ -5189,7 +5252,7 @@
      "candidat_id": "cand_18",
      "type_info": "Judiciaire",
      "statut_exact": "Aucune condamnation ni mise en examen",
-     "date_fait": "2026-11-30T23:00:00.000Z",
+     "date_fait": "2026-12-01",
      "resume_factuel": "Aucune procédure judiciaire pénale ou financière connue",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -5228,7 +5291,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2025-10-03T22:00:00.000Z",
+     "date": "2025-10-04",
      "titre": "« Reconstruire l'école républicaine est la mère de toutes les batailles nationales »",
      "description": "Conférence intellectuelle sur la transmission des savoirs fondamentaux et la réhabilitation des maîtres.",
      "contexte_source": "Colloque sur l'Éducation",
@@ -5237,7 +5300,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Polémique",
-     "date": "2026-04-11T22:00:00.000Z",
+     "date": "2026-04-12",
      "titre": "Tribunes critiques sur la dérive technocratique et managériale de l'État",
      "description": "Série de textes dénonçant la prolifération des agences non élues et l'affaiblissement de la démocratie représentative.",
      "contexte_source": "Éditorial presse nationale",
@@ -5246,7 +5309,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-11-09T23:00:00.000Z",
+     "date": "2026-11-10",
      "titre": "« Nous sommes la France : redonnons la parole au peuple par le RIC »",
      "description": "Appel citoyen pour une république souveraine, laïque et sociale hors des appareils partisans.",
      "contexte_source": "Manifeste citoyen",
@@ -5255,7 +5318,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-10-13T22:00:00.000Z",
+     "date": "2026-10-14",
      "titre": "« Rendre aux Français la maîtrise de leur industrie, de leur école et de leurs frontières »",
      "description": "Annonce officielle de candidature portée par le mouvement Nous sommes la France, appelant à un référendum sur les traités et l'immigration.",
      "contexte_source": "Déclaration de candidature",
@@ -5264,7 +5327,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : face à une pléthore de « candidats interchangeables », Natacha Polony veut incarner une « offre différente »",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
@@ -5273,7 +5336,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-12-03T23:00:00.000Z",
+     "date": "2026-12-04",
      "titre": "Présidentielle 2027. Un comité de soutien à Natacha Polony lancé dans le Morbihan - Ouest-France",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -5282,7 +5345,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-12-03T23:00:00.000Z",
+     "date": "2026-12-04",
      "titre": "Présidentielle 2027 : le comité de campagne de Natacha Polony revendique déjà 232 volontaires en Isère",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Place Gre'net",
@@ -5291,7 +5354,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "David LISNARD / Natacha POLONY : comparer les programmes - Présidentielle 2027 - mesinfos",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
@@ -5300,7 +5363,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027: \"Faire barrage est malsain\", estime Natacha Polony, candidate à la présidentielle",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
@@ -5309,7 +5372,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-12-07T23:00:00.000Z",
+     "date": "2026-12-08",
      "titre": "Présidentielle 2027 : le projet économique de Natacha Polony",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Revenu",
@@ -5318,7 +5381,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "« Je ne suis pas à vendre » : Natacha Polony exclut de rejoindre un gouvernement RN",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Dauphiné Libéré",
@@ -5327,7 +5390,7 @@
     {
      "candidat_id": "cand_18",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Invitée : Natacha Polony, candidate à la présidentielle 2027",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
@@ -5353,6 +5416,8 @@
    "logoPartiUrl": "",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 1.5,
    "pollInstitut": "Moyenne Nov-Déc 2026",
@@ -5361,7 +5426,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_19",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026",
      "intention_tour_1_pct": 1.5,
      "marge_erreur_pct": 0.8,
@@ -5487,7 +5552,7 @@
     "points_cles_court": "• Sobriété organisée et sortie des énergies fossiles et du nucléaire • Interdiction immédiate des pesticides CMR et sécurité de l'eau • Retraites justes intégrant aidants, chômage et pénibilité • Pluriannualité budgétaire écologique et régulation médicale",
     "programme_complet": "1. Économie & Fiscalité : Adoption de nouveaux indicateurs de richesse (empreinte écologique et indice de santé sociale) ; loi de programmation pluriannuelle pour l'adaptation climatique et la sortie des fossiles ; fiscalité écologique redistributive. 2. Retraites & Pouvoir d'achat : Abrogation de la réforme des 64 ans, retraite plus équitable entre générations intégrant la pénibilité, les périodes de chômage/formation, le congé parental et le bénévolat. 3. Écologie & Énergie : Conditionnement intégral des aides agricoles à l'agroécologie et au bio d'ici la fin du quinquennat ; conseils citoyens de l'eau ; plan massif de rénovation thermique, géothermie et autoconsommation ; refus des réacteurs EPR2. 4. Sécurité & Justice : Sécurité climatique et civile renforcée, création d'un Défenseur de la santé humaine et animale doté de pouvoirs d'enquête. 5. Immigration : Accueil digne, création d'un statut juridique de réfugié climatique et coopération solidaire au développement. 6. Europe : Réorientation écologique des traités européens, sortie des accords de libre-échange climaticides (Mercosur) et souveraineté alimentaire européenne. 7. Social & Services publics : Régulation de l'installation des médecins contre les déserts médicaux, interdiction immédiate des pesticides cancérigènes/perturbateurs endocriniens et classes vertes pour tous les enfants. 8. Institutions : Révolution écologique démocratique, intégrité renforcée de la vie publique et décentralisation citoyenne dans les territoires.",
     "source_url": "https://generationecologie.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -5498,7 +5563,7 @@
      "badge_juridique": "Révision constitutionnelle requise",
      "explication_juridique": "Nécessite l'intégration d'un article spécifique dans la Charte de l'environnement adossée à la Constitution",
      "source_url": "https://generationecologie.fr",
-     "date_publication": "2026-09-21T22:00:00.000Z"
+     "date_publication": "2026-09-22"
     }
    ],
    "juridique": [
@@ -5506,7 +5571,7 @@
      "candidat_id": "cand_19",
      "type_info": "Judiciaire",
      "statut_exact": "Aucune condamnation ni mise en examen",
-     "date_fait": "2026-11-30T23:00:00.000Z",
+     "date_fait": "2026-12-01",
      "resume_factuel": "Déclarations HATVP conformes, aucune procédure judiciaire",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -5545,7 +5610,7 @@
     {
      "candidat_id": "cand_19",
      "type": "Déclaration",
-     "date": "2025-06-04T22:00:00.000Z",
+     "date": "2025-06-05",
      "titre": "« La décroissance n'est pas un recul mais la seule voie d'une prospérité soutenable »",
      "description": "Présentation de l'ouvrage programmatique de Génération Écologie à l'occasion de la Journée mondiale de l'environnement.",
      "contexte_source": "Conférence de presse",
@@ -5554,7 +5619,7 @@
     {
      "candidat_id": "cand_19",
      "type": "Polémique",
-     "date": "2026-03-21T23:00:00.000Z",
+     "date": "2026-03-22",
      "titre": "Opposition radicale au nouveau programme de réacteurs EPR2",
      "description": "Interventions virulentes à l'Assemblée contestant la soutenabilité financière et la sûreté du nucléaire de nouvelle génération.",
      "contexte_source": "Débat à l'Assemblée nationale",
@@ -5563,7 +5628,7 @@
     {
      "candidat_id": "cand_19",
      "type": "Déclaration",
-     "date": "2026-09-21T22:00:00.000Z",
+     "date": "2026-09-22",
      "titre": "« L'eau doit être reconnue bien commun inaliénable de la Nation »",
      "description": "Dépôt d'une proposition de loi constitutionnelle pour sanctuariser la ressource hydrique face au dérèglement climatique.",
      "contexte_source": "Proposition de loi",
@@ -5572,7 +5637,7 @@
     {
      "candidat_id": "cand_19",
      "type": "Déclaration",
-     "date": "2026-11-11T23:00:00.000Z",
+     "date": "2026-11-12",
      "titre": "« La sobriété énergétique et la sortie des pesticides sont la seule voie réaliste »",
      "description": "Présentation des 10 mesures d'urgence écologique de Génération Écologie pour 2027.",
      "contexte_source": "Conférence de presse Génération Écologie",
@@ -5581,7 +5646,7 @@
     {
      "candidat_id": "cand_19",
      "type": "Déclaration",
-     "date": "2026-11-20T23:00:00.000Z",
+     "date": "2026-11-21",
      "titre": "« L’abandon de l’écologie politique » : Delphine Batho réagit au ralliement de Marine Tondelier à Jean-Luc Mélenchon - Ouest-France",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
@@ -5590,7 +5655,7 @@
     {
      "candidat_id": "cand_19",
      "type": "Déclaration",
-     "date": "2026-11-19T23:00:00.000Z",
+     "date": "2026-11-20",
      "titre": "Présidentielle 2027 : à Martigues, Delphine Batho reproche à Marine Tondelier \"un abandon de l'écologie politique\"",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La Provence",
@@ -5599,7 +5664,7 @@
     {
      "candidat_id": "cand_19",
      "type": "Déclaration",
-     "date": "2026-11-18T23:00:00.000Z",
+     "date": "2026-11-19",
      "titre": "« Un acte d’abandon » : Delphine Batho appelle les militants écologistes à la rejoindre après la main tendue de Marine Tondelier aux Insoumis",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
@@ -5608,7 +5673,7 @@
     {
      "candidat_id": "cand_19",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Delphine BATHO : programme, biographie et parcours - Présidentielle 2027 - mesinfos",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
@@ -5617,7 +5682,7 @@
     {
      "candidat_id": "cand_19",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "Bruno RETAILLEAU / Delphine BATHO : comparer les programmes - Présidentielle 2027 - mesinfos",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
@@ -5643,6 +5708,8 @@
    "logoPartiUrl": "",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 1.5,
    "pollInstitut": "Moyenne Nov-Déc 2026",
@@ -5651,7 +5718,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_20",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026",
      "intention_tour_1_pct": 1.5,
      "marge_erreur_pct": 0.8,
@@ -5777,7 +5844,7 @@
     "points_cles_court": "• Activation de l'article 50 (Frexit) et sortie de l'OTAN • Retour au franc français et souveraineté monétaire • Interdiction de l'euro numérique et défense des libertés publiques • Retraite à 60-62 ans et relance du nucléaire français",
     "programme_complet": "1. Économie & Fiscalité : Rétablissement du franc français et de la souveraineté monétaire ; protectionnisme économique aux frontières et baisse de la TVA sur l'énergie et les produits de première nécessité. 2. Retraites & Pouvoir d'achat : Abrogation de la réforme des 64 ans et retour à l'âge légal de 60-62 ans ; indexation des salaires et pensions sur l'inflation. 3. Écologie & Énergie : Sortie du marché européen de l'électricité, relance du nucléaire français et arrêt des subventions aux parcs éoliens industriels. 4. Sécurité & Justice : Fermeté pénale, défense des libertés publiques et refus de l'identité numérique européenne et de la surveillance algorithmique. 5. Immigration : Maîtrise intégrale des frontières nationales, arrêt de l'immigration extra-européenne et suppression des pompes aspirantes sociales. 6. Europe : Activation immédiate de l'article 50 du TUE pour sortir de l'Union européenne et de la zone euro ; retrait du commandement intégré de l'OTAN. 7. Social & Services publics : Réouverture des lits hospitaliers fermés et soutien aux agriculteurs français face aux normes européennes. 8. Institutions : Instauration du Référendum d'Initiative Citoyenne (RIC) et soumission de tous les grands choix nationaux au référendum.",
     "source_url": "https://les-patriotes.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -5788,7 +5855,7 @@
      "badge_juridique": "Voie réglementaire",
      "explication_juridique": "Mise en œuvre par acte du Président de la République en vertu de l'article 52 de la Constitution (négociation et ratification des traités)",
      "source_url": "https://les-patriotes.fr",
-     "date_publication": "2026-10-17T22:00:00.000Z"
+     "date_publication": "2026-10-18"
     }
    ],
    "juridique": [
@@ -5796,7 +5863,7 @@
      "candidat_id": "cand_20",
      "type_info": "Judiciaire",
      "statut_exact": "Aucune condamnation pénale",
-     "date_fait": "2026-11-30T23:00:00.000Z",
+     "date_fait": "2026-12-01",
      "resume_factuel": "Comptes européens clôturés, aucune mise en examen ou condamnation pénale en cours",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
@@ -5835,7 +5902,7 @@
     {
      "candidat_id": "cand_20",
      "type": "Déclaration",
-     "date": "2025-09-16T22:00:00.000Z",
+     "date": "2025-09-17",
      "titre": "« Seul le Frexit permettra de sauver l'agriculture et l'industrie françaises »",
      "description": "Grand meeting des Patriotes réclamant l'activation immédiate de l'article 50 du traité sur l'Union européenne.",
      "contexte_source": "Meeting Les Patriotes",
@@ -5844,7 +5911,7 @@
     {
      "candidat_id": "cand_20",
      "type": "Polémique",
-     "date": "2026-02-09T23:00:00.000Z",
+     "date": "2026-02-10",
      "titre": "Mobilisations récurrentes contre les traités numériques et sanitaires de l'OMS",
      "description": "Manifestations hebdomadaires dénonçant les risques de surveillance de masse et les identifiants numériques européens.",
      "contexte_source": "Rassemblement public à Paris",
@@ -5853,7 +5920,7 @@
     {
      "candidat_id": "cand_20",
      "type": "Déclaration",
-     "date": "2026-10-17T22:00:00.000Z",
+     "date": "2026-10-18",
      "titre": "« Rétablir le franc français pour libérer notre économie du carcan de la BCE »",
      "description": "Présentation du volet monétaire et économique pour la campagne présidentielle de 2027.",
      "contexte_source": "Conférence économique",
@@ -5862,7 +5929,7 @@
     {
      "candidat_id": "cand_20",
      "type": "Déclaration",
-     "date": "2026-11-28T23:00:00.000Z",
+     "date": "2026-11-29",
      "titre": "« Déclencher l'article 50 pour libérer la France de l'euro et de l'OTAN »",
      "description": "Discours lors du rassemblement national des Patriotes à Paris.",
      "contexte_source": "Rassemblement Les Patriotes",
@@ -5871,7 +5938,7 @@
     {
      "candidat_id": "cand_20",
      "type": "Déclaration",
-     "date": "2026-10-31T23:00:00.000Z",
+     "date": "2026-11-01",
      "titre": "Présidentielle 2027 : Les Patriotes mettent au pot de Florian Philippot",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Canard enchaîné",
@@ -5880,7 +5947,7 @@
     {
      "candidat_id": "cand_20",
      "type": "Déclaration",
-     "date": "2026-11-09T23:00:00.000Z",
+     "date": "2026-11-10",
      "titre": "Présidentielle 2027 : Florian Philippot veut remplacer les parrainages des élus par un «parrainage citoyen»",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Europe 1",
@@ -5889,7 +5956,7 @@
     {
      "candidat_id": "cand_20",
      "type": "Déclaration",
-     "date": "2026-11-25T23:00:00.000Z",
+     "date": "2026-11-26",
      "titre": "FLORIAN PHILIPPOT.",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Club de Mediapart",
@@ -5915,6 +5982,8 @@
    "logoPartiUrl": "",
    "bloc": "",
    "blocKey": "",
+   "nuance": "",
+   "color": "",
    "spectre": null,
    "poll": 1,
    "pollInstitut": "Moyenne Nov-Déc 2026",
@@ -5923,7 +5992,7 @@
    "sondagesHistorique": [
     {
      "candidat_id": "cand_21",
-     "date_sondage": "2026-11-30T23:00:00.000Z",
+     "date_sondage": "2026-12-01",
      "institut": "Moyenne Nov-Déc 2026",
      "intention_tour_1_pct": 1,
      "marge_erreur_pct": 0.7,
@@ -6049,7 +6118,7 @@
     "points_cles_court": "• Sortie juridique de l'UE et de l'euro par l'article 50 • Sortie intégrale de l'OTAN et diplomatie non-alignée • Renationalisation d'EDF, GDF, autoroutes et grandes banques • Retraite à 60 ans et hausse du SMIC",
     "programme_complet": "1. Économie & Fiscalité : Renationalisation des grands services publics et monopoles naturels (EDF, Engie, autoroutes, aéroports) ; rétablissement du franc et du contrôle des capitaux pour empêcher les délocalisations. 2. Retraites & Pouvoir d'achat : Abrogation de la réforme des retraites et retour à 60 ans avec 37,5 annuités ; hausse du SMIC et des minima sociaux. 3. Écologie & Énergie : Maîtrise publique de la filière nucléaire et hydroélectrique française ; protection des terres agricoles et arrêt des traités de libre-échange. 4. Sécurité & Justice : Renforcement des effectifs de police et gendarmerie et protection de la laïcité républicaine. 5. Immigration : Rétablissement des frontières nationales, sortie de l'espace Schengen et politique migratoire décidée souverainement par le Parlement français. 6. Europe : Activation immédiate de l'article 50 du traité sur l'Union européenne pour sortir de l'UE et de l'euro, et retrait de l'OTAN. 7. Social & Services publics : Reconstruction de l'hôpital public et de l'école républicaine dans l'esprit du programme du Conseil National de la Résistance (CNR). 8. Institutions : Instauration du référendum d'initiative citoyenne, vote blanc reconnu et contrôle strict de l'équité médiatique.",
     "source_url": "https://upr.fr",
-    "date_maj": "2026-12-05T23:00:00.000Z"
+    "date_maj": "2026-12-06"
    },
    "propositions": [
     {
@@ -6060,7 +6129,7 @@
      "badge_juridique": "Voie législative",
      "explication_juridique": "Admissible par loi de nationalisation sous condition d'indemnisation juste et préalable conformément à l'article 17 de la DDHC",
      "source_url": "https://upr.fr",
-     "date_publication": "2026-11-04T23:00:00.000Z"
+     "date_publication": "2026-11-05"
     }
    ],
    "juridique": [
@@ -6068,7 +6137,7 @@
      "candidat_id": "cand_21",
      "type_info": "Judiciaire",
      "statut_exact": "Relaxe en appel (2024) — Aucune condamnation",
-     "date_fait": "2024-06-11T22:00:00.000Z",
+     "date_fait": "2024-06-12",
      "resume_factuel": "Relaxé par la cour d'appel de Paris en 2024 après d'anciennes poursuites internes à l'UPR ; casier vierge",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Oui",
@@ -6107,7 +6176,7 @@
     {
      "candidat_id": "cand_21",
      "type": "Déclaration",
-     "date": "2025-03-24T23:00:00.000Z",
+     "date": "2025-03-25",
      "titre": "« Le Frexit juridique par l'article 50 est l'unique chemin pour la liberté de la France »",
      "description": "Conférence anniversaire du traité de Rome réaffirmant la ligne historique de sortie unilatérale de l'UE et de l'OTAN.",
      "contexte_source": "Université de printemps UPR",
@@ -6116,7 +6185,7 @@
     {
      "candidat_id": "cand_21",
      "type": "Polémique",
-     "date": "2025-11-14T23:00:00.000Z",
+     "date": "2025-11-15",
      "titre": "Dénonciation du verrouillage médiatique et des critères de représentativité",
      "description": "Recours devant l'Arcom et les juridictions administratives pour exiger une équité stricte des temps de parole.",
      "contexte_source": "Recours contentieux",
@@ -6125,7 +6194,7 @@
     {
      "candidat_id": "cand_21",
      "type": "Déclaration",
-     "date": "2026-11-04T23:00:00.000Z",
+     "date": "2026-11-05",
      "titre": "« Rénover le programme du Conseil National de la Résistance pour rétablir les services publics »",
      "description": "Présentation du programme présidentiel axé sur la renationalisation d'EDF et la souveraineté monétaire.",
      "contexte_source": "Discours programmatique",
@@ -6134,7 +6203,7 @@
     {
      "candidat_id": "cand_21",
      "type": "Déclaration",
-     "date": "2026-11-14T23:00:00.000Z",
+     "date": "2026-11-15",
      "titre": "« Renationaliser EDF et les autoroutes après la sortie juridique de l'Union européenne »",
      "description": "Conférence programmatique de l'UPR détaillant le calendrier institutionnel de sortie de l'UE et de l'euro.",
      "contexte_source": "Université d'automne UPR",
@@ -6143,7 +6212,7 @@
     {
      "candidat_id": "cand_21",
      "type": "Déclaration",
-     "date": "2026-12-05T23:00:00.000Z",
+     "date": "2026-12-06",
      "titre": "Présidentielle 2027 : d’Asselineau à Villepin, quels sont les 29 candidats actuellement déclarés",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Yahoo Actualités",
@@ -6152,7 +6221,7 @@
     {
      "candidat_id": "cand_21",
      "type": "Déclaration",
-     "date": "2026-12-02T23:00:00.000Z",
+     "date": "2026-12-03",
      "titre": "Présidentielle 2027: la liste des candidats déclarés et potentiels - LCP-Assemblée nationale",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "LCP-Assemblée nationale",
@@ -6161,7 +6230,7 @@
     {
      "candidat_id": "cand_21",
      "type": "Déclaration",
-     "date": "2026-12-06T23:00:00.000Z",
+     "date": "2026-12-07",
      "titre": "François ASSELINEAU : programme, biographie et parcours - Présidentielle 2027 - mesinfos",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
@@ -6170,7 +6239,7 @@
     {
      "candidat_id": "cand_21",
      "type": "Déclaration",
-     "date": "2026-12-02T23:00:00.000Z",
+     "date": "2026-12-03",
      "titre": "Présidentielle 2027 : qui sont les principaux candidats déjà déclarés ?",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Touteleurope.eu",
@@ -6549,7 +6618,7 @@
  "features": [
   {
    "id_demande": "FEAT-001",
-   "date": "2026-12-05T23:00:00.000Z",
+   "date": "2026-12-06",
    "categorie": "Simulateur",
    "titre": "Simulateur budgétaire interactif",
    "description": "Permettre de faire varier le taux de croissance et les taux OAT",
@@ -6586,7 +6655,7 @@
  "changelog": [
   {
    "candidat_id": "cand_01",
-   "date_changement": "2026-07-06T22:00:00.000Z",
+   "date_changement": "2026-07-07",
    "axe_concerne": "Candidature",
    "type_evolution": "Confirmation",
    "ancienne_position": "Candidature conditionnée à l'issue du procès en appel",
@@ -6595,7 +6664,7 @@
   },
   {
    "candidat_id": "cand_04",
-   "date_changement": "2026-10-09T22:00:00.000Z",
+   "date_changement": "2026-10-10",
    "axe_concerne": "Candidature",
    "type_evolution": "Investiture",
    "ancienne_position": "Candidature individuelle Place Publique",
@@ -6604,7 +6673,7 @@
   },
   {
    "candidat_id": "cand_07",
-   "date_changement": "2026-11-09T23:00:00.000Z",
+   "date_changement": "2026-11-10",
    "axe_concerne": "Stratégie",
    "type_evolution": "Proposition",
    "ancienne_position": "Candidature autonome LR",
@@ -6613,7 +6682,7 @@
   },
   {
    "candidat_id": "cand_10",
-   "date_changement": "2026-11-19T23:00:00.000Z",
+   "date_changement": "2026-11-20",
    "axe_concerne": "Candidature",
    "type_evolution": "Déclaration",
    "ancienne_position": "Réflexion et publication d'ouvrages",
