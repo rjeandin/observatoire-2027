@@ -1235,3 +1235,13 @@ input[type=range].dimmed { opacity: 0.4; }
   .rv-scale:not(.small) .rv-btn { font-size: 1.2rem; padding: 6px 12px; }
   .rv-actions { width: 100%; }
 }
+
+/* v2.5 — avis calculé, avis forcé visible en rapide, sauvegarde */
+.rv-auto .rv-btn.on { outline: 2px dashed #64748b; outline-offset: 2px; background: #f1f5f9; }
+.rv-extra { border-style: dashed; }
+.rv-extra > .rv-tag { display: inline-block; margin-bottom: 6px; }
+.rv-opts { margin-top: 8px; }
+.rv-check { display: flex; gap: 8px; align-items: flex-start; font-size: .9rem; cursor: pointer; }
+.rv-check input { margin-top: 3px; }
+.rv-save { font-size: .85rem; color: #475569; margin: 8px 0 0; }
+.rv-import { cursor: pointer; }

@@ -2,7 +2,7 @@
 <!--
   ==========================================================================
   Observatoire Présidentielle 2027 — page d'accueil (GitHub Pages)
-  Version : v2.4 (2026-12-08)
+  Version : v2.5 (2026-12-08)
 
   Architecture :
     index.html                 structure de la page (ce fichier, sans données)
@@ -19,7 +19,8 @@
     data/questions.json        instantané de la banque de questions (secours)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v2.4 revue fiche par fiche (avis candidat/positions/programme, avis repris, podium, classement modifiable) + questionnaire rapide/complet,
+  Historique : v2.5 avis candidat calculé ou choisi, option « sans avis = neutre », avis forcés visibles en rapide, export/import des choix,
+  v2.4 revue fiche par fiche (avis candidat/positions/programme, avis repris, podium, classement modifiable) + questionnaire rapide/complet,
   v2.3 données vérifiées (sondages réels par institut, 2nd tour, 11 candidats ajoutés),
                bandeau « Par où commencer ? », onglet « Calendrier & voter ».
                v2.2.2 sécurité : politique CSP, demandes publiées seulement après relecture.
@@ -44,8 +45,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
-  <title>Observatoire Présidentielle 2027 — v2.4</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=2.4" />
+  <title>Observatoire Présidentielle 2027 — v2.5</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=2.5" />
 </head>
 <body>
 
@@ -55,7 +56,7 @@
     <div class="brand">
       <div class="tricolore"></div>
       <div>
-        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.4</span></h1>
+        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.5</span></h1>
         <p id="header-subtitle">Chargement des données…</p>
         <p id="sync-status" class="sync-status" aria-live="polite"></p>
       </div>
@@ -249,6 +250,8 @@
           <button type="button" class="q-mode-btn q-len-btn" data-len="rapide" onclick="setQuestionLength('rapide')">⚡ Rapide <small>(12 questions)</small></button>
           <button type="button" class="q-mode-btn q-len-btn" data-len="long" onclick="setQuestionLength('long')">📚 Complet <small>(35)</small></button>
         </div>
+        <p class="rv-save">💾 Vos réponses sont gardées <strong>sur cet appareil</strong> : vous pouvez fermer la page et revenir. <button type="button" class="link-btn" onclick="rvExport()">Exporter mes choix</button> ·
+          <label class="link-btn rv-import">importer<input type="file" accept="application/json,.json" onchange="rvImport(this)" hidden></label></p>
         <p class="q-mode-hint" id="q-mode-hint" hidden>Sous chaque option apparaissent les candidats sélectionnés dont la position sourcée correspond.
           Survolez un nom pour lire sa citation, cliquez pour afficher la source. La sélection se modifie dans la barre « Sélection » en haut.</p>
         <div class="q-toolbar">
@@ -333,6 +336,12 @@
         </div>
         <button type="button" class="btn-small" onclick="rvReset()">Effacer mes avis</button>
       </div>
+      <div class="rv-toolbar rv-opts">
+        <label class="rv-check"><input type="checkbox" id="rv-blank" onchange="rvSetBlank(this.checked)"> Compter les positions et points de programme <strong>sans avis</strong> comme <strong>neutres</strong></label>
+      </div>
+      <p class="rv-save">💾 Vos avis, réponses et sélection sont enregistrés automatiquement <strong>sur cet appareil</strong> (stockage local du navigateur, rien n'est envoyé). Pour changer d'appareil ou garder une copie :
+        <button type="button" class="link-btn" onclick="rvExport()">exporter mes choix</button> ·
+        <label class="link-btn rv-import">importer un fichier<input type="file" accept="application/json,.json" onchange="rvImport(this)" hidden></label></p>
     </div>
     <div class="grid-2 q-layout">
       <div class="panel-box" id="rv-card"></div>
@@ -760,18 +769,18 @@
 </div>
 
 <footer>
-  Observatoire Présidentielle 2027 — site v2.4 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
+  Observatoire Présidentielle 2027 — site v2.5 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
 </footer>
 
-<script src="assets/js/config.js?v=2.4"></script>
+<script src="assets/js/config.js?v=2.5"></script>
 <script src="assets/js/utils.js?v=2.0.1"></script>
-<script src="assets/js/data.js?v=2.4"></script>
-<script src="assets/js/selection.js?v=2.4"></script>
+<script src="assets/js/data.js?v=2.5"></script>
+<script src="assets/js/selection.js?v=2.5"></script>
 <script src="assets/js/hemicycle.js?v=2.0"></script>
-<script src="assets/js/questions.js?v=2.4"></script>
-<script src="assets/js/app.js?v=2.4"></script>
-<script src="assets/js/calendrier.js?v=2.4"></script>
-<script src="assets/js/revue.js?v=2.4"></script>
+<script src="assets/js/questions.js?v=2.5"></script>
+<script src="assets/js/app.js?v=2.5"></script>
+<script src="assets/js/calendrier.js?v=2.5"></script>
+<script src="assets/js/revue.js?v=2.5"></script>
 <script src="assets/js/mobile.js?v=2.1"></script>
 </body>
 </html>
