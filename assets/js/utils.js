@@ -39,7 +39,12 @@ function signed(v) {
 /** Date affichée en heure de Paris (les dates Sheets arrivent en UTC : 2026-07-06T22:00Z = 07/07). */
 function formatDateFr(dStr) {
   if (!dStr) return "—";
-  const d = new Date(dStr);
+  // Dates partielles (année seule ou année-mois) : on n'invente pas de jour
+  const s = String(dStr).trim();
+  if (/^\d{4}$/.test(s)) return s;
+  const ym = s.match(/^(\d{4})-(\d{2})$/);
+  if (ym) return `${ym[2]}/${ym[1]}`;
+  const d = new Date(s);
   if (isNaN(d.getTime())) return esc(dStr);
   return d.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "2-digit", month: "2-digit", year: "numeric" });
 }
