@@ -10,7 +10,7 @@
    ========================================================================== */
 
 const APP_CONFIG = {
-  VERSION: "v1.5.1",
+  VERSION: "v1.6",
   BUILD_DATE: "2026-12-08",
 
   // Web App Apps Script (déploiement public). Renvoie le JSON à jour avec ?format=json
@@ -25,8 +25,8 @@ const APP_CONFIG = {
   // Paramètres de l'onglet Configuration qui ne doivent jamais être affichés publiquement
   PRIVATE_CONFIG_KEYS: ["admin_email"],
 
-  // Sélection par défaut au premier chargement
-  DEFAULT_SELECTION: "top8",
+  // Sélection par défaut au premier chargement : tous les candidats déclarés (neutralité)
+  DEFAULT_SELECTION: "declared",
   STORAGE_KEY: "obs2027.selection.v1"
 };
 

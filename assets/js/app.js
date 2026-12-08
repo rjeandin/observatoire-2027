@@ -3,6 +3,10 @@
    Version : v1.5 (2026-12-08)
 
    Historique :
+   - v1.6 : neutralité — suppression des notes internes (score éco, verdict,
+            risque de censure, étiquette « Polémique » automatique, projection de
+            2nd tour), ordre tiré au sort par défaut, « non renseigné » au lieu de 0,
+            charte et complétude des sources, signalement d'erreur.
    - v1.5 : code sorti de index.html (fichiers séparés), données chargées depuis
             data/Export_Public.json puis la Web App ; barre de sélection globale
             appliquée à tous les onglets ; hémicycle 5 arcs ; menu défilable ;
@@ -36,8 +40,9 @@ function initHeaderAndKPIs() {
     retired.length ? `Inclure candidatures retirées (${retired.map(c => c.name).join(", ")})` : "Inclure candidatures retirées";
 
   const leader = [...declared].sort((a, b) => (b.poll || 0) - (a.poll || 0))[0];
-  const ecoVals = declared.map(c => c.ecoScore).filter(v => v !== null);
-  const avgEco = ecoVals.length ? fmtNum(ecoVals.reduce((s, v) => s + v, 0) / ecoVals.length) : "—";
+  const allMarq = cands.flatMap(c => c.axes);
+  const precise = allMarq.filter(a => isPreciseUrl(a.source_url)).length;
+  const pctPrecise = allMarq.length ? Math.round((precise / allMarq.length) * 100) : 0;
 
   document.getElementById("kpi-grid").innerHTML = `
     <div class="kpi-card">
@@ -51,9 +56,9 @@ function initHeaderAndKPIs() {
       <div class="kpi-sub">${silence ? "Silence électoral actif" : (leader ? esc(leader.name) + " · " + esc(leader.pollInstitut || "") : "")}</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">Score éco moyen (BDD)</div>
-      <div class="kpi-value">${avgEco} / 10</div>
-      <div class="kpi-sub">Moyenne de l'onglet Qualite_Economique (${ecoVals.length} valeurs)</div>
+      <div class="kpi-label">Sources précises</div>
+      <div class="kpi-value">${pctPrecise} %</div>
+      <div class="kpi-sub">${precise} marqueurs sur ${allMarq.length} renvoient à un document précis (et non à une page d'accueil)</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Corpus documentaire</div>
@@ -83,7 +88,7 @@ function renderCandidates() {
 
   list.sort((a, b) => {
     if (sortBy === "poll") return (b.poll || 0) - (a.poll || 0);
-    if (sortBy === "eco") return (b.ecoScore || 0) - (a.ecoScore || 0);
+    if (sortBy === "draw") return drawRank(a.id) - drawRank(b.id);
     if (sortBy === "parrainages") return (b.parrainagesRevendiques || 0) - (a.parrainagesRevendiques || 0);
     if (sortBy === "parole") return (b.tempsParole || 0) - (a.tempsParole || 0);
     if (sortBy === "spectre") return (a.spectre || 0) - (b.spectre || 0);
@@ -123,7 +128,7 @@ function renderCandidates() {
         </div>
         <div class="metrics-row">
           <div class="metric-box"><span>Sondage T1</span><b>${pollText(c)}</b></div>
-          <div class="metric-box"><span>Score éco</span><b>${ecoText(c)}</b></div>
+          <div class="metric-box"><span>Temps de parole</span><b>${paroleText(c)}</b></div>
           <div class="metric-box"><span>Parrainages</span><b>${fmtNum(c.parrainagesRevendiques, 0)} rev.</b></div>
         </div>
         <div class="prog-snippet">
@@ -176,7 +181,7 @@ function openCandidateModal(id, activeSub = "programme") {
           <p><strong>Formation :</strong> ${dash(c.formation)}</p>
           <p><strong>Profession d'origine :</strong> ${dash(c.metier)}</p>
           <p><strong>Mandats clés :</strong> ${dash(c.mandats)}</p>
-          <p><strong>Assiduité parlementaire :</strong> ${c.assiduite ? fmtNum(c.assiduite) + " %" : "Non renseignée / sans mandat parlementaire"}</p>
+          <p><strong>Assiduité parlementaire :</strong> ${c.assiduite ? fmtNum(c.assiduite) + " %" : "Non renseignée"}</p>
           <p><a href="${safeUrl(c.hatvpUrl)}" target="_blank" rel="noopener">Portail HATVP ↗</a></p>
         </div>
         <div class="panel-box" style="box-shadow:none;">
@@ -208,15 +213,11 @@ function openCandidateModal(id, activeSub = "programme") {
   } else if (activeSub === "budget") {
     html = `
       <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">Indice qualité éco</div><div class="kpi-value">${ecoText(c)}</div><div class="kpi-sub">Onglet Qualite_Economique</div></div>
         <div class="kpi-card"><div class="kpi-label">Solde net annuel</div><div class="kpi-value">${signed(c.solde)} Md€</div><div class="kpi-sub">Dépenses : ${fmtNum(c.depenses)} Md€ · Recettes : ${fmtNum(c.recettes)} Md€</div></div>
         <div class="kpi-card"><div class="kpi-label">Économies documentées</div><div class="kpi-value">${fmtNum(c.economies)} Md€</div><div class="kpi-sub">Par an</div></div>
         <div class="kpi-card"><div class="kpi-label">Dette / PIB 2032</div><div class="kpi-value">${fmtNum(c.dette2032)} %</div><div class="kpi-sub">Hyp. croiss. ${fmtNum(c.croissanceHyp)} % · infl. ${fmtNum(c.inflationHyp)} %</div></div>
       </div>
-      <div class="panel-box" style="box-shadow:none; background:var(--surface-alt);">
-        <strong>Commentaire de l'audit (BDD) :</strong>
-        <p style="margin:6px 0 0;">${dash(c.verdictAudit)}</p>
-      </div>`;
+      <p style="font-size:0.8rem; color:var(--ink-muted);">Montants de l'onglet <code>Audit_Budgetaire</code>. Source du chiffrage (candidat ou organisme tiers) : non renseignée dans la base à ce stade.</p>`;
   } else if (activeSub === "juridique") {
     html = `
       <h4>Propositions phares & stress-test constitutionnel</h4>
@@ -224,7 +225,7 @@ function openCandidateModal(id, activeSub = "programme") {
         <div class="panel-box" style="box-shadow:none; background:var(--surface-alt);">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
             <strong>${esc(st.titre_mesure)} (${esc(st.theme)})</strong>
-            <span class="badge ${st.risque_censure === "Élevé" ? "badge-bad" : "badge-warn"}">Risque censure : ${dash(st.risque_censure)}</span>
+            <span class="badge badge-neutral">Véhicule juridique : ${dash(st.statut_juridique)}</span>
           </div>
           <p style="margin:6px 0;"><strong>Statut juridique :</strong> ${esc(st.statut_juridique)} — ${esc(st.base_legale_ou_constit)}</p>
           <p style="margin:0; font-size:0.84rem; color:var(--ink-soft);"><strong>Analyse :</strong> ${esc(st.analyse_juridique)} · <a href="${safeUrl(st.source_url)}" target="_blank" rel="noopener">Source ↗</a></p>
@@ -251,7 +252,10 @@ function openCandidateModal(id, activeSub = "programme") {
     <div class="sub-tabs">
       ${subTabs.map(t => `<button class="sub-tab ${t.id === activeSub ? "active" : ""}" onclick="openCandidateModal('${esc(c.id)}', '${t.id}')">${t.label}</button>`).join("")}
     </div>
-    ${html}`;
+    ${html}
+    <p style="margin-top:16px; font-size:0.8rem; color:var(--ink-muted); border-top:1px solid var(--line); padding-top:10px;">
+      Une information est inexacte ou mal sourcée ? <a href="#" onclick="openReport('${esc(c.id)}'); return false;">Signaler une erreur sur cette fiche</a>
+    </p>`;
   document.getElementById("cand-modal").classList.add("open");
 }
 
@@ -261,15 +265,15 @@ function closeModal() {
 
 /* ---------- Comparateur (utilise la sélection globale) ---------- */
 function openComparatorModal() {
-  let cands = sortCandidates(selectedCandidates(), "spectre");
+  let cands = sortCandidates(selectedCandidates(), "draw");
   if (!cands.length) {
     alert("Sélectionnez au moins un candidat dans la barre de sélection.");
     return;
   }
   let note = "";
   if (cands.length > MAX_COMPARE) {
-    cands = sortCandidates(cands, "poll").slice(0, MAX_COMPARE);
-    note = `<p style="font-size:0.82rem; color:var(--ink-muted);">Affichage limité aux ${MAX_COMPARE} premiers candidats de la sélection (par intentions de vote). Réduisez la sélection pour en choisir d'autres.</p>`;
+    cands = cands.slice(0, MAX_COMPARE);
+    note = `<p style="font-size:0.82rem; color:var(--ink-muted);">Affichage limité à ${MAX_COMPARE} candidats (tirés au sort dans la sélection). Réduisez la sélection pour choisir lesquels comparer.</p>`;
   }
   const rows = [
     { label: "Parti / mouvement", fn: c => esc(c.parti) },
@@ -277,13 +281,12 @@ function openComparatorModal() {
     { label: "Sondage 1er tour", fn: c => pollText(c, true) },
     { label: "Parrainages", fn: c => `${fmtNum(c.parrainagesRevendiques, 0)} revendiqués (${fmtNum(c.parrainagesValides, 0)} validés CC)` },
     { label: "Temps de parole Arcom", fn: c => c.tempsParole ? `${fmtNum(c.tempsParole, 0)} min` : "—" },
-    { label: "Score éco (BDD)", fn: c => `<strong>${ecoText(c)}</strong>` },
     { label: "Dépenses / recettes / économies", fn: c => `${fmtNum(c.depenses)} / ${fmtNum(c.recettes)} / ${fmtNum(c.economies)} Md€` },
     { label: "Solde annuel & dette 2032", fn: c => `${signed(c.solde)} Md€ · <strong>${fmtNum(c.dette2032)} % PIB</strong>` },
     { label: "Programme", fn: c => `<strong>${esc(c.programme?.titre_programme || "—")}</strong><br><span style="font-size:0.8rem;">${esc(c.programme?.points_cles_court || "")}</span>` },
-    { label: "Mesure phare & risque censure", fn: c => {
+    { label: "Mesure phare & véhicule juridique", fn: c => {
       const st = c.stressTestJuridique[0] || {};
-      return `${dash(st.titre_mesure)}<br><span class="badge ${st.risque_censure === "Élevé" ? "badge-bad" : "badge-warn"}">${dash(st.risque_censure)}</span>`;
+      return `${dash(st.titre_mesure)}<br><span class="badge badge-neutral">${dash(st.statut_juridique)}</span>`;
     } },
     { label: "Situation judiciaire / CNCCFP", fn: c => {
       const j = c.juridique[0] || {};
@@ -340,56 +343,39 @@ function renderTour2Sim() {
   const cands = allCandidates();
   const cA = candById(document.getElementById("t2-cand-a").value) || cands[0];
   const cB = candById(document.getElementById("t2-cand-b").value) || cands[1];
+  const out = document.getElementById("t2-result");
   if (!cA || !cB) return;
-  if (cA.id === cB.id) {
-    document.getElementById("t2-result").innerHTML = `<p style="color:var(--ink-muted);">Choisissez deux candidats différents.</p>`;
+  if (cA.id === cB.id) { out.innerHTML = `<p style="color:var(--ink-muted);">Choisissez deux candidats différents.</p>`; return; }
+  if (isElectoralSilenceActive()) { out.innerHTML = `<div class="panel-box" style="background:var(--amber-soft);">Masqué pendant le silence électoral.</div>`; return; }
+
+  // v1.6 : uniquement des sondages publiés (onglet Sondages_Tour2) — plus de projection calculée
+  const polls = (APP_DATA.sondagesTour2 || []).filter(s =>
+    (s.candidat_a_id === cA.id && s.candidat_b_id === cB.id) || (s.candidat_a_id === cB.id && s.candidat_b_id === cA.id))
+    .sort((a, b) => new Date(b.date_sondage || 0) - new Date(a.date_sondage || 0));
+
+  if (!polls.length) {
+    const total = (APP_DATA.sondagesTour2 || []).length;
+    out.innerHTML = `<div class="empty-selection">Aucun sondage de second tour publié pour le duel ${esc(cA.name)} / ${esc(cB.name)} dans la base
+      (${total} duel(s) enregistré(s) au total dans l'onglet <code>Sondages_Tour2</code>).</div>`;
     return;
   }
-  if (isElectoralSilenceActive()) {
-    document.getElementById("t2-result").innerHTML = `<div class="panel-box" style="background:var(--amber-soft);">Masqué pendant le silence électoral.</div>`;
-    return;
-  }
-
-  const official = (APP_DATA.sondagesTour2 || []).find(s =>
-    (s.candidat_a_id === cA.id && s.candidat_b_id === cB.id) || (s.candidat_a_id === cB.id && s.candidat_b_id === cA.id));
-
-  let scoreA, scoreB, note;
-  if (official) {
-    scoreA = Number(official.candidat_a_id === cA.id ? official.score_a_pct : official.score_b_pct);
-    scoreB = 100 - scoreA;
-    note = `Sondage publié : ${esc(official.institut_source)} (${formatDateFr(official.date_sondage)})`;
-  } else {
-    const extMap = Object.fromEntries((APP_DATA.axesEtendus || []).map(e => [e.candidat_id, e]));
-    const dist = (x, y) => {
-      const ex = extMap[x.id] || {}, ey = extMap[y.id] || {};
-      return Math.sqrt(AXES_9_KEYS.reduce((s, k) => s + Math.pow((Number(ex[k]) || 0) - (Number(ey[k]) || 0), 2), 0));
-    };
-    let votesA = 0, votesB = 0;
-    cands.filter(isDeclared).forEach(c => {
-      const p = c.poll || 0;
-      if (c.id === cA.id) { votesA += p; return; }
-      if (c.id === cB.id) { votesB += p; return; }
-      const dA = dist(c, cA) + 0.25, dB = dist(c, cB) + 0.25;
-      const wA = (1 / dA) / ((1 / dA) + (1 / dB));
-      votesA += p * wA;
-      votesB += p * (1 - wA);
-    });
-    const tot = votesA + votesB || 1;
-    scoreA = (votesA / tot) * 100;
-    scoreB = 100 - scoreA;
-    note = "⚠️ Aucun sondage de second tour publié pour ce duel dans l'onglet Sondages_Tour2. Ceci n'est PAS un sondage : calcul mécanique (report des voix du 1er tour au prorata de la proximité sur les 9 axes).";
-  }
-
-  document.getElementById("t2-result").innerHTML = `
-    <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; margin-bottom:8px;">
-      <span style="color:${esc(cA.color)};">${esc(cA.name)} : ${fmtNum(scoreA)} %</span>
-      <span style="color:${esc(cB.color)};">${esc(cB.name)} : ${fmtNum(scoreB)} %</span>
-    </div>
-    <div style="height:26px; border-radius:8px; overflow:hidden; display:flex; background:#e2e8f0;">
-      <div style="width:${scoreA}%; background:${esc(cA.color)}; transition:width 0.3s;"></div>
-      <div style="width:${scoreB}%; background:${esc(cB.color)}; transition:width 0.3s;"></div>
-    </div>
-    <p style="font-size:0.8rem; color:var(--ink-muted); margin:8px 0 0;">${note}</p>`;
+  out.innerHTML = polls.map(p => {
+    const scoreA = Number(p.candidat_a_id === cA.id ? p.score_a_pct : p.score_b_pct);
+    const scoreB = Number(p.candidat_a_id === cA.id ? p.score_b_pct : p.score_a_pct) || 100 - scoreA;
+    return `
+      <div style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem; margin-bottom:6px;">
+          <span style="color:${esc(cA.color)};">${esc(cA.name)} : ${fmtNum(scoreA)} %</span>
+          <span style="color:${esc(cB.color)};">${esc(cB.name)} : ${fmtNum(scoreB)} %</span>
+        </div>
+        <div style="height:22px; border-radius:8px; overflow:hidden; display:flex; background:#e2e8f0;">
+          <div style="width:${scoreA}%; background:${esc(cA.color)};"></div>
+          <div style="width:${scoreB}%; background:${esc(cB.color)};"></div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--ink-muted); margin:6px 0 0;">${esc(p.institut_source)} · ${formatDateFr(p.date_sondage)}
+          ${p.notice_commission_url ? ` · <a href="${safeUrl(p.notice_commission_url)}" target="_blank" rel="noopener">notice ↗</a>` : ""}</p>
+      </div>`;
+  }).join("");
 }
 
 /* ---------- Onglet 3 : Budget ---------- */
@@ -400,29 +386,26 @@ function renderBudgetTable() {
   document.getElementById("sim-oat-val").textContent = fmtNum(oatSim) + " %";
 
   const refOat = 3.1;
-  const cands = [...selectedCandidates()].sort((a, b) => (b.ecoScore || 0) - (a.ecoScore || 0));
-  if (!cands.length) { document.getElementById("budget-tbody").innerHTML = emptySelectionHtml(10); return; }
+  const cands = sortCandidates(selectedCandidates(), "draw");
+  if (!cands.length) { document.getElementById("budget-tbody").innerHTML = emptySelectionHtml(8); return; }
 
   document.getElementById("budget-tbody").innerHTML = cands.map(c => {
     const hasDebt = c.dette2032 !== null;
-    // Sensibilité : -1 pt de croissance vs hypothèse ≈ +3,2 pts de dette/PIB sur 5 ans ; +1 pt d'OAT ≈ +2,5 pts
-    const growthDelta = (c.croissanceHyp ?? 1.5) - gSim;
+    // Sensibilité mécanique (coefficients affichés dans la description du panneau)
+    const growthDelta = (c.croissanceHyp ?? gSim) - gSim;
     const oatDelta = oatSim - refOat;
     const simDette = hasDebt ? c.dette2032 + growthDelta * 3.2 + oatDelta * 2.5 : null;
     const deltaPts = hasDebt ? simDette - c.dette2032 : null;
-    const eco = c.ecoScore;
     return `
       <tr>
         <td><strong>${esc(c.name)}</strong><br><span style="font-size:0.75rem; color:var(--ink-muted);">${esc(c.parti)}</span></td>
-        <td><span class="badge ${eco === null ? "badge-neutral" : eco >= 6.8 ? "badge-ok" : eco >= 5.2 ? "badge-warn" : "badge-bad"}">${ecoText(c)}</span></td>
         <td>${fmtNum(c.depenses)} Md€</td>
         <td>${fmtNum(c.recettes)} Md€</td>
         <td>${fmtNum(c.economies)} Md€</td>
         <td><strong>${signed(c.solde)} Md€</strong></td>
         <td>${fmtNum(c.croissanceHyp)} % / ${fmtNum(c.inflationHyp)} %</td>
         <td>${fmtNum(c.dette2032)} %</td>
-        <td>${hasDebt ? `<strong style="color:${simDette > 115 ? "var(--red)" : "var(--navy)"};">${fmtNum(simDette)} %</strong> <span style="font-size:0.74rem; color:var(--ink-muted);">(${signed(deltaPts)})</span>` : "—"}</td>
-        <td style="max-width:280px; font-size:0.8rem; color:var(--ink-soft);">${dash(c.verdictAudit)}</td>
+        <td>${hasDebt ? `<strong>${fmtNum(simDette)} %</strong> <span style="font-size:0.74rem; color:var(--ink-muted);">(${signed(deltaPts)} pt)</span>` : "—"}</td>
       </tr>`;
   }).join("");
 }
@@ -540,7 +523,6 @@ function renderJuridiqueAndEquipes() {
         <td><strong>${esc(c.name)}</strong><br><span style="font-size:0.75rem; color:var(--ink-muted);">${esc(c.parti)}</span></td>
         <td><strong>${dash(st.titre_mesure)}</strong><br><span class="badge badge-neutral">${dash(st.theme)}</span></td>
         <td style="font-size:0.81rem;"><strong>${dash(st.statut_juridique)}</strong><br>${esc(st.base_legale_ou_constit)}</td>
-        <td><span class="badge ${st.risque_censure === "Élevé" ? "badge-bad" : "badge-warn"}">${dash(st.risque_censure)}</span></td>
         <td style="font-size:0.81rem;">
           <strong>${dash(j.statut_exact)}</strong> (${formatDateFr(j.date_fait)})<br>${esc(j.resume_factuel)}<br>
           <span>Inéligibilité : <strong>${dash(j.ineligibilite)}</strong> · CNCCFP : <strong>${dash(j.cnccfp_plafond_ok)}</strong></span>
@@ -567,7 +549,7 @@ function newsItemHtml(it) {
     <div class="news-item">
       <div class="news-item-head">
         ${it.cand ? `<strong style="color:${esc(it.cand.color)};">${esc(it.cand.name)}</strong>` : ""}
-        <span class="badge ${it.type === "Polémique" ? "badge-bad" : "badge-info"}">${esc(it.type)}</span>
+        <span class="badge ${newsOrigin(it) === "auto" ? "badge-neutral" : "badge-info"}">${newsOriginLabel(it)}</span>
         <span>${formatDateFr(it.date)}</span>
         <span>· ${esc(it.contexte_source)}</span>
       </div>
@@ -587,7 +569,7 @@ function renderNewsFeed() {
   sel.forEach(c => {
     if (candFilter !== "ALL" && c.id !== candFilter) return;
     c.polemiques.forEach(p => {
-      if (typeFilter !== "ALL" && p.type !== typeFilter) return;
+      if (typeFilter !== "ALL" && newsOrigin(p) !== typeFilter) return;
       if (q && !`${p.titre} ${p.description} ${p.contexte_source} ${c.name}`.toLowerCase().includes(q)) return;
       items.push({ cand: c, ...p });
     });
@@ -641,6 +623,8 @@ function renderMethodologie() {
     <tr><td><code>site_version</code></td><td style="font-weight:600;">${APP_CONFIG.VERSION} (${APP_CONFIG.BUILD_DATE})</td><td style="font-size:0.8rem; color:var(--ink-soft);">Version du site (GitHub)</td></tr>
     <tr><td><code>source_donnees</code></td><td style="font-weight:600;">${esc(statusLabel())}</td><td style="font-size:0.8rem; color:var(--ink-soft);">${DATA_STATE.liveError ? "Web App : " + esc(DATA_STATE.liveError) : "Web App joignable"}</td></tr>`;
 
+  renderCompletude();
+
   document.getElementById("features-list").innerHTML = (APP_DATA.features || []).map(f => `
     <div style="padding:10px; background:var(--surface-alt); border:1px solid var(--line); border-radius:8px; margin-bottom:8px;">
       <div style="display:flex; justify-content:space-between; gap:8px;">
@@ -650,6 +634,66 @@ function renderMethodologie() {
       <div style="font-size:0.82rem; color:var(--ink-soft); margin-top:4px;">${esc(f.description)}</div>
       ${f.reponse_admin ? `<div style="font-size:0.76rem; color:var(--green); margin-top:3px;">✓ ${esc(f.reponse_admin)}</div>` : ""}
     </div>`).join("") || "<p>Aucune demande.</p>";
+}
+
+/* ---------- v1.6 : complétude des sources (indicateurs factuels, aucune note) ---------- */
+function renderCompletude() {
+  const tbody = document.getElementById("completude-tbody");
+  if (!tbody) return;
+  const cands = sortCandidates(allCandidates(), "name");
+  const yes = ok => ok ? `<span class="badge badge-ok">oui</span>` : `<span class="badge badge-neutral">non</span>`;
+  tbody.innerHTML = cands.map(c => {
+    const n = c.axes.length;
+    const precise = c.axes.filter(a => isPreciseUrl(a.source_url)).length;
+    return `<tr>
+      <td><strong>${esc(c.name)}</strong>${isDeclared(c) ? "" : ` <span class="badge badge-neutral">${esc(c.statut)}</span>`}</td>
+      <td style="text-align:center;">${c.propositions.length}</td>
+      <td style="text-align:center;">${n ? `${precise} / ${n}` : "0"}</td>
+      <td style="text-align:center;">${yes(isPreciseUrl(c.programme?.source_url))}</td>
+      <td style="text-align:center;">${yes(isPreciseUrl(c.hatvpUrl))}</td>
+      <td style="text-align:center;">${c.sondagesHistorique.length}</td>
+      <td style="text-align:center;">${c.equipeCampagne.length}</td>
+      <td style="text-align:center;">${c.polemiques.filter(p => newsOrigin(p) === "manuel").length} / ${c.polemiques.length}</td>
+    </tr>`;
+  }).join("");
+}
+
+/* ---------- v1.6 : signalement d'erreur (envoyé à l'onglet Demandes_Features) ---------- */
+function openReport(candId) {
+  closeModal();
+  const tabBtn = document.querySelector('.nav-tab[data-tab="methodologie"]');
+  if (tabBtn) tabBtn.click();
+  const sel = document.getElementById("report-cand");
+  if (sel && candId) sel.value = candId;
+  document.getElementById("report-form")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("report-desc")?.focus();
+}
+
+async function submitErrorReport(ev) {
+  ev.preventDefault();
+  const form = ev.target;
+  const status = document.getElementById("report-status");
+  const cand = candById(form.cand.value);
+  const desc = form.desc.value.trim();
+  if (desc.length < 10) { status.textContent = "Merci de décrire l'erreur (10 caractères minimum)."; return; }
+  const payload = {
+    action: "add_feature",
+    categorie: "Signalement d'erreur",
+    titre: `[${form.rubrique.value}] ${cand ? cand.name : "Général"}`.slice(0, 120),
+    description: (desc + (form.source.value.trim() ? `\nSource proposée : ${form.source.value.trim()}` : "")).slice(0, 2000)
+  };
+  form.querySelector("button[type=submit]").disabled = true;
+  status.textContent = "Envoi…";
+  try {
+    // text/plain évite la requête préalable CORS ; la réponse d'Apps Script n'est pas lisible (mode no-cors)
+    await fetch(APP_CONFIG.WEBAPP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    status.textContent = "Merci, votre signalement a été transmis. Il apparaîtra dans la liste ci-dessus après vérification et actualisation.";
+    form.reset();
+  } catch (e) {
+    status.textContent = "Envoi impossible (" + e.message + "). Réessayez plus tard.";
+  } finally {
+    form.querySelector("button[type=submit]").disabled = false;
+  }
 }
 
 /* ---------- Listes déroulantes ---------- */
@@ -665,8 +709,8 @@ function keepValue(el, fallback) {
 function populateSelects() {
   const all = sortCandidates(allCandidates(), "spectre");
   const opts = optionsHtml(all);
-  const byPoll = sortCandidates(allCandidates().filter(isDeclared), "poll");
-  const selByPoll = sortCandidates(selectedCandidates(), "poll");
+  const byPoll = sortCandidates(allCandidates().filter(isDeclared), "draw");
+  const selByPoll = sortCandidates(selectedCandidates(), "draw");
 
   ["t2-cand-a", "t2-cand-b"].forEach((id, i) => {
     const el = document.getElementById(id);
@@ -690,6 +734,13 @@ function populateSelects() {
     el.innerHTML = `<option value="ALL">Tous les candidats de la sélection (${SELECTION.size})</option>` + selOpts;
     el.value = prev && [...el.options].some(o => o.value === prev) ? prev : "ALL";
   });
+
+  const rep = document.getElementById("report-cand");
+  if (rep) {
+    const prevRep = rep.value;
+    rep.innerHTML = `<option value="">Général / plusieurs candidats</option>` + optionsHtml(sortCandidates(allCandidates(), "name"));
+    rep.value = prevRep;
+  }
 
   const axeSel = document.getElementById("filter-marqueur-axe");
   const prevAxe = axeSel.value;

@@ -32,6 +32,7 @@ function presetIds(preset) {
   const cands = allCandidates();
   if (preset === "all") return cands.map(c => c.id);
   if (preset === "none") return [];
+  if (preset === "declared") return cands.filter(isDeclared).map(c => c.id);
   // top8 : 8 candidats déclarés aux plus fortes intentions de vote
   return cands.filter(isDeclared).sort((a, b) => (b.poll || 0) - (a.poll || 0)).slice(0, 8).map(c => c.id);
 }
@@ -49,6 +50,7 @@ function sortCandidates(list, mode) {
   const arr = [...list];
   if (mode === "poll") return arr.sort((a, b) => (b.poll || 0) - (a.poll || 0));
   if (mode === "name") return arr.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  if (mode === "draw") return arr.sort((a, b) => drawRank(a.id) - drawRank(b.id));
   return arr.sort((a, b) => (a.spectre || 0) - (b.spectre || 0));
 }
 
@@ -132,7 +134,7 @@ function showHoverCard(id, ev) {
     <div class="hemi-hover-stats">
       <span>Sondage T1</span><strong>${pollText(c, true)}</strong>
       <span>Parrainages</span><strong>${fmtNum(c.parrainagesValides, 0)} validés · ${fmtNum(c.parrainagesRevendiques, 0)} rev.</strong>
-      <span>Score éco</span><strong>${ecoText(c)}</strong>
+      <span>Temps de parole</span><strong>${paroleText(c)}</strong>
       <span>Statut</span><strong>${esc(c.statut)}</strong>
     </div>
     <div style="font-size:0.72rem; color:var(--ink-muted); margin-top:6px;">Clic : ouvrir la fiche complète</div>`;

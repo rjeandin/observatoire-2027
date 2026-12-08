@@ -108,10 +108,10 @@ function normalizeData(raw) {
     c.parrainagesRevendiques = toNumberOrNull(c.parrainagesRevendiques) || 0;
     c.tempsParole = toNumberOrNull(c.tempsParole) || 0;
 
-    // Garde-fou : une note sur 10 hors bornes est une erreur de saisie (ex. "2.1" converti en date par Sheets)
-    const eco = toNumberOrNull(c.ecoScore);
-    c.ecoScoreInvalid = eco !== null && (eco < 0 || eco > 10);
-    c.ecoScore = c.ecoScoreInvalid ? null : eco;
+    // v1.6 : les notes internes (ecoScore, verdictAudit) ne sont plus affichées (opinion non attribuée)
+    // 0 % d'assiduité = « non renseigné » (candidat sans mandat parlementaire ou donnée absente)
+    const ass = toNumberOrNull(c.assiduite);
+    c.assiduite = ass ? ass : null;
 
     ["solde", "depenses", "recettes", "economies", "dette2032", "croissanceHyp", "inflationHyp"].forEach(k => {
       c[k] = toNumberOrNull(c[k]);

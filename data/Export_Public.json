@@ -178,7 +178,6 @@
     "Institutions": 0.5,
     "Sante_Education": 0
    },
-   "ecoScore": 4.3,
    "solde": 18,
    "depenses": 58,
    "recettes": 18,
@@ -186,7 +185,6 @@
    "dette2032": 116.5,
    "croissanceHyp": 1.6,
    "inflationHyp": 2,
-   "verdictAudit": "Creusement du déficit primaire lié aux baisses de TVA et dépenses sociales ; rendement incertain des économies sur l'immigration.",
    "programme": {
     "candidat_id": "cand_01",
     "titre_programme": "Projet National & Souveraineté 2027",
@@ -226,7 +224,6 @@
      "theme": "Régalien",
      "statut_juridique": "Révision constitutionnelle requise",
      "base_legale_ou_constit": "Nécessite le recours à l'article 11 ou 89 de la Constitution",
-     "risque_censure": "Élevé",
      "analyse_juridique": "Affaire des assistants parlementaires européens (recours suspensif en cassation sur la peine d'inéligibilité)",
      "source_url": "https://rassemblementnational.fr"
     }
@@ -502,7 +499,6 @@
     "Institutions": -2,
     "Sante_Education": -2
    },
-   "ecoScore": 4.2,
    "solde": 20,
    "depenses": 145,
    "recettes": 115,
@@ -510,7 +506,6 @@
    "dette2032": 117,
    "croissanceHyp": 2.1,
    "inflationHyp": 2.3,
-   "verdictAudit": "Choc de demande massif (200+ Md€) reposant sur un multiplicateur keynésien élevé et une forte hausse des prélèvements sur le capital.",
    "programme": {
     "candidat_id": "cand_02",
     "titre_programme": "L'Avenir en Commun 2027",
@@ -550,7 +545,6 @@
      "theme": "Social",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par loi de financement de la sécurité sociale et décret",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Compte de campagne 2022 approuvé après réformations mineures",
      "source_url": "https://lafranceinsoumise.fr"
     }
@@ -826,7 +820,6 @@
     "Institutions": 1,
     "Sante_Education": 1
    },
-   "ecoScore": 7.5,
    "solde": -28,
    "depenses": 12,
    "recettes": 5,
@@ -834,7 +827,6 @@
    "dette2032": 108.5,
    "croissanceHyp": 1.4,
    "inflationHyp": 1.8,
-   "verdictAudit": "Trajectoire alignée sur les hypothèses UE (1.3% croissance) avec effort de maîtrise des dépenses publiques, mais dépendante de réformes structurelles.",
    "programme": {
     "candidat_id": "cand_03",
     "titre_programme": "Restaurer la Crédibilité & la Puissance Française",
@@ -874,7 +866,6 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Mise en œuvre via les lois de finances annuelles",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Enquête préliminaire du parquet du Havre visant des frais d'avocats de la communauté urbaine Le Havre Seine Métropole (aucune mise en cause personnelle à ce stade, présumé innocent)",
      "source_url": "https://horizonsleparti.fr"
     }
@@ -1159,7 +1150,6 @@
     "Institutions": -0.5,
     "Sante_Education": -1.5
    },
-   "ecoScore": 6.2,
    "solde": 2,
    "depenses": 48,
    "recettes": 32,
@@ -1167,7 +1157,6 @@
    "dette2032": 112.8,
    "croissanceHyp": 1.5,
    "inflationHyp": 2,
-   "verdictAudit": "Financement partiellement adossé à un emprunt commun européen (hypothèque politique à 27) et à une taxation européenne du patrimoine.",
    "programme": {
     "candidat_id": "cand_04",
     "titre_programme": "L'Europe Puissance & la Transition Juste",
@@ -1207,7 +1196,6 @@
      "theme": "Europe",
      "statut_juridique": "Incompatibilité européenne",
      "base_legale_ou_constit": "Requiert l'unanimité des 27 États membres du Conseil européen",
-     "risque_censure": "Élevé",
      "analyse_juridique": "Déclaration d'intérêts validée au Parlement européen",
      "source_url": "https://place-publique.eu"
     }
@@ -1492,7 +1480,6 @@
     "Institutions": 0.5,
     "Sante_Education": 1.5
    },
-   "ecoScore": 7.2,
    "solde": -50,
    "depenses": 15,
    "recettes": 0,
@@ -1500,7 +1487,6 @@
    "dette2032": 106,
    "croissanceHyp": 1.7,
    "inflationHyp": 1.8,
-   "verdictAudit": "Désendettement marqué via 100 Md€ d'économies, mais risque d'exécution élevé sur l'ampleur des coupes administratives à court terme.",
    "programme": {
     "candidat_id": "cand_05",
     "titre_programme": "Libérer l'Énergie Française (Choc de Liberté)",
@@ -1540,7 +1526,6 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable via loi de finances et réforme du Code de la sécurité sociale",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Déclaration de patrimoine validée par la HATVP",
      "source_url": "https://nouvelleenergie.org"
     }
@@ -1818,7 +1803,6 @@
     "Institutions": 1,
     "Sante_Education": 1
    },
-   "ecoScore": 7.1,
    "solde": -4,
    "depenses": 24,
    "recettes": 6,
@@ -1826,7 +1810,6 @@
    "dette2032": 110.5,
    "croissanceHyp": 1.5,
    "inflationHyp": 1.9,
-   "verdictAudit": "Continuité budgétaire et hypothèses macroéconomiques proches du consensus UE, marge de manœuvre limitée par la dette existante.",
    "programme": {
     "candidat_id": "cand_06",
     "titre_programme": "Le Travail, la Jeunesse & l'Avenir Européen",
@@ -1866,7 +1849,6 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable via le Projet de Loi de Finances (PLF)",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Déclaration de patrimoine validée par la HATVP",
      "source_url": "https://parti-renaissance.fr"
     }
@@ -2133,7 +2115,6 @@
     "Institutions": 1.5,
     "Sante_Education": 1
    },
-   "ecoScore": 7,
    "solde": -28,
    "depenses": 18,
    "recettes": 4,
@@ -2141,7 +2122,6 @@
    "dette2032": 108,
    "croissanceHyp": 1.5,
    "inflationHyp": 1.8,
-   "verdictAudit": "Réduction ciblée des dépenses sociales et publiques compensant les baisses de charges, sous réserve de faisabilité constitutionnelle.",
    "programme": {
     "candidat_id": "cand_07",
     "titre_programme": "L'Ordre Républicain & le Redressement",
@@ -2181,7 +2161,6 @@
      "theme": "Régalien",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par loi ordinaire sous réserve du contrôle du Conseil constitutionnel",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Déclaration de patrimoine validée par la HATVP",
      "source_url": "https://republicains.fr"
     }
@@ -2439,7 +2418,6 @@
     "Institutions": 1.5,
     "Sante_Education": 1.5
    },
-   "ecoScore": 5.1,
    "solde": -11,
    "depenses": 32,
    "recettes": 5,
@@ -2447,7 +2425,6 @@
    "dette2032": 110.2,
    "croissanceHyp": 1.6,
    "inflationHyp": 1.9,
-   "verdictAudit": "Allègements fiscaux importants sur le capital et les successions dont le financement repose sur des économies migratoires contestées.",
    "programme": {
     "candidat_id": "cand_08",
     "titre_programme": "Reconquête Civilisationnelle & Souveraineté",
@@ -2487,7 +2464,6 @@
      "theme": "Régalien",
      "statut_juridique": "Révision constitutionnelle requise",
      "base_legale_ou_constit": "Contrariété avec le principe constitutionnel d'égalité et traités UE",
-     "risque_censure": "Élevé",
      "analyse_juridique": "Placé sous statut de témoin assisté dans l'enquête sur le financement de Reconquête (prêts de particuliers) et visé par plusieurs condamnations/signalements pour propos discriminatoires (présumé innocent sur les procédures en cours)",
      "source_url": "https://parti-reconquete.fr"
     }
@@ -2720,7 +2696,6 @@
     "Institutions": -1.5,
     "Sante_Education": -2
    },
-   "ecoScore": 4.7,
    "solde": 15,
    "depenses": 95,
    "recettes": 72,
@@ -2728,7 +2703,6 @@
    "dette2032": 115.8,
    "croissanceHyp": 1.9,
    "inflationHyp": 2.2,
-   "verdictAudit": "Programme d'investissement public et nationalisations entraînant une hausse sensible du besoin de financement de l'État à court terme.",
    "programme": {
     "candidat_id": "cand_09",
     "titre_programme": "Les Jours Heureux & la Souveraineté Industrielle",
@@ -2768,7 +2742,6 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par loi de nationalisation avec indemnisation juste et préalable",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Relaxe dans le dossier d'assistant parlementaire européen",
      "source_url": "https://www.pcf.fr"
     }
@@ -3010,7 +2983,6 @@
     "Institutions": 0,
     "Sante_Education": -0.5
    },
-   "ecoScore": 6.3,
    "solde": -1,
    "depenses": 35,
    "recettes": 24,
@@ -3018,7 +2990,6 @@
    "dette2032": 111.8,
    "croissanceHyp": 1.5,
    "inflationHyp": 1.9,
-   "verdictAudit": "Approche prudente combinant régulation industrielle et maîtrise budgétaire, chiffrage détaillé en cours de consolidation.",
    "programme": {
     "candidat_id": "cand_10",
     "titre_programme": "L'Indépendance, la Cohésion & la Dignité",
@@ -3058,7 +3029,6 @@
      "theme": "International",
      "statut_juridique": "Voie réglementaire",
      "base_legale_ou_constit": "Relève du domaine réservé présidentiel (art. 5 et 15 de la Constitution)",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Relaxé en appel dans l'affaire Clearstream",
      "source_url": "https://lafrancehumaniste.fr"
     }
@@ -3318,7 +3288,6 @@
     "Institutions": 0,
     "Sante_Education": -0.5
    },
-   "ecoScore": 5,
    "solde": -6,
    "depenses": 38,
    "recettes": 14,
@@ -3326,7 +3295,6 @@
    "dette2032": 115.2,
    "croissanceHyp": 1.5,
    "inflationHyp": 1.9,
-   "verdictAudit": "Programme économique encore en construction : réduction de l'écart brut/net non chiffrée précisément et maintien de la répartition avec dose de capitalisation.",
    "programme": {
     "candidat_id": "cand_11",
     "titre_programme": "La France qu'on veut — Pacte Travail & Cohésion",
@@ -3366,7 +3334,6 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par loi de finances ou loi de financement de la sécurité sociale (LFSS)",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Confirmation par la CAA de Versailles d'un redressement fiscal (bases 2016-2017) sur l'usage de véhicules de société avec majoration de 40 % (contentieux fiscal administratif, aucune condamnation pénale).",
      "source_url": "https://lafrancequonveut.fr"
     }
@@ -3619,7 +3586,6 @@
     "Institutions": -1.5,
     "Sante_Education": -1.5
    },
-   "ecoScore": 5.5,
    "solde": 10,
    "depenses": 65,
    "recettes": 45,
@@ -3627,7 +3593,6 @@
    "dette2032": 114.5,
    "croissanceHyp": 1.6,
    "inflationHyp": 2.1,
-   "verdictAudit": "Investissements verts ambitieux financés par une fiscalité carbone et patrimoine accrue, rendement fiscal dépendant de la conjoncture.",
    "programme": {
     "candidat_id": "cand_12",
     "titre_programme": "L'Écologie Populaire & la République Écologique",
@@ -3667,7 +3632,6 @@
      "theme": "Fiscalité",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Mise en œuvre par la loi de finances, sous réserve du respect du principe d'égalité devant les charges publiques et de non-confiscatorieté",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Poursuivie pour diffamation par deux viticulteurs de l'Aude en 2024, relaxée par le tribunal correctionnel de Narbonne",
      "source_url": "https://lesecologistes.fr"
     }
@@ -3902,7 +3866,6 @@
     "Institutions": 1.5,
     "Sante_Education": 1
    },
-   "ecoScore": 7.2,
    "solde": -37,
    "depenses": 16,
    "recettes": 5,
@@ -3910,7 +3873,6 @@
    "dette2032": 107.5,
    "croissanceHyp": 1.6,
    "inflationHyp": 1.8,
-   "verdictAudit": "Plan d'économies substantiel ciblant la dépense sociale et les opérateurs publics, faisabilité politique et sociale à sécuriser.",
    "programme": {
     "candidat_id": "cand_13",
     "titre_programme": "La France Retrouvée : Autorité, Travail & Fierté",
@@ -3950,7 +3912,6 @@
      "theme": "Régalien",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Admissible par loi pénale ordinaire sous réserve de préserver le pouvoir d'individualisation des peines du juge constitutionnel",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Enquête du PNF sur les dépenses du dîner des sommets de la Région Auvergne-Rhône-Alpes en 2022 ; présomption d'innocence totale, aucune condamnation ni inéligibilité",
      "source_url": "https://republicains.fr"
     }
@@ -4140,7 +4101,6 @@
     "Institutions": -1.5,
     "Sante_Education": -1.5
    },
-   "ecoScore": 5.1,
    "solde": 10,
    "depenses": 85,
    "recettes": 68,
@@ -4148,7 +4108,6 @@
    "dette2032": 115.2,
    "croissanceHyp": 1.8,
    "inflationHyp": 2.2,
-   "verdictAudit": "Relance ciblée par la consommation populaire et taxation accrue des dividendes, risque de tension sur la balance commerciale.",
    "programme": {
     "candidat_id": "cand_14",
     "titre_programme": "Le Pouvoir d'Achat & la Dignité du Travail",
@@ -4188,7 +4147,6 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par voie législative modifiant le Code du travail et encadrant les contrats d'aide publique",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Comptes de campagne des élections législatives 2024 validés par la CNCCFP ; déclaration HATVP de député conforme sans anomalie",
      "source_url": "https://debout-la-france-insoumise.fr"
     }
@@ -4378,7 +4336,6 @@
     "Institutions": 1,
     "Sante_Education": 0.5
    },
-   "ecoScore": 6.9,
    "solde": -18,
    "depenses": 22,
    "recettes": 4,
@@ -4386,7 +4343,6 @@
    "dette2032": 108.8,
    "croissanceHyp": 1.5,
    "inflationHyp": 1.8,
-   "verdictAudit": "Stratégie de soutien au travail et d'économies régionales transposées à l'État, cadrage macroéconomique cohérent avec le consensus.",
    "programme": {
     "candidat_id": "cand_15",
     "titre_programme": "La République du Travail & des Territoires",
@@ -4426,7 +4382,6 @@
      "theme": "Social",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Requiert une disposition en Loi de Financement de la Sécurité Sociale (LFSS) avec compensation par le budget général",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Comptes de campagne des régionales 2021 et primaires validés sans réserve par la CNCCFP ; aucune condamnation pénale ni procédure d'inéligibilité",
      "source_url": "https://nousfrance.fr"
     }
@@ -4652,7 +4607,6 @@
     "Institutions": -1,
     "Sante_Education": -0.5
    },
-   "ecoScore": 4.4,
    "solde": -13,
    "depenses": 95,
    "recettes": 32,
@@ -4660,7 +4614,6 @@
    "dette2032": 116.8,
    "croissanceHyp": 1.7,
    "inflationHyp": 2.1,
-   "verdictAudit": "Plan de relance souverainiste (« Buy French Act ») et renationalisation d'EDF/autoroutes ; chiffrage dépendant de gains de lutte contre la fraude et de renégociation européenne.",
    "programme": {
     "candidat_id": "cand_16",
     "titre_programme": "100 Décisions pour une France Libre",
@@ -4700,7 +4653,6 @@
      "theme": "Régalien",
      "statut_juridique": "Incompatibilité européenne",
      "base_legale_ou_constit": "Contrariété directe avec les traités de l'UE et le code frontières Schengen, nécessitant une renégociation ou révision constitutionnelle",
-     "risque_censure": "Élevé",
      "analyse_juridique": "Comptes de campagne 2022 approuvés par la CNCCFP sans procédure pénale en cours",
      "source_url": "https://debout-la-france.fr"
     }
@@ -4935,7 +4887,6 @@
     "Institutions": -2,
     "Sante_Education": -2
    },
-   "ecoScore": null,
    "solde": 0,
    "depenses": 180,
    "recettes": 180,
@@ -4943,7 +4894,6 @@
    "dette2032": 114,
    "croissanceHyp": 1.5,
    "inflationHyp": 2.5,
-   "verdictAudit": "Programme anticapitaliste de rupture (expropriation des grands groupes, indexation des salaires sur les prix) hors cadre comptable budgétaire standard.",
    "programme": {
     "candidat_id": "cand_17",
     "titre_programme": "Le Camp des Travailleurs 2027",
@@ -4983,7 +4933,6 @@
      "theme": "Social",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Susceptible de censure constitutionnelle au titre de la liberté d'entreprendre (décision CC n° 2001-455 DC)",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Comptes de campagne 2022 approuvés par la CNCCFP, aucune procédure judiciaire",
      "source_url": "https://lutte-ouvriere.org"
     }
@@ -5218,7 +5167,6 @@
     "Institutions": -1,
     "Sante_Education": -1
    },
-   "ecoScore": 6,
    "solde": 2,
    "depenses": 52,
    "recettes": 34,
@@ -5226,7 +5174,6 @@
    "dette2032": 112.5,
    "croissanceHyp": 1.4,
    "inflationHyp": 1.9,
-   "verdictAudit": "Ligne colbertiste et républicaine : planification stratégique de l'État, protection industrielle, renationalisation du service public de l'électricité et maîtrise des agences publiques.",
    "programme": {
     "candidat_id": "cand_18",
     "titre_programme": "Nous sommes la France — Sursaut Républicain & Productif",
@@ -5266,7 +5213,6 @@
      "theme": "Institutions",
      "statut_juridique": "Révision constitutionnelle requise",
      "base_legale_ou_constit": "Exige une modification formelle de l'article 11 et de l'article 89 de la Constitution de la Ve République",
-     "risque_censure": "Élevé",
      "analyse_juridique": "Aucune procédure judiciaire pénale ou financière connue",
      "source_url": "https://www.npolony.fr"
     }
@@ -5537,7 +5483,6 @@
     "Institutions": -1,
     "Sante_Education": -1.5
    },
-   "ecoScore": 5.8,
    "solde": 0,
    "depenses": 78,
    "recettes": 66,
@@ -5545,7 +5490,6 @@
    "dette2032": 113,
    "croissanceHyp": 1,
    "inflationHyp": 1.9,
-   "verdictAudit": "Approche fondée sur la sobriété organisée, une loi de programmation pluriannuelle écologique et le remplacement du PIB par l'empreinte écologique et la santé sociale.",
    "programme": {
     "candidat_id": "cand_19",
     "titre_programme": "La République Terrestre — La Vérité Écologique 2027",
@@ -5585,7 +5529,6 @@
      "theme": "Écologie",
      "statut_juridique": "Révision constitutionnelle requise",
      "base_legale_ou_constit": "Nécessite l'intégration d'un article spécifique dans la Charte de l'environnement adossée à la Constitution",
-     "risque_censure": "Élevé",
      "analyse_juridique": "Déclarations HATVP conformes, aucune procédure judiciaire",
      "source_url": "https://generationecologie.fr"
     }
@@ -5829,7 +5772,6 @@
     "Institutions": -1,
     "Sante_Education": -0.5
    },
-   "ecoScore": 4.1,
    "solde": 0,
    "depenses": 88,
    "recettes": 40,
@@ -5837,7 +5779,6 @@
    "dette2032": 115.8,
    "croissanceHyp": 1.6,
    "inflationHyp": 2,
-   "verdictAudit": "Chiffrage fondé sur l'arrêt de la contribution nette à l'UE, le retour au franc et un plan de réindustrialisation protectionniste.",
    "programme": {
     "candidat_id": "cand_20",
     "titre_programme": "Frexit & Libertés — Retrouver la Souveraineté Nationale",
@@ -5877,7 +5818,6 @@
      "theme": "Europe",
      "statut_juridique": "Voie réglementaire",
      "base_legale_ou_constit": "Mise en œuvre par acte du Président de la République en vertu de l'article 52 de la Constitution (négociation et ratification des traités)",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Comptes européens clôturés, aucune mise en examen ou condamnation pénale en cours",
      "source_url": "https://les-patriotes.fr"
     }
@@ -6103,7 +6043,6 @@
     "Institutions": -1,
     "Sante_Education": -1
    },
-   "ecoScore": 4.8,
    "solde": 0,
    "depenses": 65,
    "recettes": 35,
@@ -6111,7 +6050,6 @@
    "dette2032": 113.5,
    "croissanceHyp": 1.5,
    "inflationHyp": 1.9,
-   "verdictAudit": "Programme fondé sur l'article 50 du TUE, la renationalisation des monopoles naturels (EDF, autoroutes, FDJ) et le contrôle des mouvements de capitaux.",
    "programme": {
     "candidat_id": "cand_21",
     "titre_programme": "Le Programme du Conseil National de la Résistance Actualisé",
@@ -6151,7 +6089,6 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Admissible par loi de nationalisation sous condition d'indemnisation juste et préalable conformément à l'article 17 de la DDHC",
-     "risque_censure": "Modéré",
      "analyse_juridique": "Relaxé par la cour d'appel de Paris en 2024 après d'anciennes poursuites internes à l'UPR ; casier vierge",
      "source_url": "https://upr.fr"
     }

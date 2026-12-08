@@ -2,7 +2,7 @@
 <!--
   ==========================================================================
   Observatoire Présidentielle 2027 — page d'accueil (GitHub Pages)
-  Version : v1.5 (2026-12-08)
+  Version : v1.6 (2026-12-08)
 
   Architecture :
     index.html                 structure de la page (ce fichier, sans données)
@@ -16,7 +16,9 @@
     data/Export_Public.json    instantané des données (mis à jour par GitHub Actions)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v1.5 menu défilable + flèches, barre de sélection globale,
+  Historique : v1.6 neutralité (plus de notes internes, ordre tiré au sort,
+               charte, complétude des sources, signalement d'erreur).
+               v1.5 menu défilable + flèches, barre de sélection globale,
                hémicycle 5 arcs, barre de progression, code et données séparés.
   ==========================================================================
 -->
@@ -25,8 +27,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
-  <title>Observatoire Présidentielle 2027 — v1.5</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=1.5.1" />
+  <title>Observatoire Présidentielle 2027 — v1.6</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=1.6" />
 </head>
 <body>
 
@@ -36,7 +38,7 @@
     <div class="brand">
       <div class="tricolore"></div>
       <div>
-        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v1.5</span></h1>
+        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v1.6</span></h1>
         <p id="header-subtitle">Chargement des données…</p>
         <p id="sync-status" class="sync-status" aria-live="polite"></p>
       </div>
@@ -61,10 +63,10 @@
   <div class="nav-inner" id="main-nav-tabs" role="tablist">
     <button class="nav-tab active" data-tab="candidats">👥 Candidats & Programmes <span class="tab-badge" id="badge-cand">–</span></button>
     <button class="nav-tab" data-tab="sondages">📊 Sondages & Parrainages</button>
-    <button class="nav-tab" data-tab="budget">💶 Audit Budgétaire & Simulateur OAT</button>
+    <button class="nav-tab" data-tab="budget">💶 Chiffrages & Sensibilité</button>
     <button class="nav-tab" data-tab="positionnement">🧭 Radar 9 Axes & Boussole</button>
-    <button class="nav-tab" data-tab="juridique">⚖️ Stress-Test Juridique & HATVP/CNCCFP</button>
-    <button class="nav-tab" data-tab="actualites">📰 Déclarations & Polémiques <span class="tab-badge" id="badge-news">–</span></button>
+    <button class="nav-tab" data-tab="juridique">⚖️ Juridique, Équipes & HATVP</button>
+    <button class="nav-tab" data-tab="actualites">📰 Déclarations & Presse <span class="tab-badge" id="badge-news">–</span></button>
     <button class="nav-tab" data-tab="methodologie">🏛️ Benchmarks, Think Tanks & Config</button>
   </div>
   <button type="button" class="nav-arrow" id="nav-right" aria-label="Faire défiler le menu vers la droite">›</button>
@@ -87,7 +89,8 @@
         <div id="selectedChipsStrip" class="selected-chips-strip"></div>
       </div>
       <div class="selection-actions">
-        <button type="button" class="btn" onclick="selectPresetCandidates('top8')" title="Les 8 candidats déclarés aux plus fortes intentions de vote">Top 8</button>
+        <button type="button" class="btn" onclick="selectPresetCandidates('declared')" title="Tous les candidats déclarés (candidatures retirées exclues)">Déclarés</button>
+        <button type="button" class="btn" onclick="selectPresetCandidates('top8')" title="Les 8 candidats déclarés aux plus fortes intentions de vote">Top 8 sondages</button>
         <button type="button" class="btn" onclick="selectPresetCandidates('all')">Tous</button>
         <button type="button" class="btn" onclick="selectPresetCandidates('none')">Aucun</button>
         <button type="button" class="btn" onclick="openComparatorModal()">⚖️ Comparer</button>
@@ -101,6 +104,7 @@
         </span>
         <select id="drawer-sort" class="filter-select" onchange="renderSelectionBar()" aria-label="Ordre de la liste">
           <option value="spectre">Trier : Spectre gauche → droite</option>
+          <option value="draw">Trier : Tirage au sort</option>
           <option value="poll">Trier : Sondages 1er tour</option>
           <option value="name">Trier : Ordre alphabétique (A–Z)</option>
         </select>
@@ -136,12 +140,12 @@
     <div class="toolbar">
       <input type="search" id="search-cand" class="search-input" placeholder="Rechercher un candidat, parti, métier, mesure du programme..." oninput="renderCandidates()" />
       <select id="sort-cand" class="filter-select" onchange="renderCandidates()">
-        <option value="poll">Trier par : Intentions de vote (1er tour)</option>
+        <option value="draw">Ordre : tirage au sort (par défaut)</option>
+        <option value="name">Trier par : Ordre alphabétique</option>
         <option value="spectre">Trier par : Position gauche → droite</option>
-        <option value="eco">Trier par : Score éco (/10)</option>
+        <option value="poll">Trier par : Intentions de vote (1er tour)</option>
         <option value="parrainages">Trier par : Parrainages revendiqués</option>
         <option value="parole">Trier par : Temps de parole Arcom (min)</option>
-        <option value="name">Trier par : Ordre alphabétique</option>
       </select>
       <label class="chk-wrap">
         <input type="checkbox" id="show-retired" checked onchange="renderCandidates()" />
@@ -168,8 +172,8 @@
     </div>
 
     <div class="panel-box">
-      <h2>Simulateur de 2nd Tour & Table <code>Sondages_Tour2</code></h2>
-      <p class="panel-desc">Affiche le sondage publié pour le duel choisi (onglet <code>Sondages_Tour2</code>). En l'absence de sondage publié, un calcul mécanique clairement signalé est affiché à la place.</p>
+      <h2>Sondages de 2nd tour publiés (<code>Sondages_Tour2</code>)</h2>
+      <p class="panel-desc">Affiche les sondages publiés pour le duel choisi. Aucune estimation n'est calculée par l'observatoire.</p>
       <div class="toolbar" style="box-shadow:none; background:var(--surface-alt);">
         <select id="t2-cand-a" class="filter-select" onchange="renderTour2Sim()"></select>
         <strong>VS</strong>
@@ -182,8 +186,8 @@
   <!-- TAB 3: AUDIT BUDGETAIRE & SIMULATEUR -->
   <section class="section-panel" id="panel-budget">
     <div class="panel-box">
-      <h2>Simulateur Macro-Budgétaire Interactif (Croissance & Taux OAT 10 ans)</h2>
-      <p class="panel-desc">Fonctionnalité <code>FEAT-001</code> : ajustez les hypothèses macroéconomiques par rapport aux références UE/AFT (<code>UE_CROISS = 1,2 %</code>, <code>OAT_10A = 3,1 %</code>) pour observer l'impact sur la trajectoire de dette publique en 2032.</p>
+      <h2>Chiffrages des programmes & sensibilité de la dette (croissance, taux OAT 10 ans)</h2>
+      <p class="panel-desc">Montants de l'onglet <code>Audit_Budgetaire</code> (source du chiffrage à compléter dans la base). La colonne « simulée » est un <strong>calcul mécanique de sensibilité</strong>, pas une prévision : chaque point de croissance en moins par rapport à l'hypothèse du candidat ajoute 3,2 points de dette/PIB, chaque point de taux OAT au-dessus de 3,1 % en ajoute 2,5. Références : <code>UE_CROISS</code>, <code>OAT_10A</code> (onglet Benchmarks).</p>
       <div class="grid-2">
         <div class="slider-group">
           <div class="slider-header">
@@ -205,15 +209,13 @@
           <thead>
             <tr>
               <th>Candidat</th>
-              <th>Score Éco (/10)</th>
               <th>Dépenses nouv.</th>
               <th>Recettes fisc.</th>
               <th>Économies doc.</th>
               <th>Solde net / an</th>
               <th>Hyp. Croiss. / Infl.</th>
               <th>Dette 2032 (Annoncée)</th>
-              <th>Dette 2032 (Simulée)</th>
-              <th>Verdict d'audit</th>
+              <th>Dette 2032 (sensibilité)</th>
             </tr>
           </thead>
           <tbody id="budget-tbody"></tbody>
@@ -227,7 +229,7 @@
     <div class="grid-2">
       <div class="panel-box">
         <h2>Radar Comparatif sur les 9 Axes Étendus (-2 à +2)</h2>
-        <p class="panel-desc">Données complètes de l'onglet <code>Axes_Etendus</code> : Économie, Écologie, Sécurité, Europe, Immigration, Social, Retraites, Institutions, Santé & Éducation.</p>
+        <p class="panel-desc">Onglet <code>Axes_Etendus</code>. ⚠️ Ces scores sont des <strong>cotations d'analystes</strong> de l'observatoire ; seuls 5 des 9 axes s'appuient sur des marqueurs sourcés. Ils seront remplacés par des positions sourcées question par question.</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
           <select id="radar-c1" class="filter-select" onchange="renderRadarChart()"></select>
           <select id="radar-c2" class="filter-select" onchange="renderRadarChart()"></select>
@@ -237,7 +239,7 @@
       </div>
 
       <div class="panel-box">
-        <h2>Boussole Citoyenne — Test d'Affinité Programmatique</h2>
+        <h2>Boussole — proximité avec les cotations</h2>
         <p class="panel-desc">Positionnez vos préférences de -2 à +2 sur chacun des 9 axes pour calculer votre proximité euclidienne avec les programmes des candidats sélectionnés.</p>
         <div id="compass-sliders"></div>
         <div id="compass-results" style="margin-top:14px;"></div>
@@ -277,7 +279,7 @@
   <!-- TAB 5: JURIDIQUE, STRESS-TEST & EQUIPES -->
   <section class="section-panel" id="panel-juridique">
     <div class="panel-box">
-      <h2>Stress-Test Constitutionnel & Européen des Mesures Phares</h2>
+      <h2>Mesures phares : véhicule juridique requis</h2>
       <p class="panel-desc">Croisement des onglets <code>Propositions</code>, <code>StressTest_Juridique</code> et <code>Judiciaire_CNCCFP</code>.</p>
       <div class="table-wrap">
         <table>
@@ -285,8 +287,7 @@
             <tr>
               <th>Candidat</th>
               <th>Mesure phare & Thème</th>
-              <th>Voie juridique / Base constitutionnelle</th>
-              <th>Risque censure</th>
+              <th>Véhicule juridique / base constitutionnelle</th>
               <th>Situation Judiciaire / CNCCFP / Éligibilité</th>
             </tr>
           </thead>
@@ -318,7 +319,7 @@
   <!-- TAB 6: ACTUALITES, DECLARATIONS & POLEMIQUES -->
   <section class="section-panel" id="panel-actualites">
     <div class="panel-box">
-      <h2>Fil Chronologique : Déclarations, Polémiques & Veille Presse</h2>
+      <h2>Fil chronologique : déclarations & veille presse</h2>
       <p class="panel-desc">Intégralité des entrées de l'onglet <code>Polemiques_Declarations</code> filtrables par candidat, nature et mot-clé.</p>
       <div class="toolbar" style="box-shadow:none; background:var(--surface-alt);">
         <input type="search" id="news-search" class="search-input" placeholder="Filtrer par mot-clé (ex: retraites, Lisnard, OQTF, nucléaire...)" oninput="renderNewsFeed()" />
@@ -326,9 +327,9 @@
           <option value="ALL">Tous les candidats</option>
         </select>
         <select id="news-type" class="filter-select" onchange="renderNewsFeed()">
-          <option value="ALL">Tous types (Déclarations & Polémiques)</option>
-          <option value="Déclaration">Déclarations uniquement</option>
-          <option value="Polémique">Polémiques uniquement</option>
+          <option value="ALL">Toutes origines</option>
+          <option value="manuel">Saisie éditoriale</option>
+          <option value="auto">Veille presse (automatique)</option>
         </select>
       </div>
       <div id="news-feed-list"></div>
@@ -337,6 +338,41 @@
 
   <!-- TAB 7: BENCHMARKS, THINK TANKS, CHANGELOG & CONFIG -->
   <section class="section-panel" id="panel-methodologie">
+    <!-- v1.6 — CHARTE DE NEUTRALITÉ -->
+    <div class="panel-box" id="charte">
+      <h2>Charte de neutralité</h2>
+      <ol style="font-size:0.88rem; line-height:1.6; margin:0; padding-left:20px;">
+        <li><strong>Fait ou évaluation.</strong> Un fait doit être vérifiable dans une source primaire (programme, Journal officiel, décision de justice, scrutin, publications HATVP, CNCCFP, Conseil constitutionnel, Arcom, Commission des sondages). Une évaluation (coût, impact, constitutionnalité) n'est affichée que si elle est attribuée à un organisme ou une personne identifiés.</li>
+        <li><strong>Aucune note maison.</strong> L'observatoire ne publie ni note de crédibilité, ni verdict, ni niveau de risque, ni projection de vote. Les cotations encore présentes (radar 9 axes) sont signalées comme telles.</li>
+        <li><strong>Provenance.</strong> Chaque donnée doit renvoyer à un document précis et daté. Le tableau de complétude ci-dessous indique où ce n'est pas encore le cas.</li>
+        <li><strong>Même traitement pour tous.</strong> Mêmes rubriques pour chaque candidat ; une information absente est affichée « non renseigné », jamais remplacée par un zéro.</li>
+        <li><strong>Ordre neutre.</strong> Les candidats sont présentés par défaut dans un ordre tiré au sort à chaque visite. Les tris par sondage restent disponibles mais ne sont pas imposés.</li>
+        <li><strong>Correction.</strong> Toute erreur peut être signalée (formulaire en bas de page) ; les corrections sont tracées dans l'onglet <code>Changelog</code>.</li>
+      </ol>
+    </div>
+
+    <!-- v1.6 — COMPLÉTUDE DES SOURCES -->
+    <div class="panel-box">
+      <h2>Complétude des sources par candidat</h2>
+      <p class="panel-desc">Indicateurs factuels sur l'état de la base, et non sur les candidats. Une source « précise » pointe vers un document, pas vers la page d'accueil d'un site.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Candidat</th>
+              <th>Mesures recensées</th>
+              <th>Marqueurs à source précise</th>
+              <th>Programme : source précise</th>
+              <th>HATVP : lien individuel</th>
+              <th>Sondages enregistrés</th>
+              <th>Équipe recensée</th>
+              <th>Actus saisies / total</th>
+            </tr>
+          </thead>
+          <tbody id="completude-tbody"></tbody>
+        </table>
+      </div>
+    </div>
     <div class="panel-box">
       <h2>Indicateurs de Référence Macroéconomiques & Mondiaux (<code>Benchmarks_Macros</code>)</h2>
       <p class="panel-desc">Valeurs étalons (AMECO, HCFP, BCE, AFT, IMD, PNUD, Eurostat, CCPI, WJP) servant à objectiver les programmes.</p>
@@ -412,7 +448,7 @@
       </div>
 
       <div class="panel-box">
-        <h2>Feuille de Route & Demandes d'Évolution (<code>Demandes_Features</code>)</h2>
+        <h2>Signalements & demandes d'évolution (<code>Demandes_Features</code>)</h2>
         <div id="features-list"></div>
         <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line);">
           <strong style="font-size:0.85rem;">Importer un fichier <code>Export_Public.json</code> local :</strong>
@@ -420,6 +456,25 @@
             <input type="file" id="json-file-input" accept=".json" onchange="handleLocalJsonUpload(event)" style="font-size:0.82rem;" />
           </div>
         </div>
+        <!-- v1.6 — SIGNALER UNE ERREUR -->
+        <form id="report-form" onsubmit="submitErrorReport(event)" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--line); display:grid; gap:8px;">
+          <strong style="font-size:0.9rem;">Signaler une erreur ou une source manquante</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="report-cand" name="cand" class="filter-select" aria-label="Candidat concerné"></select>
+            <select name="rubrique" class="filter-select" aria-label="Rubrique">
+              <option>Programme / mesure</option><option>Position / marqueur</option><option>Chiffrage</option>
+              <option>Sondage / parrainages</option><option>Judiciaire / HATVP / CNCCFP</option><option>Équipe / soutiens</option>
+              <option>Actualité</option><option>Biographie</option><option>Autre</option>
+            </select>
+          </div>
+          <textarea id="report-desc" name="desc" rows="3" required minlength="10" maxlength="1800" class="search-input" style="min-width:0; font-family:inherit;" placeholder="Décrivez l'erreur (quelle information, ce qui est inexact)…"></textarea>
+          <input type="url" name="source" class="search-input" style="min-width:0;" placeholder="Lien vers une source qui fait foi (facultatif)" />
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary">Envoyer</button>
+            <span id="report-status" style="font-size:0.8rem; color:var(--ink-soft);" aria-live="polite"></span>
+          </div>
+          <span style="font-size:0.74rem; color:var(--ink-muted);">Aucune donnée personnelle n'est demandée. Le signalement est enregistré dans l'onglet <code>Demandes_Features</code> et apparaît dans la liste ci-dessus.</span>
+        </form>
       </div>
     </div>
   </section>
@@ -454,14 +509,14 @@
 </div>
 
 <footer>
-  Observatoire Présidentielle 2027 — site v1.5 · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
+  Observatoire Présidentielle 2027 — site v1.6 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
 </footer>
 
-<script src="assets/js/config.js?v=1.5.1"></script>
-<script src="assets/js/utils.js?v=1.5.1"></script>
-<script src="assets/js/data.js?v=1.5.1"></script>
-<script src="assets/js/selection.js?v=1.5.1"></script>
-<script src="assets/js/hemicycle.js?v=1.5.1"></script>
-<script src="assets/js/app.js?v=1.5.1"></script>
+<script src="assets/js/config.js?v=1.6"></script>
+<script src="assets/js/utils.js?v=1.6"></script>
+<script src="assets/js/data.js?v=1.6"></script>
+<script src="assets/js/selection.js?v=1.6"></script>
+<script src="assets/js/hemicycle.js?v=1.6"></script>
+<script src="assets/js/app.js?v=1.6"></script>
 </body>
 </html>

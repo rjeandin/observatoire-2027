@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v1.5)
+## Architecture (v1.6)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v1.6)
+Apps Script  apps-script/Code.gs  (v1.7)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -51,8 +51,23 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v1.5 | 2026-12-08 |
-| Apps Script (Code.gs) | v1.6 | 2026-12-08 |
+| Site (index.html + assets) | v1.6 | 2026-12-08 |
+| Apps Script (Code.gs) | v1.7 | 2026-12-08 |
+
+### Site v1.6 — neutralité
+- Charte de neutralité publiée (onglet Méthodologie).
+- Suppression des notes internes : score éco /10, verdict d'audit, risque de censure, étiquette « Polémique » automatique, projection de 2nd tour.
+- Ordre des candidats tiré au sort par défaut ; sélection par défaut = tous les déclarés.
+- « Non renseigné » au lieu de 0 (assiduité, temps de parole).
+- Tableau de complétude des sources par candidat ; indicateur « sources précises ».
+- Formulaire « Signaler une erreur » (enregistré dans Demandes_Features).
+- Radar 9 axes et boussole signalés comme cotations d'analystes.
+
+### Apps Script v1.7
+- Veille presse : type « Veille presse » (plus de classement par mots-clés) ; StressTest sans niveau de risque calculé ; statut de candidature jamais déduit ; notes internes retirées du JSON public.
+
+### Site v1.5.1
+- Photos Wikimedia chargées en miniatures (les originaux sont refusés, HTTP 429).
 
 ### Site v1.5
 - Code séparé des données (la page ne contient plus la base intégrée).

@@ -1,6 +1,8 @@
 /* ==========================================================================
    Observatoire Présidentielle 2027 — Fonctions utilitaires partagées
-   Version : v1.5.1 (2026-12-08) — photos Wikimedia en miniatures
+   Version : v1.6 (2026-12-08)
+   v1.6 : helpers de neutralité (origine des actualités, précision des sources, ordre tiré au sort)
+   v1.5.1 : photos Wikimedia en miniatures
    ========================================================================== */
 
 /** Échappe le texte avant insertion HTML (les titres RSS et la BDD sont des données externes). */
@@ -113,7 +115,36 @@ function pollText(c, withMargin = false) {
   return fmtNum(c.poll) + " %" + (withMargin && c.pollMarge !== null ? ` (±${fmtNum(c.pollMarge)})` : "");
 }
 
-function ecoText(c) {
-  if (c.ecoScoreInvalid) return "Donnée invalide";
-  return c.ecoScore === null ? "—" : fmtNum(c.ecoScore) + " / 10";
+/** Temps de parole Arcom affichable. */
+function paroleText(c) {
+  return c.tempsParole ? fmtNum(c.tempsParole, 0) + " min" : "Non renseigné";
+}
+
+/**
+ * Une source est « précise » si elle pointe vers un document (chemin d'URL),
+ * et pas seulement vers la page d'accueil d'un site (https://parti.fr).
+ */
+function isPreciseUrl(u) {
+  try {
+    const url = new URL(String(u || "").trim());
+    return /^https?:$/.test(url.protocol) && (url.pathname.replace(/\/+$/, "").length > 0 || url.search.length > 1);
+  } catch (e) {
+    return false;
+  }
+}
+
+/** Origine factuelle d'une entrée d'actualité : collecte automatique (RSS) ou saisie éditoriale. */
+const AUTO_NEWS_MARK = "Actualité recueillie automatiquement";
+function newsOrigin(p) {
+  return String(p.description || "").startsWith(AUTO_NEWS_MARK) || p.type === "Veille presse" ? "auto" : "manuel";
+}
+function newsOriginLabel(p) {
+  return newsOrigin(p) === "auto" ? "Veille presse (automatique)" : "Saisie éditoriale";
+}
+
+/** Ordre tiré au sort, stable pendant la visite (comme l'ordre des panneaux et bulletins). */
+const DRAW_ORDER = {};
+function drawRank(id) {
+  if (DRAW_ORDER[id] === undefined) DRAW_ORDER[id] = Math.random();
+  return DRAW_ORDER[id];
 }

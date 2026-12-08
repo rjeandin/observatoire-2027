@@ -1,8 +1,13 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.6
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.7
  * Synchronisation des 19 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Historique :
+ *  v1.7 (2026-12-08) — neutralité (accompagne le site v1.6)
+ *    - veille presse : type « Veille presse » au lieu d'un classement Polémique/Déclaration par mots-clés
+ *    - StressTest : plus de niveau de risque calculé par mots-clés (colonne laissée vide = non évalué)
+ *    - Candidats : plus de statut « Déclaré » inscrit par défaut dans une cellule vide
+ *    - JSON public : retrait des notes internes (score éco, verdict d'audit, risque de censure)
  *  v1.6 (2026-12-08) — accompagne le site v1.5 (GitHub Pages, fichiers séparés)
  *    - JSON : ajout des champs color / nuance (colonnes `couleur`, `nuance` de l'onglet Candidats)
  *    - JSON : dates converties en jj Paris (yyyy-MM-dd) au lieu d'UTC (fin du décalage d'un jour)
@@ -18,7 +23,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v1.6',
+  VERSION: 'v1.7',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
@@ -31,7 +36,7 @@ const APP_CONFIG = {
  */
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('🗳️ Observatoire 2027 (v1.6)')
+    .createMenu('🗳️ Observatoire 2027 (v1.7)')
     .addItem('🔄 Tout mettre à jour + Générer JSON', 'toutMettreAJour')
     .addSeparator()
     .addItem('1. Synchroniser Candidats & Arcom', 'synchroniserCandidats')
@@ -104,11 +109,11 @@ function toutMettreAJour() {
   rapport.push(`📦 JSON généré : ${jsonInfo.fileName} (${jsonInfo.candidatesCount} candidats)`);
 
   const dureeSec = ((new Date() - startTime) / 1000).toFixed(1);
-  const resume = `Mise à jour v1.6 terminée en ${dureeSec}s :\n` + rapport.join('\n');
+  const resume = `Mise à jour v1.7 terminée en ${dureeSec}s :\n` + rapport.join('\n');
   Logger.log(resume);
 
   try {
-    SpreadsheetApp.getUi().alert('Observatoire 2027 (v1.6) — Synchronisation complète', resume, SpreadsheetApp.getUi().ButtonSet.OK);
+    SpreadsheetApp.getUi().alert('Observatoire 2027 (v1.7) — Synchronisation complète', resume, SpreadsheetApp.getUi().ButtonSet.OK);
   } catch (e) {
     // Exécution via déclencheur automatique (sans UI active)
   }
@@ -153,10 +158,7 @@ function synchroniserCandidats(ssOpt) {
     const nom = String(data[i][idxNom] || '').trim();
     if (!nom) continue;
 
-    if (idxStatut !== -1 && !data[i][idxStatut]) {
-      data[i][idxStatut] = 'Déclaré';
-      updated++;
-    }
+    // v1.7 : le statut de candidature n'est jamais déduit ; une cellule vide reste vide (« non renseigné »)
 
     if (arcomNormText && idxArcom !== -1) {
       const normNom = normalizeText_(nom);
@@ -334,9 +336,8 @@ function synchroniserActus(ssOpt) {
           existingKeys.add(key);
           if (parsed.url) existingUrls.add(parsed.url);
 
-          const typeActu = /polémique|critique|accus|enquête|affaire|contre|faute|scandale/i.test(parsed.titre)
-            ? 'Polémique'
-            : 'Déclaration';
+          // v1.7 : origine factuelle, pas de qualification par mots-clés
+          const typeActu = 'Veille presse';
           newRows.push([
             cand.id,
             typeActu,
@@ -534,7 +535,7 @@ function synchroniserProgrammesEtStressTest(ssOpt) {
     if (!existingKeys.has(key) && p.candidat_id && p.titre_mesure) {
       existingKeys.add(key);
       const badge = String(p.badge_juridique || '');
-      const risque = /constitutionnelle|européenne|inconstitutionnel/i.test(badge) ? 'Élevé' : 'Modéré';
+      const risque = ''; // v1.7 : non évalué (aucun niveau de risque calculé par mots-clés)
       toAdd.push([
         p.candidat_id,
         p.titre_mesure,
@@ -677,7 +678,7 @@ function buildObservatoirePayload_(ssOpt) {
       parrainagesStatut: parr.statut_seuil_500 || '',
       axes: axesMarqueurs.filter(a => a.candidat_id === cid),
       axesEtendus: axEt,
-      ecoScore: parseFirstNumber_(qual.indice_global_qualite),
+
       solde: parseFirstNumber_(audit.solde_net_annuel_md),
       depenses: parseFirstNumber_(audit.depenses_nouvelles_md_an),
       recettes: parseFirstNumber_(audit.recettes_fiscales_md_an) ?? '',
@@ -685,11 +686,15 @@ function buildObservatoirePayload_(ssOpt) {
       dette2032: parseFirstNumber_(audit.dette_pib_2032_pct),
       croissanceHyp: parseFirstNumber_(audit.hypothese_croissance_pct),
       inflationHyp: parseFirstNumber_(audit.hypothese_inflation_pct),
-      verdictAudit: qual.verdict_audit || '',
+
       programme: prog,
       propositions: propositions.filter(p => p.candidat_id === cid),
       juridique: judiciaire.filter(j => j.candidat_id === cid),
-      stressTestJuridique: stressTest.filter(st => st.candidat_id === cid),
+      stressTestJuridique: stressTest.filter(st => st.candidat_id === cid).map(st => {
+        const copie = Object.assign({}, st);
+        delete copie.risque_censure; // v1.7 : note interne non publiée
+        return copie;
+      }),
       equipeCampagne: equipe.filter(eq => eq.candidat_id === cid),
       polemiques: polemiques.filter(pol => pol.candidat_id === cid)
     };
