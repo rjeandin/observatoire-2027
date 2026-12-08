@@ -1,0 +1,998 @@
+/**
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.6
+ * Synchronisation des 19 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
+ *
+ * Historique :
+ *  v1.6 (2026-12-08) — accompagne le site v1.5 (GitHub Pages, fichiers séparés)
+ *    - JSON : ajout des champs color / nuance (colonnes `couleur`, `nuance` de l'onglet Candidats)
+ *    - JSON : dates converties en jj Paris (yyyy-MM-dd) au lieu d'UTC (fin du décalage d'un jour)
+ *    - JSON public : retrait des données personnelles (admin_email, auteur_email des demandes)
+ *    - parseFirstNumber_ : une cellule convertie en date par Sheets (ex. « 2.1 ») n'est plus lue comme un nombre
+ *    - doGet sans paramètre : renvoie vers le site GitHub Pages (la page n'est plus servie par Apps Script)
+ *    - menu : « Ajouter les colonnes d'affichage (nuance, couleur, spectre) »
+ *  v1.5 — orchestrateur des 19 onglets + Export_Public.json
+ */
+
+const APP_CONFIG = {
+  SPREADSHEET_NAME: 'BDD_Candidats_2027',
+  FOLDER_NAME: 'Observatoire_Presidentielle_2027',
+  JSON_FILENAME: 'Export_Public.json',
+  PROJECT_NAME: 'Observatoire Présidentielle 2027',
+  VERSION: 'v1.6',
+  SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
+  // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
+  PRIVATE_CONFIG_KEYS: ['admin_email'],
+  // Colonnes jamais publiées (données personnelles)
+  PRIVATE_FIELDS: ['auteur_email']
+};
+
+/**
+ * Ajoute un menu d'administration directement dans Google Sheets
+ */
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('🗳️ Observatoire 2027 (v1.6)')
+    .addItem('🔄 Tout mettre à jour + Générer JSON', 'toutMettreAJour')
+    .addSeparator()
+    .addItem('1. Synchroniser Candidats & Arcom', 'synchroniserCandidats')
+    .addItem('2. Synchroniser Sondages (T1 & T2)', 'synchroniserSondages')
+    .addItem('3. Synchroniser Parrainages (CC)', 'synchroniserParrainages')
+    .addItem('4. Synchroniser Actus & Polémiques (RSS)', 'synchroniserActus')
+    .addItem('5. Recalculer Axes Étendus (depuis Marqueurs)', 'recalculerAxesEtendus')
+    .addItem('6. Recalculer Audit Budgétaire & Qualité Éco', 'recalculerAuditEtQualiteEco')
+    .addItem('7. Synchroniser Programmes & StressTest Juridique', 'synchroniserProgrammesEtStressTest')
+    .addItem('8. Vérifier Judiciaire, Équipes & Référentiels', 'verifierReferentielsEtChangelog')
+    .addSeparator()
+    .addItem('📦 Générer uniquement Export_Public.json', 'genererExportJSON')
+    .addSeparator()
+    .addItem('🎨 Ajouter les colonnes d\'affichage (nuance, couleur, spectre)', 'ajouterColonnesAffichage')
+    .addToUi();
+}
+
+/**
+ * Alias de compatibilité avec les déclencheurs existants et appels frontend
+ */
+function syncTout() {
+  return toutMettreAJour();
+}
+
+function getObservatoireData() {
+  const ss = getSpreadsheet_();
+  return buildObservatoirePayload_(ss);
+}
+
+function exportAllObservatoireData() {
+  return genererExportJSON();
+}
+
+/**
+ * FONCTION MAÎTRE : Exécute la mise à jour complète des 19 onglets et régénère Export_Public.json
+ */
+function toutMettreAJour() {
+  const ss = getSpreadsheet_();
+  const rapport = [];
+  const startTime = new Date();
+
+  const etapes = [
+    { nom: 'Candidats & Arcom', fn: () => synchroniserCandidats(ss) },
+    { nom: 'Sondages T1 & T2', fn: () => synchroniserSondages(ss) },
+    { nom: 'Parrainages CC', fn: () => synchroniserParrainages(ss) },
+    { nom: 'Actus & Polémiques RSS', fn: () => synchroniserActus(ss) },
+    { nom: 'Axes Étendus', fn: () => recalculerAxesEtendus(ss) },
+    { nom: 'Audit Budgétaire & Qualité Éco', fn: () => recalculerAuditEtQualiteEco(ss) },
+    { nom: 'Programmes & StressTest Juridique', fn: () => synchroniserProgrammesEtStressTest(ss) },
+    { nom: 'Judiciaire, Équipes & Référentiels', fn: () => verifierReferentielsEtChangelog(ss) },
+    { nom: 'Silence Électoral', fn: () => verifierSilenceElectoral(ss) }
+  ];
+
+  etapes.forEach(etape => {
+    try {
+      const res = etape.fn();
+      rapport.push(`✅ ${etape.nom} : ${res || 'OK'}`);
+    } catch (err) {
+      Logger.log(`Erreur [${etape.nom}] : ${err.message}`);
+      rapport.push(`⚠️ ${etape.nom} : ${err.message}`);
+    }
+  });
+
+  // Horodatage dans l'onglet Configuration
+  const nowStr = Utilities.formatDate(new Date(), 'Europe/Paris', 'dd/MM/yyyy HH:mm:ss');
+  updateConfig_(ss, 'derniere_maj', nowStr);
+
+  // Génération obligatoire du nouveau Export_Public.json
+  const jsonInfo = genererExportJSON(ss);
+  rapport.push(`📦 JSON généré : ${jsonInfo.fileName} (${jsonInfo.candidatesCount} candidats)`);
+
+  const dureeSec = ((new Date() - startTime) / 1000).toFixed(1);
+  const resume = `Mise à jour v1.6 terminée en ${dureeSec}s :\n` + rapport.join('\n');
+  Logger.log(resume);
+
+  try {
+    SpreadsheetApp.getUi().alert('Observatoire 2027 (v1.6) — Synchronisation complète', resume, SpreadsheetApp.getUi().ButtonSet.OK);
+  } catch (e) {
+    // Exécution via déclencheur automatique (sans UI active)
+  }
+
+  return { ok: true, dureeSec, rapport, json: jsonInfo };
+}
+
+/**
+ * 1. ONGLET CANDIDATS : Synchronise les temps de parole Arcom et vérifie les champs clés
+ */
+function synchroniserCandidats(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const cfg = getConfigMap_(ss);
+  const sheet = ss.getSheetByName('Candidats');
+  if (!sheet) return 'Onglet Candidats absent';
+
+  const range = sheet.getDataRange();
+  const data = range.getValues();
+  if (data.length < 2) return 'Aucun candidat';
+
+  const headers = data[0].map(h => String(h).trim());
+  const idxNom = headers.indexOf('nom');
+  const idxArcom = headers.indexOf('arcom_temps_parole_min');
+  const idxStatut = headers.indexOf('statut_candidature');
+  if (idxNom === -1) return 'Colonne "nom" introuvable';
+
+  let updated = 0;
+  let arcomNormText = '';
+
+  if (cfg.url_arcom_datagouv) {
+    try {
+      const resp = UrlFetchApp.fetch(cfg.url_arcom_datagouv, { muteHttpExceptions: true });
+      if (resp.getResponseCode() === 200) {
+        arcomNormText = normalizeText_(resp.getContentText());
+      }
+    } catch (e) {
+      Logger.log('Flux Arcom non joignable : ' + e.message);
+    }
+  }
+
+  for (let i = 1; i < data.length; i++) {
+    const nom = String(data[i][idxNom] || '').trim();
+    if (!nom) continue;
+
+    if (idxStatut !== -1 && !data[i][idxStatut]) {
+      data[i][idxStatut] = 'Déclaré';
+      updated++;
+    }
+
+    if (arcomNormText && idxArcom !== -1) {
+      const normNom = normalizeText_(nom);
+      const regex = new RegExp(escapeRegex_(normNom) + '[^0-9]{0,40}([0-9]{1,4})\\s*(min|minutes)', 'i');
+      const match = arcomNormText.match(regex);
+      if (match && match[1]) {
+        const newVal = `${match[1]} min`;
+        if (data[i][idxArcom] !== newVal) {
+          data[i][idxArcom] = newVal;
+          updated++;
+        }
+      }
+    }
+  }
+
+  if (updated > 0) {
+    range.setValues(data);
+  }
+
+  return `${data.length - 1} candidats vérifiés (${updated} maj)`;
+}
+
+/**
+ * 2. ONGLETS SONDAGES & SONDAGES_TOUR2 : Met à jour les dates/sources et structure T1/T2
+ */
+function synchroniserSondages(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const s1 = ss.getSheetByName('Sondages');
+  const s2 = ss.getSheetByName('Sondages_Tour2');
+  if (!s1) return 'Onglet Sondages absent';
+
+  const range1 = s1.getDataRange();
+  const data1 = range1.getValues();
+  if (data1.length < 2) return '0 ligne T1';
+
+  const headers1 = data1[0].map(h => String(h).trim());
+  const idxNotice = headers1.indexOf('notice_commission_url');
+  let fixes = 0;
+
+  if (idxNotice !== -1) {
+    for (let i = 1; i < data1.length; i++) {
+      if (data1[i][0] && !data1[i][idxNotice]) {
+        data1[i][idxNotice] = 'https://www.commission-des-sondages.fr';
+        fixes++;
+      }
+    }
+  }
+
+  if (fixes > 0) {
+    range1.setValues(data1);
+  }
+
+  const countT2 = s2 ? Math.max(0, s2.getLastRow() - 1) : 0;
+  return `${Math.max(0, data1.length - 1)} lignes T1 vérifiées (${fixes} complétées), ${countT2} duels T2`;
+}
+
+/**
+ * 3. ONGLET PARRAINAGES : Synchronise avec le flux Conseil Constitutionnel / data.gouv.fr
+ */
+function synchroniserParrainages(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const cfg = getConfigMap_(ss);
+  const sheet = ss.getSheetByName('Parrainages');
+  const candSheet = ss.getSheetByName('Candidats');
+  if (!sheet || !candSheet) return 'Onglet Parrainages ou Candidats absent';
+
+  const candNomById = {};
+  const cData = candSheet.getDataRange().getValues();
+  const cHeaders = cData[0].map(h => String(h).trim());
+  const cIdxId = cHeaders.indexOf('id');
+  const cIdxNom = cHeaders.indexOf('nom');
+
+  for (let i = 1; i < cData.length; i++) {
+    if (cData[i][cIdxId]) {
+      candNomById[String(cData[i][cIdxId]).trim()] = normalizeText_(cData[i][cIdxNom]);
+    }
+  }
+
+  let apiRecords = null;
+  if (cfg.url_parrainages_datagouv) {
+    try {
+      const resp = UrlFetchApp.fetch(cfg.url_parrainages_datagouv, { muteHttpExceptions: true });
+      if (resp.getResponseCode() === 200) {
+        const parsed = JSON.parse(resp.getContentText());
+        apiRecords = Array.isArray(parsed) ? parsed : (parsed.data || parsed.records || null);
+      }
+    } catch (e) {
+      Logger.log('Flux Parrainages indisponible : ' + e.message);
+    }
+  }
+
+  const range = sheet.getDataRange();
+  const pData = range.getValues();
+  if (pData.length < 2) return 'Aucune ligne dans Parrainages';
+
+  const headers = pData[0].map(h => String(h).trim());
+  const idxId = headers.indexOf('candidat_id');
+  const idxValides = headers.indexOf('parrainages_valides_cc');
+  const idxStatut = headers.indexOf('statut_seuil_500');
+  const idxDate = headers.indexOf('date_maj');
+  const today = Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd');
+
+  let updated = 0;
+  for (let i = 1; i < pData.length; i++) {
+    const cid = String(pData[i][idxId] || '').trim();
+    if (!cid) continue;
+
+    if (apiRecords && candNomById[cid] && idxValides !== -1) {
+      const normNom = candNomById[cid];
+      const matches = apiRecords.filter(rec => normalizeText_(JSON.stringify(rec)).includes(normNom));
+      if (matches.length > 0) {
+        const explicitTotal = matches[0].total || matches[0].parrainages || matches[0].count;
+        pData[i][idxValides] = explicitTotal !== undefined ? Number(explicitTotal) : matches.length;
+      }
+    }
+
+    const valides = Number(pData[i][idxValides]) || 0;
+    if (idxStatut !== -1) {
+      if (valides >= 500) {
+        pData[i][idxStatut] = 'Seuil de 500 atteint (Qualifié)';
+      } else if (!pData[i][idxStatut]) {
+        pData[i][idxStatut] = `En cours (${valides}/500)`;
+      }
+    }
+    if (idxDate !== -1) {
+      pData[i][idxDate] = today;
+    }
+    updated++;
+  }
+
+  if (updated > 0) {
+    range.setValues(pData);
+  }
+
+  return `${updated} candidats actualisés (API data.gouv : ${apiRecords ? 'connectée' : 'en attente ouverture collecte'})`;
+}
+
+/**
+ * 4. ONGLET POLEMIQUES_DECLARATIONS : Veille automatique Google News RSS par candidat
+ */
+function synchroniserActus(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const candSheet = ss.getSheetByName('Candidats');
+  const polSheet = ss.getSheetByName('Polemiques_Declarations');
+  if (!candSheet || !polSheet) return 'Onglet manquant';
+
+  const candidats = getSheetData_(ss, 'Candidats').filter(c => c.statut_candidature !== 'Retiré');
+  const existing = polSheet.getDataRange().getValues();
+  const existingKeys = new Set();
+  const existingUrls = new Set();
+
+  for (let i = 1; i < existing.length; i++) {
+    existingKeys.add(normalizeText_(existing[i][0] + '|' + existing[i][3]));
+    if (existing[i][6]) existingUrls.add(String(existing[i][6]).trim());
+  }
+
+  const newRows = [];
+  candidats.forEach(cand => {
+    if (!cand.nom) return;
+    try {
+      const query = encodeURIComponent(`"${cand.nom}" présidentielle 2027`);
+      const rssUrl = `https://news.google.com/rss/search?q=${query}&hl=fr&gl=FR&ceid=FR:fr`;
+      const resp = UrlFetchApp.fetch(rssUrl, { muteHttpExceptions: true });
+      if (resp.getResponseCode() !== 200) return;
+
+      const xml = XmlService.parse(resp.getContentText());
+      const channel = xml.getRootElement().getChild('channel');
+      if (!channel) return;
+      const items = channel.getChildren('item').slice(0, 2);
+
+      items.forEach(item => {
+        const parsed = parseGoogleNewsItem_(item);
+        const key = normalizeText_(cand.id + '|' + parsed.titre);
+        if (!existingKeys.has(key) && !existingUrls.has(parsed.url) && parsed.titre) {
+          existingKeys.add(key);
+          if (parsed.url) existingUrls.add(parsed.url);
+
+          const typeActu = /polémique|critique|accus|enquête|affaire|contre|faute|scandale/i.test(parsed.titre)
+            ? 'Polémique'
+            : 'Déclaration';
+          newRows.push([
+            cand.id,
+            typeActu,
+            parsed.date,
+            parsed.titre,
+            'Actualité recueillie automatiquement via veille presse.',
+            parsed.source || 'Presse nationale',
+            parsed.url
+          ]);
+        }
+      });
+      Utilities.sleep(200);
+    } catch (e) {
+      Logger.log(`RSS erreur pour ${cand.nom} : ${e.message}`);
+    }
+  });
+
+  if (newRows.length > 0) {
+    polSheet.getRange(polSheet.getLastRow() + 1, 1, newRows.length, 7).setValues(newRows);
+  }
+  return `${newRows.length} nouvelles actualités ajoutées`;
+}
+
+/**
+ * 5. ONGLETS AXES_MARQUEURS -> AXES_ETENDUS : Calcule les moyennes pondérées par axe
+ */
+function recalculerAxesEtendus(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const marqueurs = getSheetData_(ss, 'Axes_Marqueurs');
+  const sheetEtendus = ss.getSheetByName('Axes_Etendus');
+  if (!sheetEtendus) return 'Onglet Axes_Etendus absent';
+
+  const range = sheetEtendus.getDataRange();
+  const data = range.getValues();
+  if (data.length < 2) return 'Aucune ligne dans Axes_Etendus';
+  const headers = data[0].map(h => String(h).trim());
+
+  const agg = {};
+  marqueurs.forEach(m => {
+    const cid = String(m.candidat_id || '').trim();
+    const axeNorm = normalizeText_(m.axe);
+    if (!cid || !axeNorm) return;
+
+    const s1 = parseFirstNumber_(m.score_analyste_1);
+    const s2 = parseFirstNumber_(m.score_analyste_2);
+    const poids = parseFirstNumber_(m.poids) || 1;
+    if (s1 === null && s2 === null) return;
+
+    const moy = (s1 !== null && s2 !== null) ? (s1 + s2) / 2 : (s1 !== null ? s1 : s2);
+    if (!agg[cid]) agg[cid] = {};
+    if (!agg[cid][axeNorm]) agg[cid][axeNorm] = { sum: 0, weight: 0 };
+    agg[cid][axeNorm].sum += moy * poids;
+    agg[cid][axeNorm].weight += poids;
+  });
+
+  let updatedCells = 0;
+  for (let r = 1; r < data.length; r++) {
+    const cid = String(data[r][0] || '').trim();
+    if (!cid || !agg[cid]) continue;
+
+    for (let c = 1; c < headers.length; c++) {
+      const colNorm = normalizeText_(headers[c]);
+      if (agg[cid][colNorm] && agg[cid][colNorm].weight > 0) {
+        const val = Math.round((agg[cid][colNorm].sum / agg[cid][colNorm].weight) * 10) / 10;
+        if (data[r][c] !== val) {
+          data[r][c] = val;
+          updatedCells++;
+        }
+      }
+    }
+  }
+
+  if (updatedCells > 0) {
+    range.setValues(data);
+  }
+
+  return `${updatedCells} scores d'axes recalculés depuis Axes_Marqueurs`;
+}
+
+/**
+ * 6. ONGLETS AUDIT_BUDGETAIRE + BENCHMARKS_MACROS -> QUALITE_ECONOMIQUE
+ */
+function recalculerAuditEtQualiteEco(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const auditSheet = ss.getSheetByName('Audit_Budgetaire');
+  const qualiteSheet = ss.getSheetByName('Qualite_Economique');
+  const benchmarks = getSheetData_(ss, 'Benchmarks_Macros');
+  if (!auditSheet || !qualiteSheet) return 'Onglets budgétaires absents';
+
+  const benchCroiss = benchmarks.find(b => b.code === 'UE_CROISS');
+  const refCroissanceUE = benchCroiss ? (parseFirstNumber_(benchCroiss.valeur_reference) || 1.2) : 1.2;
+
+  const aRange = auditSheet.getDataRange();
+  const aData = aRange.getValues();
+  const aHeaders = aData[0].map(h => String(h).trim());
+  const idxDep = aHeaders.indexOf('depenses_nouvelles_md_an');
+  const idxRec = aHeaders.indexOf('recettes_fiscales_md_an');
+  const idxEco = aHeaders.indexOf('economies_documentees_md_an');
+  const idxGain = aHeaders.indexOf('gains_hypothetiques_md_an');
+  const idxSolde = aHeaders.indexOf('solde_net_annuel_md');
+  const idxCroiss = aHeaders.indexOf('hypothese_croissance_pct');
+
+  const croissanceParCand = {};
+  let auditUpdated = 0;
+
+  for (let i = 1; i < aData.length; i++) {
+    const cid = String(aData[i][0] || '').trim();
+    if (!cid) continue;
+
+    const dep = idxDep !== -1 ? (parseFirstNumber_(aData[i][idxDep]) || 0) : 0;
+    const rec = idxRec !== -1 ? (parseFirstNumber_(aData[i][idxRec]) || 0) : 0;
+    const eco = idxEco !== -1 ? (parseFirstNumber_(aData[i][idxEco]) || 0) : 0;
+    const gain = idxGain !== -1 ? (parseFirstNumber_(aData[i][idxGain]) || 0) : 0;
+    const croiss = idxCroiss !== -1 ? parseFirstNumber_(aData[i][idxCroiss]) : null;
+    if (croiss !== null) croissanceParCand[cid] = croiss;
+
+    if (idxSolde !== -1 && (aData[i][idxSolde] === '' || aData[i][idxSolde] === null)) {
+      const solde = Math.round((dep - rec - eco - gain) * 10) / 10;
+      const formatted = (solde > 0 ? '+' : '') + solde.toFixed(1).replace('.', ',') + ' Md€';
+      aData[i][idxSolde] = formatted;
+      auditUpdated++;
+    }
+  }
+
+  if (auditUpdated > 0) {
+    aRange.setValues(aData);
+  }
+
+  const qRange = qualiteSheet.getDataRange();
+  const qData = qRange.getValues();
+  const qHeaders = qData[0].map(h => String(h).trim());
+  const idxCred = qHeaders.indexOf('score_credibilite_macro');
+  const idxDette = qHeaders.indexOf('score_soutenable_dette');
+  const idxReal = qHeaders.indexOf('score_realisme_recettes');
+  const idxGlob = qHeaders.indexOf('indice_global_qualite');
+  const idxEcart = qHeaders.indexOf('ecart_croissance_vs_ue');
+
+  let qualiteUpdated = 0;
+  for (let i = 1; i < qData.length; i++) {
+    const cid = String(qData[i][0] || '').trim();
+    if (!cid) continue;
+
+    const s1 = idxCred !== -1 ? parseFirstNumber_(qData[i][idxCred]) : null;
+    const s2 = idxDette !== -1 ? parseFirstNumber_(qData[i][idxDette]) : null;
+    const s3 = idxReal !== -1 ? parseFirstNumber_(qData[i][idxReal]) : null;
+
+    if (idxGlob !== -1 && s1 !== null && s2 !== null && s3 !== null) {
+      const moy = Math.round(((s1 + s2 + s3) / 3) * 10) / 10;
+      if (qData[i][idxGlob] !== moy) {
+        qData[i][idxGlob] = moy;
+        qualiteUpdated++;
+      }
+    }
+
+    if (idxEcart !== -1 && croissanceParCand[cid] !== undefined) {
+      const ecart = Math.round((croissanceParCand[cid] - refCroissanceUE) * 10) / 10;
+      const ecartStr = (ecart >= 0 ? '+' : '') + ecart.toFixed(1).replace('.', ',') + ' pt';
+      if (qData[i][idxEcart] !== ecartStr) {
+        qData[i][idxEcart] = ecartStr;
+        qualiteUpdated++;
+      }
+    }
+  }
+
+  if (qualiteUpdated > 0) {
+    qRange.setValues(qData);
+  }
+
+  return `Audit (${auditUpdated} soldes), Qualité Éco (${qualiteUpdated} champs recalculés vs UE ${refCroissanceUE}%)`;
+}
+
+/**
+ * 7. ONGLETS PROGRAMMES, PROPOSITIONS & STRESSTEST_JURIDIQUE
+ */
+function synchroniserProgrammesEtStressTest(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const propositions = getSheetData_(ss, 'Propositions');
+  const stressSheet = ss.getSheetByName('StressTest_Juridique');
+  const judMap = {};
+  getSheetData_(ss, 'Judiciaire_CNCCFP').forEach(j => {
+    if (!judMap[j.candidat_id]) judMap[j.candidat_id] = j.resume_factuel;
+  });
+
+  if (!stressSheet) return 'Onglet StressTest_Juridique absent';
+
+  const existingStress = stressSheet.getDataRange().getValues();
+  const existingKeys = new Set();
+  for (let i = 1; i < existingStress.length; i++) {
+    existingKeys.add(normalizeText_(existingStress[i][0] + '|' + existingStress[i][1]));
+  }
+
+  const toAdd = [];
+  propositions.forEach(p => {
+    const key = normalizeText_(p.candidat_id + '|' + p.titre_mesure);
+    if (!existingKeys.has(key) && p.candidat_id && p.titre_mesure) {
+      existingKeys.add(key);
+      const badge = String(p.badge_juridique || '');
+      const risque = /constitutionnelle|européenne|inconstitutionnel/i.test(badge) ? 'Élevé' : 'Modéré';
+      toAdd.push([
+        p.candidat_id,
+        p.titre_mesure,
+        p.theme || '',
+        badge,
+        p.explication_juridique || '',
+        risque,
+        judMap[p.candidat_id] || 'Analyse de conformité constitutionnelle et conventionnelle requise',
+        p.source_url || ''
+      ]);
+    }
+  });
+
+  if (toAdd.length > 0) {
+    stressSheet.getRange(stressSheet.getLastRow() + 1, 1, toAdd.length, 8).setValues(toAdd);
+  }
+
+  return `${propositions.length} propositions contrôlées (${toAdd.length} ajoutées au StressTest)`;
+}
+
+/**
+ * 8. ONGLETS JUDICIAIRE_CNCCFP, EQUIPE_CAMPAGNE, THINKTANKS, BENCHMARKS, DEMANDES_FEATURES, CHANGELOG
+ */
+function verifierReferentielsEtChangelog(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const ongletsControles = [
+    'Judiciaire_CNCCFP',
+    'Equipe_Campagne',
+    'ThinkTanks',
+    'Benchmarks_Macros',
+    'Demandes_Features',
+    'Changelog'
+  ];
+
+  const resume = ongletsControles.map(nom => {
+    const sh = ss.getSheetByName(nom);
+    const nb = sh ? Math.max(0, sh.getLastRow() - 1) : 0;
+    return `${nom}(${nb})`;
+  });
+
+  return resume.join(', ');
+}
+
+/**
+ * 9. SILENCE ÉLECTORAL : Vérifie les dates du 1er et 2nd tour dans Configuration
+ */
+function verifierSilenceElectoral(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const cfg = getConfigMap_(ss);
+  const force = String(cfg.silence_force || 'AUTO').toUpperCase();
+  if (force === 'OUI') return 'Silence électoral FORCÉ (OUI)';
+  if (force === 'NON') return 'Silence électoral DÉSACTIVÉ (NON)';
+
+  const now = new Date();
+  const t1 = parseConfigDate_(cfg.date_tour_1);
+  const t2 = parseConfigDate_(cfg.date_tour_2);
+
+  const estEnSilence = (dateTour) => {
+    if (!dateTour || isNaN(dateTour.getTime())) return false;
+    const debutSilence = new Date(dateTour.getTime() - 24 * 3600 * 1000);
+    const finSilence = new Date(dateTour.getTime() + 20 * 3600 * 1000);
+    return now >= debutSilence && now <= finSilence;
+  };
+
+  const actif = estEnSilence(t1) || estEnSilence(t2);
+  return actif ? 'Silence électoral ACTIF' : 'Mode normal (hors silence électoral)';
+}
+
+/**
+ * 10. CONSOLIDATION DES 19 ONGLETS EN PAYLOAD UNIFIÉ
+ */
+function buildObservatoirePayload_(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+
+  const config = getSheetData_(ss, 'Configuration');
+  const candidats = getSheetData_(ss, 'Candidats');
+  const axesMarqueurs = getSheetData_(ss, 'Axes_Marqueurs');
+  const axesEtendus = getSheetData_(ss, 'Axes_Etendus');
+  const programmes = getSheetData_(ss, 'Programmes');
+  const propositions = getSheetData_(ss, 'Propositions');
+  const auditBudgetaire = getSheetData_(ss, 'Audit_Budgetaire');
+  const qualiteEco = getSheetData_(ss, 'Qualite_Economique');
+  const stressTest = getSheetData_(ss, 'StressTest_Juridique');
+  const sondages = getSheetData_(ss, 'Sondages');
+  const sondagesTour2 = getSheetData_(ss, 'Sondages_Tour2');
+  const parrainages = getSheetData_(ss, 'Parrainages');
+  const thinkTanks = getSheetData_(ss, 'ThinkTanks');
+  const judiciaire = getSheetData_(ss, 'Judiciaire_CNCCFP');
+  const changelog = getSheetData_(ss, 'Changelog');
+  const equipe = getSheetData_(ss, 'Equipe_Campagne');
+  const polemiques = getSheetData_(ss, 'Polemiques_Declarations');
+  const benchmarks = getSheetData_(ss, 'Benchmarks_Macros');
+  const features = getSheetData_(ss, 'Demandes_Features');
+
+  const sondagesTries = [...sondages].sort((a, b) => {
+    const da = a.date_sondage ? new Date(a.date_sondage).getTime() : 0;
+    const db = b.date_sondage ? new Date(b.date_sondage).getTime() : 0;
+    return db - da;
+  });
+
+  const candidatesEnriched = candidats.map(c => {
+    const cid = c.id;
+    const sond = sondagesTries.find(s => s.candidat_id === cid) || {};
+    const parr = parrainages.find(p => p.candidat_id === cid) || {};
+    const audit = auditBudgetaire.find(a => a.candidat_id === cid) || {};
+    const qual = qualiteEco.find(q => q.candidat_id === cid) || {};
+    const prog = programmes.find(p => p.candidat_id === cid) || null;
+    const axEt = axesEtendus.find(ax => ax.candidat_id === cid) || null;
+
+    return {
+      id: cid,
+      name: c.nom || '',
+      parti: c.parti || '',
+      statut: c.statut_candidature || 'Déclaré',
+      age: parseFirstNumber_(c.age),
+      formation: c.formation || '',
+      metier: c.metier_origine || '',
+      mandats: c.mandats_cles || '',
+      hatvpUrl: c.hatvp_url || '',
+      hatvpQualite: c.hatvp_qualite || '',
+      patrimoineDeclare: c.patrimoine_declare || '',
+      assiduite: parseFirstNumber_(c.assiduite_parlement_pct) || 0,
+      tempsParole: parseFirstNumber_(c.arcom_temps_parole_min) || 0,
+      photoUrl: c.photo_url || '',
+      logoPartiUrl: c.logo_parti_url || '',
+      bloc: c.bloc || '',
+      blocKey: c.bloc_key || '',
+      nuance: c.nuance || '',
+      color: c.couleur || '',
+      spectre: parseFirstNumber_(c.spectre),
+      poll: parseFirstNumber_(sond.intention_tour_1_pct),
+      pollInstitut: sond.institut || '',
+      pollMarge: parseFirstNumber_(sond.marge_erreur_pct),
+      pollDate: formatDateVal_(sond.date_sondage),
+      sondagesHistorique: sondagesTries.filter(s => s.candidat_id === cid),
+      parrainagesValides: parseFirstNumber_(parr.parrainages_valides_cc) || 0,
+      parrainagesRevendiques: parseFirstNumber_(parr.parrainages_revendiques) || 0,
+      nbDepartements: parseFirstNumber_(parr.nb_departements_couverts) || 0,
+      maxParDepartement: parseFirstNumber_(parr.max_par_departement) || 0,
+      parrainagesStatut: parr.statut_seuil_500 || '',
+      axes: axesMarqueurs.filter(a => a.candidat_id === cid),
+      axesEtendus: axEt,
+      ecoScore: parseFirstNumber_(qual.indice_global_qualite),
+      solde: parseFirstNumber_(audit.solde_net_annuel_md),
+      depenses: parseFirstNumber_(audit.depenses_nouvelles_md_an),
+      recettes: parseFirstNumber_(audit.recettes_fiscales_md_an) ?? '',
+      economies: parseFirstNumber_(audit.economies_documentees_md_an) ?? '',
+      dette2032: parseFirstNumber_(audit.dette_pib_2032_pct),
+      croissanceHyp: parseFirstNumber_(audit.hypothese_croissance_pct),
+      inflationHyp: parseFirstNumber_(audit.hypothese_inflation_pct),
+      verdictAudit: qual.verdict_audit || '',
+      programme: prog,
+      propositions: propositions.filter(p => p.candidat_id === cid),
+      juridique: judiciaire.filter(j => j.candidat_id === cid),
+      stressTestJuridique: stressTest.filter(st => st.candidat_id === cid),
+      equipeCampagne: equipe.filter(eq => eq.candidat_id === cid),
+      polemiques: polemiques.filter(pol => pol.candidat_id === cid)
+    };
+  });
+
+  const nowIso = new Date().toISOString();
+  const configPublique = config.filter(r => APP_CONFIG.PRIVATE_CONFIG_KEYS.indexOf(String(r.Parametre).trim()) === -1);
+  const featuresPubliques = features.map(f => {
+    const copie = Object.assign({}, f);
+    APP_CONFIG.PRIVATE_FIELDS.forEach(k => delete copie[k]);
+    return copie;
+  });
+  return serialiserDates_({
+    ok: true,
+    meta: {
+      projet: APP_CONFIG.PROJECT_NAME,
+      version: APP_CONFIG.VERSION,
+      generated_at: nowIso,
+      derniere_mise_a_jour: nowIso.slice(0, 10)
+    },
+    config: configPublique,
+    candidates: candidatesEnriched,
+    axesEtendus,
+    sondagesTour2,
+    benchmarks,
+    features: featuresPubliques,
+    thinkTanks,
+    changelog
+  });
+}
+
+/**
+ * Convertit récursivement les dates Sheets en texte heure de Paris
+ * (yyyy-MM-dd, ou yyyy-MM-dd HH:mm si une heure est présente).
+ */
+function serialiserDates_(val) {
+  if (val instanceof Date) {
+    if (isNaN(val.getTime())) return '';
+    const heure = Utilities.formatDate(val, 'Europe/Paris', 'HH:mm');
+    return Utilities.formatDate(val, 'Europe/Paris', heure === '00:00' ? 'yyyy-MM-dd' : 'yyyy-MM-dd HH:mm');
+  }
+  if (Array.isArray(val)) return val.map(serialiserDates_);
+  if (val && typeof val === 'object') {
+    const out = {};
+    Object.keys(val).forEach(k => { out[k] = serialiserDates_(val[k]); });
+    return out;
+  }
+  return val;
+}
+
+/**
+ * Ajoute à l'onglet Candidats les colonnes utilisées par le site pour l'affichage :
+ *  - nuance  : code de la grille des nuances (EXG, COM, FI, SOC, VEC, ECO, DVG, DIV, ENS, HOR, LR, DVD, DSV, REC, RN)
+ *  - couleur : couleur hexadécimale (#rrggbb)
+ *  - spectre : position gauche → droite dans l'hémicycle (0 à 100). Laisser vide = ordre de la grille des nuances.
+ * Les colonnes existantes ne sont jamais modifiées ; seules les cellules vides sont pré-remplies
+ * avec les valeurs provisoires affichées par le site (à vérifier).
+ */
+function ajouterColonnesAffichage() {
+  const ss = getSpreadsheet_();
+  const sheet = ss.getSheetByName('Candidats');
+  if (!sheet) return 'Onglet Candidats absent';
+  const defauts = {
+    cand_01: ['RN', '#1e3a8a'], cand_02: ['FI', '#dc2626'], cand_03: ['HOR', '#0284c7'], cand_04: ['SOC', '#e11d48'],
+    cand_05: ['DVD', '#2563eb'], cand_06: ['ENS', '#f59e0b'], cand_07: ['LR', '#1d4ed8'], cand_08: ['REC', '#312e81'],
+    cand_09: ['COM', '#b91c1c'], cand_10: ['DIV', '#0f766e'], cand_11: ['DIV', '#7c3aed'], cand_12: ['VEC', '#16a34a'],
+    cand_13: ['LR', '#64748b'], cand_14: ['DVG', '#9f1239'], cand_15: ['DVD', '#0369a1'], cand_16: ['DSV', '#4338ca'],
+    cand_17: ['EXG', '#991b1b'], cand_18: ['DSV', '#b45309'], cand_19: ['ECO', '#059669'], cand_20: ['DSV', '#1e40af'],
+    cand_21: ['DSV', '#0e7490']
+  };
+  let headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(h => String(h).trim());
+  ['nuance', 'couleur', 'spectre'].forEach(col => {
+    if (headers.indexOf(col) === -1) {
+      sheet.getRange(1, headers.length + 1).setValue(col);
+      headers.push(col);
+    }
+  });
+  const data = sheet.getDataRange().getValues();
+  const idxId = headers.indexOf('id');
+  const idxNuance = headers.indexOf('nuance');
+  const idxCouleur = headers.indexOf('couleur');
+  let remplis = 0;
+  for (let i = 1; i < data.length; i++) {
+    const d = defauts[String(data[i][idxId]).trim()];
+    if (!d) continue;
+    if (!data[i][idxNuance]) { sheet.getRange(i + 1, idxNuance + 1).setValue(d[0]); remplis++; }
+    if (!data[i][idxCouleur]) { sheet.getRange(i + 1, idxCouleur + 1).setValue(d[1]); remplis++; }
+  }
+  const msg = `Colonnes nuance / couleur / spectre présentes ; ${remplis} cellule(s) vide(s) pré-remplie(s). Vérifiez les valeurs puis relancez « Générer Export_Public.json ».`;
+  try { SpreadsheetApp.getUi().alert(msg); } catch (e) { /* exécution sans interface */ }
+  return msg;
+}
+
+/**
+ * 11. GÉNÉRATION DU FICHIER DRIVE EXPORT_PUBLIC.JSON
+ */
+function genererExportJSON(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  const payload = buildObservatoirePayload_(ss);
+  const jsonString = JSON.stringify(payload, null, 2);
+
+  const folders = DriveApp.getFoldersByName(APP_CONFIG.FOLDER_NAME);
+  const targetFolder = folders.hasNext() ? folders.next() : DriveApp.createFolder(APP_CONFIG.FOLDER_NAME);
+  const existingFiles = targetFolder.getFilesByName(APP_CONFIG.JSON_FILENAME);
+
+  if (existingFiles.hasNext()) {
+    existingFiles.next().setContent(jsonString);
+  } else {
+    targetFolder.createFile(APP_CONFIG.JSON_FILENAME, jsonString, MimeType.PLAIN_TEXT);
+  }
+
+  return {
+    fileName: APP_CONFIG.JSON_FILENAME,
+    candidatesCount: payload.candidates.length,
+    generatedAt: payload.meta.generated_at,
+    jsonString
+  };
+}
+
+/**
+ * 12. POINTS D'ENTRÉE WEB APP (HTML, JSON, JSONP & POST BOÎTE À IDÉES)
+ */
+function doGet(e) {
+  const params = (e && e.parameter) || {};
+  const ss = getSpreadsheet_();
+
+  if (params.format === 'json' || params.callback) {
+    const payload = buildObservatoirePayload_(ss);
+    const jsonStr = JSON.stringify(payload);
+    if (params.callback) {
+      const safeCb = String(params.callback).replace(/[^a-zA-Z0-9_$]/g, '');
+      return ContentService.createTextOutput(`${safeCb}(${jsonStr});`)
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return ContentService.createTextOutput(jsonStr)
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // Le site est servi par GitHub Pages : la Web App ne sert plus que les données.
+  const url = APP_CONFIG.SITE_URL;
+  return HtmlService.createHtmlOutput(
+    `<p style="font-family:sans-serif">Observatoire Présidentielle 2027 — API de données ${APP_CONFIG.VERSION}.</p>` +
+    `<p style="font-family:sans-serif"><a href="${url}" target="_top">Ouvrir le site</a> · ` +
+    `<a href="?format=json" target="_top">Données JSON</a></p>`
+  ).setTitle('Observatoire Présidentielle 2027 — ' + APP_CONFIG.VERSION);
+}
+
+function doPost(e) {
+  try {
+    const body = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
+    const ss = getSpreadsheet_();
+
+    if (body.action === 'add_feature') {
+      let sh = ss.getSheetByName('Demandes_Features');
+      if (!sh) sh = ss.insertSheet('Demandes_Features');
+      if (sh.getLastRow() === 0) {
+        sh.appendRow(['id_demande', 'date', 'auteur_email', 'categorie', 'titre', 'description', 'statut', 'reponse_admin']);
+      }
+      const id = 'FEAT-' + String(Math.max(1, sh.getLastRow())).padStart(3, '0');
+      sh.appendRow([
+        id,
+        new Date().toISOString().slice(0, 10),
+        body.auteur_email || 'visiteur@observatoire2027.fr',
+        body.categorie || 'Suggestion',
+        body.titre || '',
+        body.description || '',
+        'En attente',
+        ''
+      ]);
+      genererExportJSON(ss);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, id_demande: id }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (body.action === 'update_feature_status') {
+      const sh = ss.getSheetByName('Demandes_Features');
+      if (sh && sh.getLastRow() > 1) {
+        const vals = sh.getDataRange().getValues();
+        for (let r = 1; r < vals.length; r++) {
+          if (String(vals[r][0]) === String(body.id_demande)) {
+            sh.getRange(r + 1, 7).setValue(body.statut || 'En attente');
+            break;
+          }
+        }
+      }
+      genererExportJSON(ss);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Action inconnue' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+/* ==========================================================================
+   FONCTIONS UTILITAIRES INTERNES
+   ========================================================================== */
+
+function getSpreadsheet_() {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  const files = DriveApp.getFilesByName(APP_CONFIG.SPREADSHEET_NAME);
+  if (files.hasNext()) return SpreadsheetApp.open(files.next());
+  throw new Error(`Feuille de calcul "${APP_CONFIG.SPREADSHEET_NAME}" introuvable.`);
+}
+
+function getSheetData_(ss, sheetName) {
+  const sheet = ss.getSheetByName(sheetName);
+  if (!sheet) return [];
+  const values = sheet.getDataRange().getValues();
+  if (values.length < 2) return [];
+  const headers = values[0].map(h => String(h).trim());
+  const rows = [];
+
+  for (let i = 1; i < values.length; i++) {
+    const row = values[i];
+    if (row.every(cell => cell === '' || cell === null)) continue;
+    const obj = {};
+    headers.forEach((h, idx) => {
+      if (h) obj[h] = row[idx];
+    });
+    rows.push(obj);
+  }
+  return rows;
+}
+
+function getConfigMap_(ss) {
+  const map = {};
+  getSheetData_(ss, 'Configuration').forEach(r => {
+    if (r.Parametre) map[String(r.Parametre).trim()] = r.Valeur;
+  });
+  return map;
+}
+
+function updateConfig_(ss, paramName, newValue) {
+  const sheet = ss.getSheetByName('Configuration');
+  if (!sheet) return;
+  const data = sheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]).trim() === paramName) {
+      sheet.getRange(i + 1, 2).setValue(newValue);
+      return;
+    }
+  }
+  sheet.appendRow([paramName, newValue, 'Mise à jour automatique']);
+}
+
+function parseConfigDate_(val) {
+  if (!val) return null;
+  if (val instanceof Date) return val;
+  const str = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return new Date(str + 'T00:00:00');
+  const d = new Date(str);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function formatDateVal_(val) {
+  if (!val) return '';
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, 'Europe/Paris', 'yyyy-MM-dd');
+  }
+  return String(val);
+}
+
+function normalizeText_(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9|]+/g, ' ')
+    .trim();
+}
+
+function escapeRegex_(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function parseFirstNumber_(val) {
+  if (val === '' || val === null || val === undefined) return null;
+  if (val instanceof Date) return null; // cellule numérique convertie en date par Sheets : à corriger dans la BDD
+  if (typeof val === 'number') return isNaN(val) ? null : val;
+  const cleaned = String(val).replace(/\s/g, '').replace(',', '.');
+  const match = cleaned.match(/[+-]?\d+(\.\d+)?/);
+  return match ? parseFloat(match[0]) : null;
+}
+
+function parseGoogleNewsItem_(item) {
+  const rawTitle = item.getChildText('title') || '';
+  const link = item.getChildText('link') || '';
+  const pubDate = item.getChildText('pubDate') || '';
+  const sourceEl = item.getChild('source');
+  const source = sourceEl ? sourceEl.getText() : '';
+
+  const parts = rawTitle.split(' - ');
+  const titre = parts.length > 1 ? parts.slice(0, -1).join(' - ').trim() : rawTitle.trim();
+  const dateObj = pubDate ? new Date(pubDate) : new Date();
+  const dateStr = isNaN(dateObj.getTime())
+    ? Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd')
+    : Utilities.formatDate(dateObj, 'Europe/Paris', 'yyyy-MM-dd');
+
+  return { titre, url: link, date: dateStr, source };
+}

@@ -1,1 +1,64 @@
-# observatoire-2027
+# Observatoire Présidentielle 2027
+
+Site de suivi **factuel** de l'élection présidentielle française de 2027 : candidats, programmes, sondages publiés, parrainages, situation judiciaire, sources. Chaque donnée provient de la base `BDD_Candidats_2027` et renvoie à sa source.
+
+Site public : https://rjeandin.github.io/observatoire-2027/
+
+## Architecture (v1.5)
+
+```
+Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
+      │
+      ▼
+Apps Script  apps-script/Code.gs  (v1.6)
+  • menu « Observatoire 2027 » : synchronisations + génération du JSON
+  • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
+      │
+      ├──► GitHub Actions (toutes les heures) → data/Export_Public.json
+      │
+      ▼
+GitHub Pages  (ce dépôt)
+  index.html               structure de la page, sans données (≈ 22 Ko au lieu de 281 Ko)
+  assets/css/app.css       styles
+  assets/js/config.js      réglages : URL Web App, grille des nuances, couleurs par défaut
+  assets/js/utils.js       fonctions communes (échappement HTML, dates en heure de Paris…)
+  assets/js/data.js        chargement : instantané puis Web App, barre de progression
+  assets/js/selection.js   barre de sélection globale + mini-fiche
+  assets/js/hemicycle.js   hémicycle 5 arcs
+  assets/js/app.js         rendu des onglets
+  data/Export_Public.json  instantané des données
+```
+
+Au chargement, le site affiche immédiatement `data/Export_Public.json`, puis interroge la Web App ; si elle répond avec des données plus récentes, la page se met à jour. Le bouton **↻ Actualiser** relance l'interrogation de la Web App.
+
+## Mettre à jour les données
+
+1. Modifier la spreadsheet `BDD_Candidats_2027`.
+2. Menu **🗳️ Observatoire 2027 → Tout mettre à jour + Générer JSON** (ou attendre le déclencheur).
+3. Le site lit la Web App en direct ; l'instantané GitHub est rafraîchi dans l'heure (ou tout de suite : onglet *Actions* → *Rafraîchir les données* → *Run workflow*).
+
+## Colonnes d'affichage (onglet Candidats)
+
+| Colonne   | Rôle | Si vide |
+|-----------|------|---------|
+| `nuance`  | code de la grille des nuances (EXG, COM, FI, SOC, VEC, ECO, DVG, DIV, ENS, HOR, LR, DVD, DSV, REC, RN) | valeur provisoire de `assets/js/config.js` |
+| `couleur` | couleur `#rrggbb` du candidat | valeur provisoire de `assets/js/config.js` |
+| `spectre` | position gauche → droite dans l'hémicycle (0 à 100) | ordre de la grille des nuances |
+
+Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-remplit `nuance` / `couleur` avec les valeurs provisoires, à vérifier.
+
+## Versions
+
+| Composant | Version | Date |
+|-----------|---------|------|
+| Site (index.html + assets) | v1.5 | 2026-12-08 |
+| Apps Script (Code.gs) | v1.6 | 2026-12-08 |
+
+### Site v1.5
+- Code séparé des données (la page ne contient plus la base intégrée).
+- Menu : barre de défilement visible, flèches ‹ ›, molette de la souris.
+- Barre de sélection globale (Top 8 / Tous / Aucun, tri, tiroir dépliable), appliquée à tous les onglets et au comparateur, mémorisée dans le navigateur.
+- Hémicycle 5 arcs avec mini-fiche au survol, ouverture de la fiche au clic, filtre par nuance.
+- Barre de progression et indication de la source des données affichées.
+- Sécurité : échappement HTML des textes externes (titres RSS…), liens limités à http(s).
+- Dates affichées en heure de Paris (fin du décalage d'un jour).

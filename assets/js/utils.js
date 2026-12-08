@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Observatoire Présidentielle 2027 — Fonctions utilitaires partagées
+   Version : v1.5 (2026-12-08)
+   ========================================================================== */
+
+/** Échappe le texte avant insertion HTML (les titres RSS et la BDD sont des données externes). */
+function esc(v) {
+  return String(v === null || v === undefined ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/** URL sûre (http/https uniquement), sinon "#". */
+function safeUrl(u) {
+  const s = String(u || "").trim();
+  return /^https?:\/\//i.test(s) ? esc(s) : "#";
+}
+
+/** Valeur affichable : "—" si vide. */
+function dash(v, suffix = "") {
+  return v === null || v === undefined || v === "" ? "—" : esc(v) + suffix;
+}
+
+function fmtNum(v, digits = 1) {
+  if (v === null || v === undefined || v === "" || isNaN(Number(v))) return "—";
+  return Number(v).toLocaleString("fr-FR", { maximumFractionDigits: digits });
+}
+
+function signed(v) {
+  if (v === null || v === undefined || isNaN(Number(v))) return "—";
+  return (Number(v) > 0 ? "+" : "") + fmtNum(v);
+}
+
+/** Date affichée en heure de Paris (les dates Sheets arrivent en UTC : 2026-07-06T22:00Z = 07/07). */
+function formatDateFr(dStr) {
+  if (!dStr) return "—";
+  const d = new Date(dStr);
+  if (isNaN(d.getTime())) return esc(dStr);
+  return d.toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+function getInitials(name) {
+  return String(name || "?").split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase();
+}
+
+function avatarHtml(c, size = 56) {
+  const initials = esc(getInitials(c.name));
+  const bg = esc(c.color || "#1e3a8a");
+  if (c.photoUrl) {
+    return `<div style="position:relative; width:${size}px; height:${size}px; flex-shrink:0;">
+      <img src="${safeUrl(c.photoUrl)}" alt="${esc(c.name)}" class="avatar" loading="lazy" style="width:${size}px; height:${size}px;"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <div class="avatar" style="display:none; width:${size}px; height:${size}px; background:${bg};">${initials}</div>
+    </div>`;
+  }
+  return `<div class="avatar" style="width:${size}px; height:${size}px; background:${bg};">${initials}</div>`;
+}
+
+function getConfigVal(key) {
+  const item = ((APP_DATA && APP_DATA.config) || []).find(c => c.Parametre === key);
+  return item ? item.Valeur : "";
+}
+
+function allCandidates() {
+  return (APP_DATA && APP_DATA.candidates) || [];
+}
+
+function candById(id) {
+  return allCandidates().find(c => c.id === id);
+}
+
+function isDeclared(c) {
+  return c.statut === "Déclaré";
+}
+
+let silenceOverride = false;
+
+function isElectoralSilenceActive() {
+  if (silenceOverride) return false;
+  const force = String(getConfigVal("silence_force") || "AUTO").toUpperCase();
+  if (force === "OUI") return true;
+  if (force === "NON") return false;
+  const now = new Date();
+  return ["date_tour_1", "date_tour_2"].some(k => {
+    const v = getConfigVal(k);
+    if (!v) return false;
+    const t = new Date(String(v).slice(0, 10) + "T00:00:00");
+    if (isNaN(t)) return false;
+    return now >= new Date(t.getTime() - 24 * 3600e3) && now <= new Date(t.getTime() + 20 * 3600e3);
+  });
+}
+
+function pollText(c, withMargin = false) {
+  if (isElectoralSilenceActive()) return "Masqué";
+  if (c.poll === null || c.poll === undefined) return "—";
+  return fmtNum(c.poll) + " %" + (withMargin && c.pollMarge !== null ? ` (±${fmtNum(c.pollMarge)})` : "");
+}
+
+function ecoText(c) {
+  if (c.ecoScoreInvalid) return "Donnée invalide";
+  return c.ecoScore === null ? "—" : fmtNum(c.ecoScore) + " / 10";
+}

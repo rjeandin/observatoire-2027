@@ -1,0 +1,64 @@
+# ==========================================================================
+# Observatoire Présidentielle 2027 — Rafraîchissement de l'instantané des données
+# Version : v1.5 (2026-12-08)
+#
+# Toutes les heures (et à la demande via l'onglet Actions → Run workflow) :
+#   1. interroge la Web App Apps Script (?format=json)
+#   2. vérifie que la réponse est un JSON valide contenant des candidats
+#   3. retire les champs privés par sécurité (admin_email, auteur_email)
+#   4. enregistre data/Export_Public.json et le commit uniquement s'il a changé
+# Le site (GitHub Pages) lit ce fichier en premier : affichage rapide même si
+# la Web App est lente ou indisponible.
+# ==========================================================================
+name: Rafraîchir les données
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      WEBAPP_URL: https://script.google.com/macros/s/AKfycbw3sFGlK-jzK7BztFXPl8QtmJ2Pm_rDwo7bF6XdTRw3swlLSs2hVqCh9pZyX3WB_oj8Dw/exec
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Télécharger le JSON depuis la Web App
+        run: |
+          curl -fsSL --retry 3 --retry-delay 10 --max-time 120 "$WEBAPP_URL?format=json" -o /tmp/raw.json
+          jq -e '.candidates | length > 0' /tmp/raw.json > /dev/null
+
+      - name: Nettoyer et comparer
+        id: diff
+        run: |
+          jq '
+            .config = ((.config // []) | map(select(.Parametre != "admin_email")))
+            | .features = ((.features // []) | map(del(.auteur_email)))
+          ' /tmp/raw.json > /tmp/clean.json
+          # On ignore l'horodatage de génération pour ne committer que les vrais changements
+          if [ -f data/Export_Public.json ] && \
+             diff -q <(jq -S 'del(.meta.generated_at, .meta.derniere_mise_a_jour)' data/Export_Public.json) \
+                     <(jq -S 'del(.meta.generated_at, .meta.derniere_mise_a_jour)' /tmp/clean.json) > /dev/null; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            jq --indent 1 . /tmp/clean.json > data/Export_Public.json
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "observatoire-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/Export_Public.json
+          git commit -m "Données : instantané $(jq -r '.meta.generated_at' data/Export_Public.json)"
+          git push
