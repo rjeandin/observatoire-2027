@@ -1,0 +1,142 @@
+/* =========================================================================
+   v2.3 — Onglet « Calendrier & voter » + bandeau « Par où commencer ? »
+   Contenu factuel, daté et sourcé (pas de données candidat : celles-ci
+   restent dans la base Google Sheets). Mise à jour : 08/12/2026.
+   ========================================================================= */
+
+const CAL_UPDATED = "2026-12-08";
+
+const WP_CANDIDATURES = "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027";
+const WP_ELECTION = "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027";
+const SP_DATES = "https://www.service-public.gouv.fr/particuliers/actualites/A15053";
+const SP_INSCRIPTION = "https://www.service-public.gouv.fr/particuliers/vosdroits/F1367";
+const SP_PROCURATION = "https://www.service-public.gouv.fr/particuliers/vosdroits/F1604";
+const SP_PROCHAINES = "https://www.service-public.gouv.fr/particuliers/vosdroits/F1939";
+const PARRAINAGES_2027 = "https://blog.landot-avocats.net/2026/11/30/parrainages-2027-la-chasse-aux-500-signatures-est-ouverte-ou-presque-2/";
+const ARCOM_2027 = "https://www.vie-publique.fr/en-bref/305421-presidentielle-2027-recommandations-arcom-sur-le-temps-de-par";
+
+/* Étapes officielles (date ISO de fin si période) */
+const CAL_EVENTS = [
+  { d: "2026-07-01", t: "Dates du scrutin fixées en Conseil des ministres", x: "1er tour le 18 avril, 2nd tour le 2 mai 2027.", src: SP_DATES },
+  { d: "2026-12-13", from: "2026-12-10", t: "Vote des adhérents des Écologistes", x: "Sur la proposition de Marine Tondelier de retirer sa candidature après un accord avec LFI.", src: "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/01/marine-tondelier-ouvre-la-voie-a-son-retrait-de-la-presidentielle-de-2027_6816915_6205049.html", campagne: true },
+  { d: "2027-01-04", t: "Début de la période d'équité du temps de parole", x: "Recommandations de l'Arcom pour la radio, la télévision et désormais les grands créateurs de contenus.", src: ARCOM_2027 },
+  { d: "2027-02-07", t: "Date limite du décret de convocation des électeurs", x: "Il doit être publié au moins 10 semaines avant le 1er tour.", src: SP_PROCHAINES },
+  { d: "2027-03-12", t: "Inscription sur les listes électorales : date limite", x: "La mairie doit recevoir la demande au plus tard le 6e vendredi avant le 1er tour (date calculée à partir de cette règle). Vérifiez aussi le délai de la demande en ligne sur service-public.fr.", src: SP_INSCRIPTION, voter: true },
+  { d: "2027-03-12", t: "Parrainages : date limite de réception (18 h)", x: "500 signatures d'élus d'au moins 30 départements ou collectivités, reçues par le Conseil constitutionnel.", src: PARRAINAGES_2027 },
+  { d: "2027-03-16", t: "Équité étendue au temps d'antenne", x: "Deuxième phase des règles Arcom avant la campagne officielle.", src: ARCOM_2027 },
+  { d: "2027-03-26", t: "Publication de la liste officielle des candidats", x: "Au plus tard le 4e vendredi avant le scrutin, après examen par le Conseil constitutionnel.", src: PARRAINAGES_2027 },
+  { d: "2027-04-05", t: "Ouverture de la campagne officielle", x: "Égalité stricte des temps de parole et d'antenne entre candidats.", src: ARCOM_2027 },
+  { d: "2027-04-17", t: "1er tour dans plusieurs outre-mer", x: "Guadeloupe, Martinique, Guyane, Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et Polynésie française votent le samedi.", src: SP_DATES, voter: true },
+  { d: "2027-04-18", t: "1er tour de l'élection présidentielle", x: "Silence électoral et interdiction de publier des sondages à partir de la veille à 0 h.", src: SP_DATES, voter: true, key: true },
+  { d: "2027-05-01", t: "2nd tour dans plusieurs outre-mer", x: "Mêmes territoires que pour le 1er tour.", src: SP_DATES, voter: true },
+  { d: "2027-05-02", t: "2nd tour de l'élection présidentielle", x: "Entre les deux candidats arrivés en tête (sauf retrait).", src: SP_DATES, voter: true, key: true }
+];
+
+/* Où en est la campagne (faits datés, sources presse/encyclopédie) */
+const CAMPAGNE = {
+  designations: [
+    { d: "2026-04-19", t: "Bruno Retailleau désigné candidat des Républicains par un vote des adhérents.", src: WP_ELECTION },
+    { d: "2026-10-11", t: "Raphaël Glucksmann remporte la primaire du pôle socialiste (PS, Place publique, GRS) dès le premier tour.", src: "https://www.liberation.fr/politique/elections/resultats-de-la-primaire-socialiste-raphael-glucksmann-elu-des-le-premier-tour-et-propulse-vers-la-presidentielle-20261011_HSXHVD45NJFOHG7JCKCGCYDVDY/" },
+    { d: "2026-10-28", t: "Gabriel Attal appelle à une « grande primaire des démocrates » ; Bruno Retailleau se dit ouvert à une primaire si Édouard Philippe y participe.", src: "https://www.bfmtv.com/politique/les-republicains/presidentielle-2027-favorable-a-une-primaire-bruno-retailleau-estime-qu-elle-ne-sert-a-rien-si-edouard-philippe-n-y-participe-pas_AN-202610280400.html" },
+    { d: "2026-11-17", t: "Projet de primaire de la droite et du centre évoqué par les équipes Retailleau, Lisnard et Attal : date et participants non arrêtés.", src: "https://www.la-croix.com/politique/presidentielle-2027-ce-que-l-on-sait-du-projet-de-primaire-de-la-droite-et-du-centre-20261117" },
+    { d: "2026-11-30", t: "Marine Tondelier propose de retirer sa candidature après un accord avec LFI ; vote des adhérents écologistes du 10 au 13 décembre.", src: "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/01/marine-tondelier-ouvre-la-voie-a-son-retrait-de-la-presidentielle-de-2027_6816915_6205049.html" }
+  ],
+  debats: [
+    { d: "2026-08-27", t: "LCI · Rencontre des entrepreneurs (MEDEF) — économie", who: "Attal, Glucksmann, Le Pen, Mélenchon, Philippe, Retailleau, Tondelier" },
+    { d: "2026-11-16", t: "TF1-LCI · Restos du Cœur — précarité et pauvreté", who: "Attal, Glucksmann, Le Pen, Mélenchon, Retailleau (Philippe invité, absent)" },
+    { d: "2026-12-04", t: "BFMTV · sommet Artefact « Adopt AI »", who: "Attal, Glucksmann, Le Pen, Philippe, Retailleau (Mélenchon et Lisnard invités, absents)" }
+  ],
+  retraits: [
+    { d: "2026-07-07", t: "Benjamin Lucas-Lundy (Génération·s) — soutient Jean-Luc Mélenchon" },
+    { d: "2026-07-11", t: "Clémentine Autain (L'Après) — soutient Jean-Luc Mélenchon" },
+    { d: "2026-09-09", t: "Lydie Massard (UDB)" },
+    { d: "2026-11-21", t: "François Ruffin (Debout !)" },
+    { d: "2026-12-03", t: "Karim Bouamrane (maire de Saint-Ouen) — soutient Raphaël Glucksmann" }
+  ],
+  pressentis: ["Jean-Noël Barrot (MoDem)", "Aurore Bergé (Renaissance)", "Thierry Breton (divers droite)", "Bernard Cazeneuve (La Convention)", "François Hollande (PS)", "Jean Lassalle (Résistons)", "Matthieu Pigasse (sans étiquette)", "Philippe de Villiers (droite souverainiste)"]
+};
+
+function calDaysTo(iso) {
+  const t = new Date(iso + "T00:00:00");
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  return Math.round((t - now) / 864e5);
+}
+
+function calDateLabel(e) {
+  return e.from ? `du ${formatDateFr(e.from)} au ${formatDateFr(e.d)}` : formatDateFr(e.d);
+}
+
+function calSrc(url, label = "source") {
+  return url ? `<a href="${safeUrl(url)}" target="_blank" rel="noopener">${label} ↗</a>` : "";
+}
+
+function renderCalendrier() {
+  const box = document.getElementById("cal-timeline");
+  if (!box) return;
+  const next = CAL_EVENTS.find(e => calDaysTo(e.d) >= 0);
+  const t1 = calDaysTo("2027-04-18");
+  const insc = calDaysTo("2027-03-12");
+  document.getElementById("cal-countdown").innerHTML = `
+    <div class="cal-count"><span class="cal-count-n">${t1 >= 0 ? "J-" + t1 : "—"}</span><span>avant le 1er tour<br><small>dimanche 18 avril 2027</small></span></div>
+    <div class="cal-count"><span class="cal-count-n">${insc >= 0 ? "J-" + insc : "Clos"}</span><span>pour s'inscrire sur les listes<br><small>au plus tard le vendredi 12 mars 2027</small></span></div>
+    <div class="cal-count"><span class="cal-count-n">${calDaysTo("2027-05-02") >= 0 ? "J-" + calDaysTo("2027-05-02") : "—"}</span><span>avant le 2nd tour<br><small>dimanche 2 mai 2027</small></span></div>`;
+
+  box.innerHTML = CAL_EVENTS.map(e => {
+    const n = calDaysTo(e.d);
+    const past = n < 0;
+    const cls = ["cal-item", past ? "past" : "", e === next ? "next" : "", e.key ? "key" : "", e.voter ? "voter" : ""].join(" ");
+    return `<li class="${cls}">
+      <div class="cal-date">${calDateLabel(e)}<small>${past ? "passé" : n === 0 ? "aujourd'hui" : "dans " + n + " j"}</small></div>
+      <div class="cal-body"><strong>${esc(e.t)}</strong>${e.voter ? ' <span class="badge badge-ok">électeurs</span>' : ""}
+        <p>${esc(e.x)} ${calSrc(e.src)}</p></div>
+    </li>`;
+  }).join("");
+
+  const li = arr => arr.map(x => `<li><span class="cal-mini-date">${formatDateFr(x.d)}</span> ${esc(x.t)}${x.who ? `<br><small>${esc(x.who)}</small>` : ""} ${calSrc(x.src)}</li>`).join("");
+  document.getElementById("cal-designations").innerHTML = li(CAMPAGNE.designations);
+  document.getElementById("cal-debats").innerHTML = li(CAMPAGNE.debats);
+  document.getElementById("cal-retraits").innerHTML = li(CAMPAGNE.retraits);
+  document.getElementById("cal-pressentis").innerHTML = CAMPAGNE.pressentis.map(p => `<span class="cal-chip">${esc(p)}</span>`).join("");
+  const nDecl = allCandidates().filter(isDeclared).length;
+  const el = document.getElementById("cal-ndecl");
+  if (el) el.textContent = nDecl;
+}
+
+/* ---------- Bandeau « Par où commencer ? » ---------- */
+const GUIDE_KEY = "obs2027.guide.hidden.v1";
+
+function goTab(tab) {
+  document.querySelector(`.nav-tab[data-tab="${tab}"]`)?.click();
+  document.getElementById("panel-" + tab)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function guidePath(p) {
+  if (p === "decouvrir") {
+    if (typeof setQuestionMode === "function") setQuestionMode("perso");
+    goTab("questions");
+  } else if (p === "hesiter") {
+    if (typeof setQuestionMode === "function") setQuestionMode("eclaire");
+    goTab("questions");
+    const bar = document.getElementById("selectionBar");
+    bar?.classList.add("pulse"); setTimeout(() => bar?.classList.remove("pulse"), 2400);
+  } else if (p === "decide") {
+    goTab("fiches");
+  } else if (p === "voter") {
+    goTab("calendrier");
+  }
+}
+
+function toggleGuide(hide) {
+  const g = document.getElementById("guide-band");
+  if (!g) return;
+  const h = hide === undefined ? !g.classList.contains("hidden") : hide;
+  g.classList.toggle("hidden", h);
+  document.getElementById("guide-reopen").hidden = !h;
+  try { localStorage.setItem(GUIDE_KEY, h ? "1" : "0"); } catch (e) { /* navigation privée */ }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  let h = false;
+  try { h = localStorage.getItem(GUIDE_KEY) === "1"; } catch (e) { /* */ }
+  if (h) toggleGuide(true);
+});

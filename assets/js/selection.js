@@ -133,7 +133,7 @@ function showHoverCard(id, ev) {
     </div>
     <div class="hemi-hover-stats">
       <span>Sondage T1</span><strong>${pollText(c, true)}</strong>
-      <span>Parrainages</span><strong>${fmtNum(c.parrainagesValides, 0)} validés · ${fmtNum(c.parrainagesRevendiques, 0)} rev.</strong>
+      <span>Parrainages</span><strong>${fmtNum(c.parrainagesValides, 0)} validés (CC)</strong>
       <span>Temps de parole</span><strong>${paroleText(c)}</strong>
       <span>Statut</span><strong>${esc(c.statut)}</strong>
     </div>

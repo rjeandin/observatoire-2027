@@ -119,6 +119,13 @@ function normalizeData(raw) {
     ["axes", "propositions", "juridique", "stressTestJuridique", "equipeCampagne", "polemiques", "sondagesHistorique"].forEach(k => {
       if (!Array.isArray(c[k])) c[k] = [];
     });
+    // v2.3 : la moyenne des instituts (si présente) prime sur un sondage isolé de même date
+    const moy = c.sondagesHistorique.find(h => String(h.institut || "").startsWith("Moyenne"));
+    if (moy) {
+      c.poll = toNumberOrNull(String(moy.intention_tour_1_pct || "").replace(",", ".").replace(/[^\d.]/g, ""));
+      c.pollMarge = toNumberOrNull(String(moy.marge_erreur_pct || "").replace(",", ".").replace(/[^\d.]/g, ""));
+      c.pollInstitut = moy.institut;
+    }
   });
 
   // Spectre par défaut : ordre de la grille des nuances, puis ordre alphabétique au sein d'une nuance

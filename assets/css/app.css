@@ -1104,3 +1104,80 @@ header.header-collapsed .header-meta { display: none; }
 .bi-presets .btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 .bi-summary { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 0.86rem; margin: 4px 0 10px; }
 input[type=range].dimmed { opacity: 0.4; }
+
+/* =========================================================================
+   v2.3 — Bandeau « Par où commencer ? », Calendrier & voter, sondages détaillés
+   ========================================================================= */
+.guide-band { background: linear-gradient(135deg, var(--accent-soft), #fff); border: 1px solid #c7d7fe; border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.guide-band.hidden { display: none; }
+.guide-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.guide-head h2 { margin: 0; font-size: 1.05rem; color: var(--navy); }
+.guide-close { border: 0; background: transparent; color: var(--ink-muted); cursor: pointer; font-size: 0.8rem; padding: 4px 6px; }
+.guide-close:hover { color: var(--ink); }
+.guide-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.guide-card { text-align: left; display: flex; flex-direction: column; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; font: inherit; color: inherit; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.guide-card:hover, .guide-card:focus-visible { border-color: var(--accent); box-shadow: var(--shadow-lg); transform: translateY(-1px); outline: none; }
+.guide-card strong { font-size: 0.95rem; color: var(--ink); }
+.guide-card small { color: var(--ink-soft); font-size: 0.8rem; line-height: 1.4; flex: 1; }
+.guide-card.voter { background: var(--green-soft); border-color: #bbf7d0; }
+.guide-ico { font-size: 1.3rem; }
+.guide-go { color: var(--accent); font-weight: 700; font-size: 0.82rem; margin-top: 4px; }
+.guide-card.voter .guide-go { color: var(--green); }
+.guide-reopen { display: inline-block; margin: 0 0 10px; border: 1px dashed #c7d7fe; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.guide-reopen[hidden] { display: none; }
+.selection-bar.pulse { animation: selpulse 0.8s ease-in-out 3; }
+@keyframes selpulse { 50% { box-shadow: 0 0 0 4px rgba(37, 99, 235, .35); } }
+
+.cal-countdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; }
+.cal-count { display: flex; align-items: center; gap: 10px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 0.85rem; color: var(--ink-soft); }
+.cal-count small { color: var(--ink-muted); }
+.cal-count-n { font-size: 1.5rem; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; min-width: 72px; }
+.cal-timeline { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--line); }
+.cal-item { position: relative; display: grid; grid-template-columns: 170px 1fr; gap: 12px; padding: 8px 0 12px 16px; }
+.cal-item::before { content: ""; position: absolute; left: -8px; top: 12px; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+.cal-item.past { opacity: .55; }
+.cal-item.past::before { border-color: var(--ink-muted); background: var(--ink-muted); }
+.cal-item.voter::before { border-color: var(--green); }
+.cal-item.key .cal-body strong { font-size: 1.02rem; color: var(--navy); }
+.cal-item.next { background: var(--amber-soft); border-radius: 8px; }
+.cal-item.next::after { content: "Prochaine étape"; position: absolute; right: 8px; top: 8px; font-size: 0.7rem; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .04em; }
+.cal-date { font-weight: 700; font-size: 0.85rem; color: var(--ink); }
+.cal-date small { display: block; font-weight: 500; color: var(--ink-muted); font-size: 0.75rem; }
+.cal-body p { margin: 2px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.cal-howto { margin: 0; padding-left: 18px; display: grid; gap: 10px; font-size: 0.88rem; line-height: 1.5; }
+.cal-h3 { font-size: 0.92rem; margin: 14px 0 6px; color: var(--navy); }
+.cal-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 0.85rem; }
+.cal-list small { color: var(--ink-muted); }
+.cal-mini-date { display: inline-block; min-width: 84px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.cal-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cal-chip { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; }
+.cal-src { font-size: 0.75rem; color: var(--ink-muted); margin: 6px 0 0; }
+
+.polls-untested { font-size: 0.8rem; color: var(--ink-muted); margin: 10px 0 0; }
+.polls-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.polls-table th, .polls-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; font-variant-numeric: tabular-nums; }
+.polls-table th { font-size: 0.74rem; vertical-align: bottom; background: var(--surface-alt); }
+.polls-table th small { font-weight: 500; color: var(--ink-muted); }
+.polls-table td:first-child, .polls-table th:first-child { text-align: left; white-space: nowrap; position: sticky; left: 0; background: var(--surface); }
+.polls-table .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.t2-duels { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 12px; }
+.t2-duels-lab { font-size: 0.8rem; color: var(--ink-muted); margin-right: 4px; }
+.t2-duel { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; }
+.t2-duel.active, .t2-duel:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+@media (max-width: 980px) {
+  .guide-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .guide-band { padding: 10px; }
+  .guide-head { margin-bottom: 8px; }
+  .guide-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .guide-card { padding: 10px; gap: 2px; }
+  .guide-card strong { font-size: 0.86rem; line-height: 1.25; }
+  .guide-card small, .guide-go { display: none; }
+  .guide-ico { font-size: 1.1rem; }
+  .cal-countdown { grid-template-columns: 1fr; }
+  .cal-item { grid-template-columns: 1fr; gap: 2px; }
+  .cal-item.next::after { position: static; display: block; margin-top: 2px; }
+}
+.parr-info ul { margin: 8px 0; padding-left: 18px; font-size: 0.86rem; display: grid; gap: 4px; } .parr-info p { font-size: 0.88rem; margin: 0 0 6px; }

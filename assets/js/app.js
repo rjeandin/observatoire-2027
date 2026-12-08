@@ -53,7 +53,7 @@ function initHeaderAndKPIs() {
     <div class="kpi-card">
       <div class="kpi-label">En tête (Sondages T1)</div>
       <div class="kpi-value">${silence ? "Masqué" : (leader ? fmtNum(leader.poll) + " %" : "—")}</div>
-      <div class="kpi-sub">${silence ? "Silence électoral actif" : (leader ? esc(leader.name) + " · " + esc(leader.pollInstitut || "") : "")}</div>
+      <div class="kpi-sub">${silence ? "Silence électoral actif" : (leader ? esc(leader.name) + " · " + esc(shortInstitut(leader.pollInstitut)) : "")}</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Sources précises</div>
@@ -89,7 +89,7 @@ function renderCandidates() {
   list.sort((a, b) => {
     if (sortBy === "poll") return (b.poll || 0) - (a.poll || 0);
     if (sortBy === "draw") return drawRank(a.id) - drawRank(b.id);
-    if (sortBy === "parrainages") return (b.parrainagesRevendiques || 0) - (a.parrainagesRevendiques || 0);
+    if (sortBy === "parrainages") return (b.parrainagesValides || 0) - (a.parrainagesValides || 0);
     if (sortBy === "parole") return (b.tempsParole || 0) - (a.tempsParole || 0);
     if (sortBy === "spectre") return (a.spectre || 0) - (b.spectre || 0);
     return a.name.localeCompare(b.name, "fr");
@@ -129,7 +129,7 @@ function renderCandidates() {
         <div class="metrics-row">
           <div class="metric-box"><span>Sondage T1</span><b>${pollText(c)}</b></div>
           <div class="metric-box"><span>Temps de parole</span><b>${paroleText(c)}</b></div>
-          <div class="metric-box"><span>Parrainages</span><b>${fmtNum(c.parrainagesRevendiques, 0)} rev.</b></div>
+          <div class="metric-box"><span>Parrainages</span><b>${fmtNum(c.parrainagesValides, 0)} validés</b></div>
         </div>
         <div class="prog-snippet">
           <div style="font-weight:700; color:var(--navy); margin-bottom:3px;">${esc(c.programme?.titre_programme || "Programme 2027")}</div>
@@ -189,7 +189,7 @@ function openCandidateModal(id, activeSub = "programme") {
           <p><strong>Intentions de vote T1 :</strong> ${pollText(c, true)}</p>
           <p><strong>Institut / date :</strong> ${dash(c.pollInstitut)} (${formatDateFr(c.pollDate)})</p>
           <p><strong>Parrainages validés CC :</strong> ${fmtNum(c.parrainagesValides, 0)} / 500 (${dash(c.parrainagesStatut)})</p>
-          <p><strong>Parrainages revendiqués :</strong> ${fmtNum(c.parrainagesRevendiques, 0)}</p>
+          <p><strong>Parrainages validés (Conseil constitutionnel) :</strong> ${fmtNum(c.parrainagesValides, 0)}</p>
         </div>
       </div>`;
   } else if (activeSub === "axes") {
@@ -279,7 +279,7 @@ function openComparatorModal() {
     { label: "Parti / mouvement", fn: c => esc(c.parti) },
     { label: "Statut & âge", fn: c => `${esc(c.statut)}${c.age ? " (" + esc(c.age) + " ans)" : ""}` },
     { label: "Sondage 1er tour", fn: c => pollText(c, true) },
-    { label: "Parrainages", fn: c => `${fmtNum(c.parrainagesRevendiques, 0)} revendiqués (${fmtNum(c.parrainagesValides, 0)} validés CC)` },
+    { label: "Parrainages", fn: c => `${fmtNum(c.parrainagesValides, 0)} validés (Conseil constitutionnel)` },
     { label: "Temps de parole Arcom", fn: c => c.tempsParole ? `${fmtNum(c.tempsParole, 0)} min` : "—" },
     { label: "Dépenses / recettes / économies", fn: c => `${fmtNum(c.depenses)} / ${fmtNum(c.recettes)} / ${fmtNum(c.economies)} Md€` },
     { label: "Solde annuel & dette 2032", fn: c => `${signed(c.solde)} Md€ · <strong>${fmtNum(c.dette2032)} % PIB</strong>` },
@@ -309,7 +309,9 @@ function closeCompModal() {
 function renderPollsAndParrainages() {
   const silence = isElectoralSilenceActive();
   const sel = selectedCandidates();
-  const cands = [...sel].sort((a, b) => (b.poll || 0) - (a.poll || 0));
+  const tested = [...sel].filter(c => c.poll !== null && c.poll !== undefined).sort((a, b) => b.poll - a.poll);
+  const untested = sel.filter(c => c.poll === null || c.poll === undefined);
+  const cands = tested;
   const maxPoll = Math.max(...cands.map(c => c.poll || 0), 35);
 
   document.getElementById("polls-bars").innerHTML = !sel.length ? emptySelectionHtml() : silence
@@ -321,19 +323,36 @@ function renderPollsAndParrainages() {
         </div>
         <div class="bar-track"><div class="bar-fill" style="width:${((c.poll || 0) / maxPoll) * 100}%; background:${esc(c.color)};"></div></div>
         <div style="text-align:right; font-variant-numeric:tabular-nums;">
-          <strong>${fmtNum(c.poll)} %</strong> <span style="font-size:0.72rem; color:var(--ink-muted);">±${fmtNum(c.pollMarge)}</span>
+          <strong>${fmtNum(c.poll)} %</strong> <span style="font-size:0.72rem; color:var(--ink-muted);">${c.pollMarge !== null ? "±" + fmtNum(c.pollMarge) : ""}</span>
         </div>
-      </div>`).join("");
+      </div>`).join("") + (untested.length ? `<p class="polls-untested">Non testés par les instituts dans les sondages retenus : ${untested.map(c => esc(c.name)).join(", ")}.</p>` : "")
+      + (tested[0] ? `<p class="polls-untested">Source : ${esc(tested[0].pollInstitut)} — <a href="${safeUrl((tested[0].sondagesHistorique[0] || {}).notice_commission_url || "")}" target="_blank" rel="noopener">liste des sondages ↗</a></p>` : "");
+  renderPollDetail(sel, silence);
 
-  const byParr = [...sel].sort((a, b) => (b.parrainagesRevendiques || 0) - (a.parrainagesRevendiques || 0));
+  // v2.3 : seuls les parrainages validés et publiés par le Conseil constitutionnel sont affichés
+  // (les chiffres « revendiqués » par les équipes n'ont pas de source vérifiable).
+  const byParr = [...sel].sort((a, b) => (b.parrainagesValides || 0) - (a.parrainagesValides || 0));
+  const anyOfficial = allCandidates().some(c => (c.parrainagesValides || 0) > 0);
+  if (sel.length && !anyOfficial) {
+    document.getElementById("parrainages-bars").innerHTML = `<div class="parr-info">
+      <p><strong>Aucun parrainage n'est encore publié.</strong> Les élus pourront envoyer leur présentation au Conseil constitutionnel après la publication du décret de convocation des électeurs (au plus tard le 7 février 2027).</p>
+      <ul>
+        <li>Seuil : <strong>500 signatures</strong> d'élus, issus d'au moins 30 départements ou collectivités d'outre-mer, sans plus d'un dixième dans un même département.</li>
+        <li>Date limite de réception : <strong>vendredi 12 mars 2027 à 18 h</strong>.</li>
+        <li>Liste officielle des candidats : au plus tard le <strong>26 mars 2027</strong>.</li>
+      </ul>
+      <p class="polls-untested">Les nombres de parrainages « revendiqués » par les équipes de campagne ne sont pas affichés : ils ne sont pas vérifiables. Les chiffres officiels apparaîtront ici dès leur publication par le Conseil constitutionnel. <a href="https://blog.landot-avocats.net/2026/11/30/parrainages-2027-la-chasse-aux-500-signatures-est-ouverte-ou-presque-2/" target="_blank" rel="noopener">calendrier des parrainages ↗</a></p>
+    </div>`;
+    return;
+  }
   document.getElementById("parrainages-bars").innerHTML = !sel.length ? emptySelectionHtml() : byParr.map(c => {
-    const pct = Math.min(100, ((c.parrainagesRevendiques || 0) / 500) * 100);
+    const pct = Math.min(100, ((c.parrainagesValides || 0) / 500) * 100);
     return `
       <div class="bar-row">
         <div style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(c.name)}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${pct >= 100 ? "#15803d" : "#0284c7"};"></div></div>
         <div style="text-align:right; font-variant-numeric:tabular-nums;">
-          <strong>${fmtNum(c.parrainagesRevendiques, 0)}</strong> <span style="font-size:0.72rem; color:var(--ink-muted);">/ 500 · ${fmtNum(c.parrainagesValides, 0)} CC</span>
+          <strong>${fmtNum(c.parrainagesValides, 0)}</strong> <span style="font-size:0.72rem; color:var(--ink-muted);">/ 500 validés (CC)</span>
         </div>
       </div>`;
   }).join("");
@@ -353,6 +372,7 @@ function renderTour2Sim() {
     (s.candidat_a_id === cA.id && s.candidat_b_id === cB.id) || (s.candidat_a_id === cB.id && s.candidat_b_id === cA.id))
     .sort((a, b) => new Date(b.date_sondage || 0) - new Date(a.date_sondage || 0));
 
+  renderTour2Duels(cA, cB);
   if (!polls.length) {
     const total = (APP_DATA.sondagesTour2 || []).length;
     out.innerHTML = `<div class="empty-selection">Aucun sondage de second tour publié pour le duel ${esc(cA.name)} / ${esc(cB.name)} dans la base
@@ -906,12 +926,14 @@ function renderSelectionDependent() {
 
 function refreshAll() {
   if (!APP_DATA) return;
+  initT2Default();
   initHeaderAndKPIs();
   renderSelectionBar();
   renderSelectionDependent();
   renderTour2Sim();
   renderMethodologie();
   renderFichesTab();
+  if (typeof renderCalendrier === "function") renderCalendrier();
   if (typeof renderQuestionsTab === "function") renderQuestionsTab();
   openFicheFromHash();
 }
@@ -1034,3 +1056,53 @@ document.addEventListener("DOMContentLoaded", () => {
   initCompassSliders();
   loadInitialData(onDataReady);
 });
+
+/* ---------- v2.3 : sondages détaillés par institut, duels de 2nd tour disponibles ---------- */
+function shortInstitut(s) {
+  const t = String(s || "");
+  return t.startsWith("Moyenne") ? t.replace(/\s*\(.*$/, "") + " (24 nov.-3 déc. 2026)" : t;
+}
+
+function renderPollDetail(sel, silence) {
+  const box = document.getElementById("polls-detail");
+  if (!box) return;
+  if (silence) { box.innerHTML = `<p>Masqué pendant le silence électoral.</p>`; return; }
+  const rows = allCandidates().flatMap(c => (c.sondagesHistorique || []).map(s => ({ c, s })))
+    .filter(x => !String(x.s.institut || "").startsWith("Moyenne"));
+  const insts = [];
+  rows.forEach(x => { const k = x.s.institut; if (!insts.some(i => i.k === k)) insts.push({ k, url: x.s.notice_commission_url, d: x.s.date_sondage }); });
+  if (!insts.length) { box.innerHTML = `<p class="polls-untested">Aucun sondage détaillé dans la base.</p>`; return; }
+  const cands = (sel.length ? sel : allCandidates()).filter(c => rows.some(x => x.c.id === c.id)).sort((a, b) => (b.poll || 0) - (a.poll || 0));
+  const val = (c, k) => { const r = rows.find(x => x.c.id === c.id && x.s.institut === k); return r ? fmtNum(parseFloat(String(r.s.intention_tour_1_pct).replace(",", "."))) : "—"; };
+  const head = k => k.replace(/\s*\(/, "<br><small>(").replace(/\)$/, ")</small>");
+  box.innerHTML = `<table class="polls-table"><thead><tr><th>Candidat</th><th>Moyenne</th>${insts.map(i => `<th>${head(esc(i.k))}<br><a href="${safeUrl(i.url)}" target="_blank" rel="noopener">notice ↗</a></th>`).join("")}</tr></thead>
+    <tbody>${cands.map(c => `<tr><td><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</td><td><strong>${c.poll !== null ? fmtNum(c.poll) : "—"}</strong></td>${insts.map(i => `<td>${val(c, i.k)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+let T2_INIT = false;
+function initT2Default() {
+  if (T2_INIT) return;
+  const polls = [...(APP_DATA.sondagesTour2 || [])].sort((a, b) => new Date(b.date_sondage || 0) - new Date(a.date_sondage || 0));
+  const a = document.getElementById("t2-cand-a"), b = document.getElementById("t2-cand-b");
+  if (!polls.length || !a || !b) return;
+  T2_INIT = true;
+  setTimeout(() => {
+    if ([...a.options].some(o => o.value === polls[0].candidat_a_id)) { a.value = polls[0].candidat_a_id; b.value = polls[0].candidat_b_id; renderTour2Sim(); }
+  }, 0);
+}
+
+function renderTour2Duels(cA, cB) {
+  const box = document.getElementById("t2-duels");
+  if (!box) return;
+  const seen = new Map();
+  (APP_DATA.sondagesTour2 || []).forEach(s => {
+    const k = s.candidat_a_id + "|" + s.candidat_b_id;
+    seen.set(k, (seen.get(k) || 0) + 1);
+  });
+  box.innerHTML = `<span class="t2-duels-lab">Duels testés :</span>` + [...seen.entries()].map(([k, n]) => {
+    const [a, b] = k.split("|"); const ca = candById(a), cb = candById(b);
+    if (!ca || !cb) return "";
+    const on = (cA.id === a && cB.id === b) || (cA.id === b && cB.id === a);
+    return `<button type="button" class="t2-duel ${on ? "active" : ""}" onclick="document.getElementById('t2-cand-a').value='${esc(a)}';document.getElementById('t2-cand-b').value='${esc(b)}';renderTour2Sim()">${esc(shortName(ca))} – ${esc(shortName(cb))} <small>(${n})</small></button>`;
+  }).join("");
+}
