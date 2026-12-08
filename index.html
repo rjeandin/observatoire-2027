@@ -20,7 +20,8 @@
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
   Historique : v2.2 « Mon match » : vote perso ou mode éclairé (positions des candidats
-               sélectionnés sous chaque option) ; onglet « Fiches candidats » (lien #fiche-cand_xx).
+               sélectionnés sous chaque option) ; onglet « Fiches candidats » (lien #fiche-cand_xx) ;
+               chiffrages : écart des hypothèses aux références, dette 2032 recalculée, solde net.
                v2.1 affichage smartphone : en-tête, menu, sélection, chiffres clés
                et textes d'introduction repliables (repliés par défaut sur mobile).
                v2.0 onglet « Questions & Mon match », taille du texte réglable,
@@ -313,6 +314,7 @@
           <input type="range" id="sim-oat" min="2.0" max="5.5" step="0.1" value="3.1" oninput="renderBudgetTable()" />
         </div>
       </div>
+      <div id="budget-insights" class="budget-insights"></div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -627,7 +629,7 @@
 <script src="assets/js/selection.js?v=2.0"></script>
 <script src="assets/js/hemicycle.js?v=2.0"></script>
 <script src="assets/js/questions.js?v=2.1.1"></script>
-<script src="assets/js/app.js?v=2.1.1"></script>
+<script src="assets/js/app.js?v=2.2"></script>
 <script src="assets/js/mobile.js?v=2.1"></script>
 </body>
 </html>

@@ -389,6 +389,7 @@ function renderBudgetTable() {
   const cands = sortCandidates(selectedCandidates(), "draw");
   if (!cands.length) { document.getElementById("budget-tbody").innerHTML = emptySelectionHtml(8); return; }
 
+  renderBudgetInsights(cands, gSim, oatSim, refOat);
   document.getElementById("budget-tbody").innerHTML = cands.map(c => {
     const hasDebt = c.dette2032 !== null;
     // Sensibilité mécanique (coefficients affichés dans la description du panneau)
@@ -408,6 +409,99 @@ function renderBudgetTable() {
         <td>${hasDebt ? `<strong>${fmtNum(simDette)} %</strong> <span style="font-size:0.74rem; color:var(--ink-muted);">(${signed(deltaPts)} pt)</span>` : "—"}</td>
       </tr>`;
   }).join("");
+}
+
+/* ---------- v2.2 : lecture rapide des chiffrages ----------
+   1. Écart des hypothèses de croissance et d'inflation aux références (Benchmarks_Macros).
+   2. Dette 2032 annoncée vs recalculée avec la croissance et le taux OAT des curseurs
+      (mêmes coefficients de sensibilité que le tableau : 3,2 pts / pt de croissance, 2,5 pts / pt d'OAT).
+   3. Solde net annuel : aggrave ou réduit le déficit.
+   Aucun jugement : seuls des écarts chiffrés à des références publiques sont affichés. */
+function benchVal(code, fallback) {
+  const b = (APP_DATA.benchmarks || []).find(x => x.code === code);
+  const v = b ? Number(b.valeur_reference) : NaN;
+  return Number.isFinite(v) ? v : fallback;
+}
+function renderBudgetInsights(cands, gSim, oatSim, refOat) {
+  const box = document.getElementById("budget-insights");
+  if (!box) return;
+  const refG = benchVal("UE_CROISS", 1.2), refI = benchVal("UE_INFL", 1.9);
+  const SEUIL_VOLONTARISTE = 1.8; // seuil cité dans la fiche UE_CROISS (Commission / HCFP)
+  const rows = cands.filter(c => c.croissanceHyp !== null && c.croissanceHyp !== undefined && c.croissanceHyp !== "");
+  if (!rows.length) { box.innerHTML = ""; return; }
+
+  // 1. Hypothèses
+  const gapMax = Math.max(1, ...rows.map(c => Math.abs(c.croissanceHyp - refG)));
+  const byGap = [...rows].sort((a, b) => (b.croissanceHyp - refG) - (a.croissanceHyp - refG));
+  const hyp = byGap.map(c => {
+    const g = c.croissanceHyp - refG, inf = (c.inflationHyp ?? refI) - refI;
+    const w = Math.abs(g) / gapMax * 50;
+    const flag = c.croissanceHyp > SEUIL_VOLONTARISTE
+      ? `<span class="bi-flag" title="Au-dessus de ${fmtNum(SEUIL_VOLONTARISTE)} % : hypothèse qualifiée de volontariste et non consensuelle dans la fiche de référence UE_CROISS">⚠ au-dessus de ${fmtNum(SEUIL_VOLONTARISTE)} %</span>` : "";
+    return `<div class="bi-row" title="${esc(c.name)} : croissance ${fmtNum(c.croissanceHyp)} % (réf. ${fmtNum(refG)} %), inflation ${fmtNum(c.inflationHyp)} % (réf. ${fmtNum(refI)} %)">
+      <span class="bi-name"><span class="legend-dot" style="background:${esc(c.color)};"></span>${esc(c.name)}</span>
+      <span class="bi-track bi-div"><span class="bi-zero"></span>
+        <span class="bi-bar ${g >= 0 ? "pos" : "neg"}" style="${g >= 0 ? "left:50%" : `left:${50 - w}%`}; width:${w}%;"></span></span>
+      <span class="bi-val">${fmtNum(c.croissanceHyp)} % <small>(${signed(g)} pt)</small> ${flag}
+        <small class="bi-sub">inflation ${fmtNum(c.inflationHyp)} % (${signed(inf)} pt)</small></span>
+    </div>`;
+  }).join("");
+
+  // 2. Dette 2032
+  const debt = rows.filter(c => c.dette2032 !== null).map(c => {
+    const recal = c.dette2032 + (c.croissanceHyp - gSim) * 3.2 + (oatSim - refOat) * 2.5;
+    return { c, ann: c.dette2032, recal };
+  }).sort((a, b) => b.recal - a.recal);
+  const lo = Math.floor(Math.min(...debt.flatMap(d => [d.ann, d.recal])) / 5) * 5;
+  const hi = Math.ceil(Math.max(...debt.flatMap(d => [d.ann, d.recal])) / 5) * 5;
+  const X = v => ((v - lo) / Math.max(1, hi - lo)) * 100;
+  const dette = debt.map(d => {
+    const a = X(d.ann), r = X(d.recal), l = Math.min(a, r), w = Math.abs(r - a);
+    return `<div class="bi-row" title="${esc(d.c.name)} : ${fmtNum(d.ann)} % annoncé → ${fmtNum(d.recal)} % avec croissance ${fmtNum(gSim)} % et OAT ${fmtNum(oatSim)} %">
+      <span class="bi-name"><span class="legend-dot" style="background:${esc(d.c.color)};"></span>${esc(d.c.name)}</span>
+      <span class="bi-track"><span class="bi-link" style="left:${l}%; width:${w}%;"></span>
+        <span class="bi-dot ann" style="left:${a}%;"></span><span class="bi-dot rec" style="left:${r}%;"></span></span>
+      <span class="bi-val"><strong>${fmtNum(d.recal)} %</strong> <small>(annoncé ${fmtNum(d.ann)} %, ${signed(d.recal - d.ann)} pt)</small></span>
+    </div>`;
+  }).join("");
+
+  // 3. Solde net annuel
+  const sol = rows.filter(c => c.solde !== null && c.solde !== "").sort((a, b) => b.solde - a.solde);
+  const sMax = Math.max(1, ...sol.map(c => Math.abs(c.solde)));
+  const solde = sol.map(c => {
+    const w = Math.abs(c.solde) / sMax * 50;
+    return `<div class="bi-row" title="${esc(c.name)} : dépenses ${fmtNum(c.depenses)} Md€, recettes ${fmtNum(c.recettes)} Md€, économies ${fmtNum(c.economies)} Md€ → solde ${signed(c.solde)} Md€/an">
+      <span class="bi-name"><span class="legend-dot" style="background:${esc(c.color)};"></span>${esc(c.name)}</span>
+      <span class="bi-track bi-div"><span class="bi-zero"></span>
+        <span class="bi-bar ${c.solde > 0 ? "worse" : "better"}" style="${c.solde >= 0 ? "left:50%" : `left:${50 - w}%`}; width:${w}%;"></span></span>
+      <span class="bi-val"><strong>${signed(c.solde)} Md€/an</strong> <small>${c.solde > 0 ? "creuse le déficit" : c.solde < 0 ? "réduit le déficit" : "neutre"}</small></span>
+    </div>`;
+  }).join("");
+
+  box.innerHTML = `
+    <div class="bi-grid">
+      <div class="bi-card">
+        <h3>1. Hypothèse de croissance vs référence (${fmtNum(refG)} %/an)</h3>
+        <p class="bi-note">Écart en points à la croissance tendancielle de référence (Commission européenne / HCFP, fiche <code>UE_CROISS</code>).
+          Plus la barre part à droite, plus le chiffrage suppose une croissance élevée. ⚠ = au-dessus du seuil de ${fmtNum(SEUIL_VOLONTARISTE)} % cité par cette référence.</p>
+        ${hyp}
+      </div>
+      <div class="bi-card">
+        <h3>2. Dette publique 2032 : annoncée vs recalculée</h3>
+        <p class="bi-note"><span class="bi-dot ann inline"></span> annoncée dans le chiffrage · <span class="bi-dot rec inline"></span> recalculée avec
+          la croissance (${fmtNum(gSim)} %) et le taux OAT (${fmtNum(oatSim)} %) des curseurs ci-dessus. Calcul mécanique de sensibilité, pas une prévision.
+          Axe : ${lo} % à ${hi} % du PIB (référence Maastricht : ${fmtNum(benchVal("UE_DETTE", 60))} %).</p>
+        ${dette}
+      </div>
+      <div class="bi-card">
+        <h3>3. Solde net annuel des mesures</h3>
+        <p class="bi-note">Dépenses nouvelles − recettes nouvelles − économies documentées, en Md€ par an, selon l'onglet <code>Audit_Budgetaire</code>.
+          À droite : le programme creuse le déficit ; à gauche : il le réduit.</p>
+        ${solde}
+      </div>
+    </div>
+    <p class="bi-warn">ℹ️ Les montants proviennent de l'onglet <code>Audit_Budgetaire</code> ; la source de chaque chiffrage (colonne <code>source_chiffrage_url</code>)
+      renvoie encore à la page d'accueil d'un organisme et doit être précisée. À lire comme des ordres de grandeur.</p>`;
 }
 
 /* ---------- Onglet 4 : Radar, boussole, marqueurs ---------- */
