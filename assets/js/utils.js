@@ -1,6 +1,6 @@
 /* ==========================================================================
    Observatoire Présidentielle 2027 — Fonctions utilitaires partagées
-   Version : v1.5 (2026-12-08)
+   Version : v1.5.1 (2026-12-08) — photos Wikimedia en miniatures
    ========================================================================== */
 
 /** Échappe le texte avant insertion HTML (les titres RSS et la BDD sont des données externes). */
@@ -46,12 +46,26 @@ function getInitials(name) {
   return String(name || "?").split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase();
 }
 
+/**
+ * Wikimedia refuse (HTTP 429) les originaux pleine résolution chargés depuis un autre site :
+ * on demande une miniature de taille standard (paramètre width de Special:FilePath / Special:Redirect).
+ */
+function photoUrl(u, size) {
+  const s = String(u || "").trim();
+  if (!/^https?:\/\//i.test(s)) return "";
+  if (/commons\.wikimedia\.org\/wiki\/Special:(FilePath|Redirect\/file)\//i.test(s) && !/[?&]width=/.test(s)) {
+    const w = size > 60 ? 250 : 120; // tailles de miniatures standard Wikimedia
+    return s + (s.includes("?") ? "&" : "?") + "width=" + w;
+  }
+  return s;
+}
+
 function avatarHtml(c, size = 56) {
   const initials = esc(getInitials(c.name));
   const bg = esc(c.color || "#1e3a8a");
   if (c.photoUrl) {
     return `<div style="position:relative; width:${size}px; height:${size}px; flex-shrink:0;">
-      <img src="${safeUrl(c.photoUrl)}" alt="${esc(c.name)}" class="avatar" loading="lazy" style="width:${size}px; height:${size}px;"
+      <img src="${esc(photoUrl(c.photoUrl, size * 2))}" alt="${esc(c.name)}" class="avatar" loading="lazy" style="width:${size}px; height:${size}px;"
            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
       <div class="avatar" style="display:none; width:${size}px; height:${size}px; background:${bg};">${initials}</div>
     </div>`;
