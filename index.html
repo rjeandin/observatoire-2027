@@ -2,7 +2,7 @@
 <!--
   ==========================================================================
   Observatoire Présidentielle 2027 — page d'accueil (GitHub Pages)
-  Version : v2.0 (2026-12-08)
+  Version : v2.1 (2026-12-08)
 
   Architecture :
     index.html                 structure de la page (ce fichier, sans données)
@@ -14,11 +14,14 @@
     assets/js/hemicycle.js     hémicycle 5 arcs
     assets/js/questions.js     banque de questions, Mon match, matrice, clivantes
     assets/js/app.js           rendu des onglets
+    assets/js/mobile.js        volets repliables et menu compact (smartphone)
     data/Export_Public.json    instantané des données (mis à jour par GitHub Actions)
     data/questions.json        instantané de la banque de questions (secours)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v2.0 onglet « Questions & Mon match », taille du texte réglable,
+  Historique : v2.1 affichage smartphone : en-tête, menu, sélection, chiffres clés
+               et textes d'introduction repliables (repliés par défaut sur mobile).
+               v2.0 onglet « Questions & Mon match », taille du texte réglable,
                hémicycle plus contrasté.
                v1.6 neutralité (plus de notes internes, ordre tiré au sort,
                charte, complétude des sources, signalement d'erreur).
@@ -31,8 +34,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
-  <title>Observatoire Présidentielle 2027 — v2.0</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=2.0" />
+  <title>Observatoire Présidentielle 2027 — v2.1</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=2.1" />
 </head>
 <body>
 
@@ -42,12 +45,13 @@
     <div class="brand">
       <div class="tricolore"></div>
       <div>
-        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.0</span></h1>
+        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.1</span></h1>
         <p id="header-subtitle">Chargement des données…</p>
         <p id="sync-status" class="sync-status" aria-live="polite"></p>
       </div>
     </div>
-    <div class="header-meta">
+    <button type="button" class="header-toggle" id="header-toggle" aria-expanded="true" aria-controls="header-details" title="Afficher ou masquer les informations de l'en-tête">ⓘ <span class="ht-label">Masquer</span></button>
+    <div class="header-meta" id="header-details">
       <div class="countdown-box" id="countdown-box">
         <span id="countdown-label">1er tour :</span>
         <b id="countdown-days">-- j</b>
@@ -67,6 +71,11 @@
 </header>
 
 <nav class="main-nav" aria-label="Rubriques">
+  <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="main-nav-tabs">
+    <span class="nav-menu-icon" aria-hidden="true">☰</span>
+    <span class="nav-menu-current" id="nav-menu-current">Rubriques</span>
+    <span class="nav-menu-caret" aria-hidden="true">▾</span>
+  </button>
   <div class="nav-wrap">
   <button type="button" class="nav-arrow" id="nav-left" aria-label="Faire défiler le menu vers la gauche">‹</button>
   <div class="nav-inner" id="main-nav-tabs" role="tablist">
@@ -95,6 +104,7 @@
   <section id="selectionBar" class="selection-bar" aria-label="Sélection des candidats">
     <div class="selection-compact-row">
       <div class="selection-left">
+        <button type="button" class="sel-collapse-btn" id="btnSelCollapse" aria-expanded="true" aria-controls="selectedChipsStrip">▾</button>
         <span id="selectionCounter" class="selection-counter">Sélection : – / –</span>
         <div id="selectedChipsStrip" class="selected-chips-strip"></div>
       </div>
@@ -127,6 +137,7 @@
   <div id="hemicycleHoverCard" class="hemicycle-hover-card" role="status" aria-live="polite"></div>
 
   <!-- KPI ROW -->
+  <button type="button" class="fold-btn" id="kpi-toggle" aria-expanded="true" aria-controls="kpi-grid">📊 Chiffres clés <span class="fold-caret">▴</span></button>
   <div class="kpi-grid" id="kpi-grid"></div>
 
   <!-- TAB 1: CANDIDATS & PROGRAMMES -->
@@ -581,15 +592,16 @@
 </div>
 
 <footer>
-  Observatoire Présidentielle 2027 — site v2.0 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
+  Observatoire Présidentielle 2027 — site v2.1 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
 </footer>
 
-<script src="assets/js/config.js?v=2.0"></script>
+<script src="assets/js/config.js?v=2.1"></script>
 <script src="assets/js/utils.js?v=2.0.1"></script>
 <script src="assets/js/data.js?v=2.0"></script>
 <script src="assets/js/selection.js?v=2.0"></script>
 <script src="assets/js/hemicycle.js?v=2.0"></script>
 <script src="assets/js/questions.js?v=2.0"></script>
-<script src="assets/js/app.js?v=2.0"></script>
+<script src="assets/js/app.js?v=2.1"></script>
+<script src="assets/js/mobile.js?v=2.1"></script>
 </body>
 </html>

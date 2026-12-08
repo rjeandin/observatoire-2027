@@ -846,7 +846,9 @@ function initNav() {
   // Le menu reste collé juste sous l'en-tête, quelle que soit sa hauteur
   const header = document.querySelector("header");
   const navBar = document.querySelector("nav.main-nav");
-  const stick = () => { navBar.style.top = header.offsetHeight + "px"; };
+  // v2.1 : sur smartphone l'en-tête n'est plus collé en haut, le menu se colle alors tout en haut
+  const stick = () => { navBar.style.top = (getComputedStyle(header).position === "sticky" ? header.offsetHeight : 0) + "px"; };
+  window.addEventListener("resize", stick);
   if (window.ResizeObserver) new ResizeObserver(stick).observe(header); else window.addEventListener("resize", stick);
   stick();
   // Molette verticale → défilement horizontal du menu (souris sans trackpad)
