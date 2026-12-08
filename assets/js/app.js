@@ -733,7 +733,8 @@ function renderMethodologie() {
 
   renderCompletude();
 
-  document.getElementById("features-list").innerHTML = (APP_DATA.features || []).map(f => `
+  // v2.2.2 : seules les demandes relues (statut ≠ « En attente ») sont affichées, même depuis un ancien instantané
+  document.getElementById("features-list").innerHTML = (APP_DATA.features || []).filter(f => String(f.statut || "En attente").trim() !== "En attente").map(f => `
     <div style="padding:10px; background:var(--surface-alt); border:1px solid var(--line); border-radius:8px; margin-bottom:8px;">
       <div style="display:flex; justify-content:space-between; gap:8px;">
         <strong>${esc(f.id_demande)} — ${esc(f.titre)}</strong>
@@ -795,7 +796,7 @@ async function submitErrorReport(ev) {
   try {
     // text/plain évite la requête préalable CORS ; la réponse d'Apps Script n'est pas lisible (mode no-cors)
     await fetch(APP_CONFIG.WEBAPP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-    status.textContent = "Merci, votre signalement a été transmis. Il apparaîtra dans la liste ci-dessus après vérification et actualisation.";
+    status.textContent = "Merci, votre signalement a été transmis. Il sera relu avant toute publication.";
     form.reset();
   } catch (e) {
     status.textContent = "Envoi impossible (" + e.message + "). Réessayez plus tard.";

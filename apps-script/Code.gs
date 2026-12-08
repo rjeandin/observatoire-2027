@@ -1,8 +1,15 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.8
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.9
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Historique :
+ *  v1.9 (2026-12-08) — sécurité du formulaire « Signaler une erreur » (doPost)
+ *    - textes neutralisés : un texte commençant par = + - @ est enregistré comme texte, jamais comme formule
+ *    - longueurs limitées, caractères de contrôle retirés
+ *    - limite d'envois : 5 par 10 min par contenu identique, 30 par heure au total (CacheService)
+ *    - « update_feature_status » exige le jeton ADMIN_TOKEN (Propriétés du script) ; sans jeton : refusé
+ *    - plus de régénération de l'export à chaque envoi (l'export planifié s'en charge)
+ *    - JSON public : seules les demandes modérées (statut différent de « En attente ») sont publiées
  *  v1.8 (2026-12-08) — banque de questions (accompagne le site v2.0)
  *    - nouveaux onglets lus : Questions, Positions, Mesures, Evaluations
  *    - JSON : questions (actives), positions (sourcées uniquement), mesures, evaluations
@@ -28,12 +35,17 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v1.8',
+  VERSION: 'v1.9',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
   // Colonnes jamais publiées (données personnelles)
-  PRIVATE_FIELDS: ['auteur_email', 'saisi_par']
+  PRIVATE_FIELDS: ['auteur_email', 'saisi_par'],
+  // v1.9 : limites du formulaire public
+  POST_MAX_PER_HOUR: 30,
+  POST_MAX_LEN: { categorie: 60, titre: 140, description: 2000, auteur_email: 120 },
+  // Statut d'une demande non encore relue : jamais publiée
+  FEATURE_PENDING: 'En attente'
 };
 
 /**
@@ -709,7 +721,7 @@ function buildObservatoirePayload_(ssOpt) {
 
   const nowIso = new Date().toISOString();
   const configPublique = config.filter(r => APP_CONFIG.PRIVATE_CONFIG_KEYS.indexOf(String(r.Parametre).trim()) === -1);
-  const featuresPubliques = features.map(f => {
+  const featuresPubliques = features.filter(f => String(f.statut || APP_CONFIG.FEATURE_PENDING).trim() !== APP_CONFIG.FEATURE_PENDING).map(f => {
     const copie = Object.assign({}, f);
     APP_CONFIG.PRIVATE_FIELDS.forEach(k => delete copie[k]);
     return copie;
@@ -914,54 +926,102 @@ function doGet(e) {
   ).setTitle('Observatoire Présidentielle 2027 — ' + APP_CONFIG.VERSION);
 }
 
-function doPost(e) {
-  try {
-    const body = e && e.postData && e.postData.contents ? JSON.parse(e.postData.contents) : {};
-    const ss = getSpreadsheet_();
+/** v1.9 : texte sûr pour une cellule (jamais interprété comme formule). */
+function cellText_(v, max) {
+  let t = String(v === null || v === undefined ? '' : v)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, max || 500);
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+  return t;
+}
 
+/** v1.9 : limite d'envois (compteur horaire global + anti-doublon). Renvoie un message d'erreur ou ''. */
+function postRateLimit_(signature) {
+  const cache = CacheService.getScriptCache();
+  const hourKey = 'post_' + Utilities.formatDate(new Date(), 'Etc/UTC', 'yyyyMMddHH');
+  const n = Number(cache.get(hourKey) || 0);
+  if (n >= APP_CONFIG.POST_MAX_PER_HOUR) return 'Trop d\'envois pour le moment, réessayez plus tard.';
+  const dupKey = 'dup_' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, signature)).slice(0, 40);
+  if (cache.get(dupKey)) return 'Ce signalement a déjà été reçu.';
+  cache.put(hourKey, String(n + 1), 3600);
+  cache.put(dupKey, '1', 600);
+  return '';
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const raw = e && e.postData && e.postData.contents ? String(e.postData.contents) : '';
+  if (raw.length > 10000) return jsonOut_({ ok: false, error: 'Envoi trop volumineux' });
+  let body;
+  try { body = raw ? JSON.parse(raw) : {}; } catch (err) { return jsonOut_({ ok: false, error: 'Format invalide' }); }
+  if (!body || typeof body !== 'object') return jsonOut_({ ok: false, error: 'Format invalide' });
+
+  const lock = LockService.getScriptLock();
+  try {
     if (body.action === 'add_feature') {
+      const L = APP_CONFIG.POST_MAX_LEN;
+      const titre = cellText_(body.titre, L.titre);
+      const description = cellText_(body.description, L.description);
+      if (description.length < 10) return jsonOut_({ ok: false, error: 'Description trop courte' });
+      const refus = postRateLimit_(titre + '|' + description);
+      if (refus) return jsonOut_({ ok: false, error: refus });
+
+      lock.waitLock(10000);
+      const ss = getSpreadsheet_();
       let sh = ss.getSheetByName('Demandes_Features');
       if (!sh) sh = ss.insertSheet('Demandes_Features');
       if (sh.getLastRow() === 0) {
         sh.appendRow(['id_demande', 'date', 'auteur_email', 'categorie', 'titre', 'description', 'statut', 'reponse_admin']);
       }
       const id = 'FEAT-' + String(Math.max(1, sh.getLastRow())).padStart(3, '0');
-      sh.appendRow([
+      const ligne = [
         id,
-        new Date().toISOString().slice(0, 10),
-        body.auteur_email || 'visiteur@observatoire2027.fr',
-        body.categorie || 'Suggestion',
-        body.titre || '',
-        body.description || '',
-        'En attente',
+        Utilities.formatDate(new Date(), 'Europe/Paris', 'yyyy-MM-dd'),
+        cellText_(body.auteur_email || '', L.auteur_email),
+        cellText_(body.categorie || 'Suggestion', L.categorie),
+        titre,
+        description,
+        APP_CONFIG.FEATURE_PENDING,
         ''
-      ]);
-      genererExportJSON(ss);
-      return ContentService.createTextOutput(JSON.stringify({ ok: true, id_demande: id }))
-        .setMimeType(ContentService.MimeType.JSON);
+      ];
+      // Écriture en texte brut : aucune formule possible, même si cellText_ était contourné
+      const row = sh.getLastRow() + 1;
+      const range = sh.getRange(row, 1, 1, ligne.length);
+      range.setNumberFormat('@');
+      range.setValues([ligne]);
+      return jsonOut_({ ok: true, id_demande: id });
     }
 
     if (body.action === 'update_feature_status') {
+      const token = PropertiesService.getScriptProperties().getProperty('ADMIN_TOKEN');
+      if (!token || String(body.token || '') !== token) return jsonOut_({ ok: false, error: 'Non autorisé' });
+      lock.waitLock(10000);
+      const ss = getSpreadsheet_();
       const sh = ss.getSheetByName('Demandes_Features');
       if (sh && sh.getLastRow() > 1) {
         const vals = sh.getDataRange().getValues();
         for (let r = 1; r < vals.length; r++) {
           if (String(vals[r][0]) === String(body.id_demande)) {
-            sh.getRange(r + 1, 7).setValue(body.statut || 'En attente');
+            sh.getRange(r + 1, 7).setValue(cellText_(body.statut || APP_CONFIG.FEATURE_PENDING, 40));
             break;
           }
         }
       }
       genererExportJSON(ss);
-      return ContentService.createTextOutput(JSON.stringify({ ok: true }))
-        .setMimeType(ContentService.MimeType.JSON);
+      return jsonOut_({ ok: true });
     }
 
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Action inconnue' }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return jsonOut_({ ok: false, error: 'Action inconnue' });
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message }))
-      .setMimeType(ContentService.MimeType.JSON);
+    // Pas de détail technique renvoyé au public
+    console.error(err);
+    return jsonOut_({ ok: false, error: 'Erreur serveur' });
+  } finally {
+    try { lock.releaseLock(); } catch (e2) { /* verrou non pris */ }
   }
 }
 

@@ -19,7 +19,8 @@
     data/questions.json        instantané de la banque de questions (secours)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v2.2 « Mon match » : vote perso ou mode éclairé (positions des candidats
+  Historique : v2.2.2 sécurité : politique CSP, demandes publiées seulement après relecture.
+               v2.2 « Mon match » : vote perso ou mode éclairé (positions des candidats
                sélectionnés sous chaque option) ; onglet « Fiches candidats » (lien #fiche-cand_xx) ;
                chiffrages : écart des hypothèses aux références, dette 2032 recalculée, solde net.
                v2.1 affichage smartphone : en-tête, menu, sélection, chiffres clés
@@ -36,6 +37,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- v2.2.2 : politique de sécurité du contenu (GitHub Pages ne permet pas d'en-têtes HTTP) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
   <title>Observatoire Présidentielle 2027 — v2.2</title>
   <link rel="stylesheet" href="assets/css/app.css?v=2.2.1" />
@@ -645,7 +649,7 @@
 <script src="assets/js/selection.js?v=2.0"></script>
 <script src="assets/js/hemicycle.js?v=2.0"></script>
 <script src="assets/js/questions.js?v=2.1.1"></script>
-<script src="assets/js/app.js?v=2.2.1"></script>
+<script src="assets/js/app.js?v=2.2.2"></script>
 <script src="assets/js/mobile.js?v=2.1"></script>
 </body>
 </html>
