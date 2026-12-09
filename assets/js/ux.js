@@ -92,7 +92,9 @@ function foldTables(root) {
     const rows = [...tbody.children].filter(tr => tr.tagName === "TR" && !tr.querySelector(".empty-selection"));
     const key = tbody.id || wrap.id || ("tw" + i);
     let sum = wrap.previousElementSibling && wrap.previousElementSibling.classList.contains("tw-summary") ? wrap.previousElementSibling : null;
-    let btn = wrap.nextElementSibling && wrap.nextElementSibling.classList.contains("tw-fold") ? wrap.nextElementSibling : null;
+    // v2.14 : le bouton est au-dessus du tableau (et du résumé), jamais en bas
+    const before = (sum || wrap).previousElementSibling;
+    let btn = before && before.classList.contains("tw-fold") ? before : null;
     if (rows.length <= FOLD_MIN) { wrap.classList.remove("tw-folded"); btn?.remove(); sum?.remove(); return; }
     const open = !!FOLD_STATE[key];
     wrap.classList.toggle("tw-folded", !open);
@@ -100,9 +102,9 @@ function foldTables(root) {
       btn = document.createElement("button");
       btn.type = "button"; btn.className = "tw-fold";
       btn.addEventListener("click", () => { FOLD_STATE[key] = !FOLD_STATE[key]; foldTables(wrap.parentElement); });
-      wrap.insertAdjacentElement("afterend", btn);
     }
     if (!sum) { sum = document.createElement("div"); sum.className = "tw-summary"; wrap.insertAdjacentElement("beforebegin", sum); }
+    if (sum.previousElementSibling !== btn) sum.insertAdjacentElement("beforebegin", btn);
     const sig = rows.length + "|" + tbody.textContent.length;
     if (!open && sum.dataset.sig !== sig) { sum.innerHTML = foldSummaryHtml(tbody, rows); sum.dataset.sig = sig; }
     sum.hidden = open;

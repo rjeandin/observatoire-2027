@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.13 — site et Apps Script)
+## Architecture (v2.14 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.13)
+Apps Script  apps-script/Code.gs  (v2.14)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -28,6 +28,7 @@ GitHub Pages  (ce dépôt)
   assets/js/app.js         rendu des onglets
   assets/js/questions.js   « Mon choix » : questionnaire (rapide / complet) et classement
   assets/js/revue.js       « Mon choix » : départager fiche par fiche
+  assets/js/fiche-avis.js  fiche candidat : « Mon avis & mes votes » (v2.14)
   assets/js/indicateurs.js « Positions en bref » (marqueurs, mini-fiches, grille)
   assets/js/axes.js        « Grands axes » (carte, radar, ★ vous)
   assets/js/parrainages.js parrainages validés + promesses annoncées
@@ -61,10 +62,16 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.13 | 2026-12-09 |
-| Apps Script (Code.gs) | v2.13 | 2026-12-09 |
+| Site (index.html + assets) | v2.14 | 2026-12-09 |
+| Apps Script (Code.gs) | v2.14 | 2026-12-09 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.14 (2026-12-09) — site (Apps Script : numéro seulement)
+- Fiche candidat : nouvel onglet « ❤️ Mon avis & mes votes » (`assets/js/fiche-avis.js`). Avis sur le candidat (choisi ou calculé), vote sur chaque question où il a une position sourcée (sa position 📍, votre vote ✔, accord / désaccord), avis 😠…😍 sur chacune de ses positions et sur les points clés de son programme. Mêmes données que « Mon choix » (localStorage), synchronisées dans les deux sens.
+- Bandeau « ❤️ Mon avis » en haut de chaque onglet de la fiche ; avis affiché sur les cartes de « Fiches candidats ».
+- Tableaux repliés : le bouton « Afficher le tableau / Réduire » est au-dessus du tableau.
+- Apps Script : aucun changement fonctionnel, `VERSION` passe à v2.14 (alignement).
 
 ### v2.13 (2026-12-09) — site et Apps Script
 - Numéro de version commun au site et à l'Apps Script (l'Apps Script passe de v1.92 à v2.13).

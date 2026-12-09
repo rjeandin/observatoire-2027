@@ -124,8 +124,9 @@ function renderCandidates() {
 }
 
 /* ---------- Fiche candidat (modale) ---------- */
-function openCandidateModal(id, activeSub = "programme") {
-  hideHoverCard();
+function openCandidateModal(id, activeSub = "programme", keep) {
+  if (!keep) hideHoverCard();
+  if (typeof FA_CUR !== "undefined") FA_CUR = { id, sub: activeSub };
   const c = candById(id);
   if (!c) return;
   const ext = (APP_DATA.axesEtendus || []).find(x => x.candidat_id === id) || {};
@@ -136,6 +137,7 @@ function openCandidateModal(id, activeSub = "programme") {
 
   const subTabs = [
     { id: "programme", label: "📜 Programme" },
+    { id: "avis", label: "❤️ Mon avis & mes votes" },
     { id: "axes", label: "🧭 Axes & marqueurs" },
     { id: "budget", label: "💶 Audit budgétaire" },
     { id: "juridique", label: "⚖️ Stress-test & judiciaire" },
@@ -144,7 +146,9 @@ function openCandidateModal(id, activeSub = "programme") {
   ];
 
   let html = "";
-  if (activeSub === "programme") {
+  if (activeSub === "avis") {
+    html = typeof faTabHtml === "function" ? faTabHtml(c) : "";
+  } else if (activeSub === "programme") {
     const fullText = esc(c.programme?.programme_complet || "").replace(/(\d+\.\s+[^:]+:)/g, "<br><strong style='color:var(--navy);'>$1</strong>").replace(/^<br>/, "");
     html = `
       ${typeof profileHtml === "function" ? `<div class="panel-box" style="box-shadow:none;">${profileHtml(c)}</div>` : ""}
@@ -235,6 +239,7 @@ function openCandidateModal(id, activeSub = "programme") {
     <div class="sub-tabs">
       ${subTabs.map(t => `<button class="sub-tab ${t.id === activeSub ? "active" : ""}" onclick="openCandidateModal('${esc(c.id)}', '${t.id}')">${t.label}</button>`).join("")}
     </div>
+    ${typeof faStripHtml === "function" ? faStripHtml(c) : ""}
     ${html}
     <p style="margin-top:16px; font-size:0.8rem; color:var(--ink-muted); border-top:1px solid var(--line); padding-top:10px;">
       Une information est inexacte ou mal sourcée ? <a href="#" onclick="openReport('${esc(c.id)}'); return false;">Signaler une erreur sur cette fiche</a>
@@ -863,7 +868,7 @@ function renderFichesTab() {
        onclick="event.preventDefault(); openFiche('${esc(c.id)}')">
       ${avatarHtml(c, 48)}
       <span class="fiche-txt">
-        <strong>${esc(c.name)}</strong> ${judBadge(c)}
+        <strong>${esc(c.name)}</strong> ${judBadge(c)} ${typeof faBadge === "function" ? faBadge(c) : ""}
         <small>${esc(c.parti || "")}</small>
         <small class="fiche-meta">${isDeclared(c) ? esc(c.nuance || c.statut || "") : "Candidature retirée"}${nPos(c.id) ? ` · ${nPos(c.id)} position(s) sourcée(s)` : ""}</small>
       </span>
