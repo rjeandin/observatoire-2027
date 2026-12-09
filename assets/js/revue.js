@@ -47,7 +47,9 @@ function rvPositions(c) {
   const list = all.filter(p => qById[p.qid]).map(p => ({ p, q: qById[p.qid], n: QBANK.positions.filter(x => x.qid === p.qid).length }));
   if (RV.mode === "long") return list.sort((a, b) => a.q.id.localeCompare(b.q.id));
   // mode rapide : les plus partagées, plus toujours celles où l'utilisateur a forcé ou donné un avis
-  const top = [...list].sort((a, b) => b.n - a.n || a.q.id.localeCompare(b.q.id)).slice(0, RV_QUICK_POS);
+  // v2.8 : en rapide, les positions sur les questions les plus différenciantes
+  const pw = typeof questionPower === "function" ? questionPower : () => 0;
+  const top = [...list].sort((a, b) => pw(b.q.id) - pw(a.q.id) || b.n - a.n || a.q.id.localeCompare(b.q.id)).slice(0, RV_QUICK_POS);
   const extra = list.filter(x => !top.includes(x) && (RV.ovr[c.id + "|" + x.p.qid] !== undefined || RV.posFrom[rvPosKey(x.p)] === c.id));
   return [...top, ...extra.map(x => Object.assign(x, { extra: true }))];
 }
@@ -278,6 +280,7 @@ async function renderRevue() {
         <button type="button" class="btn" onclick="openFiche('${esc(c.id)}')">🪪 Fiche détaillée</button>
       </div>
     </div>
+    ${typeof profileHtml === "function" ? `<div class="rv-block">${profileHtml(c, { compact: true })}</div>` : ""}
     <div class="rv-block"><h4>Mon avis sur le candidat</h4>${candBlock}</div>
     <div class="rv-block"><h4>Ses prises de position sourcées ${RV.mode === "rapide" && nAllPos > posList.length ? `<small>(${posList.length} sur ${nAllPos} en mode rapide)</small>` : `<small>(${nAllPos})</small>`}</h4>
       <p class="rv-hint">Chaque position est une proposition précise. Votre avis est <strong>repris</strong> pour les candidats qui soutiennent la même proposition (modifiable pour l'un d'eux seulement)

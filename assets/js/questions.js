@@ -41,7 +41,8 @@ const QLEN_KEY = "obs2027.qlen.v1";
 const QUICK_N = 12;
 let QLEN = (() => { try { return localStorage.getItem(QLEN_KEY) === "long" ? "long" : "rapide"; } catch (e) { return "rapide"; } })();
 function quickQuestionIds() {
-  const n = q => QBANK.positions.filter(p => p.qid === q.id).length;
+  // v2.8 : on garde les questions qui DIFFÉRENCIENT le plus les candidats (positionnés × écart entre leurs positions)
+  const n = q => (typeof questionPower === "function" ? questionPower(q.id) : QBANK.positions.filter(p => p.qid === q.id).length);
   const byCov = [...QBANK.questions].sort((a, b) => n(b) - n(a) || a.id.localeCompare(b.id));
   const ids = [];
   [...new Set(QBANK.questions.map(q => q.axe))].forEach(ax => { const q = byCov.find(x => x.axe === ax); if (q) ids.push(q.id); });
@@ -147,6 +148,7 @@ function renderQuestionnaire() {
           <span class="q-id">${esc(q.id)}</span>
           <span class="q-axe">${esc(axeLabel(q.axe))} · ${esc(q.theme)}</span>
           <span class="q-npos" title="Nombre de candidats dont la position sur cette question est sourcée">${nPos} position(s) sourcée(s)</span>
+          ${typeof questionPower === "function" && questionPower(q.id) >= 1.5 ? `<span class="q-diff" title="Les candidats positionnés sur cette question ont des positions très différentes : elle aide à les départager">🔀 différenciante</span>` : ""}
         </div>
         <h3 class="q-title">${esc(q.intitule)}</h3>
         <p class="q-enjeu">${esc(q.enjeu)}</p>

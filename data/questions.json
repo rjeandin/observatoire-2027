@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "BDD_Candidats_2027 (onglets Questions, Positions, Mesures, Evaluations)",
-  "generated_at": "2026-12-08"
+  "generated_at": "2026-12-09"
  },
  "questions": [
   {
@@ -74,15 +74,15 @@
   {
    "question_id": "Q06",
    "axe": "Economie",
-   "theme": "Entreprises publiques",
-   "intitule": "Place de l'État dans les entreprises stratégiques (énergie, transports, autoroutes)",
+   "theme": "Énergie",
+   "intitule": "Statut d'EDF et du marché de l'électricité",
    "options": [
-    "Privatisations supplémentaires",
-    "Statu quo",
-    "Nationalisations ou renationalisations"
+    "Davantage de concurrence ou de privatisation",
+    "Statu quo (EDF publique, marché ouvert)",
+    "Monopole public (EDF seule à produire et distribuer)"
    ],
-   "enjeu": "La part de l'État au capital des entreprises de réseau détermine leur mode de gestion et de tarification.",
-   "date_maj": "2026-12-08"
+   "enjeu": "EDF appartient à 100 % à l'État, mais la production et la vente d'électricité sont ouvertes à la concurrence en application des règles européennes.",
+   "date_maj": "2026-12-09"
   },
   {
    "question_id": "Q07",
@@ -179,14 +179,14 @@
    "question_id": "Q14",
    "axe": "Ecologie",
    "theme": "Climat",
-   "intitule": "Objectifs climatiques européens (Pacte vert, neutralité carbone 2050)",
+   "intitule": "Objectif de neutralité carbone en 2050",
    "options": [
-    "Remettre en cause",
-    "Maintenir",
-    "Renforcer ou accélérer"
+    "Abandonner ou repousser",
+    "Maintenir 2050",
+    "Avancer l'échéance"
    ],
-   "enjeu": "Les objectifs européens de réduction des émissions encadrent les politiques nationales.",
-   "date_maj": "2026-12-08"
+   "enjeu": "La France et l'Union européenne visent la neutralité carbone (émissions nettes nulles) en 2050.",
+   "date_maj": "2026-12-09"
   },
   {
    "question_id": "Q15",
@@ -451,14 +451,66 @@
    "question_id": "Q35",
    "axe": "Sante_Education",
    "theme": "École",
-   "intitule": "Effectifs et rémunération des enseignants",
+   "intitule": "Salaires des enseignants",
    "options": [
     "Stabiliser",
-    "Revaloriser les salaires",
-    "Revaloriser et recruter massivement"
+    "Revaloriser"
    ],
-   "enjeu": "La rémunération et le recrutement des enseignants influent sur l'attractivité du métier et l'encadrement des élèves.",
-   "date_maj": "2026-12-08"
+   "enjeu": "La rémunération des enseignants influe sur l'attractivité du métier et sur le recrutement.",
+   "date_maj": "2026-12-09"
+  },
+  {
+   "question_id": "Q36",
+   "axe": "Economie",
+   "theme": "Entreprises publiques",
+   "intitule": "Autoroutes",
+   "options": [
+    "Prolonger ou renouveler les concessions privées",
+    "Remettre en concurrence à l'échéance des concessions",
+    "Nationaliser les autoroutes"
+   ],
+   "enjeu": "La plupart des autoroutes sont exploitées par des sociétés privées concessionnaires ; les principales concessions arrivent à échéance entre 2031 et 2036.",
+   "date_maj": "2026-12-09"
+  },
+  {
+   "question_id": "Q37",
+   "axe": "Economie",
+   "theme": "Entreprises publiques",
+   "intitule": "Nationalisations d'entreprises (hors EDF et autoroutes)",
+   "options": [
+    "Privatisations supplémentaires",
+    "Statu quo",
+    "Nationalisations"
+   ],
+   "enjeu": "L'État détient des participations dans plusieurs entreprises (transports, défense, industrie) ; certains proposent d'en céder, d'autres de nationaliser.",
+   "date_maj": "2026-12-09"
+  },
+  {
+   "question_id": "Q38",
+   "axe": "Europe",
+   "theme": "Environnement",
+   "intitule": "Pacte vert européen (normes environnementales de l'UE)",
+   "options": [
+    "Abroger",
+    "Suspendre ou alléger",
+    "Maintenir",
+    "Renforcer"
+   ],
+   "enjeu": "Le Pacte vert regroupe les règlements et directives européens visant la neutralité carbone (énergie, industrie, agriculture, transports).",
+   "date_maj": "2026-12-09"
+  },
+  {
+   "question_id": "Q39",
+   "axe": "Sante_Education",
+   "theme": "École",
+   "intitule": "Nombre d'enseignants",
+   "options": [
+    "Réduire les effectifs",
+    "Stabiliser",
+    "Recruter massivement"
+   ],
+   "enjeu": "Le nombre de postes d'enseignants détermine la taille des classes ; la baisse de la natalité réduit le nombre d'élèves.",
+   "date_maj": "2026-12-09"
   }
  ],
  "positions": [
@@ -788,7 +840,7 @@
   },
   {
    "candidat_id": "cand_02",
-   "question_id": "Q35",
+   "question_id": "Q39",
    "position_index": 3,
    "position_libelle": "19 élèves par classe en moyenne, recrutement de 160 000 enseignants",
    "citation_exacte": "Pour y parvenir, Jean-Luc Mélenchon prévoit le recrutement de 160 000 enseignants.",
@@ -1042,7 +1094,7 @@
    "candidat_id": "cand_04",
    "question_id": "Q35",
    "position_index": 2,
-   "position_libelle": "#ERROR!",
+   "position_libelle": "Salaires des enseignants augmentés de 10 %, jusqu'à 25 % selon la carrière",
    "citation_exacte": "Le candidat de Place publique a annoncé vouloir augmenter tous les enseignants de 10 %, avec une progression pouvant atteindre 25 % en fonction de la carrière",
    "source_url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-proposent-les-candidats-pour-lecole",
    "date_source": "2026-08-31",
@@ -1472,7 +1524,7 @@
   },
   {
    "candidat_id": "cand_08",
-   "question_id": "Q14",
+   "question_id": "Q38",
    "position_index": 1,
    "position_libelle": "Abroger toutes les directives et règlements du Pacte vert",
    "citation_exacte": "Abroger toutes les directives et règlements du Pacte vert.",
@@ -1556,7 +1608,7 @@
   },
   {
    "candidat_id": "cand_10",
-   "question_id": "Q06",
+   "question_id": "Q36",
    "position_index": 3,
    "position_libelle": "Nationaliser les autoroutes",
    "citation_exacte": "Nationaliser les autoroutes",
@@ -2288,7 +2340,7 @@
   },
   {
    "candidat_id": "cand_21",
-   "question_id": "Q06",
+   "question_id": "Q37",
    "position_index": 3,
    "position_libelle": "Renationaliser de grandes entreprises de service public (programme 2022)",
    "citation_exacte": "Nous renationaliserons ou cesserons le processus de privatisation rampante",
@@ -2336,7 +2388,7 @@
   },
   {
    "candidat_id": "cand_17",
-   "question_id": "Q06",
+   "question_id": "Q37",
    "position_index": 3,
    "position_libelle": "Expropriation sans indemnité des actionnaires, à commencer par l'industrie pétrolière et de l'armement",
    "citation_exacte": "Expropriation sans indemnité ni rachat de leurs actionnaires en commençant par ceux de l’industrie pétrolière",
@@ -2345,6 +2397,114 @@
    "niveau_preuve": "Brochure de Lutte ouvrière (été 2026, candidature de Nathalie Arthaud)",
    "statut_verification": "à relire (extraction assistée)",
    "date_saisie": "2026-12-08"
+  },
+  {
+   "candidat_id": "cand_07",
+   "question_id": "Q12",
+   "position_index": 3,
+   "position_libelle": "Construire de nouveaux réacteurs",
+   "citation_exacte": "Bruno Retailleau souhaite également construire de nouveaux réacteurs.",
+   "source_url": "https://www.franceinfo.fr/environnement/energie/nucleaire/construire-de-nouveaux-reacteurs-prolonger-la-duree-de-vie-des-centrales-que-proposent-les-candidats-a-la-presidentielle-sur-le-nucleaire_8318088.html",
+   "date_source": "2026-12-08",
+   "niveau_preuve": "Article de presse comparatif (franceinfo) sur le nucléaire",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q07",
+   "position_index": 2,
+   "position_libelle": "Retour à 62 ans (objectif ultérieur affiché : 60 ans)",
+   "citation_exacte": "On revient mécaniquement à 62 ans en un trait de plume",
+   "source_url": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/changement-de-systeme-passage-a-60-ou-a-65-ans-capitalisation-que-proposent-les-principaux-candidats-a-l-election-presidentielle-pour-les-retraites_8215784.html",
+   "date_source": "2026-09-30",
+   "niveau_preuve": "Article de presse comparatif (franceinfo) sur les retraites — citation de la candidate",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_08",
+   "question_id": "Q07",
+   "position_index": 3,
+   "position_libelle": "Repousser l'âge légal à 64 voire 65 ans",
+   "citation_exacte": "propose de repousser l'âge légal de départ à la retraite à « 64 voire 65 ans »",
+   "source_url": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/changement-de-systeme-passage-a-60-ou-a-65-ans-capitalisation-que-proposent-les-principaux-candidats-a-l-election-presidentielle-pour-les-retraites_8215784.html",
+   "date_source": "2026-09-30",
+   "niveau_preuve": "Article de presse comparatif (franceinfo) sur les retraites",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_08",
+   "question_id": "Q08",
+   "position_index": 2,
+   "position_libelle": "Favorable à une part de capitalisation",
+   "citation_exacte": "L'ancien polémiste se dit également favorable à un système par « capitalisation »",
+   "source_url": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/changement-de-systeme-passage-a-60-ou-a-65-ans-capitalisation-que-proposent-les-principaux-candidats-a-l-election-presidentielle-pour-les-retraites_8215784.html",
+   "date_source": "2026-09-30",
+   "niveau_preuve": "Article de presse comparatif (franceinfo) sur les retraites",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_06",
+   "question_id": "Q23",
+   "position_index": 4,
+   "position_libelle": "Un « saut fédéral » européen autour d'un noyau de pays volontaires",
+   "citation_exacte": "Le projet repose sur \"un saut fédéral économique, technologique et écologique\"",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/",
+   "date_source": "2026-12-03",
+   "niveau_preuve": "Article Toute l'Europe (série « Programmes de la présidentielle 2027 »)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_07",
+   "question_id": "Q23",
+   "position_index": 2,
+   "position_libelle": "Rester dans l'UE en reprenant la main face à certaines règles européennes",
+   "citation_exacte": "redonner la main à la France face à certaines règles européennes, sans renoncer à l'Union",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/",
+   "date_source": "2026-12-04",
+   "niveau_preuve": "Article Toute l'Europe (série « Programmes de la présidentielle 2027 »)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_01",
+   "question_id": "Q23",
+   "position_index": 2,
+   "position_libelle": "Rester dans l'UE en changeant profondément son orientation (« Europe des nations »)",
+   "citation_exacte": "Marine Le Pen ne propose pas de sortir de l'Union européenne, mais de modifier profondément son orientation politique",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-nations-de-marine-le-pen/",
+   "date_source": "2026-12-09",
+   "niveau_preuve": "Article Toute l'Europe (série « Programmes de la présidentielle 2027 »)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_02",
+   "question_id": "Q25",
+   "position_index": 2,
+   "position_libelle": "Rester dans la zone euro",
+   "citation_exacte": "Avec nous, la France ne sortira ni de l'Union, ni de la zone euro",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/",
+   "date_source": "2026-12-02",
+   "niveau_preuve": "Article Toute l'Europe (série « Programmes de la présidentielle 2027 ») — citation du programme",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_11",
+   "question_id": "Q03",
+   "position_index": 1,
+   "position_libelle": "Dépenser moins et réinjecter mieux",
+   "citation_exacte": "Le champion olympique estime que l'on doit \"savoir dépenser moins et réinjecter mieux\".",
+   "source_url": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+   "date_source": "2026-11-10",
+   "niveau_preuve": "Article de presse (LCP) sur les propositions du candidat",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
   }
  ],
  "mesures": [

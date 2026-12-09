@@ -167,6 +167,7 @@ function openCandidateModal(id, activeSub = "programme") {
   if (activeSub === "programme") {
     const fullText = esc(c.programme?.programme_complet || "").replace(/(\d+\.\s+[^:]+:)/g, "<br><strong style='color:var(--navy);'>$1</strong>").replace(/^<br>/, "");
     html = `
+      ${typeof profileHtml === "function" ? `<div class="panel-box" style="box-shadow:none;">${profileHtml(c)}</div>` : ""}
       <div class="panel-box" style="box-shadow:none; background:var(--surface-alt);">
         <h3 style="margin-top:0; color:var(--navy);">${esc(c.programme?.titre_programme || "")}</h3>
         <p style="font-size:0.82rem; color:var(--ink-muted);">Mise à jour : ${formatDateFr(c.programme?.date_maj)} · <a href="${safeUrl(c.programme?.source_url)}" target="_blank" rel="noopener">Source ↗</a></p>
@@ -923,6 +924,7 @@ function renderSelectionDependent() {
   renderNewsFeed();
   if (typeof renderQuestionsSelectionDependent === "function") renderQuestionsSelectionDependent();
   if (typeof renderRevue === "function" && typeof RV !== "undefined" && RV.scope === "selection") renderRevue();
+  if (typeof renderProfilesGrid === "function") renderProfilesGrid();
 }
 
 function refreshAll() {
@@ -934,6 +936,7 @@ function refreshAll() {
   renderTour2Sim();
   renderMethodologie();
   renderFichesTab();
+  if (typeof renderProfilesGrid === "function") renderProfilesGrid();
   if (typeof renderCalendrier === "function") renderCalendrier();
   if (typeof renderRevue === "function") renderRevue();
   if (typeof renderQuestionsTab === "function") renderQuestionsTab();

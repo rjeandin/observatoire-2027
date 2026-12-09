@@ -1274,3 +1274,25 @@ input[type=range].dimmed { opacity: 0.4; }
 .q-next-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
 .q-next-box small { color: #475569; }
 @media (max-width: 640px) { .steps { flex-wrap: nowrap; gap: 4px; } .steps li { flex: 1 1 0; } .steps small { display: none; } .steps button { padding: 6px; font-size: .78rem; } }
+
+/* v2.8 — Positions en bref */
+.prof-h { font-weight: 700; margin-bottom: 6px; }
+.prof-h small { font-weight: 400; color: #64748b; margin-left: 6px; }
+.prof-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 12px; }
+.prof-row { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px dashed #e2e8f0; font-size: .86rem; }
+.prof-row.nd .prof-val { color: #94a3b8; font-style: italic; }
+.prof-lbl { color: #334155; }
+.prof-val { font-weight: 600; text-decoration: none; color: #0f172a; display: inline-flex; align-items: center; gap: 6px; text-align: right; }
+.prof-val small { color: #64748b; font-weight: 400; }
+.prof-dots { display: inline-flex; gap: 2px; }
+.prof-dots i { width: 7px; height: 7px; border-radius: 50%; background: #e2e8f0; display: inline-block; }
+.prof.compact .prof-list { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.prof-more, .prof-empty { color: #64748b; font-size: .8rem; }
+.prof-table { font-size: .82rem; }
+.prof-table th[scope=row] { text-align: left; white-space: nowrap; }
+.prof-table td { text-align: center; padding: 3px; }
+.prof-table td a { display: block; padding: 4px 6px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: .76rem; line-height: 1.2; }
+.prof-table td.nd { color: #cbd5e1; }
+.q-diff { font-size: .72rem; background: #fef3c7; color: #92400e; border-radius: 999px; padding: 1px 8px; }
+@media (max-width: 640px) { .prof-list, .prof.compact .prof-list { grid-template-columns: 1fr; } }
+.prof-detail { grid-column: 2 / 4; font-size: .76rem; color: #64748b; margin-top: -2px; }
