@@ -262,7 +262,7 @@ async function renderRevue() {
     const eff = rvPosVal(c.id, p);
     const units = qUnits(q), u = qUnitOf(q, p.idx), un = units[u - 1];
     const fromC = eff && eff.from ? candById(eff.from) : null;
-    const tag = !eff ? "" : eff.src === "étape 1" ? `<span class="rv-tag rep" title="Option que vous avez choisie à l'étape 1 (questionnaire)">✔ votre réponse à l'étape 1</span>`
+    const tag = !eff ? "" : eff.src === "étape 1" ? `<span class="rv-tag rep" title="Option que vous avez choisie dans les questions (Trouver mes candidats)">✔ votre réponse aux questions</span>`
       : eff.src === "estimé" ? `<span class="rv-tag est" title="Estimé d'après votre avis sur une option voisine de la même question (poids réduit). Cliquez pour donner votre avis.">≈ estimé par graduation d'après « ${esc(eff.basis.map(i => units[i - 1].label).join(" », « "))} »</span>`
       : eff.src === "repris" ? `<span class="rv-tag rep" title="Même position que ${esc(fromC ? fromC.name : "")} : votre avis est repris">↺ repris de ${esc(fromC ? shortName(fromC) : "un autre candidat")}</span>`
       : eff.src === "forcé" ? `<span class="rv-tag frc">✎ avis propre à ce candidat <button type="button" class="link-btn" onclick="rvResetOvr('${esc(c.id)}','${esc(q.id)}')">annuler</button></span>` : "";
@@ -316,6 +316,7 @@ async function renderRevue() {
 }
 
 function renderRevueResult() {
+  if (typeof updateChoixCounts === "function") updateChoixCounts();
   const box = document.getElementById("rv-result");
   if (!box) return;
   const { ordered, unrated, custom } = rvRanking();

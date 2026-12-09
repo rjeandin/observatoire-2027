@@ -44,27 +44,7 @@ function initHeaderAndKPIs() {
   const precise = allMarq.filter(a => isPreciseUrl(a.source_url)).length;
   const pctPrecise = allMarq.length ? Math.round((precise / allMarq.length) * 100) : 0;
 
-  document.getElementById("kpi-grid").innerHTML = `
-    <div class="kpi-card">
-      <div class="kpi-label">Personnalités suivies</div>
-      <div class="kpi-value">${declared.length} <span style="font-size:0.95rem; font-weight:600; color:var(--ink-muted);">déclarés</span></div>
-      <div class="kpi-sub">+ ${retired.length} retiré(s)</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">En tête (Sondages T1)</div>
-      <div class="kpi-value">${silence ? "Masqué" : (leader ? fmtNum(leader.poll) + " %" : "—")}</div>
-      <div class="kpi-sub">${silence ? "Silence électoral actif" : (leader ? esc(leader.name) + " · " + esc(shortInstitut(leader.pollInstitut)) : "")}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Sources précises</div>
-      <div class="kpi-value">${pctPrecise} %</div>
-      <div class="kpi-sub">${precise} marqueurs sur ${allMarq.length} renvoient à un document précis (et non à une page d'accueil)</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Corpus documentaire</div>
-      <div class="kpi-value">${totalMarqueurs} <span style="font-size:0.9rem; font-weight:600; color:var(--ink-muted);">marqueurs</span></div>
-      <div class="kpi-sub">${totalNews} déclarations & articles indexés</div>
-    </div>`;
+  if (typeof renderPageKpis === "function") renderPageKpis();
 }
 
 function emptySelectionHtml(colspan) {
@@ -189,18 +169,15 @@ function openCandidateModal(id, activeSub = "programme") {
           <h4 style="margin-top:0;">Sondages & parrainages</h4>
           <p><strong>Intentions de vote T1 :</strong> ${pollText(c, true)}</p>
           <p><strong>Institut / date :</strong> ${dash(c.pollInstitut)} (${formatDateFr(c.pollDate)})</p>
-          <p><strong>Parrainages validés CC :</strong> ${fmtNum(c.parrainagesValides, 0)} / 500 (${dash(c.parrainagesStatut)})</p>
-          <p><strong>Parrainages validés (Conseil constitutionnel) :</strong> ${fmtNum(c.parrainagesValides, 0)}</p>
+          <p><strong>Parrainages validés (Conseil constitutionnel) :</strong> ${fmtNum(c.parrainagesValides, 0)} / 500 (${dash(c.parrainagesStatut)})</p>
+          ${typeof parrClaimHtml === "function" ? parrClaimHtml(c) : ""}
         </div>
       </div>`;
   } else if (activeSub === "axes") {
     html = `
-      <h4>Positionnement sur les 9 axes étendus (-2 à +2)</h4>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:8px; margin-bottom:16px;">
-        ${AXES_9_KEYS.map(k => `<div style="padding:8px 10px; background:var(--surface-alt); border:1px solid var(--line); border-radius:8px; display:flex; justify-content:space-between;">
-          <span>${k.replace("_", " & ")}</span><strong>${ext[k] !== undefined && ext[k] !== "" ? signed(ext[k]) : "—"}</strong></div>`).join("")}
-      </div>
-      <h4>Marqueurs détaillés (onglet <code>Axes_Marqueurs</code>)</h4>
+      <h4>📐 Grands axes (d'après ses positions sourcées)</h4>
+      ${typeof axesCandHtml === "function" ? axesCandHtml(c) : ""}
+      <h4>🗄️ Archives : cotations d'analystes (ancienne méthode, non utilisée)</h4>
       <div class="table-wrap"><table>
         <thead><tr><th>Axe</th><th>Marqueur</th><th>Scores (A1 / A2)</th><th>Preuve</th><th>Justification</th></tr></thead>
         <tbody>${c.axes.map(a => `<tr>
@@ -330,33 +307,8 @@ function renderPollsAndParrainages() {
       + (tested[0] ? `<p class="polls-untested">Source : ${esc(tested[0].pollInstitut)} — <a href="${safeUrl((tested[0].sondagesHistorique[0] || {}).notice_commission_url || "")}" target="_blank" rel="noopener">liste des sondages ↗</a></p>` : "");
   renderPollDetail(sel, silence);
 
-  // v2.3 : seuls les parrainages validés et publiés par le Conseil constitutionnel sont affichés
-  // (les chiffres « revendiqués » par les équipes n'ont pas de source vérifiable).
-  const byParr = [...sel].sort((a, b) => (b.parrainagesValides || 0) - (a.parrainagesValides || 0));
-  const anyOfficial = allCandidates().some(c => (c.parrainagesValides || 0) > 0);
-  if (sel.length && !anyOfficial) {
-    document.getElementById("parrainages-bars").innerHTML = `<div class="parr-info">
-      <p><strong>Aucun parrainage n'est encore publié.</strong> Les élus pourront envoyer leur présentation au Conseil constitutionnel après la publication du décret de convocation des électeurs (au plus tard le 7 février 2027).</p>
-      <ul>
-        <li>Seuil : <strong>500 signatures</strong> d'élus, issus d'au moins 30 départements ou collectivités d'outre-mer, sans plus d'un dixième dans un même département.</li>
-        <li>Date limite de réception : <strong>vendredi 12 mars 2027 à 18 h</strong>.</li>
-        <li>Liste officielle des candidats : au plus tard le <strong>26 mars 2027</strong>.</li>
-      </ul>
-      <p class="polls-untested">Les nombres de parrainages « revendiqués » par les équipes de campagne ne sont pas affichés : ils ne sont pas vérifiables. Les chiffres officiels apparaîtront ici dès leur publication par le Conseil constitutionnel. <a href="https://blog.landot-avocats.net/2026/11/30/parrainages-2027-la-chasse-aux-500-signatures-est-ouverte-ou-presque-2/" target="_blank" rel="noopener">calendrier des parrainages ↗</a></p>
-    </div>`;
-    return;
-  }
-  document.getElementById("parrainages-bars").innerHTML = !sel.length ? emptySelectionHtml() : byParr.map(c => {
-    const pct = Math.min(100, ((c.parrainagesValides || 0) / 500) * 100);
-    return `
-      <div class="bar-row">
-        <div style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(c.name)}</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${pct >= 100 ? "#15803d" : "#0284c7"};"></div></div>
-        <div style="text-align:right; font-variant-numeric:tabular-nums;">
-          <strong>${fmtNum(c.parrainagesValides, 0)}</strong> <span style="font-size:0.72rem; color:var(--ink-muted);">/ 500 validés (CC)</span>
-        </div>
-      </div>`;
-  }).join("");
+  // v2.11 : parrainages validés + promesses annoncées (sourcées) — voir parrainages.js
+  if (typeof renderParrainages === "function") renderParrainages(sel);
 }
 
 function renderTour2Sim() {
@@ -385,9 +337,9 @@ function renderTour2Sim() {
     const scoreB = Number(p.candidat_a_id === cA.id ? p.score_b_pct : p.score_a_pct) || 100 - scoreA;
     return `
       <div style="margin-bottom:14px;">
-        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem; margin-bottom:6px;">
-          <span style="color:${esc(cA.color)};">${esc(cA.name)} : ${fmtNum(scoreA)} %</span>
-          <span style="color:${esc(cB.color)};">${esc(cB.name)} : ${fmtNum(scoreB)} %</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:1.05rem; margin-bottom:6px;">
+          <span class="t2-side">${avatarHtml(cA, 30)}<span class="t2-chip" style="background:${esc(cA.color)};">${esc(cA.name)}</span> ${fmtNum(scoreA)} %</span>
+          <span class="t2-side">${fmtNum(scoreB)} % <span class="t2-chip" style="background:${esc(cB.color)};">${esc(cB.name)}</span>${avatarHtml(cB, 30)}</span>
         </div>
         <div style="height:22px; border-radius:8px; overflow:hidden; display:flex; background:#e2e8f0;">
           <div style="width:${scoreA}%; background:${esc(cA.color)};"></div>
@@ -463,7 +415,11 @@ function renderBudgetInsights(cands, gSim, oatSim, refOat) {
     const w = Math.abs(g) / gapMax * 50;
     const flag = c.croissanceHyp > SEUIL_VOLONTARISTE
       ? `<span class="bi-flag" title="Au-dessus de ${fmtNum(SEUIL_VOLONTARISTE)} % : hypothèse qualifiée de volontariste et non consensuelle dans la fiche de référence UE_CROISS">⚠ au-dessus de ${fmtNum(SEUIL_VOLONTARISTE)} %</span>` : "";
-    return `<div class="bi-row" title="${esc(c.name)} : croissance ${fmtNum(c.croissanceHyp)} % (réf. ${fmtNum(refG)} %), inflation ${fmtNum(c.inflationHyp)} % (réf. ${fmtNum(refI)} %)">
+    const tip = `<b>${esc(c.name)}</b> — hypothèses de son chiffrage<br>
+      Croissance supposée : <b>${fmtNum(c.croissanceHyp)} %/an</b>, soit <b>${signed(g)} pt</b> par rapport à la référence de ${fmtNum(refG)} % (Commission européenne / HCFP).<br>
+      Inflation supposée : ${fmtNum(c.inflationHyp)} % (référence ${fmtNum(refI)} %, ${signed(inf)} pt).<br>
+      <small>Pourquoi c'est important : plus la croissance supposée est forte, plus les recettes fiscales attendues sont élevées et plus la dette annoncée paraît basse. ${c.croissanceHyp > SEUIL_VOLONTARISTE ? `Au-dessus de ${fmtNum(SEUIL_VOLONTARISTE)} %, la référence qualifie l'hypothèse de volontariste.` : ""} Barre à droite du trait = plus optimiste que la référence ; à gauche = plus prudente.</small>`;
+    return `<div class="bi-row"${tipAttr(tip, c.color)}>
       <span class="bi-name"><span class="legend-dot" style="background:${esc(c.color)};"></span>${esc(c.name)}</span>
       <span class="bi-track bi-div"><span class="bi-zero"></span>
         <span class="bi-bar ${g >= 0 ? "pos" : "neg"}" style="${g >= 0 ? "left:50%" : `left:${50 - w}%`}; width:${w}%;"></span></span>
@@ -483,7 +439,12 @@ function renderBudgetInsights(cands, gSim, oatSim, refOat) {
   const X = v => ((v - lo) / Math.max(1, hi - lo)) * 100;
   const dette = debt.map(d => {
     const a = X(d.ann), r = X(d.recal), l = Math.min(a, r), w = Math.abs(r - a);
-    return `<div class="bi-row" title="${esc(d.c.name)} : ${fmtNum(d.ann)} % annoncé → ${fmtNum(d.recal)} % avec croissance ${fmtNum(gSim)} % et OAT ${fmtNum(oatSim)} %">
+    const gU = BUDGET_MODE === "candidat" ? d.c.croissanceHyp : gSim;
+    const tip = `<b>${esc(d.c.name)}</b> — dette publique en 2032<br>
+      Annoncée dans son chiffrage : <b>${fmtNum(d.ann)} % du PIB</b> (rond vide).<br>
+      Recalculée avec ${fmtNum(gU)} % de croissance et un taux OAT de ${fmtNum(oatSim)} % : <b>${fmtNum(d.recal)} %</b> (point orange), soit ${signed(d.recal - d.ann)} pt.<br>
+      <small>Calcul mécanique : (croissance du candidat ${fmtNum(d.c.croissanceHyp)} % − ${fmtNum(gU)} %) × 3,2 + (OAT ${fmtNum(oatSim)} % − ${fmtNum(refOat)} %) × 2,5. Ordre de grandeur, pas une prévision. Le trait relie les deux valeurs : plus il est long, plus le chiffrage dépend de ses hypothèses.</small>`;
+    return `<div class="bi-row"${tipAttr(tip, d.c.color)}>
       <span class="bi-name"><span class="legend-dot" style="background:${esc(d.c.color)};"></span>${esc(d.c.name)}</span>
       <span class="bi-track"><span class="bi-link" style="left:${l}%; width:${w}%;"></span>
         <span class="bi-dot ann" style="left:${a}%;"></span><span class="bi-dot rec" style="left:${r}%;"></span></span>
@@ -496,7 +457,11 @@ function renderBudgetInsights(cands, gSim, oatSim, refOat) {
   const sMax = Math.max(1, ...sol.map(c => Math.abs(c.solde)));
   const solde = sol.map(c => {
     const w = Math.abs(c.solde) / sMax * 50;
-    return `<div class="bi-row" title="${esc(c.name)} : dépenses ${fmtNum(c.depenses)} Md€, recettes ${fmtNum(c.recettes)} Md€, économies ${fmtNum(c.economies)} Md€ → solde ${signed(c.solde)} Md€/an">
+    const tip = `<b>${esc(c.name)}</b> — solde net annuel de ses mesures<br>
+      Dépenses nouvelles : <b>${fmtNum(c.depenses)} Md€/an</b><br>Recettes nouvelles : <b>${fmtNum(c.recettes)} Md€/an</b><br>Économies documentées : <b>${fmtNum(c.economies)} Md€/an</b><br>
+      Solde : <b>${signed(c.solde)} Md€/an</b> → ${c.solde > 0 ? "les mesures <b>creusent</b> le déficit (barre à droite)" : c.solde < 0 ? "les mesures <b>réduisent</b> le déficit (barre à gauche)" : "neutre"}.<br>
+      <small>Montants de l'onglet Audit_Budgetaire (chiffrages des candidats), à lire comme des ordres de grandeur.</small>`;
+    return `<div class="bi-row"${tipAttr(tip, c.color)}>
       <span class="bi-name"><span class="legend-dot" style="background:${esc(c.color)};"></span>${esc(c.name)}</span>
       <span class="bi-track bi-div"><span class="bi-zero"></span>
         <span class="bi-bar ${c.solde > 0 ? "worse" : "better"}" style="${c.solde >= 0 ? "left:50%" : `left:${50 - w}%`}; width:${w}%;"></span></span>
@@ -516,16 +481,22 @@ function renderBudgetInsights(cands, gSim, oatSim, refOat) {
     <h3>1. Hypothèse de croissance vs référence (${fmtNum(refG)} %/an)</h3>
     <p class="bi-note">Écart en points à la croissance tendancielle de référence (Commission européenne / HCFP, fiche <code>UE_CROISS</code>).
       Plus la barre part à droite, plus le chiffrage suppose une croissance élevée. ⚠ = au-dessus du seuil de ${fmtNum(SEUIL_VOLONTARISTE)} % cité par cette référence.</p>
+    <div class="bi-cols"><span>Candidat</span><span>Écart à la référence (trait = ${fmtNum(refG)} %)</span><span>Croissance supposée (écart) · inflation</span></div>
+    <p class="bi-hint">👆 Survolez (ou touchez) une ligne pour l'explication détaillée.</p>
     ${hyp}`;
   document.getElementById("bi-debt").innerHTML = `
     <p class="bi-note"><span class="bi-dot ann inline"></span> annoncée dans le chiffrage · <span class="bi-dot rec inline"></span> recalculée.
       Calcul mécanique : −1 pt de croissance = +3,2 pts de dette ; +1 pt de taux OAT au-dessus de ${fmtNum(refOat)} % = +2,5 pts. Ordre de grandeur, pas une prévision.
       Axe : ${lo} % à ${hi} % du PIB (référence Maastricht : ${fmtNum(benchVal("UE_DETTE", 60))} %).</p>
+    <div class="bi-cols"><span>Candidat</span><span>Dette 2032 en % du PIB (○ annoncée → ● recalculée)</span><span>Recalculée (annoncée, écart)</span></div>
+    <p class="bi-hint">👆 Survolez (ou touchez) une ligne pour le détail du calcul.</p>
     ${dette}`;
   document.getElementById("bi-solde").innerHTML = `
     <h3>3. Solde net annuel des mesures</h3>
     <p class="bi-note">Dépenses nouvelles − recettes nouvelles − économies documentées, en Md€ par an, selon l'onglet <code>Audit_Budgetaire</code>.
       À droite : le programme creuse le déficit ; à gauche : il le réduit.</p>
+    <div class="bi-cols"><span>Candidat</span><span>Solde (trait = 0 : ← réduit le déficit · creuse le déficit →)</span><span>Md€ par an</span></div>
+    <p class="bi-hint">👆 Survolez (ou touchez) une ligne pour voir dépenses, recettes et économies.</p>
     ${solde}`;
   document.getElementById("bi-warn").innerHTML = `ℹ️ Les montants proviennent de l'onglet <code>Audit_Budgetaire</code> ; la source de chaque chiffrage (colonne <code>source_chiffrage_url</code>)
     renvoie encore à la page d'accueil d'un organisme et doit être précisée. À lire comme des ordres de grandeur.`;
@@ -539,78 +510,7 @@ function setBudgetPreset(p) {
   renderBudgetTable();
 }
 
-/* ---------- Onglet 4 : Radar, boussole, marqueurs ---------- */
-function renderRadarChart() {
-  const ids = ["radar-c1", "radar-c2", "radar-c3"].map(id => document.getElementById(id).value).filter(Boolean);
-  const extMap = Object.fromEntries((APP_DATA.axesEtendus || []).map(e => [e.candidat_id, e]));
-  const size = 400, cx = 200, cy = 200, maxR = 140, n = AXES_9_KEYS.length;
-  const pt = (i, rad) => {
-    const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
-    return [cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad];
-  };
-
-  let svg = "";
-  [0.25, 0.5, 0.75, 1].forEach((lvl, idx) => {
-    svg += `<polygon points="${AXES_9_KEYS.map((_, i) => pt(i, maxR * lvl).join(",")).join(" ")}" fill="none" stroke="${idx === 1 ? "#94a3b8" : "#e2e8f0"}" stroke-width="${idx === 1 ? 1.5 : 1}" />`;
-  });
-  AXES_9_KEYS.forEach((key, i) => {
-    const [x2, y2] = pt(i, maxR);
-    const [lx, ly] = pt(i, maxR + 24);
-    svg += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#cbd5e1" />`;
-    svg += `<text x="${lx}" y="${ly}" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle" dominant-baseline="middle">${key.replace("_", "/")}</text>`;
-  });
-  const legend = [];
-  ids.forEach(id => {
-    const c = candById(id), ext = extMap[id];
-    if (!c || !ext) return;
-    const pts = AXES_9_KEYS.map((k, i) => pt(i, maxR * (((Number(ext[k]) || 0) + 2) / 4)).join(",")).join(" ");
-    svg += `<polygon points="${pts}" fill="${esc(c.color)}" fill-opacity="0.16" stroke="${esc(c.color)}" stroke-width="2.5" />`;
-    legend.push(`<span style="display:inline-flex; align-items:center; gap:5px; font-size:0.8rem;"><span class="legend-dot" style="background:${esc(c.color)};"></span>${esc(c.name)}</span>`);
-  });
-  document.getElementById("radar-svg-container").innerHTML = `
-    <div style="width:100%; text-align:center;">
-      <svg viewBox="0 0 ${size} ${size}" style="width:100%; max-width:420px; height:auto;" role="img" aria-label="Radar 9 axes">${svg}</svg>
-      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">${legend.join("")}</div>
-    </div>`;
-}
-
-function initCompassSliders() {
-  document.getElementById("compass-sliders").innerHTML = AXES_9_KEYS.map(k => `
-    <div class="slider-group" style="padding:6px 10px; margin-bottom:8px;">
-      <div class="slider-header" style="font-size:0.79rem;"><span>${AXES_9_LABELS[k]}</span><span id="comp-val-${k}">0</span></div>
-      <input type="range" id="comp-in-${k}" min="-2" max="2" step="0.5" value="0" oninput="updateCompassMatch()" aria-label="${AXES_9_LABELS[k]}" />
-    </div>`).join("");
-}
-
-function updateCompassMatch() {
-  if (!APP_DATA) return;
-  const userVec = {};
-  AXES_9_KEYS.forEach(k => {
-    const v = parseFloat(document.getElementById(`comp-in-${k}`).value);
-    userVec[k] = v;
-    document.getElementById(`comp-val-${k}`).textContent = v > 0 ? "+" + v : v;
-  });
-  const cands = selectedCandidates().filter(isDeclared);
-  if (!cands.length) { document.getElementById("compass-results").innerHTML = emptySelectionHtml(); return; }
-  const extMap = Object.fromEntries((APP_DATA.axesEtendus || []).map(e => [e.candidat_id, e]));
-  const maxDist = Math.sqrt(AXES_9_KEYS.length * 16);
-  const ranked = cands.map(c => {
-    const ext = extMap[c.id] || {};
-    const dist = Math.sqrt(AXES_9_KEYS.reduce((s, k) => s + Math.pow((userVec[k] || 0) - (Number(ext[k]) || 0), 2), 0));
-    return { c, affinity: Math.max(0, Math.round((1 - dist / maxDist) * 100)) };
-  }).sort((a, b) => b.affinity - a.affinity).slice(0, 5);
-
-  document.getElementById("compass-results").innerHTML = `
-    <h4 style="margin:0 0 8px; color:var(--navy);">Proximité calculée (5 premiers parmi la sélection) :</h4>
-    ${ranked.map((r, i) => `
-      <div class="bar-row" style="grid-template-columns: 165px 1fr 60px;">
-        <div style="font-weight:700;">#${i + 1} ${esc(r.c.name)}</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${r.affinity}%; background:${esc(r.c.color)};"></div></div>
-        <div style="text-align:right; font-weight:800; color:var(--navy);">${r.affinity} %</div>
-      </div>`).join("")}
-    <p style="font-size:0.75rem; color:var(--ink-muted); margin:6px 0 0;">Distance euclidienne entre vos réglages et les scores de l'onglet Axes_Etendus. Outil de lecture, pas une consigne de vote.</p>`;
-}
-
+/* ---------- Onglet Grands axes : voir axes.js ; archives des cotations ci-dessous ---------- */
 function renderMarqueursTable() {
   const candFilter = document.getElementById("filter-marqueur-cand").value;
   const axeFilter = document.getElementById("filter-marqueur-axe").value;
@@ -640,23 +540,30 @@ function renderMarqueursTable() {
 function renderJuridiqueAndEquipes() {
   const sel = selectedCandidates();
   if (!sel.length) {
-    document.getElementById("juridique-tbody").innerHTML = emptySelectionHtml(5);
+    document.getElementById("juridique-tbody").innerHTML = emptySelectionHtml(3);
+    const jb0 = document.getElementById("judiciaire-tbody"); if (jb0) jb0.innerHTML = emptySelectionHtml(5);
     document.getElementById("equipe-tbody").innerHTML = emptySelectionHtml(5);
     return;
   }
   document.getElementById("juridique-tbody").innerHTML = sel.map(c => {
     const st = c.stressTestJuridique[0] || {};
-    const j = c.juridique[0] || {};
     return `
       <tr>
         <td><strong>${esc(c.name)}</strong><br><span style="font-size:0.75rem; color:var(--ink-muted);">${esc(c.parti)}</span></td>
         <td><strong>${dash(st.titre_mesure)}</strong><br><span class="badge badge-neutral">${dash(st.theme)}</span></td>
-        <td style="font-size:0.81rem;"><strong>${dash(st.statut_juridique)}</strong><br>${esc(st.base_legale_ou_constit)}</td>
-        <td style="font-size:0.81rem;">
-          <strong>${dash(j.statut_exact)}</strong> (${formatDateFr(j.date_fait)})<br>${esc(j.resume_factuel)}<br>
-          <span>Inéligibilité : <strong>${dash(j.ineligibilite)}</strong> · CNCCFP : <strong>${dash(j.cnccfp_plafond_ok)}</strong></span>
-        </td>
+        <td style="font-size:0.81rem;"${st.analyse_juridique ? tipAttr(`<b>${esc(st.titre_mesure || "")}</b><br>${esc(st.analyse_juridique)}`, c.color) : ""}><strong>${dash(st.statut_juridique)}</strong><br>${esc(st.base_legale_ou_constit)}${st.source_url ? ` · <a href="${safeUrl(st.source_url)}" target="_blank" rel="noopener">source</a>` : ""}</td>
       </tr>`;
+  }).join("");
+  const jb = document.getElementById("judiciaire-tbody");
+  if (jb) jb.innerHTML = sel.map(c => {
+    const j = c.juridique[0] || {};
+    return `<tr>
+      <td><strong>${esc(c.name)}</strong></td>
+      <td style="font-size:0.81rem;"><strong>${dash(j.statut_exact)}</strong>${j.date_fait ? ` (${formatDateFr(j.date_fait)})` : ""}<br>${esc(j.resume_factuel)}</td>
+      <td>${dash(j.ineligibilite)}</td>
+      <td>${dash(j.cnccfp_plafond_ok)}</td>
+      <td>${j.source_url ? `<a href="${safeUrl(j.source_url)}" target="_blank" rel="noopener">source</a>` : "—"}</td>
+    </tr>`;
   }).join("");
 
   const eqRows = [];
@@ -772,18 +679,23 @@ function renderCompletude() {
   if (!tbody) return;
   const cands = sortCandidates(allCandidates(), "name");
   const yes = ok => ok ? `<span class="badge badge-ok">oui</span>` : `<span class="badge badge-neutral">non</span>`;
+  const li = (arr, f) => arr.length ? `<ul style="margin:4px 0 0;padding-left:16px;">${arr.slice(0, 8).map(f).join("")}${arr.length > 8 ? `<li>… et ${arr.length - 8} autre(s)</li>` : ""}</ul>` : "<br><i>aucun élément</i>";
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "lien absent"; } };
   tbody.innerHTML = cands.map(c => {
     const n = c.axes.length;
     const precise = c.axes.filter(a => isPreciseUrl(a.source_url)).length;
+    const head = `<b>${esc(c.name)}</b><br>`;
+    const td = (content, tip) => `<td style="text-align:center;"${tipAttr(head + tip, c.color)}>${content}</td>`;
+    const man = c.polemiques.filter(p => newsOrigin(p) === "manuel");
     return `<tr>
       <td><strong>${esc(c.name)}</strong>${isDeclared(c) ? "" : ` <span class="badge badge-neutral">${esc(c.statut)}</span>`}</td>
-      <td style="text-align:center;">${c.propositions.length}</td>
-      <td style="text-align:center;">${n ? `${precise} / ${n}` : "0"}</td>
-      <td style="text-align:center;">${yes(isPreciseUrl(c.programme?.source_url))}</td>
-      <td style="text-align:center;">${yes(isPreciseUrl(c.hatvpUrl))}</td>
-      <td style="text-align:center;">${c.sondagesHistorique.length}</td>
-      <td style="text-align:center;">${c.equipeCampagne.length}</td>
-      <td style="text-align:center;">${c.polemiques.filter(p => newsOrigin(p) === "manuel").length} / ${c.polemiques.length}</td>
+      ${td(c.propositions.length, `<b>Propositions recensées</b> (mesures phares avec leur source) :${li(c.propositions, p => `<li>${esc(p.titre_mesure)} <small>(${esc(p.theme || "")}, ${esc(host(p.source_url))})</small></li>`)}`)}
+      ${td(n ? `${precise} / ${n}` : "0", `<b>Marqueurs avec source précise</b> : ${precise} sur ${n} renvoient à un document précis ; les autres renvoient à une page d'accueil.${li(c.axes.filter(a => !isPreciseUrl(a.source_url)), a => `<li>À préciser : ${esc(a.marqueur_nom)} <small>(${esc(host(a.source_url))})</small></li>`)}`)}
+      ${td(yes(isPreciseUrl(c.programme?.source_url)), `<b>Programme</b> : ${c.programme?.source_url ? (isPreciseUrl(c.programme.source_url) ? "lien vers le document du programme" : "le lien renvoie seulement à la page d'accueil du site") : "aucun lien"}.<br><small>${esc(c.programme?.source_url || "")}</small>`)}
+      ${td(yes(isPreciseUrl(c.hatvpUrl)), `<b>Déclaration HATVP</b> : ${c.hatvpUrl ? (isPreciseUrl(c.hatvpUrl) ? "lien direct vers la déclaration" : "lien général, pas la déclaration elle-même") : "aucun lien"}.`)}
+      ${td(c.sondagesHistorique.length, `<b>Sondages</b> : ${c.sondagesHistorique.length} entrée(s) dans l'historique.${li(c.sondagesHistorique, h => `<li>${esc(h.institut || "")} ${h.date_sondage ? "· " + esc(formatDateFr(h.date_sondage)) : ""} ${h.intention_tour_1_pct ? "· " + esc(h.intention_tour_1_pct) + " %" : ""}</li>`)}`)}
+      ${td(c.equipeCampagne.length, `<b>Équipe de campagne</b> :${li(c.equipeCampagne, e => `<li>${esc(e.nom_personne)} <small>(${esc(e.role)})</small></li>`)}`)}
+      ${td(`${man.length} / ${c.polemiques.length}`, `<b>Déclarations & presse</b> : ${c.polemiques.length} entrée(s), dont ${man.length} saisie(s) par la rédaction et ${c.polemiques.length - man.length} issue(s) de la veille automatique.${li(c.polemiques.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))), p => `<li>${esc(formatDateFr(p.date))} · ${esc(String(p.titre || "").slice(0, 70))}</li>`)}`)}
     </tr>`;
   }).join("");
 }
@@ -849,13 +761,6 @@ function populateSelects() {
     el.value = keepValue(Object.assign(el, { value: prev }), (byPoll[i] || {}).id || "");
   });
 
-  ["radar-c1", "radar-c2", "radar-c3"].forEach((id, i) => {
-    const el = document.getElementById(id);
-    const prev = el.value;
-    el.innerHTML = (i === 2 ? `<option value="">(3e candidat optionnel)</option>` : "") + opts;
-    const fallback = (selByPoll[i] || byPoll[i] || {}).id || "";
-    el.value = prev && [...el.options].some(o => o.value === prev) ? prev : fallback;
-  });
 
   const selOpts = optionsHtml(sortCandidates(selectedCandidates(), "spectre"));
   ["filter-marqueur-cand", "news-cand"].forEach(id => {
@@ -917,8 +822,7 @@ function renderSelectionDependent() {
   renderCandidates();
   renderPollsAndParrainages();
   renderBudgetTable();
-  renderRadarChart();
-  updateCompassMatch();
+  if (typeof renderAxesMap === "function") renderAxesMap();
   renderMarqueursTable();
   renderJuridiqueAndEquipes();
   renderNewsFeed();
@@ -990,6 +894,8 @@ function initNav() {
   const right = document.getElementById("nav-right");
 
   function showTab(tab, push) {
+    if (typeof CHOIX_ALIAS !== "undefined" && CHOIX_ALIAS[tab]) { setChoix(CHOIX_ALIAS[tab], true); tab = "choisir"; }
+    if (tab === "choisir" && typeof updateChoixCounts === "function") updateChoixCounts();
     const btn = nav.querySelector(`.nav-tab[data-tab="${tab}"]`);
     if (!btn) return;
     nav.querySelectorAll(".nav-tab").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
@@ -999,6 +905,8 @@ function initNav() {
     document.getElementById("panel-" + tab).classList.add("active");
     btn.scrollIntoView({ block: "nearest", inline: "nearest" });
     if (push) history.replaceState(null, "", "#" + tab);
+    if (typeof renderPageKpis === "function") renderPageKpis(tab);
+    if (tab === "positionnement" && typeof renderAxesMap === "function") renderAxesMap();
   }
 
   nav.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => showTab(btn.dataset.tab, true)));
@@ -1058,7 +966,6 @@ document.addEventListener("keydown", e => {
 
 document.addEventListener("DOMContentLoaded", () => {
   initNav();
-  initCompassSliders();
   loadInitialData(onDataReady);
 });
 
@@ -1108,6 +1015,6 @@ function renderTour2Duels(cA, cB) {
     const [a, b] = k.split("|"); const ca = candById(a), cb = candById(b);
     if (!ca || !cb) return "";
     const on = (cA.id === a && cB.id === b) || (cA.id === b && cB.id === a);
-    return `<button type="button" class="t2-duel ${on ? "active" : ""}" onclick="document.getElementById('t2-cand-a').value='${esc(a)}';document.getElementById('t2-cand-b').value='${esc(b)}';renderTour2Sim()">${esc(shortName(ca))} – ${esc(shortName(cb))} <small>(${n})</small></button>`;
+    return `<button type="button" class="t2-duel ${on ? "active" : ""}" onclick="document.getElementById('t2-cand-a').value='${esc(a)}';document.getElementById('t2-cand-b').value='${esc(b)}';renderTour2Sim()"><span class="legend-dot" style="background:${esc(ca.color)};"></span>${esc(shortName(ca))} – <span class="legend-dot" style="background:${esc(cb.color)};"></span>${esc(shortName(cb))} <small>(${n})</small></button>`;
   }).join("");
 }

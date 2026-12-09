@@ -109,6 +109,7 @@ async function ensureQuestionBank() {
   })).filter(p => p.cid && nOpts[p.qid] && String(p.url).trim() && p.idx >= 1 && p.idx <= nOpts[p.qid]);
   const mesures = Array.isArray(src.mesures) ? src.mesures : [];
   QBANK = { questions, positions, mesures, source: label };
+  if (typeof renderPageKpis === "function") setTimeout(() => renderPageKpis(), 0);
 }
 
 function positionOf(cid, qid) {
@@ -294,6 +295,7 @@ function computeMatch(c) {
 
 function renderMatch() {
   const box = document.getElementById("q-match");
+  if (typeof updateChoixCounts === "function") updateChoixCounts();
   if (!box) return;
   const nAnswered = QBANK.questions.filter(q => QANSWERS[q.id]).length;
   const pool = QMATCH_SCOPE === "selection" ? selectedCandidates() : allCandidates();
@@ -362,9 +364,9 @@ function renderMatch() {
 function renderQNext(scored) {
   if (!scored || scored.length < 2) return "";
   const ns = [3, 4, 5].filter(n => n <= scored.length);
-  return `<div class="q-next-box"><strong>Étape suivante :</strong> départagez vos premiers en passant leurs fiches une par une.
-    <div class="q-next-btns">${ns.map(n => `<button type="button" class="btn ${n === 3 ? "btn-primary" : ""}" onclick="goStep2(${n})">⚖️ Étape 2 avec mes ${n} premiers</button>`).join("")}</div>
-    <small>Votre sélection actuelle sera remplacée par ces candidats. Vos réponses servent de point de départ à l'étape 2.</small></div>`;
+  return `<div class="q-next-box"><strong>Et maintenant :</strong> départagez vos premiers en passant leurs fiches une par une.
+    <div class="q-next-btns">${ns.map(n => `<button type="button" class="btn ${n === 3 ? "btn-primary" : ""}" onclick="goStep2(${n})">⚖️ Départager mes ${n} premiers</button>`).join("")}</div>
+    <small>Votre sélection actuelle sera remplacée par ces candidats. Vos réponses servent de point de départ au départage.</small></div>`;
 }
 let QLAST_SCORED = [];
 function goStep2(n) {
@@ -462,7 +464,7 @@ function renderMesures() {
 
 /* ---------- Point d'entrée ---------- */
 async function renderQuestionsTab() {
-  if (!document.getElementById("panel-questions")) return;
+  if (!document.getElementById("choix-trouver")) return;
   await ensureQuestionBank();
   const src = document.getElementById("q-source");
   document.querySelectorAll(".q-mode-btn").forEach(b => b.classList.toggle("on", b.dataset.mode === QMODE));

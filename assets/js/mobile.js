@@ -73,7 +73,7 @@ function setKpiOpen(open, remember) {
   grid.classList.toggle("folded", !open);
   btn.setAttribute("aria-expanded", open ? "true" : "false");
   btn.querySelector(".fold-caret").textContent = open ? "▴" : "▾";
-  if (remember) saveFold("kpi", open);
+  if (remember) saveFold("kpi2", open);
 }
 
 /* ---------- Textes d'introduction : « Lire la suite » ---------- */
@@ -131,7 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Chiffres clés
-  setKpiOpen(initialOpen("kpi"), false);
+  // v2.11 : replié par défaut (une ligne de résumé), sauf si l'utilisateur l'a ouvert
+  setKpiOpen(readFolds().kpi2 === true, false);
   document.getElementById("kpi-toggle").addEventListener("click", () => {
     setKpiOpen(document.getElementById("kpi-grid").classList.contains("folded"), true);
   });

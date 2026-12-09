@@ -3009,6 +3009,30 @@
    "niveau_preuve": "Programme officiel (Nouvelle Énergie, consulté le 2026-12-09)",
    "statut_verification": "à relire (extraction assistée)",
    "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q19",
+   "position_index": 1,
+   "position_libelle": "Régulariser les travailleurs, étudiants et parents d'enfants scolarisés sans papiers (accord Écologistes-LFI)",
+   "citation_exacte": "nous régulariserons les travailleur·ses, les étudiant·es et les parents d’enfants scolarisés sans-papiers",
+   "source_url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Accord de coalition LFI-Écologistes (engagements des Écologistes), soumis au vote des adhérents ; Tondelier dit y souscrire",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q20",
+   "position_index": 1,
+   "position_libelle": "Maintenir et rétablir le droit du sol (accord Écologistes-LFI)",
+   "citation_exacte": "rétablirons le droit du sol",
+   "source_url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Accord de coalition LFI-Écologistes (engagements des Écologistes), soumis au vote des adhérents",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
   }
  ],
  "mesures": [

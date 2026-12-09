@@ -105,7 +105,33 @@ function renderCalendrier() {
 /* ---------- Bandeau « Par où commencer ? » ---------- */
 const GUIDE_KEY = "obs2027.guide.hidden.v1";
 
+/* v2.11 : « questions » et « revue » sont deux volets de l'onglet « Mon choix » */
+const CHOIX_ALIAS = { questions: "trouver", revue: "departager" };
+let CHOIX_PANE = (() => { try { return localStorage.getItem("obs2027.choix.v1") === "departager" ? "departager" : "trouver"; } catch (e) { return "trouver"; } })();
+function setChoix(pane, noScroll) {
+  CHOIX_PANE = pane === "departager" ? "departager" : "trouver";
+  try { localStorage.setItem("obs2027.choix.v1", CHOIX_PANE); } catch (e) { /* */ }
+  document.querySelectorAll(".choix-pane").forEach(el => { el.hidden = el.id !== "choix-" + CHOIX_PANE; });
+  document.querySelectorAll(".choix-step[data-pane]").forEach(b => { const on = b.dataset.pane === CHOIX_PANE; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+  if (CHOIX_PANE === "departager" && typeof renderRevue === "function") renderRevue();
+  updateChoixCounts();
+  if (!noScroll) document.getElementById("panel-choisir")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function updateChoixCounts() {
+  const n1 = document.getElementById("choix-n1"), n2 = document.getElementById("choix-n2");
+  try {
+    if (n1 && typeof QANSWERS !== "undefined" && typeof QBANK !== "undefined") {
+      const n = Object.keys(QANSWERS).filter(k => QBANK.questions.some(q => q.id === k)).length;
+      n1.textContent = n ? `${n} réponse(s) donnée(s)` : "questions sur les sujets, sans les noms";
+    }
+    if (n2 && typeof RV !== "undefined") {
+      const n = Object.keys(RV.pos || {}).length + Object.keys(RV.cand || {}).length + Object.keys(RV.prog || {}).length;
+      n2.textContent = n ? `${n} avis donné(s)` : "fiche par fiche, votre podium";
+    }
+  } catch (e) { /* données pas encore chargées */ }
+}
 function goTab(tab) {
+  if (CHOIX_ALIAS[tab]) { setChoix(CHOIX_ALIAS[tab], true); tab = "choisir"; }
   document.querySelector(`.nav-tab[data-tab="${tab}"]`)?.click();
   document.getElementById("panel-" + tab)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -131,12 +157,14 @@ function toggleGuide(hide) {
   if (!g) return;
   const h = hide === undefined ? !g.classList.contains("hidden") : hide;
   g.classList.toggle("hidden", h);
-  document.getElementById("guide-reopen").hidden = !h;
+  const ro = document.getElementById("guide-reopen"); if (ro) ro.hidden = !h;
   try { localStorage.setItem(GUIDE_KEY, h ? "1" : "0"); } catch (e) { /* navigation privée */ }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   let h = false;
   try { h = localStorage.getItem(GUIDE_KEY) === "1"; } catch (e) { /* */ }
-  if (h) toggleGuide(true);
+  // v2.11 : le bandeau est sur l'accueil uniquement, il n'est plus masquable
+  try { localStorage.removeItem(GUIDE_KEY); } catch (e) { /* */ }
+  setChoix(CHOIX_PANE, true);
 });
