@@ -31,8 +31,18 @@ function indShade(idx, n) {
 function indQuestion(qid) { return (typeof QBANK !== "undefined" ? QBANK.questions : []).find(q => q.id === qid) || null; }
 function indPosition(cid, qid) { return (typeof QBANK !== "undefined" ? QBANK.positions : []).find(p => p.cid === cid && p.qid === qid) || null; }
 function indShort(ind, q, idx) {
+  if (typeof qHasDir === "function" && qHasDir(q)) return qUnits(q)[qUnitOf(q, idx) - 1].short;   // v2.9 : le sens
   return ind.short && ind.short.length === q.options.length ? ind.short[idx - 1] : q.options[idx - 1];
 }
+/** Détail affiché sous le sens : option exacte, et libellé propre au candidat s'il est plus nuancé. */
+function indDetail(q, p) {
+  const parts = [];
+  if (typeof qHasDir === "function" && qHasDir(q) && qUnits(q)[qUnitOf(q, p.idx) - 1].idxs.length > 1) parts.push(q.options[p.idx - 1]);
+  if (p.libelle && p.libelle !== q.options[p.idx - 1]) parts.push(p.libelle);
+  return parts.join(" — ");
+}
+/** Rang et nombre de crans sur l'échelle des sens (sert à la couleur et à la dispersion). */
+function indRank(q, idx) { return typeof qUnits === "function" ? { r: qUnitOf(q, idx), n: qUnits(q).length } : { r: idx, n: q.options.length }; }
 
 /** Pouvoir différenciant d'une question (0 si moins de 2 candidats déclarés positionnés). */
 function questionPower(qid) {
@@ -40,7 +50,8 @@ function questionPower(qid) {
   const declared = new Set(allCandidates().filter(isDeclared).map(c => c.id));
   const ps = QBANK.positions.filter(p => p.qid === qid && declared.has(p.cid));
   if (ps.length < 2) return ps.length * 0.01;
-  const n = q.options.length, xs = ps.map(p => (p.idx - 1) / (n - 1));
+  const n = indRank(q, 1).n; if (n < 2) return 0;
+  const xs = ps.map(p => (indRank(q, p.idx).r - 1) / (n - 1));
   const m = xs.reduce((s, x) => s + x, 0) / xs.length;
   const sd = Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / xs.length);
   return ps.length * (sd + 0.05);
@@ -61,11 +72,11 @@ function profileHtml(c, opts = {}) {
     ${opts.title === false ? "" : `<div class="prof-h">🧭 Positions en bref <small>${known.length}/${rows.length} marqueurs sourcés</small></div>`}
     <ul class="prof-list">${list.map(({ ind, q, p }) => {
       if (!p) return `<li class="prof-row nd"><span class="prof-ico">${ind.ico}</span><span class="prof-lbl">${esc(ind.label)}</span><span class="prof-val">non documenté</span></li>`;
-      const n = q.options.length;
+      const { r: rk, n } = indRank(q, p.idx), det = indDetail(q, p);
       return `<li class="prof-row"><span class="prof-ico">${ind.ico}</span><span class="prof-lbl">${esc(ind.label)}</span>
         <a class="prof-val" href="${safeUrl(p.url)}" target="_blank" rel="noopener" title="${esc(propLabel(q, p.idx))}${p.citation ? " — « " + esc(p.citation) + " »" : ""}${p.date ? " (" + esc(formatDateFr(p.date)) + ")" : ""}">
-          <span class="prof-dots">${q.options.map((_, i) => `<i style="${i + 1 === p.idx ? `background:${indShade(p.idx, n)}` : ""}" class="${i + 1 === p.idx ? "on" : ""}"></i>`).join("")}</span>${esc(indShort(ind, q, p.idx))} <small>↗</small></a>
-        ${p.libelle && p.libelle !== q.options[p.idx - 1] ? `<span class="prof-detail">${esc(p.libelle)}</span>` : ""}</li>`;
+          <span class="prof-dots">${Array.from({ length: n }, (_, i) => `<i style="${i + 1 === rk ? `background:${indShade(rk, n)}` : ""}" class="${i + 1 === rk ? "on" : ""}"></i>`).join("")}</span>${esc(indShort(ind, q, p.idx))} <small>↗</small></a>
+        ${det ? `<span class="prof-detail">${esc(det)}</span>` : ""}</li>`;
     }).join("")}</ul>
     ${opts.compact && known.length < rows.length ? `<small class="prof-more">${rows.length - known.length} autre(s) marqueur(s) non documenté(s) pour l'instant.</small>` : ""}
   </div>`;
@@ -91,12 +102,12 @@ async function renderProfilesGrid() {
     <div class="table-wrap"><table class="prof-table">
       <thead><tr><th>Marqueur</th>${cands.map(c => `<th><button type="button" class="link-btn" onclick="openFiche('${esc(c.id)}')">${esc(shortName(c))}</button></th>`).join("")}</tr></thead>
       <tbody>${[...inds].sort((a, b) => b.power - a.power).map(({ ind, q }) => `<tr>
-        <th scope="row" title="${esc(q.intitule)} — ${esc(q.options.join(" → "))}">${ind.ico} ${esc(ind.label)}</th>
+        <th scope="row" title="${esc(q.intitule)} — ${esc((typeof qUnits === "function" ? qUnits(q).map(u => u.short) : q.options).join(" → "))}">${ind.ico} ${esc(ind.label)}</th>
         ${cands.map(c => { const p = indPosition(c.id, ind.qid);
           if (!p) return `<td class="nd">—</td>`;
-          const n = q.options.length, bg = indShade(p.idx, n), dark = p.idx - 1 >= (n - 1) / 2;
-          return `<td><a href="${safeUrl(p.url)}" target="_blank" rel="noopener" style="background:${bg};color:${dark ? "#fff" : "#0f172a"}" title="${esc(p.libelle || propLabel(q, p.idx))}${p.citation ? " — « " + esc(p.citation) + " »" : ""}">${esc(indShort(ind, q, p.idx))}${p.libelle && p.libelle !== q.options[p.idx - 1] ? "*" : ""}</a></td>`; }).join("")}
+          const { r: rk, n } = indRank(q, p.idx), bg = indShade(rk, n), dark = rk - 1 >= (n - 1) / 2, det = indDetail(q, p);
+          return `<td><a href="${safeUrl(p.url)}" target="_blank" rel="noopener" style="background:${bg};color:${dark ? "#fff" : "#0f172a"}" title="${esc(det || propLabel(q, p.idx))}${p.citation ? " — « " + esc(p.citation) + " »" : ""}">${esc(indShort(ind, q, p.idx))}${det ? "*" : ""}</a></td>`; }).join("")}
       </tr>`).join("")}</tbody>
     </table></div>
-    <p class="panel-desc"><small>* la position exacte du candidat est plus nuancée que l'option la plus proche : survolez pour la lire. Couleur = position sur l'échelle de la question, de la première option (clair) à la dernière (foncé) ; elle n'indique ni la gauche ni la droite.</small></p>`;
+    <p class="panel-desc"><small>Chaque case donne le <strong>sens</strong> de la position (ex. retraite : plus tôt / 64 ans / plus tard). * la position exacte est plus précise : survolez pour la lire. Couleur = position sur l'échelle de la question, de la première option (clair) à la dernière (foncé) ; elle n'indique ni la gauche ni la droite.</small></p>`;
 }

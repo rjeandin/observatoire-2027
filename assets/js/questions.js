@@ -136,14 +136,19 @@ function renderQuestionnaire() {
     const nPos = QBANK.positions.filter(p => p.qid === q.id).length;
     const eclaire = QMODE === "eclaire";
     const selC = eclaire ? selectedCandidates() : [];
-    const opts = q.options.map((o, i) => `
-      <label class="q-opt ${a.idx === i + 1 ? "on" : ""}">
-        <input type="radio" name="q-${esc(q.id)}" value="${i + 1}" ${a.idx === i + 1 ? "checked" : ""} onchange="setAnswer('${esc(q.id)}', ${i + 1})" />
-        <span>${esc(o)}</span>
-      </label>${eclaire ? qCandPills(q, selC.filter(c => { const p = positionOf(c.id, q.id); return p && p.idx === i + 1; })) : ""}`).join("");
+    // v2.9 : en mode rapide, on répond par SENS (ex. partir plus tôt / 64 ans / plus tard) quand la question en a
+    const byDir = QLEN === "rapide" && qHasDir(q);
+    const units = qUnits(q);
+    const items = byDir ? units.map((u, k) => ({ v: k + 1, txt: u.label, sub: u.idxs.length > 1 ? u.idxs.map(i => q.options[i - 1]).join(" · ") : "", idxs: u.idxs, on: answerUnit(q, a) === k + 1 }))
+      : q.options.map((o, i) => ({ v: i + 1, txt: o, sub: "", idxs: [i + 1], on: a.idx === i + 1, part: !a.idx && a.g && units[a.g - 1]?.idxs.includes(i + 1) }));
+    const opts = items.map(it => `
+      <label class="q-opt ${it.on ? "on" : ""} ${it.part ? "part" : ""}">
+        <input type="radio" name="q-${esc(q.id)}" value="${it.v}" ${it.on ? "checked" : ""} onchange="setAnswer('${esc(q.id)}', ${it.v}, ${byDir})" />
+        <span>${esc(it.txt)}${it.sub ? `<small class="q-sub">${esc(it.sub)}</small>` : ""}</span>
+      </label>${eclaire ? qCandPills(q, selC.filter(c => { const p = positionOf(c.id, q.id); return p && it.idxs.includes(p.idx); })) : ""}`).join("");
     const sansPos = eclaire ? selC.filter(c => !positionOf(c.id, q.id)) : [];
     return `
-      <article class="q-card ${a.idx ? "answered" : ""}" id="qcard-${esc(q.id)}">
+      <article class="q-card ${isAnswered(a) ? "answered" : ""}" id="qcard-${esc(q.id)}">
         <div class="q-head">
           <span class="q-id">${esc(q.id)}</span>
           <span class="q-axe">${esc(axeLabel(q.axe))} · ${esc(q.theme)}</span>
@@ -152,10 +157,11 @@ function renderQuestionnaire() {
         </div>
         <h3 class="q-title">${esc(q.intitule)}</h3>
         <p class="q-enjeu">${esc(q.enjeu)}</p>
+        ${byDir ? `<p class="q-dirnote">Mode rapide : répondez sur le <strong>sens</strong>. Le détail des options est en petit ; le mode complet permet de choisir l'option exacte.</p>` : (a.g && !a.idx ? `<p class="q-dirnote">Votre réponse en mode rapide : <strong>${esc(answerLabel(q, a))}</strong>. Choisissez une option exacte pour préciser.</p>` : "")}
         <div class="q-opts" role="radiogroup" aria-label="${esc(q.intitule)}">
           ${opts}
-          <label class="q-opt q-none ${!a.idx ? "on" : ""}">
-            <input type="radio" name="q-${esc(q.id)}" value="0" ${!a.idx ? "checked" : ""} onchange="setAnswer('${esc(q.id)}', 0)" />
+          <label class="q-opt q-none ${!isAnswered(a) ? "on" : ""}">
+            <input type="radio" name="q-${esc(q.id)}" value="0" ${!isAnswered(a) ? "checked" : ""} onchange="setAnswer('${esc(q.id)}', 0)" />
             <span>Sans avis / passer</span>
           </label>
         </div>
@@ -163,7 +169,7 @@ function renderQuestionnaire() {
         <p class="q-nopos">${sansPos.length ? `Sans position sourcée sur cette question : ${sansPos.map(c => esc(shortName(c))).join(", ")}` : "Tous les candidats sélectionnés ont une position sourcée."}</p>` : ""}
         <div class="q-weight">
           Importance pour moi :
-          ${IMPORTANCE.map(w => `<button type="button" class="q-w ${(a.w || 1) === w.v ? "on" : ""}" ${a.idx ? "" : "disabled"} onclick="setWeight('${esc(q.id)}', ${w.v})">${w.label}</button>`).join("")}
+          ${IMPORTANCE.map(w => `<button type="button" class="q-w ${(a.w || 1) === w.v ? "on" : ""}" ${isAnswered(a) ? "" : "disabled"} onclick="setWeight('${esc(q.id)}', ${w.v})">${w.label}</button>`).join("")}
         </div>
       </article>`;
   }).join("");
@@ -221,14 +227,15 @@ function setQuestionMode(m) {
   renderQuestionnaire();
 }
 
-function setAnswer(qid, idx) {
-  if (idx) QANSWERS[qid] = { idx, w: (QANSWERS[qid] && QANSWERS[qid].w) || 1 };
+function setAnswer(qid, idx, byDir) {
+  const w = (QANSWERS[qid] && QANSWERS[qid].w) || 1;
+  if (idx) QANSWERS[qid] = byDir ? { g: idx, w } : { idx, w };
   else delete QANSWERS[qid];
   saveAnswers();
   const card = document.getElementById("qcard-" + qid);
   if (card) {
     card.classList.toggle("answered", !!idx);
-    card.querySelectorAll(".q-opt").forEach(l => l.classList.toggle("on", Number(l.querySelector("input").value) === idx));
+    card.querySelectorAll(".q-opt").forEach(l => { const on = Number(l.querySelector("input").value) === idx; l.classList.toggle("on", on); l.querySelector("input").checked = on; l.classList.remove("part"); });
     card.querySelectorAll(".q-w").forEach(b => { b.disabled = !idx; });
   }
   updateAnswerCount();
@@ -269,7 +276,7 @@ function computeMatch(c) {
     const a = QANSWERS[q.id];
     const p = positionOf(c.id, q.id);
     if (!p) { details.push({ q, a, p: null }); return; }
-    const agree = 1 - Math.abs(a.idx - p.idx) / (q.options.length - 1);
+    const agree = matchAgree(q, a, p);
     sw += a.w; sa += a.w * agree;
     details.push({ q, a, p, agree });
   });
@@ -317,8 +324,8 @@ function renderMatch() {
     const why = r.details.filter(d => d.p).sort((a, b) => b.a.w - a.a.w || (a.agree ?? 0) - (b.agree ?? 0)).map(d => `
         <tr>
           <td><strong>${esc(d.q.id)}</strong> ${esc(d.q.intitule)}</td>
-          <td>${esc(d.q.options[d.a.idx - 1])}${d.a.w > 1 ? ` <small>(${esc(IMPORTANCE[d.a.w - 1].label.toLowerCase())})</small>` : ""}</td>
-          <td>${esc(d.q.options[d.p.idx - 1])}${d.p.citation ? `<br><small class="q-quote">« ${esc(d.p.citation)} »</small>` : ""}
+          <td>${esc(answerLabel(d.q, d.a))}${d.a.w > 1 ? ` <small>(${esc(IMPORTANCE[d.a.w - 1].label.toLowerCase())})</small>` : ""}</td>
+          <td>${esc(d.q.options[d.p.idx - 1])}${d.a.g ? ` <small>(${esc(qUnits(d.q)[qUnitOf(d.q, d.p.idx) - 1].short)})</small>` : ""}${d.p.citation ? `<br><small class="q-quote">« ${esc(d.p.citation)} »</small>` : ""}
               <br><a href="${safeUrl(d.p.url)}" target="_blank" rel="noopener">source</a>${d.p.date ? ` · ${formatDateFr(d.p.date)}` : ""}${d.p.statut ? ` · ${esc(d.p.statut)}` : ""}</td>
           <td class="num">${Math.round(d.agree * 100)} %</td>
         </tr>`).join("");

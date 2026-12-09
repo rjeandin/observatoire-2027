@@ -54,7 +54,22 @@ function rvPositions(c) {
   return [...top, ...extra.map(x => Object.assign(x, { extra: true }))];
 }
 
-const rvPosKey = p => p.qid + ":" + p.idx;
+// v2.9 : un avis porte sur un SENS (groupe d'options, ex. « partir plus tard » = 65 ans ou plus) quand la question en a, sinon sur l'option
+const rvQ = qid => QBANK.questions.find(x => x.id === qid);
+const rvUnit = p => { const q = rvQ(p.qid); return q ? qUnitOf(q, p.idx) : p.idx; };
+const rvUKey = (qid, u) => { const q = rvQ(qid); return qid + ":" + (q ? qUnitKey(q, u) : u); };
+const rvPosKey = p => rvUKey(p.qid, rvUnit(p));
+/** Anciennes clés « Qxx:option » → clés par sens (une seule fois, quand la banque est chargée). */
+function rvMigrateKeys() {
+  if (RV.keysV === 2 || !QBANK.questions.length) return;
+  const pos = {}, from = {};
+  Object.keys(RV.pos).forEach(k => {
+    const [qid, raw] = k.split(":"); const q = rvQ(qid);
+    const nk = q && !String(raw).startsWith("g") && qHasDir(q) ? rvUKey(qid, qUnitOf(q, Number(raw))) : k;
+    if (pos[nk] === undefined) { pos[nk] = RV.pos[k]; from[nk] = RV.posFrom[k]; }
+  });
+  RV.pos = pos; RV.posFrom = from; RV.keysV = 2; rvSave();
+}
 
 /** Avis effectif sur une position pour un candidat : forcé > repris (même option) > estimé (graduation). */
 function rvPosVal(cid, p) {
@@ -62,8 +77,9 @@ function rvPosVal(cid, p) {
   if (o !== undefined) return { v: o, src: "forcé", w: 1 };
   const g = RV.pos[rvPosKey(p)];
   if (g !== undefined) return { v: g, src: RV.posFrom[rvPosKey(p)] === cid ? "direct" : "repris", from: RV.posFrom[rvPosKey(p)], w: 1 };
-  if (rvQAns(p.qid) === p.idx) return { v: 2, src: "étape 1", w: 1 };
-  const e = rvEstimate(p.qid, p.idx);
+  const u = rvUnit(p);
+  if (rvQAns(p.qid) === u) return { v: 2, src: "étape 1", w: 1 };
+  const e = rvEstimate(p.qid, u);
   return e ? { v: e.v, src: "estimé", basis: e.basis, w: RV_W_EST } : null;
 }
 /** Les options d'une question vont de la 1re à la dernière par intensité : un avis sur une option renseigne sur les voisines.
@@ -71,19 +87,20 @@ function rvPosVal(cid, p) {
 /** Réponse de l'étape 1 (questionnaire) à une question, si l'utilisateur veut la reprendre. */
 function rvQAns(qid) {
   if (!RV.useQ || typeof QANSWERS === "undefined") return null;
-  const a = QANSWERS[qid]; const i = a ? Number(a.idx) : 0;
-  return i >= 1 ? i : null;
+  const q = rvQ(qid); const u = q ? answerUnit(q, QANSWERS[qid]) : 0;
+  return u >= 1 ? u : null;
 }
+/** Avis global sur un sens (unité) d'une question : donné dans la revue, sinon réponse de l'étape 1. */
 function rvGlobal(qid, i) {
-  const v = RV.pos[qid + ":" + i];
+  const v = RV.pos[rvUKey(qid, i)];
   if (v !== undefined) return v;
   return rvQAns(qid) === i ? 2 : undefined;
 }
 function rvSetUseQ(on) { RV.useQ = !!on; rvSave(); renderRevue(); }
 function rvEstimate(qid, idx) {
   const q = QBANK.questions.find(x => x.id === qid); if (!q) return null;
-  const n = q.options.length;
-  const rated = q.options.map((_, i) => ({ i: i + 1, v: rvGlobal(qid, i + 1) })).filter(x => x.v !== undefined && x.i !== idx);
+  const n = qUnits(q).length;
+  const rated = qUnits(q).map((_, i) => ({ i: i + 1, v: rvGlobal(qid, i + 1) })).filter(x => x.v !== undefined && x.i !== idx);
   if (!rated.length || n < 2) return null;
   let v;
   if (rated.length === 1) v = rated[0].v * (1 - 2 * Math.abs(rated[0].i - idx) / (n - 1));
@@ -235,6 +252,7 @@ async function renderRevue() {
   const uq = document.getElementById("rv-useq"); if (uq) uq.checked = RV.useQ !== false;
   const pool = rvPool();
   if (!pool.length) { box.innerHTML = `<div class="empty-selection">Aucun candidat déclaré dans votre sélection. Choisissez « Tous les candidats déclarés » ou modifiez la sélection en haut de page.</div>`; renderRevueResult(); return; }
+  rvMigrateKeys();
   RV.cur = Math.min(RV.cur || 0, pool.length - 1);
   const c = pool[RV.cur];
   const reviewed = pool.filter(rvHasAnyAvis).length;
@@ -242,18 +260,20 @@ async function renderRevue() {
   const posList = rvPositions(c);
   const posHtml = posList.length ? posList.map(({ p, q, extra }) => {
     const eff = rvPosVal(c.id, p);
+    const units = qUnits(q), u = qUnitOf(q, p.idx), un = units[u - 1];
     const fromC = eff && eff.from ? candById(eff.from) : null;
     const tag = !eff ? "" : eff.src === "étape 1" ? `<span class="rv-tag rep" title="Option que vous avez choisie à l'étape 1 (questionnaire)">✔ votre réponse à l'étape 1</span>`
-      : eff.src === "estimé" ? `<span class="rv-tag est" title="Estimé d'après votre avis sur une option voisine de la même question (poids réduit). Cliquez pour donner votre avis.">≈ estimé par graduation d'après « ${esc(eff.basis.map(i => propLabel(q, i)).join(" », « "))} »</span>`
+      : eff.src === "estimé" ? `<span class="rv-tag est" title="Estimé d'après votre avis sur une option voisine de la même question (poids réduit). Cliquez pour donner votre avis.">≈ estimé par graduation d'après « ${esc(eff.basis.map(i => units[i - 1].label).join(" », « "))} »</span>`
       : eff.src === "repris" ? `<span class="rv-tag rep" title="Même position que ${esc(fromC ? fromC.name : "")} : votre avis est repris">↺ repris de ${esc(fromC ? shortName(fromC) : "un autre candidat")}</span>`
       : eff.src === "forcé" ? `<span class="rv-tag frc">✎ avis propre à ce candidat <button type="button" class="link-btn" onclick="rvResetOvr('${esc(c.id)}','${esc(q.id)}')">annuler</button></span>` : "";
-    const same = QBANK.positions.filter(x => x.qid === p.qid && x.idx === p.idx && x.cid !== c.id).map(x => candById(x.cid)).filter(Boolean);
+    const same = QBANK.positions.filter(x => x.qid === p.qid && qUnitOf(q, x.idx) === u && x.cid !== c.id).map(x => candById(x.cid)).filter(Boolean);
     return `<div class="rv-item${extra ? " rv-extra" : ""}">${extra ? `<div class="rv-tag frc">Affichée car vous avez donné un avis propre à ce candidat</div>` : ""}
-      <div class="rv-prop">${esc(propLabel(q, p.idx))}</div>
+      <div class="rv-prop">${esc(un.label)}</div>
+      ${un.dir ? `<div class="rv-exact">Position exacte : <strong>${esc(p.libelle && p.libelle !== q.options[p.idx - 1] ? p.libelle : propLabel(q, p.idx))}</strong></div>` : ""}
       <div class="rv-q"><span class="q-id">${esc(q.id)}</span> ${esc(q.intitule)}</div>
-      <details class="rv-grad"><summary>Graduation : niveau ${p.idx} sur ${q.options.length} <span class="rv-dots">${q.options.map((_, i) => `<i class="${i + 1 === p.idx ? "on" : ""}"></i>`).join("")}</span></summary>
-      <ol class="rv-ladder">${q.options.map((o, i) => { const gv = rvGlobal(q.id, i + 1); const sc = gv !== undefined ? RV_SCALE.find(x => x.v === gv) : null;
-        return `<li class="${i + 1 === p.idx ? "cur" : ""}" title="${esc(propLabel(q, i + 1))}">${esc(o)}${sc ? ` <span aria-label="${esc(sc.label)}">${sc.ico}</span>` : ""}</li>`; }).join("")}</ol></details>
+      <details class="rv-grad"><summary>${un.dir ? "Sens" : "Graduation"} : ${u} sur ${units.length} <span class="rv-dots">${units.map((_, i) => `<i class="${i + 1 === u ? "on" : ""}"></i>`).join("")}</span></summary>
+      <ol class="rv-ladder">${units.map((x, i) => { const gv = rvGlobal(q.id, i + 1); const sc = gv !== undefined ? RV_SCALE.find(y => y.v === gv) : null;
+        return `<li class="${i + 1 === u ? "cur" : ""}" title="${esc(x.label)}${x.dir ? " — " + esc(x.idxs.map(k => q.options[k - 1]).join(" · ")) : ""}">${esc(x.short)}${sc ? ` <span aria-label="${esc(sc.label)}">${sc.ico}</span>` : ""}</li>`; }).join("")}</ol></details>
       <div class="rv-pos">${p.citation ? `<blockquote>« ${esc(p.citation)} »</blockquote>` : ""}
         <small><a href="${safeUrl(p.url)}" target="_blank" rel="noopener">source ↗</a>${p.date ? " · " + formatDateFr(p.date) : ""}${same.length ? ` · même position : ${same.map(x => esc(shortName(x))).join(", ")}` : ""}</small></div>
       ${rvScaleHtml(eff && eff.src !== "estimé" ? eff.v : (eff ? Math.round(eff.v) : null), `rvSetPos('${esc(c.id)}','${esc(q.id)}',${p.idx},$V)`, true)} ${tag}
@@ -283,7 +303,8 @@ async function renderRevue() {
     ${typeof profileHtml === "function" ? `<div class="rv-block">${profileHtml(c, { compact: true })}</div>` : ""}
     <div class="rv-block"><h4>Mon avis sur le candidat</h4>${candBlock}</div>
     <div class="rv-block"><h4>Ses prises de position sourcées ${RV.mode === "rapide" && nAllPos > posList.length ? `<small>(${posList.length} sur ${nAllPos} en mode rapide)</small>` : `<small>(${nAllPos})</small>`}</h4>
-      <p class="rv-hint">Chaque position est une proposition précise. Votre avis est <strong>repris</strong> pour les candidats qui soutiennent la même proposition (modifiable pour l'un d'eux seulement)
+      <p class="rv-hint">Quand une question a des <strong>sens</strong> (ex. retraite : partir plus tôt / 64 ans / partir plus tard), votre avis porte sur le sens : il vaut pour tous les candidats qui vont dans ce sens (65 ans comme 66 ans). La position exacte reste affichée.
+        Chaque position est une proposition précise. Votre avis est <strong>repris</strong> pour les candidats qui soutiennent la même proposition (modifiable pour l'un d'eux seulement)
         et sert à <strong>estimer</strong> votre avis sur les options voisines de la même graduation (poids réduit de moitié, remplacé dès que vous donnez votre avis).</p>${posHtml}</div>
     <div class="rv-block"><h4>Points clés de son programme</h4>${progHtml}</div>
     <div class="rv-nav">

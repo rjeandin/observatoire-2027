@@ -1296,3 +1296,9 @@ input[type=range].dimmed { opacity: 0.4; }
 .q-diff { font-size: .72rem; background: #fef3c7; color: #92400e; border-radius: 999px; padding: 1px 8px; }
 @media (max-width: 640px) { .prof-list, .prof.compact .prof-list { grid-template-columns: 1fr; } }
 .prof-detail { grid-column: 2 / 4; font-size: .76rem; color: #64748b; margin-top: -2px; }
+
+/* v2.9 — sens des propositions */
+.q-sub { display: block; font-size: .74rem; color: #64748b; font-weight: 400; }
+.q-dirnote { font-size: .8rem; color: #475569; background: #f8fafc; border-left: 3px solid #93c5fd; padding: 4px 8px; margin: 6px 0; }
+.q-opt.part { background: #eff6ff; }
+.rv-exact { font-size: .82rem; color: #475569; margin: -2px 0 4px; }
