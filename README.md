@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.0)
+## Architecture (site v2.12, Apps Script v1.92)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v1.8)
+Apps Script  apps-script/Code.gs  (v1.92)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -26,6 +26,14 @@ GitHub Pages  (ce dépôt)
   assets/js/selection.js   barre de sélection globale + mini-fiche
   assets/js/hemicycle.js   hémicycle 5 arcs
   assets/js/app.js         rendu des onglets
+  assets/js/questions.js   « Mon choix » : questionnaire (rapide / complet) et classement
+  assets/js/revue.js       « Mon choix » : départager fiche par fiche
+  assets/js/indicateurs.js « Positions en bref » (marqueurs, mini-fiches, grille)
+  assets/js/axes.js        « Grands axes » (carte, radar, ★ vous)
+  assets/js/parrainages.js parrainages validés + promesses annoncées
+  assets/js/kpis.js, ux.js, mobile.js, calendrier.js, propositions.js  chiffres clés, infobulles, smartphone, calendrier, propositions
+  data/questions.json      instantané de secours de la banque de questions
+  data/parrainages_declares.json  repli des promesses de parrainage
   data/Export_Public.json  instantané des données
 ```
 
@@ -51,8 +59,37 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.0 | 2026-12-08 |
-| Apps Script (Code.gs) | v1.8 | 2026-12-08 |
+| Site (index.html + assets) | v2.12 | 2026-12-09 |
+| Apps Script (Code.gs) | v1.92 | 2026-12-09 |
+
+Le numéro de l'Apps Script est celui de `APP_CONFIG.VERSION` dans `Code.gs` ; il est renvoyé par la Web App (`meta.version`) et affiché dans le menu de la feuille. Utiliser le même numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### Apps Script v1.92 (2026-12-09)
+- Veille presse : les directs (« DIRECT », « EN DIRECT », « LIVE ») dont le titre ne nomme pas le candidat sont écartés (ils traitent de plusieurs candidats et étaient rattachés au mauvais).
+- Numéro de version affiché partout (menu, rapport de mise à jour) à partir de `APP_CONFIG.VERSION`.
+
+### Apps Script v1.91 (2026-12-09)
+- Onglet `Parrainages` : colonnes `promesses_annoncees`, `promesses_qui`, `promesses_citation`, `promesses_source_url`, `promesses_date` (chiffres annoncés par les candidats ou leurs équipes, avec citation exacte et source).
+- JSON : champ `parrainagesAnnonce` par candidat (`null` si aucun chiffre sourcé).
+- Onglet `Configuration` : `parrainages_total_elus` (+ `_citation`, `_source_url`, `_date`, `_note`), publiés dans le JSON.
+- `url_parrainages_datagouv` et `url_arcom_datagouv` vidées : les anciennes adresses renvoyaient 404 et aucun jeu 2027 n'existe encore sur data.gouv.fr (vérifié le 09/12/2026). À remplir dès la publication du jeu des parrainages 2027 par le Conseil constitutionnel (février 2027).
+
+### Apps Script v1.9 (2026-12-08)
+- Sécurité du formulaire « Signaler une erreur » : textes jamais interprétés comme formules, longueurs limitées, limite d'envois, `update_feature_status` protégé par jeton.
+
+### Site v2.12 (2026-12-09)
+- Promesses de parrainage lues dans la feuille (champ `parrainagesAnnonce`), total des élus dans `Configuration` ; `data/parrainages_declares.json` sert de repli.
+
+### Site v2.3 à v2.11 (2026-12-08 / 09)
+- v2.11 : page d'accueil (« Par où commencer » + hémicycle) ; parcours « Mon choix » (trouver + départager) ; « Grands axes » calculés à partir des positions sourcées (axes explicités, radar pour tous les candidats, ★ vous) ; chiffres clés par page, repliables ; parrainages annoncés sourcés ; infobulles explicatives ; tableaux repliables ; page « Équipes & transparence ».
+- v2.10 : positions inconnues affichées (fiche, revue, grille, mode éclairé).
+- v2.9 : sens des propositions (ex. retraite : plus tôt / 64 ans / plus tard).
+- v2.8 : « Positions en bref » (13 marqueurs, mini-fiches, grille comparative) ; questions Q06/Q14/Q35 séparées (Q36–Q39).
+- v2.7 : parcours en étapes, export des choix horodaté.
+- v2.4 à v2.6 : revue fiche par fiche (avis candidat / positions / programme, podium, classement modifiable), questionnaire rapide ou complet, export/import des choix, avis gradués.
+- v2.3 : sondages réels par institut, 2nd tour, 11 candidats ajoutés, onglet « Calendrier & voter ».
+- v2.2 : « Mon match » (vote perso ou mode éclairé), onglet « Fiches candidats », chiffrages recalculés ; v2.2.2 politique CSP.
+- v2.1 : affichage smartphone.
 
 ### Site v2.0 — Questions & Mon match
 - Nouvel onglet **Questions & Mon match** : 35 questions sur 9 thèmes (onglet `Questions`), options ordonnées, rappel neutre de l'enjeu, « sans avis », importance 1 à 3 ; réponses gardées dans le navigateur uniquement.

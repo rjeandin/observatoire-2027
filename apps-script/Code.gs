@@ -1,8 +1,19 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.9
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.92
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Historique :
+ *  v1.92 (2026-12-09) — veille presse (accompagne le site v2.12)
+ *    - les directs (« DIRECT », « EN DIRECT », « LIVE ») dont le titre ne nomme pas le candidat sont
+ *      écartés : ils traitent de plusieurs candidats et étaient rattachés au mauvais
+ *    - numéro de version affiché partout (menu, rapport de mise à jour) à partir de APP_CONFIG.VERSION
+ *  v1.91 (2026-12-09) — promesses de parrainage (accompagne le site v2.12)
+ *    - onglet Parrainages : colonnes promesses_annoncees, promesses_qui, promesses_citation,
+ *      promesses_source_url, promesses_date (chiffres annoncés par les candidats, avec citation et source)
+ *    - JSON : champ parrainagesAnnonce par candidat (null si aucun chiffre sourcé)
+ *    - onglet Configuration : parrainages_total_elus (+ _citation, _source_url, _date, _note), publiés
+ *    - url_parrainages_datagouv et url_arcom_datagouv vidées : les anciennes adresses renvoyaient 404 et
+ *      aucun jeu 2027 n'existe encore sur data.gouv.fr (étapes sautées tant que la case est vide)
  *  v1.9 (2026-12-08) — sécurité du formulaire « Signaler une erreur » (doPost)
  *    - textes neutralisés : un texte commençant par = + - @ est enregistré comme texte, jamais comme formule
  *    - longueurs limitées, caractères de contrôle retirés
@@ -35,7 +46,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v1.9',
+  VERSION: 'v1.92',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
@@ -53,7 +64,7 @@ const APP_CONFIG = {
  */
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('🗳️ Observatoire 2027 (v1.8)')
+    .createMenu('🗳️ Observatoire 2027 (' + APP_CONFIG.VERSION + ')')
     .addItem('🔄 Tout mettre à jour + Générer JSON', 'toutMettreAJour')
     .addSeparator()
     .addItem('1. Synchroniser Candidats & Arcom', 'synchroniserCandidats')
@@ -127,11 +138,11 @@ function toutMettreAJour() {
   rapport.push(`📦 JSON généré : ${jsonInfo.fileName} (${jsonInfo.candidatesCount} candidats)`);
 
   const dureeSec = ((new Date() - startTime) / 1000).toFixed(1);
-  const resume = `Mise à jour v1.7 terminée en ${dureeSec}s :\n` + rapport.join('\n');
+  const resume = `Mise à jour ${APP_CONFIG.VERSION} terminée en ${dureeSec}s :\n` + rapport.join('\n');
   Logger.log(resume);
 
   try {
-    SpreadsheetApp.getUi().alert('Observatoire 2027 (v1.7) — Synchronisation complète', resume, SpreadsheetApp.getUi().ButtonSet.OK);
+    SpreadsheetApp.getUi().alert('Observatoire 2027 (' + APP_CONFIG.VERSION + ') — Synchronisation complète', resume, SpreadsheetApp.getUi().ButtonSet.OK);
   } catch (e) {
     // Exécution via déclencheur automatique (sans UI active)
   }
