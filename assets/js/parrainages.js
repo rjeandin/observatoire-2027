@@ -13,7 +13,20 @@ async function loadParrDecl() {
   catch (e) { PARR_DECL = { claims: [], total_elus: null }; }
   return PARR_DECL;
 }
-const parrClaim = c => (PARR_DECL?.claims || []).find(x => x.candidat_id === c.id) || null;
+// v2.12 : la feuille (colonnes promesses_* de l'onglet Parrainages, exportées par
+// l'Apps Script) prime ; le fichier JSON sert de repli tant que le script n'est pas redéployé.
+const parrClaim = c => {
+  const a = c.parrainagesAnnonce;
+  if (a && Number(a.nombre) > 0) return { candidat_id: c.id, ...a, nombre: Number(a.nombre) };
+  return (PARR_DECL?.claims || []).find(x => x.candidat_id === c.id) || null;
+};
+function parrTotalElus() {
+  const cfg = {};
+  (APP_DATA?.config || []).forEach(r => { cfg[String(r.Parametre || "").trim()] = r.Valeur; });
+  const n = Number(String(cfg.parrainages_total_elus || "").replace(/\s/g, ""));
+  if (n > 0) return { nombre: n, citation_exacte: cfg.parrainages_total_elus_citation || "", source_url: cfg.parrainages_total_elus_source_url || "", date_source: cfg.parrainages_total_elus_date || "", note: cfg.parrainages_total_elus_note || "" };
+  return PARR_DECL?.total_elus || null;
+}
 
 function parrClaimHtml(c) {
   const k = parrClaim(c);
@@ -26,7 +39,7 @@ async function renderParrainages(sel) {
   if (!box) return;
   if (!sel.length) { box.innerHTML = emptySelectionHtml(); return; }
   await loadParrDecl();
-  const tot = PARR_DECL.total_elus;
+  const tot = parrTotalElus();
   const all = allCandidates();
   const sumClaims = all.reduce((s, c) => s + (parrClaim(c)?.nombre || 0), 0);
   const sumValid = all.reduce((s, c) => s + (c.parrainagesValides || 0), 0);
@@ -46,7 +59,7 @@ async function renderParrainages(sel) {
   box.innerHTML = `
     <div class="parr-summary">
       <div${tot ? tipAttr(`<b>Élus habilités à parrainer</b><br><i>« ${esc(tot.citation_exacte)} »</i><br><small>${esc(tot.note || "")}</small>`) : ""}><span>Élus habilités</span><b>≈ ${tot ? fmtNum(tot.nombre, 0) : "—"}</b></div>
-      <div${tipAttr("Somme des promesses annoncées publiquement par les candidats (ou leurs équipes) pour lesquels une source a été trouvée. Chaque élu ne peut parrainer qu'un seul candidat.")}><span>Promesses annoncées</span><b>${fmtNum(sumClaims, 0)}</b><small>${(PARR_DECL.claims || []).length} candidat(s)</small></div>
+      <div${tipAttr("Somme des promesses annoncées publiquement par les candidats (ou leurs équipes) pour lesquels une source a été trouvée. Chaque élu ne peut parrainer qu'un seul candidat.")}><span>Promesses annoncées</span><b>${fmtNum(sumClaims, 0)}</b><small>${all.filter(c => parrClaim(c)).length} candidat(s)</small></div>
       <div${tipAttr("Élus habilités − promesses annoncées − parrainages validés. Estimation fondée sur les seules déclarations publiques : les autres candidats ont aussi des promesses non chiffrées, et beaucoup d'élus ne parrainent personne (en 2022, environ un tiers l'a fait).")}><span>Encore disponibles (estimation)</span><b>≈ ${dispo !== null ? fmtNum(dispo, 0) : "—"}</b></div>
     </div>
     <p class="parr-legend"><span class="parr-key claim"></span> promesses annoncées (déclarations, non vérifiées) · <span class="parr-key valid"></span> validés par le Conseil constitutionnel · trait = seuil de 500</p>

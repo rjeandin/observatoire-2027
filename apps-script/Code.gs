@@ -695,6 +695,14 @@ function buildObservatoirePayload_(ssOpt) {
       nbDepartements: parseFirstNumber_(parr.nb_departements_couverts) || 0,
       maxParDepartement: parseFirstNumber_(parr.max_par_departement) || 0,
       parrainagesStatut: parr.statut_seuil_500 || '',
+      // v2.12 : promesses annoncées publiquement (citation exacte + source), non validées par le CC
+      parrainagesAnnonce: parseFirstNumber_(parr.promesses_annoncees) !== null ? {
+        nombre: parseFirstNumber_(parr.promesses_annoncees),
+        qui: parr.promesses_qui || '',
+        citation_exacte: parr.promesses_citation || '',
+        source_url: parr.promesses_source_url || '',
+        date_source: formatDateVal_(parr.promesses_date)
+      } : null,
       axes: axesMarqueurs.filter(a => a.candidat_id === cid),
       axesEtendus: axEt,
 
