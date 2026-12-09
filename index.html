@@ -2,7 +2,7 @@
 <!--
   ==========================================================================
   Observatoire Présidentielle 2027 — page d'accueil (GitHub Pages)
-  Version : v2.12 (2026-12-09)
+  Version : v2.13 (2026-12-09)
 
   Architecture :
     index.html                 structure de la page (ce fichier, sans données)
@@ -19,7 +19,7 @@
     data/questions.json        instantané de la banque de questions (secours)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v2.12 promesses de parrainage gérées dans la feuille (colonnes promesses_* de l’onglet Parrainages, total des élus dans Configuration), exportées par l’Apps Script v1.91 ; Apps Script v1.92 : veille presse sans les directs mal rattachés ; v2.11 accueil (Par où commencer + hémicycle), « Mon choix » (questions + départager en un parcours), « Grands axes » à partir des positions sourcées (axes explicités, radar tous candidats, ★ vous), chiffres clés par page repliés, parrainages annoncés sourcés, infobulles explicatives (chiffrages, complétude), tableaux repliables, page Équipes & transparence ; v2.10 positions inconnues affichées (fiche, revue, grille, mode éclairé, détail du classement) ; v2.9 sens des propositions (ex. retraite : plus tôt / 64 ans / plus tard) dans le questionnaire rapide, la revue et les mini-fiches,
+  Historique : v2.13 numéro de version commun au site et à l’Apps Script ; bouton candidat unique (même couleur, même mini-fiche au survol, clic = fiche) ; mini-fiche enrichie ; « Positions en bref » au-dessus des fiches ; tableaux repliés en cartes de résumé ; condamnations et procédures en cours en rouge ; patrimoine déclaré (graphique) ; « Mon choix » : sauvegarde / restauration / effacement toujours visibles, podium aussi dans « Candidats les plus proches » ; v2.12 promesses de parrainage gérées dans la feuille (colonnes promesses_* de l’onglet Parrainages, total des élus dans Configuration), exportées par l’Apps Script v1.91 ; Apps Script v1.92 : veille presse sans les directs mal rattachés ; v2.11 accueil (Par où commencer + hémicycle), « Mon choix » (questions + départager en un parcours), « Grands axes » à partir des positions sourcées (axes explicités, radar tous candidats, ★ vous), chiffres clés par page repliés, parrainages annoncés sourcés, infobulles explicatives (chiffrages, complétude), tableaux repliables, page Équipes & transparence ; v2.10 positions inconnues affichées (fiche, revue, grille, mode éclairé, détail du classement) ; v2.9 sens des propositions (ex. retraite : plus tôt / 64 ans / plus tard) dans le questionnaire rapide, la revue et les mini-fiches,
   v2.8 « Positions en bref » (13 marqueurs, mini-fiches, grille comparative), questions séparées (Q06/Q14/Q35 → Q36-Q39), mode rapide par pouvoir différenciant,
   v2.7 parcours en étapes (1 Trouver / 2 Départager / 3 Vérifier), étape 2 reprend l'étape 1, export horodaté,
   v2.6 propositions ciblées + graduation (avis estimés), score lissé (chaque avis compte pour un), match lissé,
@@ -49,8 +49,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
-  <title>Observatoire Présidentielle 2027 — v2.12</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=2.11" />
+  <title>Observatoire Présidentielle 2027 — v2.13</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=2.13" />
 </head>
 <body>
 
@@ -60,7 +60,7 @@
     <div class="brand">
       <div class="tricolore"></div>
       <div>
-        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.12</span></h1>
+        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.13</span></h1>
         <p id="header-subtitle">Chargement des données…</p>
         <p id="sync-status" class="sync-status" aria-live="polite"></p>
       </div>
@@ -158,7 +158,7 @@
   <button type="button" class="fold-btn" id="kpi-toggle" aria-expanded="false" aria-controls="kpi-grid">📊 Chiffres clés <span class="kpi-mini" id="kpi-mini"></span> <span class="fold-caret">▾</span></button>
   <div class="kpi-grid" id="kpi-grid"></div>
 
-  <!-- v2.12 — ACCUEIL -->
+  <!-- v2.11 — ACCUEIL -->
   <section class="section-panel active" id="panel-accueil">
     <div class="panel-box home-intro">
       <h2>Présidentielle 2027 : comprendre, comparer, choisir</h2>
@@ -247,7 +247,7 @@
     </div>
   </section>
 
-  <!-- v2.12 — MON CHOIX : un seul parcours (trouver → départager → vérifier) -->
+  <!-- v2.11 — MON CHOIX : un seul parcours (trouver → départager → vérifier) -->
   <section class="section-panel" id="panel-choisir">
     <div class="panel-box choix-head">
       <h2>🧭 Mon choix</h2>
@@ -260,8 +260,10 @@
         <span class="choix-arrow" aria-hidden="true">→</span>
         <button type="button" class="choix-step" onclick="goTab('fiches')"><b>3</b><span>Vérifier<small>programme, chiffrages, sources</small></span></button>
       </div>
-      <p class="rv-save">💾 Réponses, avis et sélection sont gardés <strong>sur cet appareil</strong> (rien n'est envoyé). <button type="button" class="link-btn" onclick="rvExport()">Exporter mes choix</button> ·
-        <label class="link-btn rv-import">importer un fichier<input type="file" accept="application/json,.json" onchange="rvImport(this)" hidden></label></p>
+      <div class="choix-savebar">💾 Réponses, avis et sélection sont gardés <strong>sur cet appareil</strong> (rien n'est envoyé).
+        <button type="button" class="btn-small" onclick="rvExport()">⬇️ Sauvegarder (fichier)</button>
+        <label class="btn-small rv-import">⬆️ Restaurer<input type="file" accept="application/json,.json" onchange="rvImport(this)" hidden></label>
+        <button type="button" class="btn-small danger" onclick="choixClearAll()">🗑️ Tout effacer</button></div>
     </div>
     <div class="choix-pane" id="choix-trouver">
     <p class="sync-status" id="q-source"></p>
@@ -354,6 +356,18 @@
 
   <!-- v2.1 — FICHES CANDIDATS : accès direct à la fiche de chaque personnalité -->
   <section class="section-panel" id="panel-fiches">
+    <div class="panel-box" id="profiles-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2 style="margin:0;">🧭 Positions en bref : qui propose quoi ?</h2>
+        <div class="q-mode" role="group" aria-label="Candidats affichés">
+          <button type="button" class="q-mode-btn prof-scope-btn" data-scope="selection" onclick="setProfScope('selection')">Ma sélection</button>
+          <button type="button" class="q-mode-btn prof-scope-btn" data-scope="all" onclick="setProfScope('all')">Tous les déclarés</button>
+        </div>
+      </div>
+      <p class="panel-desc">Les 13 grands marqueurs qui différencient les candidats, une notion par ligne (nucléaire, éolien, Europe, euro, dépenses publiques, retraite…).
+        Une case n'est remplie que si une <strong>position sourcée</strong> existe (citation + lien) ; sinon « — » : rien n'est déduit.</p>
+      <div id="profiles-grid"></div>
+    </div>
     <div class="panel-box">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <h2 style="margin:0;">🪪 Fiches candidats</h2>
@@ -366,18 +380,6 @@
       <p class="panel-desc">Toutes les personnalités suivies, y compris les candidatures retirées. Cliquez sur une fiche pour ouvrir le dossier complet :
         programme, propositions, positions sourcées, équipe, déclarations. Chaque fiche a sa propre adresse (lien partageable).</p>
       <div id="fiches-grid" class="fiches-grid"></div>
-    </div>
-    <div class="panel-box" id="profiles-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2 style="margin:0;">🧭 Positions en bref : qui propose quoi ?</h2>
-        <div class="q-mode" role="group" aria-label="Candidats affichés">
-          <button type="button" class="q-mode-btn prof-scope-btn" data-scope="selection" onclick="setProfScope('selection')">Ma sélection</button>
-          <button type="button" class="q-mode-btn prof-scope-btn" data-scope="all" onclick="setProfScope('all')">Tous les déclarés</button>
-        </div>
-      </div>
-      <p class="panel-desc">Les 13 grands marqueurs qui différencient les candidats, une notion par ligne (nucléaire, éolien, Europe, euro, dépenses publiques, retraite…).
-        Une case n'est remplie que si une <strong>position sourcée</strong> existe (citation + lien) ; sinon « — » : rien n'est déduit.</p>
-      <div id="profiles-grid"></div>
     </div>
   </section>
 
@@ -513,7 +515,7 @@
     </div>
   </section>
 
-  <!-- v2.12 — GRANDS AXES : cartographie à partir des positions sourcées -->
+  <!-- v2.11 — GRANDS AXES : cartographie à partir des positions sourcées -->
   <section class="section-panel" id="panel-positionnement">
     <div class="panel-box">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -565,7 +567,7 @@
     </details>
   </section>
 
-  <!-- v2.12 — ÉQUIPES & TRANSPARENCE -->
+  <!-- v2.11 — ÉQUIPES & TRANSPARENCE -->
   <section class="section-panel" id="panel-juridique">
     <div class="panel-box">
       <h2>Situation judiciaire, comptes de campagne et éligibilité</h2>
@@ -576,6 +578,12 @@
           <tbody id="judiciaire-tbody"></tbody>
         </table>
       </div>
+    </div>
+
+    <div class="panel-box">
+      <h2>💰 Patrimoine déclaré</h2>
+      <p class="panel-desc">Dernier patrimoine déclaré publiquement (HATVP ou Journal officiel), avec la citation et le lien de la déclaration. Aucun montant n'est estimé. Onglet <code>Candidats</code>, colonnes <code>patrimoine_*</code>.</p>
+      <div id="patrimoine-bars"></div>
     </div>
 
     <div class="panel-box">
@@ -791,24 +799,25 @@
 </div>
 
 <footer>
-  Observatoire Présidentielle 2027 — site v2.12 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
+  Observatoire Présidentielle 2027 — site v2.13 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
 </footer>
 
-<script src="assets/js/config.js?v=2.11"></script>
-<script src="assets/js/utils.js?v=2.0.1"></script>
-<script src="assets/js/data.js?v=2.11"></script>
-<script src="assets/js/selection.js?v=2.11"></script>
-<script src="assets/js/hemicycle.js?v=2.0"></script>
-<script src="assets/js/questions.js?v=2.11"></script>
-<script src="assets/js/app.js?v=2.11"></script>
-<script src="assets/js/calendrier.js?v=2.11"></script>
-<script src="assets/js/indicateurs.js?v=2.11"></script>
-<script src="assets/js/propositions.js?v=2.11"></script>
-<script src="assets/js/revue.js?v=2.11"></script>
-<script src="assets/js/ux.js?v=2.11"></script>
-<script src="assets/js/kpis.js?v=2.11"></script>
-<script src="assets/js/axes.js?v=2.11"></script>
-<script src="assets/js/parrainages.js?v=2.11"></script>
-<script src="assets/js/mobile.js?v=2.11"></script>
+<script src="assets/js/config.js?v=2.13"></script>
+<script src="assets/js/utils.js?v=2.13"></script>
+<script src="assets/js/data.js?v=2.13"></script>
+<script src="assets/js/selection.js?v=2.13"></script>
+<script src="assets/js/hemicycle.js?v=2.13"></script>
+<script src="assets/js/questions.js?v=2.13"></script>
+<script src="assets/js/app.js?v=2.13"></script>
+<script src="assets/js/calendrier.js?v=2.13"></script>
+<script src="assets/js/indicateurs.js?v=2.13"></script>
+<script src="assets/js/propositions.js?v=2.13"></script>
+<script src="assets/js/revue.js?v=2.13"></script>
+<script src="assets/js/ux.js?v=2.13"></script>
+<script src="assets/js/kpis.js?v=2.13"></script>
+<script src="assets/js/axes.js?v=2.13"></script>
+<script src="assets/js/parrainages.js?v=2.13"></script>
+<script src="assets/js/patrimoine.js?v=2.13"></script>
+<script src="assets/js/mobile.js?v=2.13"></script>
 </body>
 </html>

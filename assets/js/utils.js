@@ -153,3 +153,49 @@ function drawRank(id) {
   if (DRAW_ORDER[id] === undefined) DRAW_ORDER[id] = Math.random();
   return DRAW_ORDER[id];
 }
+
+/* ---------- v2.13 : bouton candidat unique (même couleur, même survol, même clic partout) ---------- */
+/** Couleur de texte lisible sur la couleur du candidat. */
+function textOn(hex) {
+  const m = String(hex || "").match(/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!m) return "#fff";
+  const [r, g, b] = m.slice(1).map(x => parseInt(x, 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 ? "#0f172a" : "#fff";
+}
+/** Nom court : prénom abrégé si long (« J.-L. Mélenchon »). */
+function shortCandName(c) {
+  const parts = String(c.name || "").split(" ");
+  if (parts.length < 2 || c.name.length <= 16) return c.name;
+  const first = parts[0].split("-").map(p => p[0] + ".").join("-");
+  return first + " " + parts.slice(1).join(" ");
+}
+/**
+ * Bouton candidat : pastille à la couleur du candidat. Survol = mini-fiche commune, clic = fiche complète.
+ * opts.short : nom court · opts.sub : texte ajouté (ex. parti) · opts.cls : classe en plus.
+ */
+function candChip(c, opts = {}) {
+  if (!c) return "";
+  const label = opts.short ? shortCandName(c) : c.name;
+  const retired = !isDeclared(c);
+  return `<span class="cand-chip${retired ? " retired" : ""}${opts.cls ? " " + opts.cls : ""}" data-cand="${esc(c.id)}" role="button" tabindex="0"
+      style="--cc:${esc(c.color || "#64748b")}; --cc-ink:${textOn(c.color)};" aria-label="${esc(c.name)} : ouvrir la fiche">${esc(label)}${retired ? " <small>(retiré)</small>" : ""}</span>${opts.sub ? `<small class="cand-chip-sub">${esc(opts.sub)}</small>` : ""}`;
+}
+
+/* ---------- v2.13 : situation judiciaire (rouge si condamnation ou procédure en cours) ---------- */
+/** Renvoie { level: "condamnation" | "en_cours" | null, label } à partir du statut exact saisi (rien n'est déduit d'autre). */
+function judStatus(c) {
+  const j = (c && c.juridique && c.juridique[0]) || null;
+  if (!j) return { level: null, label: "" };
+  // les tournures négatives (« aucune condamnation ni mise en examen », « sans condamnation pénale »…) sont retirées avant l'analyse
+  const s = String(j.statut_exact || "").toLowerCase()
+    .replace(/(aucune?|sans|ni)\s+(procédure|condamnation|mise en examen|poursuite|enquête)[^/;()—-]*/g, " ")
+    .replace(/relaxée?s?[^/;()—-]*/g, " ");
+  if (/condamn/.test(s)) return { level: "condamnation", label: "Condamnation" + (/pourvoi|cassation|appel en cours/.test(s) ? " (recours en cours)" : "") };
+  if (/enquête|information judiciaire|mise? en examen|témoin assisté|pourvoi|procès|renvoyée? devant/.test(s)) return { level: "en_cours", label: "Procédure en cours" + (/témoin assisté/.test(s) ? " (témoin assisté)" : "") };
+  return { level: null, label: "" };
+}
+function judBadge(c) {
+  const st = judStatus(c);
+  if (!st.level) return "";
+  return `<span class="jud-flag ${st.level}" title="${esc((c.juridique[0] || {}).statut_exact || "")}">⚖️ ${esc(st.label)}</span>`;
+}

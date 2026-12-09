@@ -98,8 +98,8 @@ async function renderProfilesGrid() {
   box.innerHTML = `
     <p class="panel-desc">${filled} case(s) sur ${cands.length * inds.length} documentée(s) par une source. Survolez une case pour lire la citation, cliquez pour ouvrir la source.
       Les marqueurs sont classés par <strong>pouvoir différenciant</strong> (nombre de candidats positionnés × écart entre leurs positions).</p>
-    <div class="table-wrap"><table class="prof-table">
-      <thead><tr><th>Marqueur</th>${cands.map(c => `<th><button type="button" class="link-btn" onclick="openFiche('${esc(c.id)}')">${esc(shortName(c))}</button></th>`).join("")}</tr></thead>
+    <div class="table-wrap" data-nofold><table class="prof-table">
+      <thead><tr><th>Marqueur</th>${cands.map(c => `<th>${candChip(c, { short: true })}</th>`).join("")}</tr></thead>
       <tbody>${[...inds].sort((a, b) => b.power - a.power).map(({ ind, q }) => `<tr>
         <th scope="row" title="${esc(q.intitule)} — ${esc((typeof qUnits === "function" ? qUnits(q).map(u => u.short) : q.options).join(" → "))}">${ind.ico} ${esc(ind.label)}</th>
         ${cands.map(c => { const p = indPosition(c.id, ind.qid);

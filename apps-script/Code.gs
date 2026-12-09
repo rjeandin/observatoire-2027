@@ -1,8 +1,15 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v1.92
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.13
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
+ * Numérotation : depuis v2.13, le script porte le même numéro de version que le site
+ * (index.html, assets/js/config.js, README.md). Un changement de l'un ou de l'autre = nouveau numéro commun.
+ *
  * Historique :
+ *  v2.13 (2026-12-09) — patrimoine déclaré (accompagne le site v2.13 ; numéro aligné sur le site)
+ *    - onglet Candidats : colonnes patrimoine_montant_eur, patrimoine_nature, patrimoine_date,
+ *      patrimoine_contexte, patrimoine_citation, patrimoine_source_url (déclaration publique HATVP / JO)
+ *    - JSON : champ patrimoine par candidat (null si aucun montant sourcé)
  *  v1.92 (2026-12-09) — veille presse (accompagne le site v2.12)
  *    - les directs (« DIRECT », « EN DIRECT », « LIVE ») dont le titre ne nomme pas le candidat sont
  *      écartés : ils traitent de plusieurs candidats et étaient rattachés au mauvais
@@ -46,7 +53,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v1.92',
+  VERSION: 'v2.13',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
@@ -694,6 +701,15 @@ function buildObservatoirePayload_(ssOpt) {
       hatvpUrl: c.hatvp_url || '',
       hatvpQualite: c.hatvp_qualite || '',
       patrimoineDeclare: c.patrimoine_declare || '',
+      // v2.13 : patrimoine déclaré publiquement (HATVP / JO), avec citation exacte et source ; null si non renseigné
+      patrimoine: parseFirstNumber_(c.patrimoine_montant_eur) !== null ? {
+        montant_eur: parseFirstNumber_(c.patrimoine_montant_eur),
+        nature: c.patrimoine_nature || '',
+        date_declaration: formatDateVal_(c.patrimoine_date),
+        contexte: c.patrimoine_contexte || '',
+        citation_exacte: c.patrimoine_citation || '',
+        source_url: c.patrimoine_source_url || ''
+      } : null,
       assiduite: parseFirstNumber_(c.assiduite_parlement_pct) || 0,
       tempsParole: parseFirstNumber_(c.arcom_temps_parole_min) || 0,
       photoUrl: c.photo_url || '',

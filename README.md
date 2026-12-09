@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (site v2.12, Apps Script v1.92)
+## Architecture (v2.13 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v1.92)
+Apps Script  apps-script/Code.gs  (v2.13)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -31,9 +31,11 @@ GitHub Pages  (ce dépôt)
   assets/js/indicateurs.js « Positions en bref » (marqueurs, mini-fiches, grille)
   assets/js/axes.js        « Grands axes » (carte, radar, ★ vous)
   assets/js/parrainages.js parrainages validés + promesses annoncées
+  assets/js/patrimoine.js  patrimoine déclaré (graphique)
   assets/js/kpis.js, ux.js, mobile.js, calendrier.js, propositions.js  chiffres clés, infobulles, smartphone, calendrier, propositions
   data/questions.json      instantané de secours de la banque de questions
   data/parrainages_declares.json  repli des promesses de parrainage
+  data/patrimoine_declares.json   repli du patrimoine déclaré
   data/Export_Public.json  instantané des données
 ```
 
@@ -59,10 +61,19 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.12 | 2026-12-09 |
-| Apps Script (Code.gs) | v1.92 | 2026-12-09 |
+| Site (index.html + assets) | v2.13 | 2026-12-09 |
+| Apps Script (Code.gs) | v2.13 | 2026-12-09 |
 
-Le numéro de l'Apps Script est celui de `APP_CONFIG.VERSION` dans `Code.gs` ; il est renvoyé par la Web App (`meta.version`) et affiché dans le menu de la feuille. Utiliser le même numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+**Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.13 (2026-12-09) — site et Apps Script
+- Numéro de version commun au site et à l'Apps Script (l'Apps Script passe de v1.92 à v2.13).
+- Bouton candidat unique partout (même forme que la légende de l'hémicycle, à la couleur du candidat) ; survol = même mini-fiche partout (enrichie : âge, métier, mandats, alerte judiciaire, parrainages annoncés, patrimoine, positions en bref) ; clic = fiche complète.
+- Fiches candidats : survol = mini-fiche ; « Positions en bref » placé au-dessus des fiches, en-têtes en boutons candidats.
+- Tableaux repliés : cartes de résumé (et non plus les premières lignes).
+- Situation judiciaire : condamnation ou procédure en cours signalée en rouge (fiches, tableau, comparateur, mini-fiche).
+- Patrimoine déclaré : graphique (onglet Équipes & transparence) et rubrique de la fiche. Apps Script : colonnes `patrimoine_montant_eur`, `patrimoine_nature`, `patrimoine_date`, `patrimoine_contexte`, `patrimoine_citation`, `patrimoine_source_url` de l'onglet `Candidats`, exportées dans `patrimoine` ; repli `data/patrimoine_declares.json`.
+- Mon choix : sauvegarder / restaurer / tout effacer toujours visibles ; podium aussi dans « Candidats les plus proches ».
 
 ### Apps Script v1.92 (2026-12-09)
 - Veille presse : les directs (« DIRECT », « EN DIRECT », « LIVE ») dont le titre ne nomme pas le candidat sont écartés (ils traitent de plusieurs candidats et étaient rattachés au mauvais).

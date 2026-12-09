@@ -51,7 +51,7 @@ async function renderParrainages(sel) {
     const tip = k ? `<b>${esc(c.name)}</b><br>${fmtNum(n, 0)} promesses annoncées, selon ${esc(k.qui)} (${formatDateFr(k.date_source)}).<br><i>« ${esc(k.citation_exacte)} »</i><br><small>Non vérifié : les parrainages ne sont validés par le Conseil constitutionnel qu'à partir de février 2027.</small>`
       : `<b>${esc(c.name)}</b><br>Aucun nombre de promesses annoncé publiquement (aucune source trouvée à ce jour).`;
     return `<div class="bar-row parr-row"${tipAttr(tip, c.color)}>
-      <div class="parr-name">${esc(c.name)}</div>
+      <div class="parr-name">${candChip(c, { short: true })}</div>
       <div class="bar-track parr-track"><div class="bar-fill parr-claim" style="width:${pctC}%; background:${esc(c.color)};"></div>${v ? `<div class="bar-fill parr-valid" style="width:${pctV}%;"></div>` : ""}<span class="parr-500" title="Seuil : 500"></span></div>
       <div class="parr-val">${k ? `<strong>${fmtNum(n, 0)}</strong> <small>annoncées${k.source_url ? ` · <a href="${safeUrl(k.source_url)}" target="_blank" rel="noopener">source</a>` : ""}</small>` : `<small class="muted">non annoncé</small>`}${v ? `<br><small>${fmtNum(v, 0)} validés (CC)</small>` : ""}</div>
     </div>`;

@@ -98,7 +98,7 @@ function renderCandidates() {
             <h3>
               ${esc(c.name)}
               <span class="badge ${isRet ? "badge-neutral" : "badge-ok"}">${esc(c.statut)}</span>
-              ${inelig ? `<span class="badge badge-warn">⚖️ ${esc(jInfo.ineligibilite)}</span>` : ""}
+              ${judBadge(c)}${inelig && !judStatus(c).level ? `<span class="badge badge-warn">⚖️ ${esc(jInfo.ineligibilite)}</span>` : ""}
             </h3>
             <div class="cand-parti">${esc(c.parti)}${c.age ? " · " + esc(c.age) + " ans" : ""}</div>
           </div>
@@ -210,11 +210,16 @@ function openCandidateModal(id, activeSub = "programme") {
         </div>`).join("") || "<p>Aucune entrée.</p>"}
       <h4>Situation judiciaire & comptes de campagne CNCCFP</h4>
       ${c.juridique.map(j => `
-        <div class="panel-box" style="box-shadow:none;">
-          <p><strong>Type :</strong> ${esc(j.type_info)} · <strong>Statut exact :</strong> ${esc(j.statut_exact)} (${formatDateFr(j.date_fait)})</p>
+        <div class="panel-box" style="box-shadow:none;${judStatus(c).level ? " border-left:4px solid #dc2626; background:#fef2f2;" : ""}">
+          ${judBadge(c)}
+          <p><strong>Type :</strong> ${esc(j.type_info)} · <strong>Statut exact :</strong> <span class="${judStatus(c).level ? "jud-red" : ""}">${esc(j.statut_exact)}</span> (${formatDateFr(j.date_fait)})</p>
           <p><strong>Résumé factuel :</strong> ${esc(j.resume_factuel)}</p>
           <p><strong>Inéligibilité :</strong> <span class="badge ${j.ineligibilite === "Non" ? "badge-ok" : "badge-warn"}">${dash(j.ineligibilite)}</span> · <strong>Plafond CNCCFP :</strong> ${dash(j.cnccfp_plafond_ok)} · <a href="${safeUrl(j.source_url)}" target="_blank" rel="noopener">Référence ↗</a></p>
-        </div>`).join("") || "<p>Aucune entrée.</p>"}`;
+        </div>`).join("") || "<p>Aucune entrée.</p>"}
+      <h4>💰 Patrimoine déclaré</h4>
+      ${(() => { const p = typeof patrimoineOf === "function" ? patrimoineOf(c) : null;
+        return p ? `<p><strong>${esc(patrimoineText(p))}</strong> — ${esc(p.contexte || "")}<br><small class="q-quote">« ${esc(p.citation_exacte || "")} »</small> · <a href="${safeUrl(p.source_url)}" target="_blank" rel="noopener">source ↗</a></p>`
+          : `<p class="muted">Aucune déclaration de patrimoine publique trouvée à ce jour. Les déclarations des candidats à la présidentielle 2027 seront publiées par la HATVP avant le 1er tour.</p>`; })()}`;
   } else if (activeSub === "equipe") {
     html = `<div class="table-wrap"><table>
       <thead><tr><th>Rôle</th><th>Personnalité</th><th>Fonction d'origine</th><th>Transparence HATVP</th></tr></thead>
@@ -268,12 +273,12 @@ function openComparatorModal() {
     } },
     { label: "Situation judiciaire / CNCCFP", fn: c => {
       const j = c.juridique[0] || {};
-      return `${dash(j.statut_exact)} (Inéligibilité : ${dash(j.ineligibilite)})`;
+      return `${judBadge(c)}<span class="${judStatus(c).level ? "jud-red" : ""}">${dash(j.statut_exact)}</span> (Inéligibilité : ${dash(j.ineligibilite)})`;
     } }
   ];
   document.getElementById("comp-modal-body").innerHTML = `${note}
     <div class="table-wrap"><table>
-      <thead><tr><th style="width:180px;">Critère</th>${cands.map(c => `<th style="border-top:4px solid ${esc(c.color)};">${esc(c.name)}</th>`).join("")}</tr></thead>
+      <thead><tr><th style="width:180px;">Critère</th>${cands.map(c => `<th>${candChip(c, { short: true })}</th>`).join("")}</tr></thead>
       <tbody>${rows.map(r => `<tr><td><strong>${r.label}</strong></td>${cands.map(c => `<td>${r.fn(c)}</td>`).join("")}</tr>`).join("")}</tbody>
     </table></div>`;
   document.getElementById("comp-modal").classList.add("open");
@@ -296,14 +301,12 @@ function renderPollsAndParrainages() {
     ? `<div class="panel-box" style="background:var(--amber-soft);">Publication des sondages suspendue pendant le silence électoral.</div>`
     : cands.map(c => `
       <div class="bar-row">
-        <div style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(c.name)} (${esc(c.parti)}) — ${esc(c.pollInstitut)}">
-          ${esc(c.name)} ${!isDeclared(c) ? "<span style='color:var(--ink-muted); font-size:0.72rem;'>(Retiré)</span>" : ""}
-        </div>
+        <div style="overflow:hidden;">${candChip(c)}</div>
         <div class="bar-track"><div class="bar-fill" style="width:${((c.poll || 0) / maxPoll) * 100}%; background:${esc(c.color)};"></div></div>
         <div style="text-align:right; font-variant-numeric:tabular-nums;">
           <strong>${fmtNum(c.poll)} %</strong> <span style="font-size:0.72rem; color:var(--ink-muted);">${c.pollMarge !== null ? "±" + fmtNum(c.pollMarge) : ""}</span>
         </div>
-      </div>`).join("") + (untested.length ? `<p class="polls-untested">Non testés par les instituts dans les sondages retenus : ${untested.map(c => esc(c.name)).join(", ")}.</p>` : "")
+      </div>`).join("") + (untested.length ? `<p class="polls-untested">Non testés par les instituts dans les sondages retenus : ${untested.map(c => candChip(c, { short: true })).join(" ")}.</p>` : "")
       + (tested[0] ? `<p class="polls-untested">Source : ${esc(tested[0].pollInstitut)} — <a href="${safeUrl((tested[0].sondagesHistorique[0] || {}).notice_commission_url || "")}" target="_blank" rel="noopener">liste des sondages ↗</a></p>` : "");
   renderPollDetail(sel, silence);
 
@@ -338,8 +341,8 @@ function renderTour2Sim() {
     return `
       <div style="margin-bottom:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:1.05rem; margin-bottom:6px;">
-          <span class="t2-side">${avatarHtml(cA, 30)}<span class="t2-chip" style="background:${esc(cA.color)};">${esc(cA.name)}</span> ${fmtNum(scoreA)} %</span>
-          <span class="t2-side">${fmtNum(scoreB)} % <span class="t2-chip" style="background:${esc(cB.color)};">${esc(cB.name)}</span>${avatarHtml(cB, 30)}</span>
+          <span class="t2-side">${avatarHtml(cA, 30)}${candChip(cA)} ${fmtNum(scoreA)} %</span>
+          <span class="t2-side">${fmtNum(scoreB)} % ${candChip(cB)}${avatarHtml(cB, 30)}</span>
         </div>
         <div style="height:22px; border-radius:8px; overflow:hidden; display:flex; background:#e2e8f0;">
           <div style="width:${scoreA}%; background:${esc(cA.color)};"></div>
@@ -376,7 +379,7 @@ function renderBudgetTable() {
     const deltaPts = hasDebt ? simDette - c.dette2032 : null;
     return `
       <tr>
-        <td><strong>${esc(c.name)}</strong><br><span style="font-size:0.75rem; color:var(--ink-muted);">${esc(c.parti)}</span></td>
+        <td>${candChip(c, { sub: c.parti })}</td>
         <td>${fmtNum(c.depenses)} Md€</td>
         <td>${fmtNum(c.recettes)} Md€</td>
         <td>${fmtNum(c.economies)} Md€</td>
@@ -420,7 +423,7 @@ function renderBudgetInsights(cands, gSim, oatSim, refOat) {
       Inflation supposée : ${fmtNum(c.inflationHyp)} % (référence ${fmtNum(refI)} %, ${signed(inf)} pt).<br>
       <small>Pourquoi c'est important : plus la croissance supposée est forte, plus les recettes fiscales attendues sont élevées et plus la dette annoncée paraît basse. ${c.croissanceHyp > SEUIL_VOLONTARISTE ? `Au-dessus de ${fmtNum(SEUIL_VOLONTARISTE)} %, la référence qualifie l'hypothèse de volontariste.` : ""} Barre à droite du trait = plus optimiste que la référence ; à gauche = plus prudente.</small>`;
     return `<div class="bi-row"${tipAttr(tip, c.color)}>
-      <span class="bi-name"><span class="legend-dot" style="background:${esc(c.color)};"></span>${esc(c.name)}</span>
+      <span class="bi-name">${candChip(c, { short: true })}</span>
       <span class="bi-track bi-div"><span class="bi-zero"></span>
         <span class="bi-bar ${g >= 0 ? "pos" : "neg"}" style="${g >= 0 ? "left:50%" : `left:${50 - w}%`}; width:${w}%;"></span></span>
       <span class="bi-val">${fmtNum(c.croissanceHyp)} % <small>(${signed(g)} pt)</small> ${flag}
@@ -445,7 +448,7 @@ function renderBudgetInsights(cands, gSim, oatSim, refOat) {
       Recalculée avec ${fmtNum(gU)} % de croissance et un taux OAT de ${fmtNum(oatSim)} % : <b>${fmtNum(d.recal)} %</b> (point orange), soit ${signed(d.recal - d.ann)} pt.<br>
       <small>Calcul mécanique : (croissance du candidat ${fmtNum(d.c.croissanceHyp)} % − ${fmtNum(gU)} %) × 3,2 + (OAT ${fmtNum(oatSim)} % − ${fmtNum(refOat)} %) × 2,5. Ordre de grandeur, pas une prévision. Le trait relie les deux valeurs : plus il est long, plus le chiffrage dépend de ses hypothèses.</small>`;
     return `<div class="bi-row"${tipAttr(tip, d.c.color)}>
-      <span class="bi-name"><span class="legend-dot" style="background:${esc(d.c.color)};"></span>${esc(d.c.name)}</span>
+      <span class="bi-name">${candChip(d.c, { short: true })}</span>
       <span class="bi-track"><span class="bi-link" style="left:${l}%; width:${w}%;"></span>
         <span class="bi-dot ann" style="left:${a}%;"></span><span class="bi-dot rec" style="left:${r}%;"></span></span>
       <span class="bi-val"><strong>${fmtNum(d.recal)} %</strong> <small>(annoncé ${fmtNum(d.ann)} %, ${signed(d.recal - d.ann)} pt)</small></span>
@@ -462,7 +465,7 @@ function renderBudgetInsights(cands, gSim, oatSim, refOat) {
       Solde : <b>${signed(c.solde)} Md€/an</b> → ${c.solde > 0 ? "les mesures <b>creusent</b> le déficit (barre à droite)" : c.solde < 0 ? "les mesures <b>réduisent</b> le déficit (barre à gauche)" : "neutre"}.<br>
       <small>Montants de l'onglet Audit_Budgetaire (chiffrages des candidats), à lire comme des ordres de grandeur.</small>`;
     return `<div class="bi-row"${tipAttr(tip, c.color)}>
-      <span class="bi-name"><span class="legend-dot" style="background:${esc(c.color)};"></span>${esc(c.name)}</span>
+      <span class="bi-name">${candChip(c, { short: true })}</span>
       <span class="bi-track bi-div"><span class="bi-zero"></span>
         <span class="bi-bar ${c.solde > 0 ? "worse" : "better"}" style="${c.solde >= 0 ? "left:50%" : `left:${50 - w}%`}; width:${w}%;"></span></span>
       <span class="bi-val"><strong>${signed(c.solde)} Md€/an</strong> <small>${c.solde > 0 ? "creuse le déficit" : c.solde < 0 ? "réduit le déficit" : "neutre"}</small></span>
@@ -526,7 +529,7 @@ function renderMarqueursTable() {
   });
   document.getElementById("marqueurs-tbody").innerHTML = rows.map(r => `
     <tr>
-      <td><strong>${esc(r.cand.name)}</strong></td>
+      <td>${candChip(r.cand, { short: true })}</td>
       <td><span class="badge badge-neutral">${esc(r.axe)}</span></td>
       <td>#${esc(r.marqueur_num)} ${esc(r.marqueur_nom)}</td>
       <td style="text-align:center; font-weight:700;">${esc(r.score_analyste_1)}</td>
@@ -549,7 +552,7 @@ function renderJuridiqueAndEquipes() {
     const st = c.stressTestJuridique[0] || {};
     return `
       <tr>
-        <td><strong>${esc(c.name)}</strong><br><span style="font-size:0.75rem; color:var(--ink-muted);">${esc(c.parti)}</span></td>
+        <td>${candChip(c, { sub: c.parti })}</td>
         <td><strong>${dash(st.titre_mesure)}</strong><br><span class="badge badge-neutral">${dash(st.theme)}</span></td>
         <td style="font-size:0.81rem;"${st.analyse_juridique ? tipAttr(`<b>${esc(st.titre_mesure || "")}</b><br>${esc(st.analyse_juridique)}`, c.color) : ""}><strong>${dash(st.statut_juridique)}</strong><br>${esc(st.base_legale_ou_constit)}${st.source_url ? ` · <a href="${safeUrl(st.source_url)}" target="_blank" rel="noopener">source</a>` : ""}</td>
       </tr>`;
@@ -557,21 +560,23 @@ function renderJuridiqueAndEquipes() {
   const jb = document.getElementById("judiciaire-tbody");
   if (jb) jb.innerHTML = sel.map(c => {
     const j = c.juridique[0] || {};
-    return `<tr>
-      <td><strong>${esc(c.name)}</strong></td>
-      <td style="font-size:0.81rem;"><strong>${dash(j.statut_exact)}</strong>${j.date_fait ? ` (${formatDateFr(j.date_fait)})` : ""}<br>${esc(j.resume_factuel)}</td>
-      <td>${dash(j.ineligibilite)}</td>
+    const st = judStatus(c);
+    return `<tr class="${st.level ? "jud-row-red" : ""}">
+      <td>${candChip(c, { short: true })}</td>
+      <td style="font-size:0.81rem;">${st.level ? `<span class="jud-flag ${st.level}">⚖️ ${esc(st.label)}</span><br>` : ""}<strong class="${st.level ? "jud-red" : ""}">${dash(j.statut_exact)}</strong>${j.date_fait ? ` (${formatDateFr(j.date_fait)})` : ""}<br>${esc(j.resume_factuel)}</td>
+      <td class="${j.ineligibilite && j.ineligibilite !== "Non" ? "jud-red" : ""}">${dash(j.ineligibilite)}</td>
       <td>${dash(j.cnccfp_plafond_ok)}</td>
       <td>${j.source_url ? `<a href="${safeUrl(j.source_url)}" target="_blank" rel="noopener">source</a>` : "—"}</td>
     </tr>`;
   }).join("");
 
+  if (typeof renderPatrimoine === "function") renderPatrimoine(sel);
   const eqRows = [];
   sel.forEach(c => c.equipeCampagne.forEach(e => eqRows.push({ cand: c, ...e })));
   document.getElementById("equipe-count").textContent = eqRows.length;
   document.getElementById("equipe-tbody").innerHTML = eqRows.map(r => `
     <tr>
-      <td><strong>${esc(r.cand.name)}</strong></td>
+      <td>${candChip(r.cand, { short: true })}</td>
       <td>${esc(r.role)}</td>
       <td><strong>${esc(r.nom_personne)}</strong></td>
       <td>${esc(r.fonction_origine)}</td>
@@ -584,7 +589,7 @@ function newsItemHtml(it) {
   return `
     <div class="news-item">
       <div class="news-item-head">
-        ${it.cand ? `<strong style="color:${esc(it.cand.color)};">${esc(it.cand.name)}</strong>` : ""}
+        ${it.cand ? candChip(it.cand) : ""}
         <span class="badge ${newsOrigin(it) === "auto" ? "badge-neutral" : "badge-info"}">${newsOriginLabel(it)}</span>
         <span>${formatDateFr(it.date)}</span>
         <span>· ${esc(it.contexte_source)}</span>
@@ -688,7 +693,7 @@ function renderCompletude() {
     const td = (content, tip) => `<td style="text-align:center;"${tipAttr(head + tip, c.color)}>${content}</td>`;
     const man = c.polemiques.filter(p => newsOrigin(p) === "manuel");
     return `<tr>
-      <td><strong>${esc(c.name)}</strong>${isDeclared(c) ? "" : ` <span class="badge badge-neutral">${esc(c.statut)}</span>`}</td>
+      <td>${candChip(c)}</td>
       ${td(c.propositions.length, `<b>Propositions recensées</b> (mesures phares avec leur source) :${li(c.propositions, p => `<li>${esc(p.titre_mesure)} <small>(${esc(p.theme || "")}, ${esc(host(p.source_url))})</small></li>`)}`)}
       ${td(n ? `${precise} / ${n}` : "0", `<b>Marqueurs avec source précise</b> : ${precise} sur ${n} renvoient à un document précis ; les autres renvoient à une page d'accueil.${li(c.axes.filter(a => !isPreciseUrl(a.source_url)), a => `<li>À préciser : ${esc(a.marqueur_nom)} <small>(${esc(host(a.source_url))})</small></li>`)}`)}
       ${td(yes(isPreciseUrl(c.programme?.source_url)), `<b>Programme</b> : ${c.programme?.source_url ? (isPreciseUrl(c.programme.source_url) ? "lien vers le document du programme" : "le lien renvoie seulement à la page d'accueil du site") : "aucun lien"}.<br><small>${esc(c.programme?.source_url || "")}</small>`)}
@@ -854,11 +859,11 @@ function renderFichesTab() {
   const mode = document.getElementById("fiches-sort")?.value || "name";
   const nPos = id => (typeof QBANK !== "undefined" ? QBANK.positions.filter(p => p.cid === id).length : 0);
   grid.innerHTML = sortCandidates(allCandidates(), mode).map(c => `
-    <a class="fiche-card ${isDeclared(c) ? "" : "retired"}" href="#fiche-${esc(c.id)}" style="border-left-color:${esc(c.color)};"
+    <a class="fiche-card ${isDeclared(c) ? "" : "retired"}" href="#fiche-${esc(c.id)}" style="border-left-color:${esc(c.color)};" data-cand="${esc(c.id)}"
        onclick="event.preventDefault(); openFiche('${esc(c.id)}')">
       ${avatarHtml(c, 48)}
       <span class="fiche-txt">
-        <strong>${esc(c.name)}</strong>
+        <strong>${esc(c.name)}</strong> ${judBadge(c)}
         <small>${esc(c.parti || "")}</small>
         <small class="fiche-meta">${isDeclared(c) ? esc(c.nuance || c.statut || "") : "Candidature retirée"}${nPos(c.id) ? ` · ${nPos(c.id)} position(s) sourcée(s)` : ""}</small>
       </span>
@@ -988,7 +993,7 @@ function renderPollDetail(sel, silence) {
   const val = (c, k) => { const r = rows.find(x => x.c.id === c.id && x.s.institut === k); return r ? fmtNum(parseFloat(String(r.s.intention_tour_1_pct).replace(",", "."))) : "—"; };
   const head = k => k.replace(/\s*\(/, "<br><small>(").replace(/\)$/, ")</small>");
   box.innerHTML = `<table class="polls-table"><thead><tr><th>Candidat</th><th>Moyenne</th>${insts.map(i => `<th>${head(esc(i.k))}<br><a href="${safeUrl(i.url)}" target="_blank" rel="noopener">notice ↗</a></th>`).join("")}</tr></thead>
-    <tbody>${cands.map(c => `<tr><td><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.name)}</td><td><strong>${c.poll !== null ? fmtNum(c.poll) : "—"}</strong></td>${insts.map(i => `<td>${val(c, i.k)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    <tbody>${cands.map(c => `<tr><td>${candChip(c, { short: true })}</td><td><strong>${c.poll !== null ? fmtNum(c.poll) : "—"}</strong></td>${insts.map(i => `<td>${val(c, i.k)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 
 let T2_INIT = false;
@@ -1018,3 +1023,30 @@ function renderTour2Duels(cA, cB) {
     return `<button type="button" class="t2-duel ${on ? "active" : ""}" onclick="document.getElementById('t2-cand-a').value='${esc(a)}';document.getElementById('t2-cand-b').value='${esc(b)}';renderTour2Sim()"><span class="legend-dot" style="background:${esc(ca.color)};"></span>${esc(shortName(ca))} – <span class="legend-dot" style="background:${esc(cb.color)};"></span>${esc(shortName(cb))} <small>(${n})</small></button>`;
   }).join("");
 }
+
+/* ---------- v2.13 : cartes de résumé des tableaux repliés ---------- */
+var FOLD_SUMMARIES = window.FOLD_SUMMARIES || (window.FOLD_SUMMARIES = {});
+FOLD_SUMMARIES["judiciaire-tbody"] = () => {
+  const sel = selectedCandidates();
+  const cond = sel.filter(c => judStatus(c).level === "condamnation");
+  const cours = sel.filter(c => judStatus(c).level === "en_cours");
+  const chips = l => l.map(c => candChip(c, { short: true })).join("");
+  return `<div class="tw-card"><b>${sel.length}</b><span>candidat(s) dans la sélection</span></div>
+    <div class="tw-card ${cond.length ? "red" : ""}"><b>${cond.length}</b><span>condamnation(s)</span>${cond.length ? `<div class="tw-chips">${chips(cond)}</div>` : ""}</div>
+    <div class="tw-card ${cours.length ? "red" : ""}"><b>${cours.length}</b><span>procédure(s) en cours</span>${cours.length ? `<div class="tw-chips">${chips(cours)}</div>` : ""}</div>
+    <div class="tw-card"><b>${sel.length - cond.length - cours.length}</b><span>sans procédure signalée</span></div>`;
+};
+FOLD_SUMMARIES["equipe-tbody"] = () => {
+  const sel = selectedCandidates();
+  const by = sel.map(c => ({ c, n: c.equipeCampagne.length })).filter(x => x.n).sort((a, b) => b.n - a.n);
+  const total = by.reduce((s, x) => s + x.n, 0);
+  return `<div class="tw-card"><b>${total}</b><span>membre(s) d'équipe recensé(s)</span></div>
+    <div class="tw-card"><b>${by.length}</b><span>candidat(s) avec équipe connue</span></div>
+    <div class="tw-card wide"><span>Par candidat</span><div class="tw-chips">${by.map(x => `${candChip(x.c, { short: true })}<small>${x.n}</small>`).join(" ")}</div></div>`;
+};
+FOLD_SUMMARIES["juridique-tbody"] = () => {
+  const sel = selectedCandidates();
+  const counts = {};
+  sel.forEach(c => { const t = (c.stressTestJuridique[0] || {}).statut_juridique || "non renseigné"; counts[t] = (counts[t] || 0) + 1; });
+  return Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<div class="tw-card"><b>${n}</b><span>${esc(t)}</span></div>`).join("");
+};

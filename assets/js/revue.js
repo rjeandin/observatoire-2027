@@ -194,6 +194,33 @@ function rvImport(input) {
   r.readAsText(file); input.value = "";
 }
 
+/** v2.13 : podium commun (« Mon classement » et « Candidats les plus proches ») : 2 – 1 – 3. list = [{ c, pct }] déjà triée. */
+function podiumHtml(list) {
+  const pod = list.slice(0, 3);
+  if (!pod.length) return "";
+  const order = [pod[1], pod[0], pod[2]].filter(Boolean);
+  return `<div class="rv-podium">${order.map(r => {
+    const rank = list.indexOf(r) + 1;
+    return `<div class="rv-step s${rank}"><div class="rv-step-top">${avatarHtml(r.c, rank === 1 ? 64 : 52)}${candChip(r.c, { short: true })}<span>${r.pct} %</span></div><div class="rv-step-base">${rank}</div></div>`;
+  }).join("")}</div>`;
+}
+/** v2.13 : sauvegarde / restauration / effacement, toujours proposés dans « Mon choix ». */
+function choixSaveBarHtml() {
+  return `<div class="choix-savebar">💾 Gardé sur cet appareil
+    <button type="button" class="btn-small" onclick="rvExport()">⬇️ Sauvegarder (fichier)</button>
+    <label class="btn-small rv-import">⬆️ Restaurer<input type="file" accept="application/json,.json" onchange="rvImport(this)" hidden></label>
+    <button type="button" class="btn-small danger" onclick="choixClearAll()">🗑️ Tout effacer</button></div>`;
+}
+function choixClearAll() {
+  if (!confirm("Effacer toutes vos réponses aux questions et tous vos avis de départage ? Pensez à sauvegarder avant si vous voulez les garder.")) return;
+  if (typeof QANSWERS !== "undefined") { QANSWERS = {}; saveAnswers(); }
+  RV = { cand: {}, pos: {}, posFrom: {}, ovr: {}, prog: {}, order: null, mode: RV.mode, scope: RV.scope, cur: 0, done: false, blankNeutral: RV.blankNeutral, useQ: RV.useQ };
+  rvSave();
+  if (typeof renderQuestionnaire === "function") renderQuestionnaire();
+  if (typeof renderMatch === "function") renderMatch();
+  renderRevue();
+}
+
 function rvSetMode(m) { RV.mode = m; rvSave(); renderRevue(); }
 function rvSetScope(s) { RV.scope = s; RV.cur = 0; rvSave(); renderRevue(); }
 function rvReset() {
@@ -320,20 +347,15 @@ function renderRevueResult() {
   const box = document.getElementById("rv-result");
   if (!box) return;
   const { ordered, unrated, custom } = rvRanking();
-  if (!ordered.length) { box.innerHTML = `<div class="empty-selection">Donnez au moins un avis sur un candidat, une position ou un point de programme pour obtenir un classement.</div>`; return; }
+  if (!ordered.length) { box.innerHTML = `${choixSaveBarHtml()}<div class="empty-selection">Donnez au moins un avis sur un candidat, une position ou un point de programme pour obtenir un classement.</div>`; return; }
   const pct = r => Math.round(r.score * 100);
-  const pod = ordered.slice(0, 3);
-  const podOrder = [pod[1], pod[0], pod[2]].filter(Boolean);
-  const podium = `<div class="rv-podium">${podOrder.map(r => {
-    const rank = ordered.indexOf(r) + 1;
-    return `<div class="rv-step s${rank}"><div class="rv-step-top">${avatarHtml(r.c, rank === 1 ? 64 : 52)}<strong>${esc(shortName(r.c))}</strong><span>${pct(r)} %</span></div><div class="rv-step-base">${rank}</div></div>`;
-  }).join("")}</div>`;
+  const podium = podiumHtml(ordered.map(r => ({ c: r.c, pct: pct(r) })));
   const rows = ordered.map((r, i) => `
     <details class="match-row">
       <summary>
         <span class="match-rank">${i + 1}</span>
         ${avatarHtml(r.c, 34)}
-        <span class="match-name"><strong>${esc(r.c.name)}</strong><small>${esc(r.c.parti)}</small></span>
+        <span class="match-name">${candChip(r.c, { sub: r.c.parti })}</span>
         <span class="match-bar"><span class="match-fill" style="width:${pct(r)}%"></span><b>${pct(r)} %</b></span>
         <span class="rv-move">
           <button type="button" class="btn-small" onclick="event.preventDefault(); rvMove('${esc(r.c.id)}',-1)" ${i === 0 ? "disabled" : ""} aria-label="Monter">↑</button>
@@ -344,11 +366,12 @@ function renderRevueResult() {
         · <button type="button" class="link-btn" onclick="RV.cur=rvPool().findIndex(x=>x.id==='${esc(r.c.id)}');RV.done=false;rvSave();renderRevue();document.getElementById('rv-card').scrollIntoView({behavior:'smooth'})">revoir sa fiche</button></p>
     </details>`).join("");
   box.innerHTML = `
+    ${choixSaveBarHtml()}
     ${podium}
     <p class="panel-desc rv-method">Chaque avis compte pour un (un avis estimé par graduation pour un demi). Le % est lissé : on ajoute ${RV_PRIOR} avis « neutre » fictifs à chaque candidat, si bien qu'un candidat jugé sur un ou deux avis seulement reste proche de 50 % et ne passe pas devant un candidat jugé sur beaucoup d'avis.</p>
     <p class="panel-desc">${custom ? `<strong>Classement modifié par vous.</strong> Les % restent ceux calculés à partir de vos avis. <button type="button" class="link-btn" onclick="rvResetOrder()">Revenir au classement calculé</button>` : "Classé selon vos avis. Utilisez ↑ ↓ pour corriger l'ordre selon votre préférence personnelle."}</p>
     ${rows}
-    ${unrated.length ? `<h4 class="match-sub">Sans avis pour l'instant (${unrated.length})</h4><p class="panel-desc">${unrated.map(r => esc(r.c.name)).join(", ")}</p>` : ""}`;
+    ${unrated.length ? `<h4 class="match-sub">Sans avis pour l'instant (${unrated.length})</h4><p class="panel-desc">${unrated.map(r => candChip(r.c, { short: true })).join(" ")}</p>` : ""}`;
 }
 
 rvLoad();

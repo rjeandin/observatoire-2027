@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "description": "Patrimoine déclaré publiquement (HATVP / Journal officiel). Une entrée = un montant tel que déclaré, avec citation exacte et source. Repli tant que la feuille (onglet Candidats, colonnes patrimoine_*) est vide.",
+  "date_maj": "2026-12-09",
+  "note": "« Le patrimoine net est égal aux biens détenus moins les dettes (emprunts, etc.) » (franceinfo). Montants arrondis par la source."
+ },
+ "items": [
+  {
+   "candidat_id": "cand_01",
+   "montant_eur": 1200000,
+   "nature": "patrimoine net",
+   "date_declaration": "2022-03-08",
+   "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+   "citation_exacte": "Marine Le Pen : 1,2 million d'euros",
+   "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+  },
+  {
+   "candidat_id": "cand_02",
+   "montant_eur": 1400000,
+   "nature": "patrimoine net",
+   "date_declaration": "2022-03-08",
+   "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+   "citation_exacte": "Jean-Luc Mélenchon : 1,4 million d'euros",
+   "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+  },
+  {
+   "candidat_id": "cand_08",
+   "montant_eur": 4200000,
+   "nature": "patrimoine net",
+   "date_declaration": "2022-03-08",
+   "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+   "citation_exacte": "Eric Zemmour : 4,2 millions d'euros",
+   "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+  },
+  {
+   "candidat_id": "cand_09",
+   "montant_eur": 220000,
+   "nature": "patrimoine net",
+   "date_declaration": "2022-03-08",
+   "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+   "citation_exacte": "Fabien Roussel : 220 000 euros",
+   "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+  },
+  {
+   "candidat_id": "cand_16",
+   "montant_eur": 2000000,
+   "nature": "patrimoine net",
+   "date_declaration": "2022-03-08",
+   "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+   "citation_exacte": "Nicolas Dupont-Aignan : 2 millions d'euros",
+   "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+  },
+  {
+   "candidat_id": "cand_17",
+   "montant_eur": 219000,
+   "nature": "patrimoine net",
+   "date_declaration": "2022-03-08",
+   "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+   "citation_exacte": "Nathalie Arthaud : 219 000 euros",
+   "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+  }
+ ]
+}

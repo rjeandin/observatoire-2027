@@ -4,8 +4,8 @@
       par l'appelant) affiche une carte au survol ; au toucher, un appui l'ouvre,
       un second appui ailleurs la ferme.
    2. Tableaux repliables : tout .table-wrap de plus de FOLD_MIN lignes est
-      replié en « vue mini » (les FOLD_SHOW premières lignes) avec un bouton
-      « Afficher les N lignes ». Ajouter data-nofold pour l'exclure.
+      replié en cartes de résumé (v2.13) avec un bouton « Afficher le tableau ».
+      Ajouter data-nofold pour l'exclure.
    ========================================================================= */
 const FOLD_MIN = 6, FOLD_SHOW = 3;
 
@@ -22,22 +22,42 @@ function tipHide() {
   const card = document.getElementById("hemicycleHoverCard");
   if (card && card.classList.contains("tip-card")) { card.classList.remove("visible", "tip-card"); }
 }
+// v2.13 : un bouton candidat ([data-cand]) affiche toujours la même mini-fiche (prioritaire sur data-tip)
 document.addEventListener("mouseover", e => {
+  const cc = e.target.closest?.("[data-cand]");
+  if (cc) { tipHide(); showHoverCard(cc.dataset.cand, e); return; }
   const el = e.target.closest?.("[data-tip]");
   if (el) tipShow(el, e);
 });
-document.addEventListener("mousemove", e => { if (e.target.closest?.("[data-tip]")) moveHoverCard(e); });
+document.addEventListener("mousemove", e => { if (e.target.closest?.("[data-tip],[data-cand]")) moveHoverCard(e); });
 document.addEventListener("mouseout", e => {
+  const cc = e.target.closest?.("[data-cand]");
+  if (cc && !cc.contains(e.relatedTarget)) { hideHoverCard(); const el = e.relatedTarget?.closest?.("[data-tip]"); if (el) tipShow(el, e); return; }
   const el = e.target.closest?.("[data-tip]");
   if (el && !el.contains(e.relatedTarget)) tipHide();
 });
+document.addEventListener("click", e => {
+  const cc = e.target.closest?.("[data-cand]");
+  if (!cc || e.target.closest("a, button:not([data-cand]), input, select, label")) return;
+  e.preventDefault(); e.stopPropagation(); hideHoverCard();
+  if (typeof openFiche === "function") openFiche(cc.dataset.cand);
+}, true);
+document.addEventListener("keydown", e => {
+  const cc = e.target.closest?.("[data-cand]");
+  if (cc && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openFiche(cc.dataset.cand); }
+});
 // Écrans tactiles : appui = afficher, appui ailleurs = fermer
 document.addEventListener("touchstart", e => {
+  if (e.target.closest?.("[data-cand]")) return;   // un appui sur un candidat ouvre sa fiche
   const el = e.target.closest?.("[data-tip]");
   if (el) tipShow(el, e.touches[0]); else tipHide();
 }, { passive: true });
-document.addEventListener("focusin", e => { const el = e.target.closest?.("[data-tip]"); if (el) tipShow(el); });
-document.addEventListener("focusout", e => { if (e.target.closest?.("[data-tip]")) tipHide(); });
+document.addEventListener("focusin", e => {
+  const cc = e.target.closest?.("[data-cand]");
+  if (cc) { const r = cc.getBoundingClientRect(); showHoverCard(cc.dataset.cand, { clientX: r.left, clientY: r.bottom }); return; }
+  const el = e.target.closest?.("[data-tip]"); if (el) tipShow(el);
+});
+document.addEventListener("focusout", e => { if (e.target.closest?.("[data-cand]")) hideHoverCard(); else if (e.target.closest?.("[data-tip]")) tipHide(); });
 
 /** Échappe un texte et le prépare pour data-tip (HTML autorisé dans le gabarit, pas dans les données). */
 function tipAttr(html, color) {
@@ -46,14 +66,34 @@ function tipAttr(html, color) {
 
 /* ---------- Tableaux repliables ---------- */
 const FOLD_STATE = {}; // clé = id du tbody ou index, true = déplié
+/**
+ * v2.13 : un tableau replié est remplacé par des cartes de résumé (et non par ses premières lignes).
+ * Résumé propre au tableau si FOLD_SUMMARIES[id du tbody] existe, sinon résumé générique :
+ * nombre de lignes, candidats présents (boutons), lignes signalées en rouge.
+ */
+var FOLD_SUMMARIES = window.FOLD_SUMMARIES || (window.FOLD_SUMMARIES = {});
+function foldSummaryHtml(tbody, rows) {
+  const custom = FOLD_SUMMARIES[tbody.id];
+  if (custom) { try { const h = custom(rows); if (h) return h; } catch (e) { /* résumé générique */ } }
+  const ids = [];
+  rows.forEach(tr => tr.querySelectorAll("[data-cand]").forEach(el => { if (!ids.includes(el.dataset.cand)) ids.push(el.dataset.cand); }));
+  const red = rows.filter(tr => tr.classList.contains("jud-row-red")).length;
+  const cands = ids.map(candById).filter(Boolean);
+  const cols = [...(tbody.closest("table")?.querySelectorAll("thead th") || [])].map(th => th.textContent.trim().replace(/\s+/g, " ")).filter(Boolean);
+  return `<div class="tw-card"><b>${rows.length}</b><span>ligne(s)${cols.length ? " · " + esc(cols.slice(0, 6).join(" · ")) : ""}</span></div>
+    ${cands.length ? `<div class="tw-card"><b>${cands.length}</b><span>candidat(s)</span></div>` : ""}
+    ${red ? `<div class="tw-card red"><b>${red}</b><span>signalée(s) en rouge</span></div>` : ""}
+    ${cands.length ? `<div class="tw-card wide"><span>Candidats concernés</span><div class="tw-chips">${cands.slice(0, 24).map(c => candChip(c, { short: true })).join("")}${cands.length > 24 ? ` <small>+${cands.length - 24}</small>` : ""}</div></div>` : ""}`;
+}
 function foldTables(root) {
   (root || document).querySelectorAll(".table-wrap:not([data-nofold])").forEach((wrap, i) => {
     const tbody = wrap.querySelector("tbody");
     if (!tbody) return;
-    const rows = [...tbody.children].filter(tr => tr.tagName === "TR");
+    const rows = [...tbody.children].filter(tr => tr.tagName === "TR" && !tr.querySelector(".empty-selection"));
     const key = tbody.id || wrap.id || ("tw" + i);
+    let sum = wrap.previousElementSibling && wrap.previousElementSibling.classList.contains("tw-summary") ? wrap.previousElementSibling : null;
     let btn = wrap.nextElementSibling && wrap.nextElementSibling.classList.contains("tw-fold") ? wrap.nextElementSibling : null;
-    if (rows.length <= FOLD_MIN) { wrap.classList.remove("tw-folded"); btn?.remove(); return; }
+    if (rows.length <= FOLD_MIN) { wrap.classList.remove("tw-folded"); btn?.remove(); sum?.remove(); return; }
     const open = !!FOLD_STATE[key];
     wrap.classList.toggle("tw-folded", !open);
     if (!btn) {
@@ -62,7 +102,11 @@ function foldTables(root) {
       btn.addEventListener("click", () => { FOLD_STATE[key] = !FOLD_STATE[key]; foldTables(wrap.parentElement); });
       wrap.insertAdjacentElement("afterend", btn);
     }
-    btn.textContent = open ? "▴ Réduire le tableau" : `▾ Afficher les ${rows.length} lignes (${rows.length - FOLD_SHOW} masquées)`;
+    if (!sum) { sum = document.createElement("div"); sum.className = "tw-summary"; wrap.insertAdjacentElement("beforebegin", sum); }
+    const sig = rows.length + "|" + tbody.textContent.length;
+    if (!open && sum.dataset.sig !== sig) { sum.innerHTML = foldSummaryHtml(tbody, rows); sum.dataset.sig = sig; }
+    sum.hidden = open;
+    btn.textContent = open ? "▴ Réduire (vue résumé)" : `▾ Afficher le tableau (${rows.length} lignes)`;
     btn.setAttribute("aria-expanded", open ? "true" : "false");
   });
 }

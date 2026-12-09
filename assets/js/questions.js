@@ -168,7 +168,7 @@ function renderQuestionnaire() {
         </div>
         ${eclaire ? `<div class="q-quote" id="qquote-${esc(q.id)}" hidden></div>
         <div class="q-unknown">${sansPos.length ? `<span class="q-unknown-lbl" title="Aucune déclaration ou source vérifiable trouvée à ce jour pour ces candidats sur cette question. Rien n'est déduit.">❔ Position inconnue</span>
-          <span class="q-cands">${sansPos.map(c => `<span class="q-cand unk" title="${esc(c.name)} : aucune position sourcée trouvée à ce jour sur cette question">${esc(shortName(c))}</span>`).join("")}</span>` : `<span class="q-unknown-lbl ok">✓ Tous les candidats sélectionnés ont une position sourcée.</span>`}</div>` : ""}
+          <span class="q-cands">${sansPos.map(c => `${candChip(c, { short: true, cls: "unk" })}`).join("")}</span>` : `<span class="q-unknown-lbl ok">✓ Tous les candidats sélectionnés ont une position sourcée.</span>`}</div>` : ""}
         <div class="q-weight">
           Importance pour moi :
           ${IMPORTANCE.map(w => `<button type="button" class="q-w ${(a.w || 1) === w.v ? "on" : ""}" ${isAnswered(a) ? "" : "disabled"} onclick="setWeight('${esc(q.id)}', ${w.v})">${w.label}</button>`).join("")}
@@ -186,7 +186,7 @@ function shortName(c) {
 function qCandPills(q, cands) {
   if (!cands.length) return "";
   return `<div class="q-cands">${cands.map(c => `
-    <button type="button" class="q-cand" style="background:${esc(c.color)};"
+    <button type="button" class="q-cand cand-chip" style="--cc:${esc(c.color)}; --cc-ink:${textOn(c.color)};"
             onmouseenter="showPositionCard('${esc(c.id)}','${esc(q.id)}', event)" onmousemove="moveHoverCard(event)" onmouseleave="hideHoverCard()"
             onclick="showPositionQuote('${esc(c.id)}','${esc(q.id)}')"
             aria-label="${esc(c.name)} : voir sa position et la source">${esc(shortName(c))}</button>`).join("")}</div>`;
@@ -302,7 +302,7 @@ function renderMatch() {
   const nPositions = QBANK.positions.length;
 
   if (!nAnswered) {
-    box.innerHTML = `<div class="empty-selection">Répondez à au moins ${MIN_COMMON} questions pour voir les candidats dont les positions sourcées sont les plus proches des vôtres.</div>`;
+    box.innerHTML = `${typeof choixSaveBarHtml === "function" ? choixSaveBarHtml() : ""}<div class="empty-selection">Répondez à au moins ${MIN_COMMON} questions pour voir les candidats dont les positions sourcées sont les plus proches des vôtres.</div>`;
     return;
   }
   if (!nPositions) {
@@ -337,7 +337,7 @@ function renderMatch() {
         <summary>
           <span class="match-rank">${rank ? rank : "–"}</span>
           ${avatarHtml(r.c, 34)}
-          <span class="match-name"><strong>${esc(r.c.name)}</strong><small>${esc(r.c.parti)}</small></span>
+          <span class="match-name">${candChip(r.c, { sub: r.c.parti })}</span>
           <span class="match-bar" title="Accord pondéré sur les questions comparables">
             ${pct !== null ? `<span class="match-fill" style="width:${pct}%"></span><b>${pct} %</b>` : `<b class="muted">données insuffisantes</b>`}
           </span>
@@ -353,6 +353,8 @@ function renderMatch() {
   };
 
   box.innerHTML = `
+    ${typeof choixSaveBarHtml === "function" ? choixSaveBarHtml() : ""}
+    ${typeof podiumHtml === "function" ? podiumHtml(scored.map(r => ({ c: r.c, pct: Math.round(r.score * 100) }))) : ""}
     <p class="panel-desc">Classement calculé dans votre navigateur sur ${nAnswered} réponse(s), à partir de ${nPositions} position(s) sourcée(s).
       Un score n'est affiché qu'à partir de ${MIN_COMMON} questions comparables ; il est lissé vers 50 % (comme si ${Q_PRIOR} questions supplémentaires étaient à 50 %) pour qu'un candidat comparé sur peu de questions ne soit pas avantagé. À score égal : ordre tiré au sort.</p>
     ${scored.map((r, i) => row(r, i + 1)).join("")}
@@ -453,7 +455,7 @@ function renderMesures() {
     const st = String(m.statut_verification || "").toLowerCase();
     const cls = st.startsWith("vérifi") ? "badge-ok" : "badge-warn";
     return `<tr>
-      <td><strong>${esc(c.name)}</strong></td>
+      <td>${candChip(c, { short: true })}</td>
       <td>${esc(m.theme)}</td>
       <td><strong>${esc(m.intitule)}</strong><br><small>${esc(m.description)}</small>${m.citation_exacte ? `<br><small class="q-quote">« ${esc(m.citation_exacte)} »</small>` : ""}</td>
       <td>${m.source_url ? `<a href="${safeUrl(m.source_url)}" target="_blank" rel="noopener">${isPreciseUrl(m.source_url) ? "document" : "site (page d'accueil)"}</a>` : "—"}${m.date_source ? `<br><small>${formatDateFr(m.date_source)}</small>` : ""}</td>

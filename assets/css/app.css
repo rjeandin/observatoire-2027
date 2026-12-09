@@ -1315,9 +1315,6 @@ input[type=range].dimmed { opacity: 0.4; }
 /* ===== v2.11 ===== */
 .tip-card { pointer-events: none; max-width: 360px; width: auto; min-width: 240px; }
 [data-tip] { cursor: help; }
-.table-wrap.tw-folded tbody tr:nth-child(n+4) { display: none; }
-.table-wrap.tw-folded { position: relative; }
-.table-wrap.tw-folded::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(transparent, var(--surface, #fff)); pointer-events: none; }
 .tw-fold { display: block; margin: 6px auto 4px; background: var(--surface-alt, #f1f5f9); border: 1px solid #cbd5e1; border-radius: 999px; padding: 4px 14px; font-size: .8rem; font-weight: 600; color: var(--navy, #1e3a8a); cursor: pointer; }
 .tw-fold:hover { background: #e2e8f0; }
 .kpi-mini { font-weight: 500; color: var(--ink-muted, #64748b); font-size: .82rem; margin-left: 4px; }
@@ -1401,3 +1398,58 @@ input[type=range].dimmed { opacity: 0.4; }
 .t2-chip { color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .9rem; text-shadow: 0 1px 1px rgba(0,0,0,.3); }
 .t2-duel .legend-dot { margin-right: 3px; }
 .ax-dot.thin { opacity: .6; outline: 2px dashed #64748b; outline-offset: 1px; box-shadow: none; }
+
+/* ==========================================================================
+   v2.13 — Bouton candidat unique (même forme que la légende de l'hémicycle,
+   rempli à la couleur du candidat), mini-fiche enrichie, alertes judiciaires,
+   tableaux repliés en cartes de résumé, patrimoine
+   ========================================================================== */
+.cand-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: var(--cc, #64748b); color: var(--cc-ink, #fff);
+  font-size: 0.79rem; font-weight: 700; line-height: 1.35;
+  cursor: pointer; white-space: nowrap; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.cand-chip:hover, .cand-chip:focus-visible { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22); outline: none; }
+.cand-chip.retired { opacity: 0.7; border-style: dashed; }
+.cand-chip small { font-weight: 600; opacity: 0.85; }
+.cand-chip-sub { display: block; font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; }
+.cand-pill { padding: 3px 10px; font-size: 0.79rem; }
+th .cand-chip { font-size: 0.74rem; padding: 2px 8px; }
+
+.hemicycle-hover-card { width: 320px; }
+.hemi-hover-mandats { font-size: 0.74rem; color: var(--ink-soft); margin: -2px 0 6px; }
+.hemi-hover-sub { font-size: 0.72rem; font-weight: 700; color: var(--navy); margin: 7px 0 3px; }
+
+.jud-flag { display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 700; border-radius: 6px; padding: 2px 7px; margin: 2px 0 6px; }
+.jud-flag.condamnation, .jud-flag.en_cours { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+tr.jud-row-red > td { background: #fef2f2; }
+tr.jud-row-red > td:first-child { box-shadow: inset 4px 0 0 #dc2626; }
+.jud-red { color: #b91c1c; font-weight: 700; }
+
+/* Tableaux repliés : cartes de résumé à la place des lignes */
+.table-wrap.tw-folded { display: none; }
+.tw-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.tw-card { flex: 1 1 140px; min-width: 120px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.tw-card b { display: block; font-size: 1.15rem; color: var(--navy); }
+.tw-card > span { font-size: 0.74rem; color: var(--ink-soft); }
+.tw-card.red { background: #fef2f2; border-color: #fca5a5; }
+.tw-card.red b { color: #b91c1c; }
+.tw-card.wide { flex-basis: 100%; }
+.tw-card .tw-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+
+/* Patrimoine déclaré */
+.pat-row { display: grid; grid-template-columns: minmax(130px, 190px) 1fr minmax(110px, 160px); gap: 10px; align-items: center; padding: 4px 0; }
+.pat-track { background: var(--surface-alt); border-radius: 6px; height: 18px; overflow: hidden; }
+.pat-fill { height: 100%; border-radius: 6px; }
+.pat-val { font-size: 0.8rem; }
+@media (max-width: 640px) { .pat-row { grid-template-columns: 1fr; gap: 3px; } }
+
+/* Mon choix : barre sauvegarde / effacement */
+.choix-savebar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; margin: 6px 0 10px; font-size: 0.82rem; }
+.choix-savebar .btn-small.danger { color: #b91c1c; border-color: #fca5a5; }
+.cand-chip.unk { opacity: 0.55; border-style: dashed; }

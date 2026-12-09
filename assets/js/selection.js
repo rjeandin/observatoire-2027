@@ -122,24 +122,48 @@ function showHoverCard(id, ev) {
   const c = candById(id);
   const card = document.getElementById("hemicycleHoverCard");
   if (!c || !card) return;
+  card.classList.remove("tip-card");
   card.style.borderLeftColor = c.color;
-  card.innerHTML = `
+  card.innerHTML = candHoverHtml(c);
+  card.classList.add("visible");
+  moveHoverCard(ev);
+}
+
+/** v2.13 : contenu unique de la mini-fiche de survol d'un candidat (mêmes rubriques partout). */
+function candHoverHtml(c) {
+  const st = typeof judStatus === "function" ? judStatus(c) : { level: null };
+  const j = (c.juridique && c.juridique[0]) || {};
+  const nPos = typeof QBANK !== "undefined" ? QBANK.positions.filter(p => p.cid === c.id).length : 0;
+  const claim = typeof parrClaim === "function" ? parrClaim(c) : null;
+  const pat = typeof patrimoineOf === "function" ? patrimoineOf(c) : null;
+  // 3 marqueurs « Positions en bref » documentés, à titre d'aperçu
+  let marks = "";
+  if (typeof INDICATORS !== "undefined" && typeof indPosition === "function") {
+    const known = INDICATORS.map(ind => ({ ind, q: indQuestion(ind.qid), p: indPosition(c.id, ind.qid) })).filter(x => x.q && x.p);
+    marks = known.slice(0, 4).map(x => `<span>${x.ind.ico} ${esc(x.ind.label)}</span><strong>${esc(indShort(x.ind, x.q, x.p.idx))}</strong>`).join("");
+    if (known.length) marks = `<div class="hemi-hover-sub">🧭 Positions en bref (${known.length}/${INDICATORS.length} sourcées)</div><div class="hemi-hover-stats">${marks}</div>`;
+  }
+  return `
     <div class="hemi-hover-head">
       ${avatarHtml(c, 44)}
       <div>
         <div style="font-weight:800; color:var(--navy);">${esc(c.name)}</div>
-        <div style="font-size:0.76rem; color:var(--ink-soft);">${esc(c.parti)}</div>
+        <div style="font-size:0.76rem; color:var(--ink-soft);">${esc(c.parti)}${c.nuance ? " · " + esc(c.nuance) : ""}</div>
+        ${c.age || c.metier ? `<div style="font-size:0.72rem; color:var(--ink-muted);">${c.age ? esc(c.age) + " ans" : ""}${c.age && c.metier ? " · " : ""}${esc(c.metier || "")}</div>` : ""}
       </div>
     </div>
+    ${c.mandats ? `<div class="hemi-hover-mandats">${esc(c.mandats)}</div>` : ""}
+    ${st.level ? `<div class="jud-flag ${st.level}">⚖️ ${esc(st.label)} : ${esc(j.statut_exact || "")}</div>` : ""}
     <div class="hemi-hover-stats">
-      <span>Sondage T1</span><strong>${pollText(c, true)}</strong>
-      <span>Parrainages</span><strong>${fmtNum(c.parrainagesValides, 0)} validés (CC)</strong>
-      <span>Temps de parole</span><strong>${paroleText(c)}</strong>
       <span>Statut</span><strong>${esc(c.statut)}</strong>
+      <span>Sondage T1</span><strong>${pollText(c, true)}</strong>
+      <span>Parrainages</span><strong>${fmtNum(c.parrainagesValides, 0)} validés${claim ? ` · ${fmtNum(claim.nombre, 0)} annoncés` : ""}</strong>
+      <span>Temps de parole</span><strong>${paroleText(c)}</strong>
+      ${pat ? `<span>Patrimoine déclaré</span><strong>${esc(patrimoineText(pat))}</strong>` : ""}
+      <span>Positions sourcées</span><strong>${nPos}</strong>
     </div>
+    ${marks}
     <div style="font-size:0.72rem; color:var(--ink-muted); margin-top:6px;">Clic : ouvrir la fiche complète</div>`;
-  card.classList.add("visible");
-  moveHoverCard(ev);
 }
 
 function moveHoverCard(ev) {
