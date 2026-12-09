@@ -166,7 +166,8 @@ function renderQuestionnaire() {
           </label>
         </div>
         ${eclaire ? `<div class="q-quote" id="qquote-${esc(q.id)}" hidden></div>
-        <p class="q-nopos">${sansPos.length ? `Sans position sourcée sur cette question : ${sansPos.map(c => esc(shortName(c))).join(", ")}` : "Tous les candidats sélectionnés ont une position sourcée."}</p>` : ""}
+        <div class="q-unknown">${sansPos.length ? `<span class="q-unknown-lbl" title="Aucune déclaration ou source vérifiable trouvée à ce jour pour ces candidats sur cette question. Rien n'est déduit.">❔ Position inconnue</span>
+          <span class="q-cands">${sansPos.map(c => `<span class="q-cand unk" title="${esc(c.name)} : aucune position sourcée trouvée à ce jour sur cette question">${esc(shortName(c))}</span>`).join("")}</span>` : `<span class="q-unknown-lbl ok">✓ Tous les candidats sélectionnés ont une position sourcée.</span>`}</div>` : ""}
         <div class="q-weight">
           Importance pour moi :
           ${IMPORTANCE.map(w => `<button type="button" class="q-w ${(a.w || 1) === w.v ? "on" : ""}" ${isAnswered(a) ? "" : "disabled"} onclick="setWeight('${esc(q.id)}', ${w.v})">${w.label}</button>`).join("")}
@@ -345,6 +346,7 @@ function renderMatch() {
         ${r.common ? `<div class="table-wrap"><table class="q-why">
           <thead><tr><th>Question</th><th>Votre réponse</th><th>Position sourcée du candidat</th><th>Accord</th></tr></thead>
           <tbody>${why}</tbody></table></div>` : `<p class="panel-desc">Aucune position sourcée de ce candidat sur les questions auxquelles vous avez répondu.</p>`}
+        ${r.details.some(d => !d.p) ? `<p class="q-why-unk">❔ <strong>Position inconnue</strong> (aucune source trouvée à ce jour, non comptée dans le %) : ${r.details.filter(d => !d.p).map(d => `<span title="${esc(d.q.intitule)}">${esc(d.q.id)} ${esc(d.q.theme || d.q.intitule)}</span>`).join(" · ")}</p>` : ""}
       </details>`;
   };
 

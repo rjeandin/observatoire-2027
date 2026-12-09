@@ -1302,3 +1302,12 @@ input[type=range].dimmed { opacity: 0.4; }
 .q-dirnote { font-size: .8rem; color: #475569; background: #f8fafc; border-left: 3px solid #93c5fd; padding: 4px 8px; margin: 6px 0; }
 .q-opt.part { background: #eff6ff; }
 .rv-exact { font-size: .82rem; color: #475569; margin: -2px 0 4px; }
+
+/* v2.10 : positions inconnues affichées */
+.q-unknown { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 8px; padding: 6px 8px; border: 1px dashed #cbd5e1; border-radius: 8px; background: #f8fafc; }
+.q-unknown-lbl { font-size: .78rem; font-weight: 700; color: #64748b; }
+.q-unknown-lbl.ok { font-weight: 500; }
+.q-unknown .q-cands { margin: 0; }
+.q-cand.unk { background: #e2e8f0 !important; color: #475569; border: 1px dashed #94a3b8; cursor: help; }
+.q-why-unk { font-size: .8rem; color: #64748b; margin: 6px 0 2px; }
+.prof-table td.nd { color: #94a3b8; text-align: center; cursor: help; }

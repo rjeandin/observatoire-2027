@@ -2,7 +2,7 @@
    v2.8 — « Positions en bref » : les grands marqueurs qui différencient
    les candidats, chacun = UNE question de la banque (une seule notion).
    Une case n'est remplie que par une position sourcée (onglet Positions :
-   citation exacte + lien). Sinon : « non documenté ». Rien n'est déduit.
+   citation exacte + lien). Sinon : « position inconnue ». Rien n'est déduit.
    Le pouvoir différenciant d'une question = nombre de candidats déclarés
    positionnés × dispersion de leurs positions ; il sert aussi à choisir
    les questions du mode rapide.
@@ -66,19 +66,18 @@ function profileHtml(c, opts = {}) {
     return { ind, q, p };
   }).filter(Boolean);
   const known = rows.filter(r => r.p);
-  const list = opts.compact ? known : rows;
-  if (opts.compact && !known.length) return `<p class="prof-empty">Positions en bref : aucun des ${rows.length} grands marqueurs n'est encore documenté par une source pour ce candidat.</p>`;
+  const list = opts.compact ? [...known, ...rows.filter(r => !r.p)] : rows;
   return `<div class="prof ${opts.compact ? "compact" : ""}">
     ${opts.title === false ? "" : `<div class="prof-h">🧭 Positions en bref <small>${known.length}/${rows.length} marqueurs sourcés</small></div>`}
     <ul class="prof-list">${list.map(({ ind, q, p }) => {
-      if (!p) return `<li class="prof-row nd"><span class="prof-ico">${ind.ico}</span><span class="prof-lbl">${esc(ind.label)}</span><span class="prof-val">non documenté</span></li>`;
+      if (!p) return `<li class="prof-row nd"><span class="prof-ico">${ind.ico}</span><span class="prof-lbl">${esc(ind.label)}</span><span class="prof-val" title="Aucune déclaration ou source vérifiable trouvée à ce jour. Rien n'est déduit.">❔ position inconnue</span></li>`;
       const { r: rk, n } = indRank(q, p.idx), det = indDetail(q, p);
       return `<li class="prof-row"><span class="prof-ico">${ind.ico}</span><span class="prof-lbl">${esc(ind.label)}</span>
         <a class="prof-val" href="${safeUrl(p.url)}" target="_blank" rel="noopener" title="${esc(propLabel(q, p.idx))}${p.citation ? " — « " + esc(p.citation) + " »" : ""}${p.date ? " (" + esc(formatDateFr(p.date)) + ")" : ""}">
           <span class="prof-dots">${Array.from({ length: n }, (_, i) => `<i style="${i + 1 === rk ? `background:${indShade(rk, n)}` : ""}" class="${i + 1 === rk ? "on" : ""}"></i>`).join("")}</span>${esc(indShort(ind, q, p.idx))} <small>↗</small></a>
         ${det ? `<span class="prof-detail">${esc(det)}</span>` : ""}</li>`;
     }).join("")}</ul>
-    ${opts.compact && known.length < rows.length ? `<small class="prof-more">${rows.length - known.length} autre(s) marqueur(s) non documenté(s) pour l'instant.</small>` : ""}
+    ${known.length < rows.length ? `<small class="prof-more">❔ Position inconnue = aucune déclaration ou source vérifiable trouvée à ce jour (${rows.length - known.length} marqueur(s)). Rien n'est déduit ; ces marqueurs ne comptent pas dans les % de proximité.</small>` : ""}
   </div>`;
 }
 
@@ -104,10 +103,10 @@ async function renderProfilesGrid() {
       <tbody>${[...inds].sort((a, b) => b.power - a.power).map(({ ind, q }) => `<tr>
         <th scope="row" title="${esc(q.intitule)} — ${esc((typeof qUnits === "function" ? qUnits(q).map(u => u.short) : q.options).join(" → "))}">${ind.ico} ${esc(ind.label)}</th>
         ${cands.map(c => { const p = indPosition(c.id, ind.qid);
-          if (!p) return `<td class="nd">—</td>`;
+          if (!p) return `<td class="nd" title="${esc(c.name)} : position inconnue (aucune source trouvée à ce jour)">❔</td>`;
           const { r: rk, n } = indRank(q, p.idx), bg = indShade(rk, n), dark = rk - 1 >= (n - 1) / 2, det = indDetail(q, p);
           return `<td><a href="${safeUrl(p.url)}" target="_blank" rel="noopener" style="background:${bg};color:${dark ? "#fff" : "#0f172a"}" title="${esc(det || propLabel(q, p.idx))}${p.citation ? " — « " + esc(p.citation) + " »" : ""}">${esc(indShort(ind, q, p.idx))}${det ? "*" : ""}</a></td>`; }).join("")}
       </tr>`).join("")}</tbody>
     </table></div>
-    <p class="panel-desc"><small>Chaque case donne le <strong>sens</strong> de la position (ex. retraite : plus tôt / 64 ans / plus tard). * la position exacte est plus précise : survolez pour la lire. Couleur = position sur l'échelle de la question, de la première option (clair) à la dernière (foncé) ; elle n'indique ni la gauche ni la droite.</small></p>`;
+    <p class="panel-desc"><small>Chaque case donne le <strong>sens</strong> de la position (ex. retraite : plus tôt / 64 ans / plus tard). * la position exacte est plus précise : survolez pour la lire. Couleur = position sur l'échelle de la question, de la première option (clair) à la dernière (foncé) ; elle n'indique ni la gauche ni la droite. ❔ = position inconnue : aucune source trouvée à ce jour.</small></p>`;
 }
