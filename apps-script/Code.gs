@@ -350,6 +350,13 @@ function synchroniserActus(ssOpt) {
       items.forEach(item => {
         const parsed = parseGoogleNewsItem_(item);
         const key = normalizeText_(cand.id + '|' + parsed.titre);
+        // v2.12 : écarter les directs (« DIRECT », « EN DIRECT », « LIVE ») dont le TITRE ne nomme
+        // pas le candidat : ils traitent de plusieurs candidats et l'article serait rattaché au
+        // mauvais. Un article ordinaire est gardé (la recherche porte déjà sur le nom exact).
+        const titreNorm = normalizeText_(parsed.titre);
+        const nomFamille = normalizeText_(String(cand.nom).trim().split(/\s+/).slice(1).join(' ') || cand.nom).replace(/^(de|du|d) /, '');
+        const estDirect = /^(en )?direct\b|^live\b/.test(titreNorm);
+        if (estDirect && !(' ' + titreNorm + ' ').includes(' ' + nomFamille + ' ')) return;
         if (!existingKeys.has(key) && !existingUrls.has(parsed.url) && parsed.titre) {
           existingKeys.add(key);
           if (parsed.url) existingUrls.add(parsed.url);
