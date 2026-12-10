@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.14",
-  "generated_at": "2026-12-09T15:03:22.547Z",
-  "derniere_mise_a_jour": "2026-12-09"
+  "generated_at": "2026-12-10T05:48:41.697Z",
+  "derniere_mise_a_jour": "2026-12-10"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-09 14:04",
+   "Valeur": "2026-12-10 06:32",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -478,6 +478,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQVkZUY0pOdDBMYkNxc0xMZjRhZlZJX3ZfdzNZZ0NieGhXalhhU2l0RnIxOTh4SzhSRVl1YXZGVkNlajU0MnpkWXViNDliNVRMNkgzTU1TY1JOVG5TNm9kS0JwVTBVbWZPYzE3clA5YW1DS2lMdXBGZlRZVVY3bUVnbnV5QTdZNWhqaHRvcXZBSGdGRHNvQnFlUmRZMzdaS2dEMXYwZVVNUHMwckUtNnpMQV8tQ3hkTzZDc2gtaldZTFZfSC1aTW9zOE1PMjd4SjFGTXJCTWFja0tpb2I0Z2tTZnlsc3V6RzVicXgtemJVZnFtQjRzTGZTQ04ya2VDOWtWN19tR21qN1BLR2ZiME9QUlVGR0JoOWNBODRxYktn?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "La désinformation russe épargne ces deux candidats à la présidentielle, et ce n’est pas anodin",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le HuffPost",
+     "source_url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOTlVfQ2dndFptNzNBbGVpMDNXVEFXYlJoT3l0Y19uVDlBUkM1TFZsMm5EcVB5NDZCbjl2U2taQ3EwbnA3SnRPWWNuTk5Rcm5mRWYzSVBYeTJUYkRrblhwQnFBYTZYQlJjMFhTQ2lEVURyUXR2YUZaN05VWE84UkctdEFNR1NKX0FwVzFEOU5fTW5tdmJ1UHNMcmdPQ0ZrV2pHaDN4STRfVzl3N3hWTURhWHhiUGRpTTEyekQ0eUNhR1V5ckotLUNJLU5zYXFSalBlT3NDZVA2SmVOaXZ5Q1BNSDk0b0lHOEY4OVJta0dNY003YUF4ODhZVUp5N0llM0E?oc=5"
     }
    ]
   },
@@ -904,6 +913,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOU2NNQld1eWMyaWIxMENZNGNrdWdDTXJscHlMUEEtSzVmSjJBN21QcVBYMVpxeWJGb09lQ2REYVJjYlFNZWV1SWthWDBjYzJ3WjIydXo5M1N2V25kbF80UGlGUDFUU1hoTmRsYnl5VWtlSm1qSXZCaDZhWk9fcVNHVlNmSEFmMVVwc0taRHMzMHNCbjBkcU5kMm1EeV85U09IQUN6RDMwZGszbWZ2Z0ZGbzZnZi1fLXprTU1XQzkwek1xRXFpZmhmUXJQYnc1N05OUVJaTXVCejNFMTVvU3VRaFVZUEkyWDlHeENXMFl4cjEyemRjME1rN2VEWm9vV1I2MkZOZXZDZElDVUk?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : les comptes Facebook de Jean-Luc Mélenchon épinglés par Mediapart pour des posts antisémites et complotistes",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxPVjhDZ3hrVk5wV25wYy1rdEFzRHo2N0N4NTRqYlFEam16ZGxzX1liRFRUa0Nyc3IyR1dMZ0V2VVNjdkZjMUpFeUZNbWtQZHFMdVFRSG1aLWVkWHRhQ3JsaHRxSXlkWERkSFdwZGM5aFF5OGJjdXBWc2xoWTNIallTa19ONDZxY0ZVaU0xNHg2eGhfRU41dlNUM29rRE9xS1lKdFVmVDhWTUVxMTVaZTRXZTZRX0dPWlhHeExvQWpmZnNKLXFLX1hzTUlqd0x6WE16T3dnYmVjdjR2T0k2WTdfR1U0X3RUQTZPYlFZMVVOLXVnMjlfcjBYQnY3YnFQSmswRWNsMXNZZlQ0d3BHOUVSenE1TmVVS3QxeFlxTmxWUmFMODY4MktDYlE4VlM0MFNGNUNUa1dwVUVHUldfUEVHWWFoNA?oc=5"
     }
    ]
   },
@@ -1335,6 +1353,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Orange Actualités",
      "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQUHBiZVlzYjhwUW03X050YXZXX0VIcFNMRjBqVl9tc016ZFJTakJnaVQtSEVLY3RoY2Y1LUZtV1FJSDAwbmVueXVkb2tSUC1KRFpNNF96SjY0RlpNbWt3ZWt5VUZuZUJqMEVvUGRDUmtLcFMwOUh3b3ZCQThPX1l5SzE2YVJYeWVURTlpUHdWUjkyUkd1MGdHU25pQURFdXFWaXFkUUpLOEdVMXRqdV82amhiY1E0TnhOanUxTTVzQnJVRkJNcnAwNEg0WmJ5WFlRU2RMUXZhX0FBMkdxSFRPMURrYmFNLWNfSEVybmNoY0Y2UQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : dans son nouveau livre, Edouard Philippe, en difficulté dans les sondages, déroule sa vision du pouvoir",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxPSnhPaUphREM0WTBudk9YM09pLU8zQnpFaWczUkFLQnh4eFpjVjFGNmZSTDlRTnRMTjlIenpMbV92X2p5ZW5HT0tQTVVrUlA3Xy1LSlJRLUV2UlBoTjBvMW5kQm1OdWloSVhnNmNRQ215NWNfMVZOckVzYjcwZDNvdzBadHBRcExoek15eDBVR1lEa2l0cHdrRnNXVlZuNmxyelBiNHFtb09wa1ZFU25wbmhLcGJVX1FSLVk1VUw5TE43UXptREFhYWhLakVDcThFVHFDaXNUSFlGYVUxR1NDdTl3MjRFVGQ4UnhZMDRYS1JITVBWQ1FNODZpNnFuX2cwa0RhY2VBOTJ3X1dzaVRKajk0WEdROGktc3FiSWZyYlVYejhDdEVYbkl1OU45aWViLTdGSjBxbw?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : David Lisnard-Edouard Philippe, le choc de deux styles",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Express",
+     "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxONWdkN3R0WjZ1V0lGUk1SU2s0U1FDRjNZSFJEeThNd05IWjZfaC1Rb2RRTjVTUjZKbk0xdWQxckpIOG1ONHUxeVh5aFhrLUhDYWhTR2xSNDZzVXE5dVQwdDZNal9EdVNiM1pKX1BuQm9OZFZVWEk5Q0h5am5mMjBYOHJkU091dkhjNnpqWlcwd01wWU9KUVRLT0JMQXRhd1JxM29EOEp6Z09xSGotTUc1WVd1SFJ6TFA3cVkzN1dVM3BiUkoyemdWQVA1c0FhRlZu?oc=5"
     }
    ]
   },
@@ -1739,6 +1775,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPY21wbVd2UkdtZlRfT04wU2ZYS3FrdU9KU2RpVlhxMmxUdmJtV2Jja3RFMURfdlRXT3l2UDZyRlFlOFhldTVYbDM3MmpfWnhyZHJhNUl0cFNhWWIzbWlNUUI2cVZ1SHF3Z241VG5tSF9vUXA2TTVaaGRTZXJpMklacDY0UU1TMkNacFJZcV8xeE1QQTVfRlRKdks5VkVsaDNDaFFHM3JEMGxPcl9pcmsyMFVKOGdTNHZNZGo1NnNRdUZ6V0E5Uy02WGZoV3hqUWRWbmUzS1lZeWsxdzJ6dFpQZWdqQXkwdG12UzRaNGZlRzBLckk?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-08",
+     "titre": "Présidentielle 2027 : François Hollande jugé plus présidentiable que Raphaël Glucksmann, mais aucun des deux ne s'impose",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Cluster17",
+     "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPYmRoczRnaVFpYkQ3d21kekdPazFrSGxoOVBrMTNra2V4WTVnZTFUQnJKZVhzb2NuYS0wWVpDRlpyOHAtdzZPbks1OHdoNUNVLU5pc1l2M2tXZlhUQ0VNTXRmMnJlRnlWQUo3ZGFKV01TT29mb1dTSnY0cFZQWEZMZkRubmM3UjNQLUU1b0Z3aVlFSXRiMGQ0cElZVlFNQThSdGtxejJnM25ySUFLQWdvdWhEdWdjUTJyNlNCVWliaW5VSndRVnFGbm5TVmdoOWlkaG04aWl3?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-08",
+     "titre": "Présidentielle 2027 : Raphaël Glucksmann veut instaurer la proportionnelle pour rompre avec la pratique « jupitérienne » d’Emmanuel Macron",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQZXNpMmlCR0VCTFpQVXlTT2JGWXY3T3M1UXRpaUIzRmJrcmQ3cUhLTndILWJEWlRuVVhQUG1WRzBVc01mRjAyWjljaW1uY3JDZ0ZpRlREX3JSVmNLTk1ZY2VjMlZvdWhYRzk1UU1MZzluSm5FbVNQUVZMZUk3UUR3cWlGUjEtY0hPY1RFdVA2emVMWERIcUFqQzNaeTRhVGxxbkQzQW5kZ0c3UEQ1VWV0Tzh5U01FQmpveGhZaHpXWmtCMzR6dVFPaV9RcUx2SVIzd2t0TkRXM2FqeVNkdTUwOVBneVh1cW1QcEVGeFM3aV94VnpvdlRnSHBIRGpXdE9HQ3RrSVRWc2Y5emdkdk85VC02Y3dNUDdrcG1NQjRZLWR5U2o1akpHbDdJcnk?oc=5"
     }
    ]
   },
@@ -2133,6 +2187,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPVERxNUVfOVdBWmxYZ252NTlqWU45XzExbmxtOGo0VU85OWxOMmNhOGtYc29PalRhWGQySjFIWk9VUDJQa1A2aGpYRlpGeUpNVW55SURhOFhQUHNISmEwYnppcFRZZ283WDZDamc5anB2VGlUQkVrRjZDbzloN21JbFB5MHllM0tOU3lSNms3RHhucTFURW5rOENxQ0R3c3pwbEVTaUIxUkJKRE9JUU9wSXplSldHaWw3WlhnbWkwajNpZ18yWWI1UUsxczlpMWtleHBQU3E2VWhqaE9FaGJrQlRvbTFUTTFtcExZTHdOa3F6QQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : David Lisnard dépasse pour la première fois Marine Le Pen sur Polymarket",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPbmkxZWNndS1ZUUtFX0lNaTFRVXNDTEZVU3p4VUFseXk0U2lOWFBQU0Z0NkJhdDZVSUVRdXNMUVR5V0ozNFJfelBuYmZVV0pHTzlBNVdXOTFZU1k0b1doY18tOWZFdEYwZ0d3NThBOWxsN0kyWGlnT3JDSnJVRGZDcEl4aTYxNGVTd3JPS0c4U2dKZE0wMWU1Zlp2MTRfS2FFVWx0cEhsUjVlcGNyMDgwbjQ1ekFwVXB4OFEwN0FHazJtQUFJTllWcngtYW5DZV9mWktobFM4ZkVwSVZCUTl4Q1BCMWt6cnhXdnNYSWR5eC12bW1kWEYteVRvOF9JejRFQkZaQXFkRnlwb1lNd0RUOXpNMA?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : « Les Français trancheront », face à « la percée » de David Lisnard, Édouard Philippe persiste et signe",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPOTJXMGNTWjQ3N05udHZXVXJrLU5uOTR6X1g0OG0xSXdkWXU5ZXJqZDFpbkE3Nm1BaXJuUjA4aElieUFBcWl5RU56NFNhRmVibUE3YWoyR0x2NW1Sa0ZQRENmWE4tMGxDWDZmUWdwOU1CYmQ1OHZsTVZKd2lsbjdiS3ZVUV8wdGRqVEhhVVNFTnFkSkoyal9WMk0xc3JrV1M1eXE0cnJ1SW9sbEtUQU1iR1MzVWExeEw1bGYtYzNocmdSVldvWDR3djh1NS1Ca2xYNjZKemhtVUxVTDZ1Wm1MZzFnczFVTVBqWWV6UDQwejJ2aDdaWHhIVmV3d1VZR01ZNk9sMVlWY1dyeXpRVGg3N2dlOGFQdmozb19RcE1IZHZyUUtmTmJfZER1UFdRXzg?oc=5"
     }
    ]
   },
@@ -2519,6 +2591,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNUXBsbWJtVHhxcjdja19IMm53dG1DWk1mckItdURENDlSZTZBLVlnMG4zNG9qM0NLWU9sRXZCYXF4U1dIRU1wbmM3dnN6ZnVHT0E3NkVSdktGLTFfc0ZmLTZrWEJiX3RwRW9CclF5dmVKQUF4b1JaZTQzbTJNQlJEcXhmVjFFeUpqbjBLSDZsa0V2cjdjbzdXQzlrNXNMNzFHdlpYbkVUQXJYcU5lT083enI2LVJBQ21BNFl0eEVOV1FnXzhSR0o0cndudlhsdUpuRE5sNEZIZ2xpZTE1OUlUZ0dWMWc1cjR5dWQtVmUtb3E1amh1UlZZUG9vODh3aXVZWDFMUFptWFc2Vkk?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027. Après Granville, le candidat Gabriel Attal se rendra à Gouville-sur-Mer et Coutances ce vendredi 11 décembre",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxPQjV3MnhaZkQtTXZza2IxM3ZPYUNSYkJnNndDNi16ZzdWYzhXbWdxOXRBQktVbG9RLVlCWXZCRUJWR3QzR3RxMUNWWEYtZUZOczQwajA3ZkVXeGlyZVVST2Y4QmRPekhOdzVVVWRxQno0QXVWWlFOUXV4TFlYV093Q2Y4OFV1MVJoQmRYR2xlWEhoZ1h1UUt0aGJfRXk1SktEVnZxVHZtMEVpcWtWQXNaSl9fZ19IRE1wb09ORHNLanN3eHZtYTdTTjNvMWdpdU1Ccmx1dENuRGp2VlVqNGIxRGJnN3hjYVQ5UzJKVDdjM09NSFhuYS1HdHdZbmNHeTZWVG9uSHYtdXFzWlpwSDBTc3RPaWxVU0NldGpQZ21qM1Q1WFNoVGZ0NmdrZWE5SEVHR3FEcDFLeW1HLXFhX0E?oc=5"
     }
    ]
   },
@@ -2878,6 +2959,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNbVl6cDgzcW5JSmFhcjVQd0NIb3dSbnFLUmNBVmdQVVRlNC0yVEVBTVNleUNJc0JSdkRRUVY2aUZLc3RQS0FYRUFiakNCd3FNcWMwckJZTmF4WmZGZjdxYlRNbGNmQkZCTUV5SEh1TkJsNEJBR0JWbW5BVUJaVVhNUDhMQ3NkZDBFcDZaMVFYanhRUGlXN1FvQTMwZk0xUGQ1elRmWWlQZGNqbGU1U1FjTjlWOVpFYVltMTdSSFZfcXI5US1FaURUdGk0X2hhYi1aRnZCZ2xrbDNVdDIxSkFTaHYwdnQxODMzaHJF?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : Bruno Retailleau ne remettra pas en cause la reconnaissance de l’État palestinien s’il est élu président",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxNSTdWSHYxR3Q0clRBelZCM0c3MHQ4cm42Zmt0UVR4NHdQVkZXbmdDQUVhQlFuY084U3l0VlREYXJzRUxqdWw2ODRFci1OTWJ5bDVWU3VwSnE4bU9HQnFSY0dLZjFEX1JDTnV6NlJFMXFVVU1mYm50S0NSQkQxV29jdzVydU92SEs2cTEya1pRUHhwZi01aHNGVHR0VG9iQlNUS0M5dGE3anY3aDNTOEZTd0E5NzJuazktbnduelhZbWpBLW9WLVRiM1ItTDlob0dDZGIwdklHd21wUmYtN05FaEJEMEZVXzJOLXQ1VG1QZ3pvX0N1anJ2Z2dBYWxpMjM4dXBORGFJYzlBSF9JVjRZZ3BIaHI0Q3lCNnVITE5WUHlvQlBVZGRxX3BjR0FNNGEzZEctSjdaS3lWNnM?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : les dates de l'élection seront fixées \"au plus tard\" fin janvier ou début février, annonce le ministre de l'Intérieur",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMHdBOUF3WnFsZFpBTzZPdmJna0wydHZJNFp5MW1kRVB2SEpFb3QxQUVQZkNfVzN5dWxFUlJ0OHZ6U1c3d3NmcVFRNGRFUGJnZjEtSnlNMWhrNHZLX1NxNmN0Z0xkV25uUjVTcFZYSWFEbnRrNkFzaGJhT3htUV9QQWhVa3ZGWGtOX1M4eFhFcFNGQ0t4WHBUNUVIUXdJUjVSUkVTR0dVVHpqT2JqNDNlbnZOQjZnVnY5ZHlFU0ljMjZ5eVIzZ2RvZkoyMVRBXzdZeHluRy1QTjQ?oc=5"
     }
    ]
   },
@@ -3243,6 +3342,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQeks3RWl5dE1YbzZib3dqZUZqeG1wMzJKTWI1b3FqYWo0NTdvbXBPX1hHa2hvSXl3WUdjejlJR3V3T0pLTmowUHZZMnppUnkyRExmNVAwYWF0UnM5dEVudmxfcnVzRnFqR05hOWd3X0VsSXIzSGxfa1d3Q2FVUGRwbkZuT3FscmNHZE1sX1otck9VTk5rN1JrUU94bG5BUUZ2RVA0TDhQOGw5YUo0cWsydzZuY1dJTWVfbTFfYWRXVWhoVGRrVTljSjBQVHd5UQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-03",
+     "titre": "Sarah Knafo, la numéro deux de Reconquête ! qui éclipse son compagnon Eric Zemmour en pleine campagne présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNTkVVQ05Ha0d5TnF5VGM2UkZWMXRLeGR0UDFsdDdhcGlDQnpxX09vODlmRmVBQVRtU2ZwMURYdTkwdEVIX1hnd3VQS2F5V1JubHdFQTVKNF9ZTi16VGowcUdpM3ptVXhzRE9OZEFTckxTUmIwUG4yRFZuTklWM3dFRlRSaklEaGwxczZleldyRjNIc2NDWktBSEpTSDFYUmxLMGVMeTJHMk1NMS10QmZTcnk3UThxb2FsM2Ewd3ItQ1dnUFp1eUZVSTdNZ2lZbnJuakVoTDJYRF9td0tqYnBZcHUwOU1UTl9wblBKMm9hZHhhMHE4ZncyZzZWRFZJMHdla1ZwSzlCNC0yZkJXY0I0?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-05",
+     "titre": "Présidentielle 2027 : ciblé par des jets d'œufs, de projectiles et des slogans hostiles, Éric Zemmour se réfugie dans une cathédrale",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQNlBVX2E1LUtPbWdCNkw4R0dnSjJMX0M1V2ZaV092MFJ3YmZwcmZZLU1xTC15OURQZjFmX2dDNzZ4TFNwLXcxVEF4dDRRLVhFU2ctdkVWTkRpRDNfMk5PbnZyRTZTRGpkb2xTRUNDRnR3X3J0bzRNc19FWk5HSmRPR0xoeHFyaXhkYXE3MmJ6ajc3eWEyU3dDZkNTVWJBbUxqNWstX1lXT2dZQUJEMGNzWFl6aUxJN2tFMVRBNS14MXJGaWU4aHpNTkpOc3ZHZ3JOZW1UX0N1NzNIWVNiS3JwTmljMXZrUEhvS0NRMmZWNFFMcFpUeXUtUXlOZkxHN0YyUzd4OFRTanI?oc=5"
     }
    ]
   },
@@ -5743,6 +5860,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Hémicycle",
      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1FbFRyLVYteEc0NHRKUzNtZmpwMFV3NVNjcGlHdFFzckg4Ni1DZDJ0bDk5d2xlcWZkVXFqRzc1ZlhOZTV3cTFKS0xMOU1RS05uZy1wa2JWOW00aHNtYVQ1STM0R0JMNlRQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Une maison pour 1 euro si vous la rénovez pendant dix ans : la promesse de Nicolas Dupont-Aignan",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Capital.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWklJVmhocFk5Ty1mNTQ4WVd3VmJlZUpHV2pIOVQ0bklGaHk2M1JiYUxjN3N3aFl2cjJtcFJzTFh3RHJsaFhzazBZRENVWUdLNVQ0QVZOeF9OZkp2TlpGckc3YW5wdy1FNEkwSm1peF9NbW5xN1JKZkEwamZLUUZ1b2N1N25EZ0NYYkt4dXRhZXIxcmprNXdsSkpYYXZpeVFfbzJFMjJqWHRPS2x6TVY4dEZGRFBWMUhVd3cwWmJyMC0tWjZPV1lqRHNQSVlLaUxUaUE?oc=5"
     }
    ]
   },
@@ -6104,6 +6230,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Hémicycle",
      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1pV0lSa1ZMeU53Yjl1TFl0V2g4cmxkQnYyVExFVVQzZHBkMDR2ZXl6VGhoSnAxQWZydHNoaHJEaUdDYUw4ZHhxeHNLdW56R0ZEY2JVODM0dUxVbXc2a2c?oc=5"
+    },
+    {
+     "candidat_id": "cand_17",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "À Grenoble, Nathalie Arthaud appelle à renverser le capitalisme",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Place Gre'net",
+     "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQZkNIZnpVeUQ4UnJ1Zjl4OXJkNU1TWkRZUkYydlJQc2RFZ0lLaURTWm03N3JNSmZKSDcyMzhPelhleTdBeXNUd09JSW95SFhobGNNN2N2WGNteGRpOU5VdEVNRjlMTnlKbkdpanFNellvYkxMTllfOUhzUk1WTlRrTU94UkxDQm8yTjlhcUlaUHZRMlBrUDF5c1lfVVl2SlkyRkswM21YRjA1bmVNOW1LSm9Obm9PTWxaanJmOWtnbUNhOW1CNmpHTnd5MXVlV1FxVVNDNlF1bUV0bzFjekJKTHpnb2FJd0dXRzRiSlRSMWY2cFplaXJucG9kUUVYSzgyeTlnOQ?oc=5"
     }
    ]
   },
@@ -6482,6 +6617,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxQbXVRRmozVENIRTU5TDdsR1RlMkVKQ1dHTUczNlp4Y1RxTFp5VElGd3N1RWZQdWxIQ0RRWVdyMHVaVWRZdGhHZVdVQTMzWnNTY2EwY0xtU3p0a1puN05RMW9OOElqcjRWdllZN2wwSXFYUmdOeHhObThtc0hhdENEYzVqVGp5eEx4ZFEyX3ZfSFRZTmFwODNESE9DVlRfVUYxLWZsRUhBX1NOWUNvZnpVVU9yMGlsdDNseXdEdlVsX043azFsbGFKUi1kQ09RMjRIX1JEdFhhbEw4dTlJUUZzNDEtYW5iekRxM2hrSERkd0xacGhreXQ1T2hxMW41UF9KUnpLOE85a2szMzJpZjBoNmdTbnlIQTVRcjh0Q0FKTjFxUEVJVG1CUEhJRG5CTDFLbE1n?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Hausse du salaire net, suppression du bac, fonds souverain… Natacha Polony dévoile ses mesures phares pour la présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxPVEpxTEFzRVJtMDU1cDVmWi1nTEc4STBRWGdYcDZMOUVYNzE2dUlCcnFyRk1LaFZoTmVoREZUakprOHNyMlFjM2k5dW53Ri1RWmdBMkU1LWttbnFYeHZfZjkyQVQtUHkxWmw2QmZka0dNY3BQNGRJMWRqZ1F2RWk4aVZTSW12cjExNm1SV2pESEZLQ2h3S2RZUDM5SzFoamJncnZ3Q3ptR2hwUmFqZlRiNVBmM2puaE9oMFYtVDFrSm5OaEU2ZUhHS2tReldLR1FIdDE0bjE0TGJqYTVfcUxnbmlHOHdSTUN1S2dMbmUxU1c3MnB6dzMwcV9BT3lZUkFVWkg5VTNzOTNrZGFmX2gwSm56WGl1NEhXRlNKVjFqTkJSd0s1RDRrMFotdlhmM0FoN1NGYW9rcWtsSjM4b21YRg?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027. « Avec elle, c’est une autre perspective » : le comité de soutien à la candidate Natacha Polony officiellement lancé en Charente-Maritime",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxQbjNiNmxSSXBMZ29STkNLbzFpaDU2RTZyOEVZS3hKVURwZ2Nxamh3cUNIeU96bVN5LTZENE1IeC1uZ3ZsZTZDT0FHczBWSG1QMjR5aU81eld1WXdJZHo3R252ZEFpbWJiemZrd2VFLWdLUnFWeDZhd1ZxeWZpRGdhb3BSc1FfNHlEZ2lJN2JadU5HaWVsMGlTNXlibW5rMDZubi1VR2NGdnhlT0c4U29PYVJiNFQxZ3ZFZnE2MFI1SVowcUtYN1Mweml2T04xWm5jV1RSeC1rS1F5NTdwZ1QtNHg1ajRfUmtNeUU2YTlPa2xEXzFIY2JQWTN4SXZ4TGg0eDhqOGpmVENJODNuTUpia1BHTk1EVEVqTzF6T2Nlck1PZUxJb19NWU8tVm9ibHVQc1I5QQ?oc=5"
     }
    ]
   },
@@ -7462,6 +7615,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
      "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPU005UXhRdlpZaXYwSHFLNS1uby13Q2dxN1JSNWs1czhMbllmcXk0NmJVXzBNSXlyQk5TeTN3UFRIam5PdTRCcE9pWDc2R0RyU1JfamVBNDRQRVVGS1ZubmE4cGVGbU5DOWthLW1WN1lnRnVDRGd6MVZjbDM0WUlsbGd1UFNHNFotX2wyaXd0UmVNczJWVmdWbGpndExiZVdQNDBXelFYZ3k5bm5tc3FmMHJnU254Q3ZBQkFRZTgwM0NsUjlwandmM28xbzlwZEhfZDB3UElUYTFJemhTcVRSRDNkRWlpXzVYUFZxZHFMd2UwWXZ5d1I4M1hBWUc0UUN0LUUtMS1mOUtZZkxEYUFWMTBubEI0SE0?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "« Je vois une grande lumière blanche avec du bleuté à l’intérieur » : le candidat à la présidentielle Sylvain Durif affirme avoir vu la Vierge",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Nice-Matin",
+     "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOY2w3RXJhSWliRVQ5TlltWlUycEU4em5xbi1md2Jkc0IycVVaV09wU0NOYTduUFlJSkdlMi1wa0dVREp0RHRUczktMlcwT3Y5YXV6RWJtS3Y1X2RuZHNLbHh6b2ZpTTNQdm5LNDJQYy13YXllOWx6Zm9FVUw1SDB1QWc3YzdHOHNGOGRSWXZKWnlZTXg3MFVKTGZMODlXd2piUVpXeXg0bmstYWtxMlUtOVVZVHQ1dHdVaEtZcnE1dzdrZHNoNk1qYWxuOWNkc3FCajVVbW5LMERkMzcyVHMxMHFkVnJOU3VYUmRwUTRqd19ZRkNlazdfU1FfSkZaazNnaGYxZnRyQnVXYS1sNjNNUXg2ODEtMjA?oc=5"
     }
    ]
   },
@@ -7539,6 +7701,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Revolution Permanente",
      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPOF9scVRZU2NYWXExSHZzSEwyWkdDOUp3ZWdwdVJuT3lqNHhiaEV4RjRtMHp4Si1YRnlSUVlKN3NuaFZGVFhhZlktd3FRZklUZnhrSUozT1d4VU1wRUllR3BKSVA5cnliWTFzTHVZeVZyT0N6V21PV05rMm5DY0E2TUNsYmR1cmRwdU9NS2xQclJ1T0R5cnVfc0VkX3lMYjc4bTRTNlBVMTdTeEJBSGMyNER4d1RFLWtzbnNVODVaUUvSAcgBQVVfeXFMUGtLUjluaXh2bk0xWjBicjdKMGtEME1LeGpxanlEMHViMlQ2QXZvU1ZCQkUyd2ZlMG1BVnBTVzQ3ZHVBelE3Z0lOWlBxZkJKQ2hnSWFjUW5hRFRzSU1oQW9fNnZQUENuWGhtRWtCZnhfNGlmY2lDYTRNSEJ2TDhpWVRUSzZHUjhXZWk1OWVWemFDdXcyM0VWd3NoOFF5MTlqQm54OFIzQkExOHd0bjZjMUswSGVnN2g3bzcydzBFai0wM1I4X0ZiVTQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_24",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "« Un budget 2027 contre les retraites, la Sécu et les services publics » : billet d'Anasse Kazib",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Revolution Permanente",
+     "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRWYydXlFcmd2TkJReFRiQldJcmRac2NVeGdyejgyckV4R1lNeEhieFVtRFZsQzRLR2dlNzVqMGF6WHI3Y1ZaLUg3cWprcmh5MHJWc2xkYzk4OE84QmpRWkUzZzViXzlGMnlWXzY0U2RDakh2RDd3dUx3RGdzTGNDcnRJaExGYUY1ZTZJa3JXQ2lxQmNQZ0pIaHJPVVRQMWtqRnRKeUZxaDZsaGdacWZWM0hsQjZNSUxzN2FyM051NkJhd2vSAcsBQVVfeXFMT19zd1k1RHhZenJSQ2ZldnFWYThmTEhuRkkwaDFCRTNobk5ES1hYcmFtWGxHd29XMUpMaThzaGw1aEVublF6d3A1LWp1QXFuOXRROFpUUDJKNms4dlR2ZUYxTnJEcWxvXzhVaXp1dm9YQkZ2Wmt4LXRnbGZsN0R3WkJOUUh6eGN5ODg4QU9adEVXTmJfTGkyclMxR21hNHZZLVRnNDRzWVhVTDdkY04tYkZwUWRlQVdoc2xvRWVMTXNWVjdvbjRGN1NrM1k?oc=5"
     }
    ]
   },
