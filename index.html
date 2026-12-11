@@ -2,7 +2,7 @@
 <!--
   ==========================================================================
   Observatoire Présidentielle 2027 — page d'accueil (GitHub Pages)
-  Version : v2.14 (2026-12-09)
+  Version : v2.15 (2026-12-11)
 
   Architecture :
     index.html                 structure de la page (ce fichier, sans données)
@@ -19,7 +19,7 @@
     data/questions.json        instantané de la banque de questions (secours)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v2.14 « ❤️ Mon avis & mes votes » dans chaque fiche candidat (avis et votes du parcours Mon choix, modifiables depuis la fiche, synchronisés partout), avis affiché sur les cartes des fiches, bouton « Afficher le tableau » au-dessus des tableaux repliés ; v2.13 numéro de version commun au site et à l’Apps Script ; bouton candidat unique (même couleur, même mini-fiche au survol, clic = fiche) ; mini-fiche enrichie ; « Positions en bref » au-dessus des fiches ; tableaux repliés en cartes de résumé ; condamnations et procédures en cours en rouge ; patrimoine déclaré (graphique) ; « Mon choix » : sauvegarde / restauration / effacement toujours visibles, podium aussi dans « Candidats les plus proches » ; v2.12 promesses de parrainage gérées dans la feuille (colonnes promesses_* de l’onglet Parrainages, total des élus dans Configuration), exportées par l’Apps Script v1.91 ; Apps Script v1.92 : veille presse sans les directs mal rattachés ; v2.11 accueil (Par où commencer + hémicycle), « Mon choix » (questions + départager en un parcours), « Grands axes » à partir des positions sourcées (axes explicités, radar tous candidats, ★ vous), chiffres clés par page repliés, parrainages annoncés sourcés, infobulles explicatives (chiffrages, complétude), tableaux repliables, page Équipes & transparence ; v2.10 positions inconnues affichées (fiche, revue, grille, mode éclairé, détail du classement) ; v2.9 sens des propositions (ex. retraite : plus tôt / 64 ans / plus tard) dans le questionnaire rapide, la revue et les mini-fiches,
+  Historique : v2.15 fiche : lien « Référence » masqué quand une ligne judiciaire n’a pas de source ; v2.14 « ❤️ Mon avis & mes votes » dans chaque fiche candidat (avis et votes du parcours Mon choix, modifiables depuis la fiche, synchronisés partout), avis affiché sur les cartes des fiches, bouton « Afficher le tableau » au-dessus des tableaux repliés ; v2.13 numéro de version commun au site et à l’Apps Script ; bouton candidat unique (même couleur, même mini-fiche au survol, clic = fiche) ; mini-fiche enrichie ; « Positions en bref » au-dessus des fiches ; tableaux repliés en cartes de résumé ; condamnations et procédures en cours en rouge ; patrimoine déclaré (graphique) ; « Mon choix » : sauvegarde / restauration / effacement toujours visibles, podium aussi dans « Candidats les plus proches » ; v2.12 promesses de parrainage gérées dans la feuille (colonnes promesses_* de l’onglet Parrainages, total des élus dans Configuration), exportées par l’Apps Script v1.91 ; Apps Script v1.92 : veille presse sans les directs mal rattachés ; v2.11 accueil (Par où commencer + hémicycle), « Mon choix » (questions + départager en un parcours), « Grands axes » à partir des positions sourcées (axes explicités, radar tous candidats, ★ vous), chiffres clés par page repliés, parrainages annoncés sourcés, infobulles explicatives (chiffrages, complétude), tableaux repliables, page Équipes & transparence ; v2.10 positions inconnues affichées (fiche, revue, grille, mode éclairé, détail du classement) ; v2.9 sens des propositions (ex. retraite : plus tôt / 64 ans / plus tard) dans le questionnaire rapide, la revue et les mini-fiches,
   v2.8 « Positions en bref » (13 marqueurs, mini-fiches, grille comparative), questions séparées (Q06/Q14/Q35 → Q36-Q39), mode rapide par pouvoir différenciant,
   v2.7 parcours en étapes (1 Trouver / 2 Départager / 3 Vérifier), étape 2 reprend l'étape 1, export horodaté,
   v2.6 propositions ciblées + graduation (avis estimés), score lissé (chaque avis compte pour un), match lissé,
@@ -49,8 +49,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
-  <title>Observatoire Présidentielle 2027 — v2.14</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=2.14" />
+  <title>Observatoire Présidentielle 2027 — v2.15</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=2.15" />
 </head>
 <body>
 
@@ -60,7 +60,7 @@
     <div class="brand">
       <div class="tricolore"></div>
       <div>
-        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.14</span></h1>
+        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.15</span></h1>
         <p id="header-subtitle">Chargement des données…</p>
         <p id="sync-status" class="sync-status" aria-live="polite"></p>
       </div>
@@ -799,26 +799,26 @@
 </div>
 
 <footer>
-  Observatoire Présidentielle 2027 — site v2.14 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
+  Observatoire Présidentielle 2027 — site v2.15 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
 </footer>
 
-<script src="assets/js/config.js?v=2.14"></script>
-<script src="assets/js/utils.js?v=2.14"></script>
-<script src="assets/js/data.js?v=2.14"></script>
-<script src="assets/js/selection.js?v=2.14"></script>
-<script src="assets/js/hemicycle.js?v=2.14"></script>
-<script src="assets/js/questions.js?v=2.14"></script>
-<script src="assets/js/app.js?v=2.14"></script>
-<script src="assets/js/calendrier.js?v=2.14"></script>
-<script src="assets/js/indicateurs.js?v=2.14"></script>
-<script src="assets/js/propositions.js?v=2.14"></script>
-<script src="assets/js/revue.js?v=2.14"></script>
-<script src="assets/js/fiche-avis.js?v=2.14"></script>
-<script src="assets/js/ux.js?v=2.14"></script>
-<script src="assets/js/kpis.js?v=2.14"></script>
-<script src="assets/js/axes.js?v=2.14"></script>
-<script src="assets/js/parrainages.js?v=2.14"></script>
-<script src="assets/js/patrimoine.js?v=2.14"></script>
-<script src="assets/js/mobile.js?v=2.14"></script>
+<script src="assets/js/config.js?v=2.15"></script>
+<script src="assets/js/utils.js?v=2.15"></script>
+<script src="assets/js/data.js?v=2.15"></script>
+<script src="assets/js/selection.js?v=2.15"></script>
+<script src="assets/js/hemicycle.js?v=2.15"></script>
+<script src="assets/js/questions.js?v=2.15"></script>
+<script src="assets/js/app.js?v=2.15"></script>
+<script src="assets/js/calendrier.js?v=2.15"></script>
+<script src="assets/js/indicateurs.js?v=2.15"></script>
+<script src="assets/js/propositions.js?v=2.15"></script>
+<script src="assets/js/revue.js?v=2.15"></script>
+<script src="assets/js/fiche-avis.js?v=2.15"></script>
+<script src="assets/js/ux.js?v=2.15"></script>
+<script src="assets/js/kpis.js?v=2.15"></script>
+<script src="assets/js/axes.js?v=2.15"></script>
+<script src="assets/js/parrainages.js?v=2.15"></script>
+<script src="assets/js/patrimoine.js?v=2.15"></script>
+<script src="assets/js/mobile.js?v=2.15"></script>
 </body>
 </html>

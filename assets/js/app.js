@@ -218,7 +218,7 @@ function openCandidateModal(id, activeSub = "programme", keep) {
           ${judBadge(c)}
           <p><strong>Type :</strong> ${esc(j.type_info)} · <strong>Statut exact :</strong> <span class="${judStatus(c).level ? "jud-red" : ""}">${esc(j.statut_exact)}</span> (${formatDateFr(j.date_fait)})</p>
           <p><strong>Résumé factuel :</strong> ${esc(j.resume_factuel)}</p>
-          <p><strong>Inéligibilité :</strong> <span class="badge ${j.ineligibilite === "Non" ? "badge-ok" : "badge-warn"}">${dash(j.ineligibilite)}</span> · <strong>Plafond CNCCFP :</strong> ${dash(j.cnccfp_plafond_ok)} · <a href="${safeUrl(j.source_url)}" target="_blank" rel="noopener">Référence ↗</a></p>
+          <p><strong>Inéligibilité :</strong> <span class="badge ${j.ineligibilite === "Non" ? "badge-ok" : "badge-warn"}">${dash(j.ineligibilite)}</span> · <strong>Plafond CNCCFP :</strong> ${dash(j.cnccfp_plafond_ok)} ${j.source_url ? ` · <a href="${safeUrl(j.source_url)}" target="_blank" rel="noopener">Référence ↗</a>` : ""}</p>
         </div>`).join("") || "<p>Aucune entrée.</p>"}
       <h4>💰 Patrimoine déclaré</h4>
       ${(() => { const p = typeof patrimoineOf === "function" ? patrimoineOf(c) : null;

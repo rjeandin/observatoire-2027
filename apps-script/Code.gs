@@ -1,11 +1,12 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.14
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.15
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Numérotation : depuis v2.13, le script porte le même numéro de version que le site
  * (index.html, assets/js/config.js, README.md). Un changement de l'un ou de l'autre = nouveau numéro commun.
  *
  * Historique :
+ *  v2.15 (2026-12-11) — aucun changement fonctionnel (numéro aligné sur le site v2.15)
  *  v2.14 (2026-12-09) — aucun changement fonctionnel (numéro aligné sur le site v2.14 : avis et votes dans la fiche candidat)
  *  v2.13 (2026-12-09) — patrimoine déclaré (accompagne le site v2.13 ; numéro aligné sur le site)
  *    - onglet Candidats : colonnes patrimoine_montant_eur, patrimoine_nature, patrimoine_date,
@@ -54,7 +55,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v2.14',
+  VERSION: 'v2.15',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
