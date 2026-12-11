@@ -2,9 +2,9 @@
  "ok": true,
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
-  "version": "v1.9",
-  "generated_at": "2026-12-09T01:21:12.200Z",
-  "derniere_mise_a_jour": "2026-12-09"
+  "version": "v2.14",
+  "generated_at": "2026-12-11T12:07:50.780Z",
+  "derniere_mise_a_jour": "2026-12-11"
  },
  "config": [
   {
@@ -24,18 +24,43 @@
   },
   {
    "Parametre": "url_parrainages_datagouv",
-   "Valeur": "https://www.data.gouv.fr/api/1/datasets/parrainages-election-presidentielle/",
-   "Description": "Flux Open Data Conseil Constitutionnel"
+   "Valeur": "",
+   "Description": "Flux Open Data des parrainages (Conseil constitutionnel). VIDE tant que le jeu 2027 n'existe pas sur data.gouv.fr (vérifié le 09/12/2026). Ancienne adresse « …/datasets/parrainages-election-presidentielle/ » = 404. En 2022 : https://www.data.gouv.fr/datasets/parrainages-des-candidats-a-lelection-presidentielle-francaise-de-2022 (fichier parrainagestotal.json). Coller ici l'adresse API du jeu 2027 dès sa publication (février 2027)."
   },
   {
    "Parametre": "url_arcom_datagouv",
-   "Valeur": "https://www.data.gouv.fr/api/1/datasets/temps-de-parole-arcom/",
-   "Description": "Flux Open Data Temps de parole Arcom"
+   "Valeur": "",
+   "Description": "Flux Open Data Arcom (temps de parole). VIDE : aucun jeu 2027 sur data.gouv.fr (vérifié le 09/12/2026) ; Arcom n'y publie qu'après coup (le jeu présidentielle 2022 date de 2025). Ancienne adresse « …/datasets/temps-de-parole-arcom/ » = 404. Les temps de parole restent saisis à la main depuis les relevés publiés sur arcom.fr."
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-09 00:32",
+   "Valeur": "2026-12-11 12:32",
    "Description": "Horodatage automatique de la dernière synchronisation"
+  },
+  {
+   "Parametre": "parrainages_total_elus",
+   "Valeur": 42000,
+   "Description": "Élus habilités à parrainer (Conseil constitutionnel) — sert à estimer les parrainages encore disponibles"
+  },
+  {
+   "Parametre": "parrainages_total_elus_citation",
+   "Valeur": "tous les élus habilités à parrainer un candidat à l'élection présidentielle - environ 42 000 - pourront transmettre au Conseil constitutionnel leur parrainage",
+   "Description": "Citation exacte de la source du nombre d'élus habilités"
+  },
+  {
+   "Parametre": "parrainages_total_elus_source_url",
+   "Valeur": "https://www.conseil-constitutionnel.fr/actualites/point-de-presse-de-m-laurent-fabius-deroulement-de-l-election-presidentielle-et-presentation-du",
+   "Description": "Source du nombre d'élus habilités"
+  },
+  {
+   "Parametre": "parrainages_total_elus_date",
+   "Valeur": "2022-01-25",
+   "Description": "Date de la source"
+  },
+  {
+   "Parametre": "parrainages_total_elus_note",
+   "Valeur": "Chiffre du Conseil constitutionnel pour 2022, repris pour 2027 par LCP (25/11/2026) : « 42.000 personnes habilitées ».",
+   "Description": "Note affichée au survol"
   }
  ],
  "candidates": [
@@ -51,6 +76,14 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": {
+    "montant_eur": 1200000,
+    "nature": "patrimoine net",
+    "date_declaration": "2022-03-08",
+    "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+    "citation_exacte": "Marine Le Pen : 1,2 million d'euros",
+    "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+   },
    "assiduite": 78,
    "tempsParole": 510,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Marine_Le_Pen.jpg",
@@ -134,6 +167,13 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": {
+    "nombre": 400,
+    "qui": "Edwige Diaz (RN), présidente du groupe RN au Sénat",
+    "citation_exacte": "« Nous avons 400 élus du RN qui vont parrainer Marine Le Pen, mais il en manque 100 qui ne vont pas tomber tout seuls », a fait savoir la sénatrice de Gironde",
+    "source_url": "https://www.publicsenat.fr/actualites/politique/congres-des-maires-les-candidats-partent-a-la-chasse-aux-parrainages-meme-si-seul-un-maire-sur-quatre-compte-donner-sa-signature-selon-une-enquete-du-cevipof",
+    "date_source": "2026-11-23"
+   },
    "axes": [
     {
      "candidat_id": "cand_01",
@@ -429,6 +469,78 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPSHpWOC1ib3FpaVozTVFJcTlZdnFTWklSRm5iRElZT214UUR0dDBzenBKd3BPWV9QMjVZaVZBY3VPMVdYSTJLSUx4UmdZNG8xLWxxWTdPYTVTQkR1eEdCTGRUcGFLU1N5MDZDN2I2RVExWUUyNTBpSjdUSmFKOWhWaUFCWVk0cUFrN1FoQkNKZXBqOENoWnhidGZVaWo4TUtyNXFvbGhRb1ZxVlo0ZDdZeUlrSGlmSjY4MzFIS3F1VkdOWTU0NWVWYV9pU0pzbEdxbDJpZVlPalRiVWFXTHcxd0l0dFk3SEN2ODRxTUljR1Mwbzlj?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : Marine Le Pen veut rétablir le septennat, sans trancher sur la limite des mandats",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQVkZUY0pOdDBMYkNxc0xMZjRhZlZJX3ZfdzNZZ0NieGhXalhhU2l0RnIxOTh4SzhSRVl1YXZGVkNlajU0MnpkWXViNDliNVRMNkgzTU1TY1JOVG5TNm9kS0JwVTBVbWZPYzE3clA5YW1DS2lMdXBGZlRZVVY3bUVnbnV5QTdZNWhqaHRvcXZBSGdGRHNvQnFlUmRZMzdaS2dEMXYwZVVNUHMwckUtNnpMQV8tQ3hkTzZDc2gtaldZTFZfSC1aTW9zOE1PMjd4SjFGTXJCTWFja0tpb2I0Z2tTZnlsc3V6RzVicXgtemJVZnFtQjRzTGZTQ04ya2VDOWtWN19tR21qN1BLR2ZiME9QUlVGR0JoOWNBODRxYktn?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "La désinformation russe épargne ces deux candidats à la présidentielle, et ce n’est pas anodin",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le HuffPost",
+     "source_url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOTlVfQ2dndFptNzNBbGVpMDNXVEFXYlJoT3l0Y19uVDlBUkM1TFZsMm5EcVB5NDZCbjl2U2taQ3EwbnA3SnRPWWNuTk5Rcm5mRWYzSVBYeTJUYkRrblhwQnFBYTZYQlJjMFhTQ2lEVURyUXR2YUZaN05VWE84UkctdEFNR1NKX0FwVzFEOU5fTW5tdmJ1UHNMcmdPQ0ZrV2pHaDN4STRfVzl3N3hWTURhWHhiUGRpTTEyekQ0eUNhR1V5ckotLUNJLU5zYXFSalBlT3NDZVA2SmVOaXZ5Q1BNSDk0b0lHOEY4OVJta0dNY003YUF4ODhZVUp5N0llM0E?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : Marine Le Pen a « abandonné l’idée » d’apprendre l’anglais et parlera français si elle est élue",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxNUDdpUVQ5NGVQb2JsblpxSzFZNzZHbHVnUkJMejItUnNaanJRZFpwN2FscHZ6Wjh0VTdSaDVSbDc5M2tUamdoME5UOWhic011TThvMG9NN1RJMl9Qb084SjZLYXNqYnlKQUhsbzZMU25mbVVzU2ljTVFZLWJNTXdHODkyRVNCSGpLSWVOVk54SVF3QUFWN3gxMDFDcXF6U2l4cTlrLTZuTTRydDV6aTFUWDlIaFQybnViNUFZR1BxSWZBbFZRSjNybzRTNjdTaVItSVg2NXFHc0dIbzRzZ0w5d0NzWGdmMGRrTDZaTHhTcEMxTzBxSW1KRWJfVjJ3bDRWenJpcm1VWDhaaDZDbGdQNjFOT3A4SkZlY095X0Z0bk5Pc1JKU2NEdg?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Procès RN : l'examen du pourvoi de Marine Le Pen \"devrait se tenir\" le 4 mars 2027, juste avant la présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "TF1 Info",
+     "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNVnFYOTBtUEdNRGlLVnRmSW10YkZVZ2ZvOEE5RU1pYVNZdHlYUFJhZnlhM3FGWEtBdkJaNkhlVmZuaW92cDBPemIyaVVPalU5dUNReUYwNDhNdjluZ3hHZmd2NXpkY3hBV1d4Z2V5dTlRVlJtMllFWm1KeXFyc3ZnZDdJTXpMYl9qeHNMSmVjQ015bkFpTzNrN3NCTEoyM2NMcjFLQmFpRzhpUXVkOUtFSlBjcVhRYWowTmN2X093UWl0TG8wX2JQTUlleUdjVkVWOW1zd1hEc3dzYXhoVGZpTjNoSC1FbHlMMEpIR2Y5X0QzMVlEODZZbFgxRWdtT2s2eHFBa3FQZWxTU3U3cUN4WEt3MldKNUVhY2x4RVBYZFlEQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Procès RN en cassation : l’examen du pourvoi de Marine Le Pen pourrait se tenir le 4 mars 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOV1ZZQW04RTM2eDhKS19fcFpBaGl0WnRab3l1UzUxMFFLRm41VnNORFpfSUVEUDF3MnVPNjJQWEp4cFpRYXZrOFZBU3NhR3pwaTEyS3NWamFKNVd0aWRVZnlUSW4zNVpGRWxuTmFVU1pBd0VTWERKVFBjY0lGNkF6eUtuOEZwaEpKYWJYMU4za05fdVRTcHBGOW5ITzMtOEppN2wwX3VPWkJSek03TnVvcnhnOWtJemFhUEZWQl9rX05QTXBFNElMYmFGZm1Wd2pTNU1IOE96UFdlbXRJMFllQmJ5NlR1OGdrWHh5MzZBYTZ4aE1zOE9vUA?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Procès des assistants parlementaires du RN : l’examen du pourvoi en cassation de Marine Le Pen « devrait se tenir » le 4 mars 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNR0FWLXBzTW1VaDlGbjFZLUo4LXV2ZkdEcTlTeVdXMnkyU0thZGRYMzJnMk1PRmxiZWdvMUI4MmZtd2xYY3M0WVNGTEVCUmw2VzlCX29JZk5hVjkxUWJtTVBMLTBJM0dRZWI5M0FRVTV1LWlNS0IxZTEwbE5WMkxHTGpHRzltN3QwbXl3c3pGZUdGRXVmUzdUVDVnMFZxWkJmNXdyQnNqV2tvYXNDR3d5WGhLWjJxckszOERJYmFNeENFZFFSTzVKSlpjVEVWTlc4SldWWVgzMUxuMFZ1LTBtdGZ5MjFnU0dMVHItcDFicnA4Z05PTTJaRmhMWC1mcVJEc1A4UUkwSUxKZWpnOWFIQnM4UWZkRUZ0Z21sUWtBYUtxbzlNMHRRZFViR08?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Présidentielle 2027 : Marine Le Pen devrait être fixée sur son sort judiciaire avant l'élection",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Les Echos",
+     "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNS2hLdDY1ZWtyU19QZG9lcUpkdWJBa2dxQjN5WFZjUVlxcGhnTlNZMXJaUkY1NFVvZlRKYm9XQzBTT2RNYmR6Y3B4NlZwZnc2RnRiYTR6NXdxM280dUtaUjFDMy1UMXpIX1ltWGhqSUVhUzB1emxPT2pzOThuZUZfdEs5ZXhnaUYxcXBLbkhmMjNnU2Rwako2S2o2c2syZHpMaW5EZGptUDVkd3pWaEIxVFFrWFZqOE1RaE45WDlGWlo5Wmp6NEdWQUQzQ0ZURVV0RkJ4S2Y1cVZXcUw2cnZSRlFxVQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Présidentielle 2027 : le patron du Crédit mutuel critique la proposition de Marine Le Pen sur les frais bancaires « abusifs",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxQck5yZko1d1FZZmloSjVLaEExOHlGbVFZVWtzZy1jNWF4dlZZVDJJYlhiZnYxLVVnOV9kd2w5aDdvcHBKTDhlTHRESGFoZzA5OU1uSko1QS15bDA2eVkwSmlfVExsaXphaVpaZEZCWFk0MkpzaXppdWc3RW9rWnY2WlBTbnNaQUdOcHAzemdzNTJsd0F3TGc1S25iakxYWlFvZ3NNLVhiaHlEVzJGLTlfNWRlTmdZRWowVGdqUmdtMTVpYnpCMU5tTktQel9sbjJ3MGliT25SRWl3SkNGekVRVDYtMDBVT19JeWVWbkZQcDNqRDMwSG0xWHNDRUdTRG05U2JvQU85WDFzUWFEa0dzYXpIYWpVU0ZpMGpJSU5lNldodE1PQUg3TXVZT3lnWTBFQnVVMC1GRQ?oc=5"
     }
    ]
   },
@@ -444,6 +556,14 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": {
+    "montant_eur": 1400000,
+    "nature": "patrimoine net",
+    "date_declaration": "2022-03-08",
+    "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+    "citation_exacte": "Jean-Luc Mélenchon : 1,4 million d'euros",
+    "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+   },
    "assiduite": 0,
    "tempsParole": 465,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Luc_M%C3%A9lenchon_(Place_au_Peuple)_001_(red%C3%A9coup%C3%A9).jpg",
@@ -527,6 +647,13 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": {
+    "nombre": 200,
+    "qui": "sources internes à LFI citées par franceinfo (pas une déclaration officielle)",
+    "citation_exacte": "Jean-Luc Mélenchon , n'a recueilli pour l'instant qu'un peu plus de 200 promesses de parrainages d'élus, loin des 500 nécessaires pour être sur la ligne de départ en avril",
+    "source_url": "https://www.franceinfo.fr/politique/melenchon/info-franceinfo-jean-luc-melenchon-n-a-recueilli-pour-l-instant-qu-un-peu-plus-de-200-promesses-de-parrainages-en-vue-de-la-presidentielle-loin-des-500-necessaires_8172731.html",
+    "date_source": "2026-09-02"
+   },
    "axes": [
     {
      "candidat_id": "cand_02",
@@ -798,15 +925,6 @@
     },
     {
      "candidat_id": "cand_02",
-     "type": "Polémique",
-     "date": "2026-12-06",
-     "titre": "EN DIRECT, présidentielle 2027 | Posez vos questions sur notre enquête électorale à Adélaïde Zulfikarpasic, directrice générale du pôle société d’Ipsos BVA",
-     "description": "Actualité recueillie automatiquement via veille presse.",
-     "contexte_source": "Le Monde.fr",
-     "source_url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNWVl6VlNyM0dfNXJtTFlDN1ZRV1JFZ2hueUtvMl9sRk9xVkttZzdOZTQ5YU5uQVZ4TFpPbmF0Q3hqYzBpN2d3cDA4eUN0MGpmQWRiUlJpcGpTQW9HS25uSGJobG5GTGdCS1hmLUxiRkoxcFZDRlBLVWV0N3pZbFBTX1pDTEhDWGh6VHdwRFVmak1TUDc0bG80TWFURWRBd3VfbHREelZpejF5ZUN6c19oSlc5dmlXUlM2TzExbkc3QkF6aUJRN2twN1lqUUU1WU9YRVQ5SFRHMzhvei1MOGFoRDB4SThuV2psY29ISnR5T1BLNk1mck5oX2pGOFQ4dENSdDBNT1RldG0zNGZrOEZsTTU2YU84cUZJSzNPNTY5NGthdFBSSnoyQW5NV3pDQ01tU3FZ?oc=5"
-    },
-    {
-     "candidat_id": "cand_02",
      "type": "Veille presse",
      "date": "2026-12-07",
      "titre": "Jean-Luc Mélenchon, quinze ans d’un rapport conflictuel aux médias",
@@ -822,6 +940,60 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Actu.fr",
      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNUHV2ellYZ3ItV1JfdmZnUHRIcXRMbWtnclJIdVNhR25Gc2RhMGhqSG1KU29jaXZ0RDNYbHpyS2cyWV8tYkpQdzNZYmItdVdTTGdEY1JlNW1YczlzUVB2cVNhc2hleEtMWUF2ZmNXakpOUnlEc1NFUjdkTjV1MFBYSU5BUnlTelh6WE5tMXpLVFJETmFKc2dYeFB0ZHRHVXVocnlCYkpONVFmVDB0UlpyX0tYeXpPYTdSbzh3ZTlDU21QRG1UMWdpWEdBSmRwM2Z4MnEyWVhpenIyeGt0TDI2N2MtUnBCdFZaN1MwRS1iMjMxT3JZaHZwVW9uNW1lY1V4RFcyTk5RTQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-07",
+     "titre": "Présidentielle 2027 : Jean-Luc Mélenchon veut « briser » les grands groupes médiatiques s’il est élu",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPOFFpZ0VkbTF0Xy1zelBHX01DRWxLckZoVzJmcjh2RVdqSk9seUppZGQ5Y2dpdzMzWmxWZEg5amswNktra1FVd3lnekNiVjJXRmZUdHhSQ05nQzBSR3BFQkJrWEphY3RudVJmel9qNlFtdUYzcE8wMzBNU0plVnJaTGg0QmVadHdGVVhGUzVqRTZyd2dfN296YjlpaW9DWTMzTThqaWhhZkQ1MnJMRDZCZFc5cmRuOUVIYjdERlJNQlptMndQTmNyNC1OWEt0bkFEN2w2UW1ZcUphYTJBUWVjUkp5SWhPYklhWFlxdW4tblFkbFZ3WVZYTFFGdWJCakpubGw5cmpFNW5jd3k0M0V6eGhCeWs?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-07",
+     "titre": "Présidentielle 2027 : BFM boycotte LFI après les critiques de Jean-Luc Mélenchon pendant son meeting au Havre",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Humanité",
+     "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOMHlGSjNSbFNYVVA5TUpTbUJVc3RDaDZFRzRpNVdkZXNKQTdqZFJFdllsa2g0a2g3THZjMlhZTmljQmMzQmNFOVhyMmhWNF9CWEZWUWpJVHYzOGxlSnVESVlfNDc0YVVVdEZQV3V2aW5ZdjRJNzExX0JpUGczaFlHZ1p4THA0MzM5WE93eklOVGlBLVhXYWh5alFWRHVmUHAtR3VTTjhSNi1DMzFId1ZfRlJUczdvTnhZVzJiajFwVzZFZmZJQ0FmTDJtSnFEeXdlQzFtUE95WjE0WWdyYjFn?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-06",
+     "titre": "Présidentielle 2027 : Génération.s et LFI scellent leur accord à Toulouse mais le soutien à Jean-Luc Mélenchon ne fait pas l’unanimité",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOU2NNQld1eWMyaWIxMENZNGNrdWdDTXJscHlMUEEtSzVmSjJBN21QcVBYMVpxeWJGb09lQ2REYVJjYlFNZWV1SWthWDBjYzJ3WjIydXo5M1N2V25kbF80UGlGUDFUU1hoTmRsYnl5VWtlSm1qSXZCaDZhWk9fcVNHVlNmSEFmMVVwc0taRHMzMHNCbjBkcU5kMm1EeV85U09IQUN6RDMwZGszbWZ2Z0ZGbzZnZi1fLXprTU1XQzkwek1xRXFpZmhmUXJQYnc1N05OUVJaTXVCejNFMTVvU3VRaFVZUEkyWDlHeENXMFl4cjEyemRjME1rN2VEWm9vV1I2MkZOZXZDZElDVUk?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : les comptes Facebook de Jean-Luc Mélenchon épinglés par Mediapart pour des posts antisémites et complotistes",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxPVjhDZ3hrVk5wV25wYy1rdEFzRHo2N0N4NTRqYlFEam16ZGxzX1liRFRUa0Nyc3IyR1dMZ0V2VVNjdkZjMUpFeUZNbWtQZHFMdVFRSG1aLWVkWHRhQ3JsaHRxSXlkWERkSFdwZGM5aFF5OGJjdXBWc2xoWTNIallTa19ONDZxY0ZVaU0xNHg2eGhfRU41dlNUM29rRE9xS1lKdFVmVDhWTUVxMTVaZTRXZTZRX0dPWlhHeExvQWpmZnNKLXFLX1hzTUlqd0x6WE16T3dnYmVjdjR2T0k2WTdfR1U0X3RUQTZPYlFZMVVOLXVnMjlfcjBYQnY3YnFQSmswRWNsMXNZZlQ0d3BHOUVSenE1TmVVS3QxeFlxTmxWUmFMODY4MktDYlE4VlM0MFNGNUNUa1dwVUVHUldfUEVHWWFoNA?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : voici le montant de la retraite déclarée par Jean-Luc Mélenchon",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQklSUm5vSWhTNk5HQW1wbVdBUElpc3JvQ1Jyd3g4ZThMUUNEcFd3X2doRkVRNG44bzdHcGhsQ3Y2WVJ6YUJoSmFJYUsySVNLV3lUeVpITUZ3ejNSczhTZTFGelA3d1RYbERnU0diOFJ1QWVoVk9SbEdXdmo1S1lNU05uOFdlTkhqWF84MlBPTHFkNlY5UG9URmExdW04Z2ZGYlJqc3p5akQ5TnZ3dUxOTm9R?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : David Lisnard distance ses rivaux à droite et talonne Jean-Luc Mélenchon dans un nouveau sondage",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RTL",
+     "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNaXI1S0lUZVVEXzctYnU1TGZnUFotSFZWRi01akwxckEwcE42cTVVcDdHeFVLRlRyeGNVMzkxZ011VzNHcHRBN2tVN1JuSnJXckNjME5BdHFZTnA0NVZkTDdCbC14MDBHdFR0MWVwMkNvcW0wZUpBQmZTSnd2bmRuOGNoY0tQX1kwM2dSTjRjd0pzVDFXOEdEeFFyMGJtQ3JsUDk2Ni1wYmNnZnQxV3czRnQwOVFEU1k3NU84b2RTS0J6dVNBQWFFVzU4OHRWUjNCOHZ2R2RfaENXMklUNWp3aEd1Y3RDLUl1Qko4WlZRMGJaSUk?oc=5"
     }
    ]
   },
@@ -837,6 +1009,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 390,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89douard_Philippe.jpg",
@@ -920,6 +1093,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_03",
@@ -1242,6 +1416,42 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQWE02NUxrMFpva1RuOXEwVlpoTld2VmY5QmRlX3hrUXY2bk9udDZoU2NqRzV5Q2wtdGRsajduWUZSUkpzSXVMb3RHUmN2NzFIWllic19aQ2luU29vbXV6UFZjNjZHQTNsOUItWDYwczloZmdhTG5jVnFObDFzLXM4S1VNcHVUVWhqZ09GcnByWXhVMXJRR1pWYXgwUFNZV1hFSVlVX3BTUUxCd0JzSFNTbkp2THpCenpXZ0gzRGhxa1pTZkZ0c2owVC1PejR2d0FmNVc5SzRmajFfTHhUSjRCZkFJUkFhZEtmUWpUZ3dDd0F6ajA?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027: \"Les extrêmes sont mes deux adversaires\", estime Édouard Philippe, candidat Horizons",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Orange Actualités",
+     "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQUHBiZVlzYjhwUW03X050YXZXX0VIcFNMRjBqVl9tc016ZFJTakJnaVQtSEVLY3RoY2Y1LUZtV1FJSDAwbmVueXVkb2tSUC1KRFpNNF96SjY0RlpNbWt3ZWt5VUZuZUJqMEVvUGRDUmtLcFMwOUh3b3ZCQThPX1l5SzE2YVJYeWVURTlpUHdWUjkyUkd1MGdHU25pQURFdXFWaXFkUUpLOEdVMXRqdV82amhiY1E0TnhOanUxTTVzQnJVRkJNcnAwNEg0WmJ5WFlRU2RMUXZhX0FBMkdxSFRPMURrYmFNLWNfSEVybmNoY0Y2UQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : dans son nouveau livre, Edouard Philippe, en difficulté dans les sondages, déroule sa vision du pouvoir",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxPSnhPaUphREM0WTBudk9YM09pLU8zQnpFaWczUkFLQnh4eFpjVjFGNmZSTDlRTnRMTjlIenpMbV92X2p5ZW5HT0tQTVVrUlA3Xy1LSlJRLUV2UlBoTjBvMW5kQm1OdWloSVhnNmNRQ215NWNfMVZOckVzYjcwZDNvdzBadHBRcExoek15eDBVR1lEa2l0cHdrRnNXVlZuNmxyelBiNHFtb09wa1ZFU25wbmhLcGJVX1FSLVk1VUw5TE43UXptREFhYWhLakVDcThFVHFDaXNUSFlGYVUxR1NDdTl3MjRFVGQ4UnhZMDRYS1JITVBWQ1FNODZpNnFuX2cwa0RhY2VBOTJ3X1dzaVRKajk0WEdROGktc3FiSWZyYlVYejhDdEVYbkl1OU45aWViLTdGSjBxbw?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : David Lisnard-Edouard Philippe, le choc de deux styles",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Express",
+     "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxONWdkN3R0WjZ1V0lGUk1SU2s0U1FDRjNZSFJEeThNd05IWjZfaC1Rb2RRTjVTUjZKbk0xdWQxckpIOG1ONHUxeVh5aFhrLUhDYWhTR2xSNDZzVXE5dVQwdDZNal9EdVNiM1pKX1BuQm9OZFZVWEk5Q0h5am5mMjBYOHJkU091dkhjNnpqWlcwd01wWU9KUVRLT0JMQXRhd1JxM29EOEp6Z09xSGotTUc1WVd1SFJ6TFA3cVkzN1dVM3BiUkoyemdWQVA1c0FhRlZu?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027: et si la vraie primaire se jouait entre Édouard Philippe, Gabriel Attal et Raphaël Glucksmann?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Slate.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNaTE1aVBCUFBXdFNhMmdvMFZGai1XX2MwcXJsZC00NnBpeUNySklIenlCNHFSbk9CTzZQR3IyZmFhemhjb0dWTWRVamw2UHdpMHFwVTQtdV9hUVhIdlBWVlZudy0xWDJheW5QemJGa09tRGZrSFJPV1d0NTV1cW9TcVM1bXZVUng1ZXN4YnRzN1o2UEFPel9IQUZqc2F6STR3RnpVWlJDczU3RVpHLUV5ZEgyOUtNV2VtdGFXZWJMeWc4NDhaMkFDSVpPZWlLQXZnTkJxZEZCdlJTeXJVT0RoTDVOZmhLQVVyeThjekl3R0Z5aXRwMWfSAfsBQVVfeXFMUFdNWk9sTktJVTZYZnhLcjZTcTdfVFNYUXhZRklaWkhJMkpKTDJnYzVwX0o0LVAwazR0RlFXSGpfNmVHLUZWYVhtNzdDM0dNSWdTYlVMZVB3RV93d3RWQkNlWGJmd1FaWEZvdUR1RmtKMXBrUG4xczhGMnNRZEp5UjJSMFJtT0htc0piV0JOaG9LekN6N0wwa1FWYTQxTkUzajJhSWZvcTNxWGQxS1dVTUNJS040MG9fUTRwakxrODFZOG1tQk1UVmM5TTEyYXdvdi04LVlDT0NpMldUelBwQ1Rudi1xRlozaTZkejB5S2ZsdHZuNTRuU1FSems?oc=5"
     }
    ]
   },
@@ -1257,6 +1467,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 86,
    "tempsParole": 370,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Rapha%C3%ABl_Glucksmann.jpg",
@@ -1340,6 +1551,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_04",
@@ -1635,6 +1847,69 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "France 24",
      "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNWmZLTjJtVktDRjQ4WXc5N3hsRElic0JjbUNkWmVxc0Q0VjFGYXp3SUF6NnUxOUVjY2lrWnRVV3E5dDd5UGFqSnhCbWM0OVBKNG1vN2tsLWxxd2FEZzZEaVZWNUM0R0p4SjFzUV9jU2RhUWhzcUtjMW9FeFVvdE1xVkdhS3hGZHlSUTdycWZtU0tDaFIyRms0UDNJUEIwdmlFUnRiRmVIYW40bUNzVzY3bTJ0Tm82MkRkVzhGZ2M4ZFlObm5xRlZQbVNCbXh1QXBQN1JFOTRfZWp4V2ZybXc?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-06",
+     "titre": "Présidentielle 2027 : de Raphaël Glucksmann à Jean-Luc Mélenchon, la gauche fait son show avant les fêtes",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPY21wbVd2UkdtZlRfT04wU2ZYS3FrdU9KU2RpVlhxMmxUdmJtV2Jja3RFMURfdlRXT3l2UDZyRlFlOFhldTVYbDM3MmpfWnhyZHJhNUl0cFNhWWIzbWlNUUI2cVZ1SHF3Z241VG5tSF9vUXA2TTVaaGRTZXJpMklacDY0UU1TMkNacFJZcV8xeE1QQTVfRlRKdks5VkVsaDNDaFFHM3JEMGxPcl9pcmsyMFVKOGdTNHZNZGo1NnNRdUZ6V0E5Uy02WGZoV3hqUWRWbmUzS1lZeWsxdzJ6dFpQZWdqQXkwdG12UzRaNGZlRzBLckk?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-08",
+     "titre": "Présidentielle 2027 : François Hollande jugé plus présidentiable que Raphaël Glucksmann, mais aucun des deux ne s'impose",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Cluster17",
+     "source_url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPYmRoczRnaVFpYkQ3d21kekdPazFrSGxoOVBrMTNra2V4WTVnZTFUQnJKZVhzb2NuYS0wWVpDRlpyOHAtdzZPbks1OHdoNUNVLU5pc1l2M2tXZlhUQ0VNTXRmMnJlRnlWQUo3ZGFKV01TT29mb1dTSnY0cFZQWEZMZkRubmM3UjNQLUU1b0Z3aVlFSXRiMGQ0cElZVlFNQThSdGtxejJnM25ySUFLQWdvdWhEdWdjUTJyNlNCVWliaW5VSndRVnFGbm5TVmdoOWlkaG04aWl3?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-08",
+     "titre": "Présidentielle 2027 : Raphaël Glucksmann veut instaurer la proportionnelle pour rompre avec la pratique « jupitérienne » d’Emmanuel Macron",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQZXNpMmlCR0VCTFpQVXlTT2JGWXY3T3M1UXRpaUIzRmJrcmQ3cUhLTndILWJEWlRuVVhQUG1WRzBVc01mRjAyWjljaW1uY3JDZ0ZpRlREX3JSVmNLTk1ZY2VjMlZvdWhYRzk1UU1MZzluSm5FbVNQUVZMZUk3UUR3cWlGUjEtY0hPY1RFdVA2emVMWERIcUFqQzNaeTRhVGxxbkQzQW5kZ0c3UEQ1VWV0Tzh5U01FQmpveGhZaHpXWmtCMzR6dVFPaV9RcUx2SVIzd2t0TkRXM2FqeVNkdTUwOVBneVh1cW1QcEVGeFM3aV94VnpvdlRnSHBIRGpXdE9HQ3RrSVRWc2Y5emdkdk85VC02Y3dNUDdrcG1NQjRZLWR5U2o1akpHbDdJcnk?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "DIRECT. Budget: Raphaël Glucksmann dit ne pas être favorable à la censure \"en tant que candidat à la présidentielle\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNcEhYVkpTYjU2QjVqNGk5ck92ejlsNDJBWUxjYjdjR2lONi1aU2JtTjlnNXVJRk5GZm05aTlJZjZtZzQ1VnNHeVA1T2tKSkdWaGtNQUExVXVKX0FDOXNkVDhyeTg2ZDhSVVhsQ24zS3FIb3hVNnRzXzNISU5wRUItaHpPYlM0elIxRlJxZXM0c0ttOGZCXzlwRmo5RG5sQXNJM0NjdTFuTy1HN1FUenlrTF9hMUl4dGQ3WGVnb3VySVp2c2hDWmpzLWZPNnB3QWZpM2dhY0ZBaTdKRzJDc2RaNWhObUZCb3A1NEc5T2JvenpUSUkwRVRLcGwxUkZHNzU5UERZS05pUUU1UVE0NzFOUDg5OUVMX3duUWVoYzFMdUlZeUZXMWRJLXFNX0Y?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Budget 2027 : face à des députés socialistes divisés sur la censure, Raphaël Glucksmann préfère rester au sec",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOd0JrcFVfckV1eGNQYWdFUF9TOVJWNWR0cHFSWDR3ME12OW9IRGY5MlBBcklldzlqbDBWOFNIcWdReHJNUjhZVUc0MDFsRE80THZraEZrenJ5ZDhGcm02NmtiYm5SRW9MaHc0dTRKYmp4S1dmTm1zaHJIUk9zcXk3VEx6NkRHZDZ1WU5mbVJrVW90NkJtVzQ5QXJKa0RhQktXemJpeEdjb1Vkdi02OHExSU1OT1ZaZ1NyVHRpUk1rVUxOakljUmdCUUVsenhaazI1NnlYV3FkMkVrNGp4cFB0TGo2eHZSNzQ5dnI4Yl9VVERPaWhjMmlTUzZsX2RBSWJCV2ZsMkctcw?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "DIRECT. Présidentielle 2027 : Raphaël Glucksmann annonce ne pas être favorable à la censure « en tant que candidat à la présidentielle »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxPd1JHemltQW1OMjY3Z1RpTzhXNG54cTZFRlJwUm1JUE9faWhhRzBRMUFpSHNYLXhvdmFDVWpnNGhOeWtCM3N5Snc1c1FlSExZNjN3TlJUYlR2SGhnXzNfaTFpN29kSDQ0TmxYZUU1V0ZMSUdJcEstZlFTbzlqNDlsOXQ5TGxYNGFCYjMzN3o3MEpmaG02Y3EzRzBWQ2lfMUtkemJrOEN1ZFdpRDZYZlhzYkhqSk5fRGpnRzR2TEx0YWRMLUVvT1JPQnNRVDlqUXBJajJiMUEwb2gyeGhJSjdQODFmVTNvR3FaTkhrdU1rR3oxUDFyc29qX2JGc0tBbXhGcUxZaWMwdWhNeWQ5RzIyRnQxVmhldUROakt6MHB2QkJnbWdzM003Z09YYldPd3NRcEU4NU04YXM1Z3lacWhvZg?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Raphaël Glucksmann et le piège de la censure : en coulisses, une réunion explosive au PS",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Express",
+     "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQSWczZ1p3Y29JY3RndElHOVVGY3FDSzFJR200eFB6dUt4WGlCaWVkMWdMLXBRM1V5VHpwUU9IRlNVa2JIcVctWmpKdjNxV3lLY2xrNHJWOGRFWk1GUUNJcHpWb05RSjgtbk8wUmtLSGNfcTVkcFdEb0JUZE85QjdOcm1aZmJkV0VSbGNRYTd6Z3duX1RNdU9WN0FRWWpCN3dvSExHU2hyeW9xVGdkV0xhSzhoTlJJdFhGOTRSMmd1WDhhdkFzUl9ZZ2wwcUowRHJVZG45bHBua3g2TExTVHpIejJBYUs?oc=5"
     }
    ]
   },
@@ -1650,6 +1925,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 310,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/David_Lisnard.jpg",
@@ -1733,6 +2009,13 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": {
+    "nombre": 500,
+    "qui": "David Lisnard (annonce à l'AFP)",
+    "citation_exacte": "David Lisnard a annoncé avoir déjà recueilli 500 promesses de parrainage d’élus en vue de l’élection présidentielle de 2027",
+    "source_url": "https://www.unenouvelleenergie.fr/david-lisnard-franchit-le-cap-des-500-promesses-de-parrainage-pour-2027/",
+    "date_source": "2026-09-04"
+   },
    "axes": [
     {
      "candidat_id": "cand_05",
@@ -2006,21 +2289,84 @@
     },
     {
      "candidat_id": "cand_05",
-     "type": "Déclaration",
-     "date": "2026-12-08",
-     "titre": "EN DIRECT Présidentielle 2027 : La BCE tacle la proposition de Mélenchon d’…",
-     "description": "Actualité recueillie automatiquement via veille presse.",
-     "contexte_source": "20 Minutes",
-     "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPR2xPVlMxZ1B3X2tWODlVY0s3dVFBVmVEMHdkOXNUUTZDeEoxMjMzRl9yTW9jR1cyQ2pZeWM4cThaODZxTVBqMkZuV1JzYlpuYXVFY19vRnJzbDl6TW12R2RJNVdNQjhEVDRQamM1Ti1hSk5lUUVhYWlyMlhPTlhXamVuLXdfbXpwcFZVS1pxeVQyRmo4aFE4LWlsWDZtMXl5M0haWmM3NXFuaG80WDhiX3VMUzY3NXJ0Y1lDLTFuWUpOeXVMV1UzUg?oc=5"
-    },
-    {
-     "candidat_id": "cand_05",
      "type": "Veille presse",
      "date": "2026-12-08",
      "titre": "Sondage exclusif : David Lisnard donné gagnant au second tour à 53 % des voix contre 47% pour Marine Le Pen",
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Public Sénat",
      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOWnItTHQ5QlNreF9xTUdzRGhYR0ZLM2xQQ21EamRaQnl0RWU5YVlfUm90TzVCbXVqSnowaTFPYVNwUWNsMHJuNHdpakdhSmxTNHZmTG5ZSkNPdUQ1SkxpV3V6MnhabG1xME1iVkU3V1Rzd0wwX1hlbzBabm5IRjE5eUZwUENYRnFBcmg1c0ZycE1DQ3JQSjdOcDFIYmVrbUFUTi11WEFCVjRnT0Z6SHVtLUR1OVlDM0YtR3NYZ3owd2FKTS13X0JrNWlTQU1iYncxa2kxN2Q4Q05HNGprUkZSWktDVzI?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : sur Polymarket, David Lisnard dépasse brièvement Marine Le Pen, les deux candidats au coude-à-coude",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPVERxNUVfOVdBWmxYZ252NTlqWU45XzExbmxtOGo0VU85OWxOMmNhOGtYc29PalRhWGQySjFIWk9VUDJQa1A2aGpYRlpGeUpNVW55SURhOFhQUHNISmEwYnppcFRZZ283WDZDamc5anB2VGlUQkVrRjZDbzloN21JbFB5MHllM0tOU3lSNms3RHhucTFURW5rOENxQ0R3c3pwbEVTaUIxUkJKRE9JUU9wSXplSldHaWw3WlhnbWkwajNpZ18yWWI1UUsxczlpMWtleHBQU3E2VWhqaE9FaGJrQlRvbTFUTTFtcExZTHdOa3F6QQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : David Lisnard dépasse pour la première fois Marine Le Pen sur Polymarket",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPbmkxZWNndS1ZUUtFX0lNaTFRVXNDTEZVU3p4VUFseXk0U2lOWFBQU0Z0NkJhdDZVSUVRdXNMUVR5V0ozNFJfelBuYmZVV0pHTzlBNVdXOTFZU1k0b1doY18tOWZFdEYwZ0d3NThBOWxsN0kyWGlnT3JDSnJVRGZDcEl4aTYxNGVTd3JPS0c4U2dKZE0wMWU1Zlp2MTRfS2FFVWx0cEhsUjVlcGNyMDgwbjQ1ekFwVXB4OFEwN0FHazJtQUFJTllWcngtYW5DZV9mWktobFM4ZkVwSVZCUTl4Q1BCMWt6cnhXdnNYSWR5eC12bW1kWEYteVRvOF9JejRFQkZaQXFkRnlwb1lNd0RUOXpNMA?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : « Les Français trancheront », face à « la percée » de David Lisnard, Édouard Philippe persiste et signe",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPOTJXMGNTWjQ3N05udHZXVXJrLU5uOTR6X1g0OG0xSXdkWXU5ZXJqZDFpbkE3Nm1BaXJuUjA4aElieUFBcWl5RU56NFNhRmVibUE3YWoyR0x2NW1Sa0ZQRENmWE4tMGxDWDZmUWdwOU1CYmQ1OHZsTVZKd2lsbjdiS3ZVUV8wdGRqVEhhVVNFTnFkSkoyal9WMk0xc3JrV1M1eXE0cnJ1SW9sbEtUQU1iR1MzVWExeEw1bGYtYzNocmdSVldvWDR3djh1NS1Ca2xYNjZKemhtVUxVTDZ1Wm1MZzFnczFVTVBqWWV6UDQwejJ2aDdaWHhIVmV3d1VZR01ZNk9sMVlWY1dyeXpRVGg3N2dlOGFQdmozb19RcE1IZHZyUUtmTmJfZER1UFdRXzg?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-08",
+     "titre": "Présidentielle 2027 : Les drôles de manières de David Lisnard pour percer en ligne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Canard enchaîné",
+     "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVGxZYjJqU2dORzVDLW9LR0FHOUhOZ0JsbGxvVGczZHBBNUtycnROUHNhWDdRZ3MwdWozWVhlUmJCN0xmX1pPUlpCVGh3VWt4ejc5dHk5Q0JEWTJBcjNqc3FTY1NCT3NqU3lBSTYtOEVoQzcydDdaYWptek9maDVpcFA5Q0NTZ0MxXzJpc0dsT3BIOEhlUURXRHZKTDRCY1dJQ20tX1VObmZrSG0t?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Sondage présidentielle 2027 : le potentiel électoral de David Lisnard continue de grimper, celui de Marine Le Pen en baisse",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxPcDFaQVNRdTVlWGJpX0ppRGJQcm54TW1UcVV1NXBCZWFQWE4ydWcyLXZXYmVlVFVuZGJuZlFaWXI5bHMtSnBPWDU0RnAwNFFaNDRYOUFZei1oOUg1cUpmUlFDNWZrNkEzeGVQUk9jQk5CV0Q3SXJjTGRhYmJIMWN5SkQtSjdMSXFxX3M0dklRT2h0NDZaU1pTWEQ3dlN3eWRkbGM0d2Z5V2g5Z0JTbHFUOFhyMk5aQU16VDdQVThmbnBJbW9qRE0xVU91cllxVjkxMExwUGJjZ0NxdThCYU42X3daMUMyZ1Fod0tPTGh4bzR2cmdCWkp4bllwaVl5aHdnUHdtMWlNZFNQUDR2MnpnRmVJbXNFTW51aXIwdDk2SjNNSkdHc28ya3FLbDBfMU9WSGZJeUNGUlI?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Binationaux, Sécu… Que retenir de « L’heure de vérité » de David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWl9YLVN5T0xLbTNuTFRyZDM5VFE4cGM5ZFZFTWh0eEIxQmY2bHVuNU5wekhyYTJCaUxlTGF6WThzd1U3RHZzVXoyTUVMd1NRWF9HakhDMUlrNVlSWmNWci05M2JWU1Z5S2cydTVySkdnUXFZaDd6MF9janh1anlmM0l1MTZicnU0ZWh4TzlRZDIwTWJNbzgxSzVia3l0a3VPdUdySXEyMEhqcDV2WFVDcg?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027: David Lisnard se prononce pour la déchéance de nationalité pour les délinquants récidivistes récemment naturalisés",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNUU94RUVOQXBaLXcwZnExdUpSNVRoYWVFMWYtbFI1SFZYVFdSdERsMkp2UE9tY3pCV3ZaMzhIcVd1NEJEU0ZIZU5vaDhHeXdMWWJlUWs5R1hoY1dZSEU0MVZHbGV5SmtiOFg5RGM1eVhqMmEyUXJ6c25pNlZESTJXdVdKZTlNNnZvdzBycEFKSUtEZzZ5SlJfMTVKTTBHbVJNemNkak9GeGdsNElNRElhSmQzZUxXQXVCU0c3WEZJd0dHQk9HQjY0QXhXVXNPWWVDNWV2SU0ycXNsV3BQdjBQMzhlYkswT3pIUGlvekQ1YVdtbmc5UkV0NXEzdTgtd2VoRUQ3ckR1dmxqRG96bnR6b01VNmpjZ2hfMlJYM2F0aHZXNTZ4S2FvanBqeE9sSmlqbjF2dEFzRQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Présidentielle 2027 : David Lisnard, dans « L’Heure de vérité », se projette en président du « bon sens » et défend la déchéance de nationalité pour les délinquants récemment naturalisés",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi5AJBVV95cUxNcDZycXJsS2Y2WFk2aTQtalA5MzBBb3NtT1Z6NVRxMGZqcFdJbWM3Y0xjU1YxMmwtQkIxamVvUjJ6dWJqVGRKeXFpZERTMU9pRlkxd0NoajBVMTJIWnFMVVAyTjFaX2NFYmR5RXpYWFhYTkFKYVdBeTN2QjZOZDl3M2hzVTFnb2JZQXlNWkRBZ2t2ZHNVRHpPM1VzbWtJT3lpazNTNTA0REtlbFJlTnNrWUJqNTI1Q0hBOS1URTh4U3VZZzV0UjN1T0c2OFBCN1QxdmxMdXJxV3ZKOHdWV2FGZkhsYWRHZTA3VGlhVElwSXUzN25GTzcxZEo2VzZXNHBjNkhVYWluYXdGMkVNN1l2VUQ0THpVSkVVaDl6TXdCamQycng1RjlhWk1reUFKWjJUdlN2MG1ZclM2NmtCM1pzTzJqcF9hTkNxYlMzYl9jX2pUY0JYaXg4a1JVVEFyMUxDa19lYQ?oc=5"
     }
    ]
   },
@@ -2036,6 +2382,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 82,
    "tempsParole": 410,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gabriel_Attal.jpg",
@@ -2110,6 +2457,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_06",
@@ -2396,6 +2744,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQMC1CNXNfV1E4RmQ2a3lUbTJfMzBpU2wwNXBqa2pxMGhlNjI3ODAzMjQtcE1jQUxEYkJaOG5PVVR2VEZoT0l5ajEwQkJVNXQ5MDZ3ZkVGQU5KTlBvZXp1Tm9neVhLVmsxbVREQmZjTkZLUUlxZTZ4Rnk0SG00cHFieFpLcVVyV3hBMGFpeklSRzdXMmpKdGJXc2U4OVRJazN1TUI3S1E5VU1xVjZDY1pwQ2xWWnBqeWtIZktScVBGWGFpbmpnOC1DdDdOMlNPYUM0amI5QS1KVzRFWmhUc0xocDJGSDNEb09xSHFfeDg4VTNVcmhXNVdwekhKaGhGeUtq?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : les socialistes sont « à nouveau tenus par La France insoumise », estime Gabriel Attal",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNUXBsbWJtVHhxcjdja19IMm53dG1DWk1mckItdURENDlSZTZBLVlnMG4zNG9qM0NLWU9sRXZCYXF4U1dIRU1wbmM3dnN6ZnVHT0E3NkVSdktGLTFfc0ZmLTZrWEJiX3RwRW9CclF5dmVKQUF4b1JaZTQzbTJNQlJEcXhmVjFFeUpqbjBLSDZsa0V2cjdjbzdXQzlrNXNMNzFHdlpYbkVUQXJYcU5lT083enI2LVJBQ21BNFl0eEVOV1FnXzhSR0o0cndudlhsdUpuRE5sNEZIZ2xpZTE1OUlUZ0dWMWc1cjR5dWQtVmUtb3E1amh1UlZZUG9vODh3aXVZWDFMUFptWFc2Vkk?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027. Après Granville, le candidat Gabriel Attal se rendra à Gouville-sur-Mer et Coutances ce vendredi 11 décembre",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxPQjV3MnhaZkQtTXZza2IxM3ZPYUNSYkJnNndDNi16ZzdWYzhXbWdxOXRBQktVbG9RLVlCWXZCRUJWR3QzR3RxMUNWWEYtZUZOczQwajA3ZkVXeGlyZVVST2Y4QmRPekhOdzVVVWRxQno0QXVWWlFOUXV4TFlYV093Q2Y4OFV1MVJoQmRYR2xlWEhoZ1h1UUt0aGJfRXk1SktEVnZxVHZtMEVpcWtWQXNaSl9fZ19IRE1wb09ORHNLanN3eHZtYTdTTjNvMWdpdU1Ccmx1dENuRGp2VlVqNGIxRGJnN3hjYVQ5UzJKVDdjM09NSFhuYS1HdHdZbmNHeTZWVG9uSHYtdXFzWlpwSDBTc3RPaWxVU0NldGpQZ21qM1Q1WFNoVGZ0NmdrZWE5SEVHR3FEcDFLeW1HLXFhX0E?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "VIDÉO. «Oh mon dieu c’est Gabriel Attal !» : le candidat à la présidentielle 2027 a visité le Mont-Saint-Michel et les Tricots Saint James",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxPYzhkeVg5NnFMbUc3T0dfOEVfaHJzalBGanQxT3dsU0g4S3piSE9BNDdWU1J1WXIwbzNnS0trbEpoZlVza1c1dVE1dW1RMmZYUkd5eUp0cEc2MHZiaVV6NF8tZElycnBuSFY5LVJody03SnBlcTdOa0pOQjJpNTdBUElsQzU3R1ViOXZEeTl3TGJWS3dIc0ZjdktWNmtYeU1zNlV2YlpPRkpTb2FSWW94VXBabVhhRl9LenNtQWcyWkhCc1RUNzdpQmpBMWVWV3dZa2VoVTJjZ1NnZ0o3U3pUdTlwZ1ZTWXBfR1dLUm9USlozXzUxWnFMR2lZUGl4YWJPMkwzUkFoUXRmcGVGbWQ4TlFFQ1BnbXl5QzFIT0FET0JBMGJfajR4Y2RtVy13QVlXTXpwZVJkT2E4YUdld0dqdw?oc=5"
     }
    ]
   },
@@ -2411,6 +2786,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 88,
    "tempsParole": 345,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bruno_Retailleau.jpg",
@@ -2485,6 +2861,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_07",
@@ -2744,6 +3121,60 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxQVElTSHRaallYR2E0akRWckxaLVNjeDRQN1RCaDRIUTdjWUN0UVRrenBnYkprWWktZWczUTNoMjMtZEVQaWhDTXllOHl6eVYteE5JS0d0Z2tGZ3ZPRDdRYkNNaXVlNjJYTV9UWUJ0NTg4MExybE1fYzdJOXdOQmxmRGcxQWJqNEU3Qk56QVl4ZE9IN0VDTlBPR1h0UUhNeHRmRkJVcFk0Q0FFdWMxdVB4R0p4WjZPV29UX1EzTE94RHhxUXd2WEp3NTZISTNNX01FRzljaVZZcENndTZkNUlLSmE5SVd1eVdfT05PcklmVFl1WkhTa1BEdXRLUjd2azVlRWFVc0lNWnpTanh6THYtTUJ0NkpiMEd6bF9HNno0aVNqblNWUW5HeUctQjM0S2k4?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "EN DIRECT - Présidentielle 2027 : s’il est élu, Bruno Retailleau privilégiera le Maroc à l’Algérie dans la politique française au Maghreb",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNbVl6cDgzcW5JSmFhcjVQd0NIb3dSbnFLUmNBVmdQVVRlNC0yVEVBTVNleUNJc0JSdkRRUVY2aUZLc3RQS0FYRUFiakNCd3FNcWMwckJZTmF4WmZGZjdxYlRNbGNmQkZCTUV5SEh1TkJsNEJBR0JWbW5BVUJaVVhNUDhMQ3NkZDBFcDZaMVFYanhRUGlXN1FvQTMwZk0xUGQ1elRmWWlQZGNqbGU1U1FjTjlWOVpFYVltMTdSSFZfcXI5US1FaURUdGk0X2hhYi1aRnZCZ2xrbDNVdDIxSkFTaHYwdnQxODMzaHJF?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : Bruno Retailleau ne remettra pas en cause la reconnaissance de l’État palestinien s’il est élu président",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxNSTdWSHYxR3Q0clRBelZCM0c3MHQ4cm42Zmt0UVR4NHdQVkZXbmdDQUVhQlFuY084U3l0VlREYXJzRUxqdWw2ODRFci1OTWJ5bDVWU3VwSnE4bU9HQnFSY0dLZjFEX1JDTnV6NlJFMXFVVU1mYm50S0NSQkQxV29jdzVydU92SEs2cTEya1pRUHhwZi01aHNGVHR0VG9iQlNUS0M5dGE3anY3aDNTOEZTd0E5NzJuazktbnduelhZbWpBLW9WLVRiM1ItTDlob0dDZGIwdklHd21wUmYtN05FaEJEMEZVXzJOLXQ1VG1QZ3pvX0N1anJ2Z2dBYWxpMjM4dXBORGFJYzlBSF9JVjRZZ3BIaHI0Q3lCNnVITE5WUHlvQlBVZGRxX3BjR0FNNGEzZEctSjdaS3lWNnM?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : les dates de l'élection seront fixées \"au plus tard\" fin janvier ou début février, annonce le ministre de l'Intérieur",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOMHdBOUF3WnFsZFpBTzZPdmJna0wydHZJNFp5MW1kRVB2SEpFb3QxQUVQZkNfVzN5dWxFUlJ0OHZ6U1c3d3NmcVFRNGRFUGJnZjEtSnlNMWhrNHZLX1NxNmN0Z0xkV25uUjVTcFZYSWFEbnRrNkFzaGJhT3htUV9QQWhVa3ZGWGtOX1M4eFhFcFNGQ0t4WHBUNUVIUXdJUjVSUkVTR0dVVHpqT2JqNDNlbnZOQjZnVnY5ZHlFU0ljMjZ5eVIzZ2RvZkoyMVRBXzdZeHluRy1QTjQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : « il pourrait être mon Premier ministre », Bruno Retailleau pas contre un « tandem » avec David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxQeVd0ZER1MDkzZEVtRVVwZGtVazhJcjdoem94Tmx5MVlqSGdNRzV1ZFdnRlFsTzUyemRBdzNBLWxLOWlNLWJsNjdpaFZlWjJ2TWV0T3Q3QWpXRWFBV2ktVVVaRkM2dXN6WDRQcm5aeGpXWXBIbi1uNmRDVFpISGtQcnFNaGZwZnJ4YkdEVnc5ck9jNWpqc1JLNE1lSkJhdEZzRlRTUXZFaUtsX2U1MlVEQWdzUE9KbzBoVl9XZWxub0NTdExzbXJkYjJJZzY0NDhGNVpvQ1dqczRlRUotR1p0cWd0QW1VN2E4UjVEVThTUk9IZ1VXck5uQXF1QktGUTNzb3JSZFNMd0FKWW5JUDIzemNTbmY5ejBDaFc2VzFWX3pmZ18yeWdya19vcHpGQXd4?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027. Le candidat Bruno Retailleau attendu en Normandie ce vendredi, avec des étapes en Seine-Maritime et dans le Calvados",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxQWFduTlRFd3RqNURsUDl5Umg0enJ6d1d4SlN6MXV6M21Rajd6UUkyZERBT0dJcXY5b3lBb0ZwS2JpRXlZcTdHVHU2VlRnb0V6TWdKZ3VEb1Z6Y2xrMTBNUlcxdl80QmJGQkNXaWcyN3RRc0NpbldpUlEtVFItUkZwMlZ6ZHlGQjJhWmVtVlpudXFCNjlOYzhYQnR3Sk5uVXIwQy1XV1lwbmRwc09ad0ZWQ2d1aFljc3VET2I4SDk4OWtqZ1k5ZzM2NDFBM1ZEOWhIajVURHJqYV9Ud1R6YWhuSEZQS3BScy1MazB4X2JXVWhNVU1JS2hvSU9OSzVuQWVQMk9kdnJfVmstc2pIVUxNN3hMUGVCM1NNdXlFUDFEM3JMYnVPY1o3TWpQSXZ6T2dld2dLenJSaWg2MV9zcE9GcFlpU2U4Yjlk?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : sans prêt bancaire pour compléter le financement de sa campagne, Bruno Retailleau réduit les dépenses",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxPWllMUXBHRnR6bS1hUUJsRnNFbUJfaVgzWnY2LUlmVkpFTW1YT1pMT0NDdGtmdUE2VFRCWmVEeGFaUzBSTkwtM3NRSklQWUNKbElZMEM5VTZOcUtjdjBtOC1GTVRMOFZlY2hkYkVIMjRYOUF1N3RKdmhPcHp1Ym9jWVE1bnBXem5MblZpbTl4Rl8ydm5Sd0N4ZGx0OXhjVnlWUjcwbWZkTU5OYVJldVU5OWMzYVB2a3BLYkIybS1kTE1yNTlEc2czZ3FCaTVHZUxWSDF2LW5NZWFnNHA4X0ZmRjN4SVVJSFplMjhlVnBjOTVZU1ZTZy1HV1lUWFRHc19mUjNqS1JNdTdqSVczLVRUNUtIV0NPSHNVVFVSR2k3TExGMWJnVmFFMzk2SUlvbm0wRWRWOWwyNVJpWXRBdzJRcF9xMENLTmNo?oc=5"
     }
    ]
   },
@@ -2759,6 +3190,14 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": {
+    "montant_eur": 4200000,
+    "nature": "patrimoine net",
+    "date_declaration": "2022-03-08",
+    "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+    "citation_exacte": "Eric Zemmour : 4,2 millions d'euros",
+    "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+   },
    "assiduite": 0,
    "tempsParole": 260,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89ric_Zemmour.jpg",
@@ -2842,6 +3281,13 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": {
+    "nombre": 350,
+    "qui": "Éric Zemmour (fourchette « 300, 350 »)",
+    "citation_exacte": "les 500 parrainages nécessaires, \"pour l'instant, je ne les ai pas\", a reconnu le candidat qui dit avoir \"300, 350\" promesses",
+    "source_url": "https://www.franceinfo.fr/politique/eric-zemmour/c-est-ma-derniere-campagne-annonce-le-candidat-de-reconquete-a-la-presidentielle-eric-zemmour_8302101.html",
+    "date_source": "2026-11-26"
+   },
    "axes": [
     {
      "candidat_id": "cand_08",
@@ -3076,6 +3522,51 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Télégramme",
      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNXNhZGdfMjBMUTFCUzQtdG90WDEyLW9YS0hrZEtJT1l1Y2E4WEMwcm1rWTZUMG5NMWk5YW5EMUNEWm9YaDQ3VzkzRkZvRkpIQ0t3UHN5TEY1Z19XSDJMOTNranlIRzVKNGR5SnhJY0dUVWRkc0RUYmpsSHhNd0h0UWNSYkdaQnI3MEJ5aTQ3SlFyY1JZeE5Ldm1Pa0FQTUNZNW1VRV9tT3NzSjhuYmRTa2ZJMmZ1bkF3S2otbGd6a0tmNXBhNkQzUXVVUm1QSUdh?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-06",
+     "titre": "Éric Zemmour présidentielle 2027 : programme, sondages et actualité",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Hémicycle",
+     "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5PLTJ1S1pNVkZ2bVJaRzFwdXVQalZkUTNMNFlmcjhud1Q1MFgzOC1xYWdUcTZEbVgwX2J3S3ZrLTZLeHBGaGNUWm9MUktkcThoOE9jemc0c20?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-11-27",
+     "titre": "Présidentielle 2027 : Eric Zemmour annonce sa « dernière campagne »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQeks3RWl5dE1YbzZib3dqZUZqeG1wMzJKTWI1b3FqYWo0NTdvbXBPX1hHa2hvSXl3WUdjejlJR3V3T0pLTmowUHZZMnppUnkyRExmNVAwYWF0UnM5dEVudmxfcnVzRnFqR05hOWd3X0VsSXIzSGxfa1d3Q2FVUGRwbkZuT3FscmNHZE1sX1otck9VTk5rN1JrUU94bG5BUUZ2RVA0TDhQOGw5YUo0cWsydzZuY1dJTWVfbTFfYWRXVWhoVGRrVTljSjBQVHd5UQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-03",
+     "titre": "Sarah Knafo, la numéro deux de Reconquête ! qui éclipse son compagnon Eric Zemmour en pleine campagne présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNTkVVQ05Ha0d5TnF5VGM2UkZWMXRLeGR0UDFsdDdhcGlDQnpxX09vODlmRmVBQVRtU2ZwMURYdTkwdEVIX1hnd3VQS2F5V1JubHdFQTVKNF9ZTi16VGowcUdpM3ptVXhzRE9OZEFTckxTUmIwUG4yRFZuTklWM3dFRlRSaklEaGwxczZleldyRjNIc2NDWktBSEpTSDFYUmxLMGVMeTJHMk1NMS10QmZTcnk3UThxb2FsM2Ewd3ItQ1dnUFp1eUZVSTdNZ2lZbnJuakVoTDJYRF9td0tqYnBZcHUwOU1UTl9wblBKMm9hZHhhMHE4ZncyZzZWRFZJMHdla1ZwSzlCNC0yZkJXY0I0?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-05",
+     "titre": "Présidentielle 2027 : ciblé par des jets d'œufs, de projectiles et des slogans hostiles, Éric Zemmour se réfugie dans une cathédrale",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQNlBVX2E1LUtPbWdCNkw4R0dnSjJMX0M1V2ZaV092MFJ3YmZwcmZZLU1xTC15OURQZjFmX2dDNzZ4TFNwLXcxVEF4dDRRLVhFU2ctdkVWTkRpRDNfMk5PbnZyRTZTRGpkb2xTRUNDRnR3X3J0bzRNc19FWk5HSmRPR0xoeHFyaXhkYXE3MmJ6ajc3eWEyU3dDZkNTVWJBbUxqNWstX1lXT2dZQUJEMGNzWFl6aUxJN2tFMVRBNS14MXJGaWU4aHpNTkpOc3ZHZ3JOZW1UX0N1NzNIWVNiS3JwTmljMXZrUEhvS0NRMmZWNFFMcFpUeXUtUXlOZkxHN0YyUzd4OFRTanI?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : Éric Zemmour à la peine pour réunir ses parrainages",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Valeurs actuelles",
+     "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxON2dfLUcwbkd4OVZnd2NEZXpveGViRWlVZjFBeGtsM2RaUHJ2a01PN3pzZkJmbkNIWXl5OGhkWEw5ZEY1UmI1T3hNQlQwWTZSWVJHZkZ0cnZMdUQycHJhekZGdng3ejdBYUEyN3FOXzc2TGxOSE1IdWNWTXktWWdJdDZjQVhfVjZyTXRpTHBFUWEwY3pzRjFvMEI5QUZoR1huZlJRX0FlbVBkRHVjUk1sRjc4VzV0c2dRQ2pId2FBRHREUDdSZjhMU3F5YUQ0ZzZSbV9tSmYzOVZ4N1I0TG1xX1cwUmZGQl9a?oc=5"
     }
    ]
   },
@@ -3091,6 +3582,14 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": {
+    "montant_eur": 220000,
+    "nature": "patrimoine net",
+    "date_declaration": "2022-03-08",
+    "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+    "citation_exacte": "Fabien Roussel : 220 000 euros",
+    "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+   },
    "assiduite": 0,
    "tempsParole": 215,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Fabien_Roussel_2022_(cropped).jpg",
@@ -3174,6 +3673,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_09",
@@ -3375,33 +3875,6 @@
     },
     {
      "candidat_id": "cand_09",
-     "type": "Polémique",
-     "date": "2026-12-07",
-     "titre": "EN DIRECT, présidentielle 2027 | Enseignements de notre enquête électorale, « grand oral » des candidats sur la liberté d’informer… Suivez la campagne",
-     "description": "Actualité recueillie automatiquement via veille presse.",
-     "contexte_source": "Le Monde.fr",
-     "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxPUFVUQWtqRTRJTUNDa0RxTnFZN21VVWtjNVg0TVc3MUlmbEpZMEtlY2N0Q2NHeFlNZVVJMUJwdGN3MVViX3ZnWTJxLTQ0eTNrZ21kWFAxazg5VS16RzROLUNqU1M2aWJqcS1LYXdYSVF3LTVpRjZjNmFiYXRPUHNaSUlKU3JhWXA2eU1NVVFEX2FFYlM5UnFOMGFyR084aG1aRlgzc1RnVmlsWE9Nb1IwSGhJVTMxVnhpcjJ0RjQ1Y2ZIVGxLOGdneGw1VUx0cEhLLTdVdG8zY1d6M0FUSmFPRmdNbXgyb2FLU3owWVN1bEw0Z1VnWFc4NnJMejZIdWNrTmpCQ25WRmtEZGdDaVpFdkVuNFJKemdjX014ZXhhU3hiQW96ajZVbTdNNEVMeU9iTDA1ag?oc=5"
-    },
-    {
-     "candidat_id": "cand_09",
-     "type": "Polémique",
-     "date": "2026-12-06",
-     "titre": "EN DIRECT, présidentielle 2027 | Enquête électorale : « David Lisnard mord un peu sur l’électorat de Marine Le Pen mais surtout sur celui d’Edouard Philippe et encore plus de Bruno Retailleau »",
-     "description": "Actualité recueillie automatiquement via veille presse.",
-     "contexte_source": "Le Monde.fr",
-     "source_url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxON20zV0FrUUlkOG9EZ1JzS3FVcG5XQVI2VGUzeGNKUW51MS1uMnhUdGNkYVpoczA0NDFYb2xnUUJFbklzX2FIX3picEgtbFZBdjN3T0FzODBxRDh0UjNoa3VzQ2tLLXVfRHZkRE52S0J4bEZxdWpsWUNjWVY1WEFvbzZHcko0QzZSbnNuMzhqajF1VUFITTNVZmR5eWNBY0FBdE9hbUNMVkdPSHZKSUlZMUd2dGZzcDZpOEhPMk9Fc1l2Nm1zWV81TFk5Rnh5SGwxWnR3SGVtckFhSjdKWEcyYmJENnV0UEJRRU1MS2dBbnQ4WGo0OHJxYy0wcmUyYjhrQjFsTWZDeExtQWxxZDFpdkdWRkp3dzFfYUhsa1ZMN3BBQnROUDV0SEZSbHFFNHppdl9Wa2pxeW5lQnVMUDNicG93?oc=5"
-    },
-    {
-     "candidat_id": "cand_09",
-     "type": "Déclaration",
-     "date": "2026-12-06",
-     "titre": "EN DIRECT, présidentielle 2027 | Raphaël Glucksmann compte instaurer la proportionnelle avant de dissoudre l’Assemblée nationale s’il est élu à l’Elysée",
-     "description": "Actualité recueillie automatiquement via veille presse.",
-     "contexte_source": "Le Monde.fr",
-     "source_url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxQdjE0Z0xPNEJzUXd4MzFJQndXZzE5STdDZlo2V2VqWWlXQURjcFU3SVVsMlpCeTZFbkItblVSZms0eGk2TXZ0bkp2UFBIWVRKaE1rWjhXOHQtbjFHa2hXV1d2X0RDd0pSWUdCODVSd0ZEckVGWmE0MG9LQU43Tlp5ZXF5UjVHYTZoa1VITnptajBVZVFGTHQ4eU1JWGdyOXNabEtPbWxYS1g1azdTamxWdUloUVh1eEZuUDFPR1pkZllEekFTN2Z0bFR2LUhkYS03bk5KMW9FT1UxSVJ0Vmw1dHloOEVRcl9uM29pbWYtbkpqbzZRa1V3WjY5YnhmY1N0SjEtbGM4blpQTk11NlpBU3V1SW9mdklDOV9OM3g5ZnlBb3ZldzFVSEdJWkRnbzlnN0owNVZzUGJsbndCR2tSMVZ2cjR3Tmhfc1VWRzNtbjJlTV9YbmZFNXczWkZSc2NLci0wY0E3ckJrTmFLbUE?oc=5"
-    },
-    {
-     "candidat_id": "cand_09",
      "type": "Déclaration",
      "date": "2026-12-06",
      "titre": "Présidentielle : Fabien Roussel maintient sa candidature et attaque le RN qui «vote comme le Medef",
@@ -3417,6 +3890,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxNTUtyWHBiRGE0REVVQ0IwVEVLUmRMV0VqUGsxZWdkbENHeE8wVkJkX3IyOF9fb1JNaU1ydmlQUU5HMDU5dE5HUXhIMVNLQ0YxTnp3YXZjX0lrSzBzX3k3QWk4TFN6QjVpYmR0ejFPZlViOXV3bDBTRDcwOXlWQy1aWGJhVVZjLWxuMkJLaW5sMUFteGxrUFVSejJqT25pLUpSS3VtSE9FUmFUUXJPdHZ2Y1lJNlZkSzd0RGItQVFUR2NUWFl4TVc0LTFIU1lrdXp3YXBfbUZUcHBQcWJVcFRsM0h2TWRfX3FCTDd2WUZBNzJIMnhnTWlfTWpCVVdaeDVOd1FvV1dlSE5qZ3RmWU80UndhTzZvaW04eGx6WkhGOXRxQ0ZSTUQ2MQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-07",
+     "titre": "Fabien Roussel « aurait pu » participer à un banquet du Canon français",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZDVsSVd6QnBsLWw4SlBWUjZVSVFRcVV5MVhia2hkMjRlSTFlSmRNZGZoM1ZSTERGZm4xeVZjLWlZWm0tLU1Ic2JZdjZpM1dfa1JVNEU1Z2p2MWRBbi1UelZacFkzbWRwaWk2SHBZZGdudUNoUEUwSmRCV0I3TkF1NmhwLVhLX0EtQXNtVG1FT2U4eG90WEdmV1RjQXc1NzVQUmt4MmNYcDVvb1NSSVNlMFZEVDB2RG5OYTZPSklfTVk?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-08",
+     "titre": "Présidentielle 2027 : «On exprime des valeurs communes», Fabien Roussel invite des responsables religieux pour parler de la fraternité",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNbVdZU3BpSkJaSS1meXhRbVZYTWJWYlpjbVc4VU1XOThpQjNVZkpHd2NIeFVuZ0FlbmRmcnRfMmxlU2RyUnNuTTEzS1hfdEppVW94VUNXOVFtdWNXcE50TlQxNldPbVRWaXZjTmRXRzU3dGVzNkJQbzBjeVFmRXQydGpsVUdTTVZFeHk4Qm9Ma2VPRUNleDRVclhWXzBDTmhhTXdLVWw1VTJEd0k3YWRYOUpUMHp6NkhTTDEtSHlLenRrUDZsNXpMdVV0aUtSaTljbnpmRnVrbGZHZzBaNV9RVUxSN2JScFQ1aWN2SUtxR0k1RXhUTnE0Wkt6VllBZjFDRy1lY0VqVGJENnJ1OHpmdkstdnRrN1RiVG5MWmlMU3ZSOURtbmhmRVZn?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Renaud séduit par Fabien Roussel à l’approche de la présidentielle 2027, il a aussi fait son choix en cas de duel entre Marine Le Pen et Jean-Luc Mélenchon : “Je voterais pour le moins pire”",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Gala",
+     "source_url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQTXdpaDY1OEhhdVBBY25PY0RmQXVQZXBKSGdzdDk4Vjh3Z3NpTEUzWlgzRExEYzhZa016QnBtWXMtUktOY2VGeG1YTG9BVEtuLUVkTlg3andqWVNXNFNzRnJ1Zng5dEpWZjduV2U0SF9uLVM3VG1KV0RPMzhndWhSM1R6Y2ltdGliTWZEWVphRmxPT0Q4ZkFldUZtVXR5VnNIek1tTF83cWV3bTRTWXBxOU5SNkUzOWFsNXl5eGwxWVJRNFJlS2RwbXJhbUhRVWZOQ0R6TXUxd0wyRVctcjNuUHhmdjMwRThKWE1rOFl6NkNLU2lhOU1QYlNXOFhXdEFmQmFfRktTT2pTSlZsU25lakdhRk5lbkFBN2R6WHhTay1qWnp4eFR3QUMwR3JxVGVXMXdRbDM4eEx4aElCbGRrU3U3M3ZkYlU?oc=5"
     }
    ]
   },
@@ -3432,6 +3932,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 240,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dominique_de_Villepin.jpg",
@@ -3506,6 +4007,13 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": {
+    "nombre": 300,
+    "qui": "Dominique de Villepin et son entourage (« environ 300 »)",
+    "citation_exacte": "Candidat officiel depuis vendredi, Dominique de Villepin et son entourage ont également avancé un chiffre d’environ 300 parrainages promis à ce jour.",
+    "source_url": "https://www.publicsenat.fr/actualites/politique/congres-des-maires-les-candidats-partent-a-la-chasse-aux-parrainages-meme-si-seul-un-maire-sur-quatre-compte-donner-sa-signature-selon-une-enquete-du-cevipof",
+    "date_source": "2026-11-23"
+   },
    "axes": [
     {
      "candidat_id": "cand_10",
@@ -3776,6 +4284,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQYWg1TWoxdTRtenpjRXl3WUdocGdmTTR0NnJTekFKOFhqUkxOUHhjUDlVdW91NllMdDNRRGpwbjZBNXN3YXVwYmtDLXFPSi0xVDdaRXNHRnZLSThabzhJT0NLRnE5QkVmcDhrNmFuN2swN2RqUURod2t3ZVpYRFZtTFJqRGxhODlWLUo4Nnd4S0Y1WElZazF2akY1RW9JeWtFNk16TTh1ZkZFbVJsZ0pCb3FieXF1aW5ocTJuNVIzV0RLWVlEV1hiRkM2ZGw3TUdFdzZnenhjZEFMLS03QW5PeVgyY1RSTHl6dXlsRGF0MVF6NG9Pa0JwRmkzbUMyX1pFWkFTXzVlRHQ1eDJfbC1KQU1oeFczMkZLd0dWRS1VZFlGaVdD?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Présidentielle 2027 : Dominique de Villepin souhaite bâtir une « coalition » s’il est élu à l’Élysée",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNRGt2bGh6OVM4SVkzYWIyUTgzbFp0VW1pSzZpcnVGM3Y4NHlQa2l2cUU3VWd6akdtQXZYaUlvdGlMUks5Z2kxbkdIR3U4UDBPVk90OEI5SkpfRUY2WXRoYWtjQ0NYUmZXeWV1Z0lEM0NmdFA3ZTFtMzBMTmJZeFVPNTUtZUhIcmFqMXRBTnA2ZzFLTjJ0ZFJ2QURLaXVfb056NHpiWW5ucXRiWE1BbVpCeFVJT2IxN1d6SDRNZnFFV2Z4cVJ5SVoxQ2pvYVBmN1N3Sjg4b3BWd1RVc1VJSHEzMmR4RGUtX29MQXh6S1RMaXh6QTdoemRQVm15Z0FycVBTYkJmZnRsWDVOTjVxdHdRMzJGdw?oc=5"
     }
    ]
   },
@@ -3791,6 +4308,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 210,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Teddy_Riner_2010.jpg",
@@ -3874,6 +4392,13 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": {
+    "nombre": 100,
+    "qui": "Teddy Riner (« plus de 100 » ; chiffre contesté par son ex-responsable des parrainages)",
+    "citation_exacte": "Et de préciser en avoir « déjà reçu plus de 100 parrainages » pour sa candidature à l'élection présidentielle",
+    "source_url": "https://www.sudradio.fr/sud-radio/parrainages-russie-ukraine-dates-de-la-presidentielle-riner-montre-les-muscles",
+    "date_source": "2026-11-25"
+   },
    "axes": [
     {
      "candidat_id": "cand_11",
@@ -4128,6 +4653,60 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Tribunal du Net",
      "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOSEZOdjZZUEZsWnNuMF9uaHhPOXl4TkRtZmFkM1UwUllneVZvdGhudWFOMHNYXzh6VW1FREtBY3B2Z1ZRcVVYQmVRcnVOYWEwOGJYczFzWVpQYkZFcGdSblNjZ1UzWXpFTzFyTllwMU5LYVM0ZEVFMzZoOXRaMGdNWTlKM1ozLUJFOFhrMzJyTmlyeG1lMGRmc0dFYmh0aVdjWnlKVk45Z2JUMVF0LW1Z?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "« Pour qui dois-je voter », curiosité en hausse pour David Lisnard et Teddy Riner : l’élection présidentielle de 2027 s’invite sur Google",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPTkhxbmhYUFNuc1ZTWWc5MFFIa1Bzc0lOb0NyTHVkZGFHeUlac1ExRUh2VHhJSDliZ2VKRmpZcW5JX0hNN1hsdl9kZWV0ZnY4aWJ4RHByWngyMEhvdHhqV2FrM3dfOElpVUlTWjlmMkZNeTVOZTZwaUc2N2ZiemxHUzJTcm14MW1YdVhMUWs0UXMzVUM5UF9PNDVPSGgyUWJqTldVdmNWUDlxb3hObVF3b3BxVGlpU2UySmhVRVY4YzFUbVo3MTFLSXlDdEJ3UXk1NU5MV3VNVFlCU1djTkFsZnhWNm55Sk5IUDE5ejZiLUxuX2VvZk9PU0RXS1haWkRmVXJjOVdLTWZQT0hIWXdpM0xfSmU1UmRrYzYyNUM3U2pySFJvVm91MnlLSWlBd2h2WDFIc1BMa080YlpkUGtz?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : David Lisnard, Teddy Riner, Louise Montangon… qui sont les politiques les plus recherchés sur Google cette année",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxQbTlseFVxZ3hzUXdKME1xWGVLdFVLamlZYkJZYk5HWVZlcEdmNm5YZmhDbUdBeFV1b0JKOWI3Z1E3T1huR0ZtOTNDWVF3LVNWVkFqZlRISjEteEU2TzNqekg5cU12Q1VKNEVNSUxCTDU4Z3prNVQ1dExUYnVkSVpyenV3YndEZ2ZaYnBFMS0zTVdHdVRLUXhyQzZIVFkzZ1VnTEE1UTZUbzlSRlU0QUlxSTdhNTBuNWw2MW11NG5xZVhJd1haVWRZc1NQOWpfdXB1RVZQYnJjeGJkZkdqSHctYXlzaU1ndmxhMV85eHRGd2RrNzJ2SUt6T2Vya1FQbDFpbWlsbXBGNmJFbnk4LUJ5YWh2REViODgzX19jS0lTQXBCZVdZZ01PdWlmczF6SmZRQWFyTXl0dEdvSE9rdXNtR3JveEY?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027: Robert Ménard n'a \"aucune nouvelle\" de Teddy Riner après avoir conditionné son parrainage à un déplacement en Ukraine",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxPZUc3TnBfRDkxQ2ZjUWhWNzB1cEY2VW5LRldmNllaeXptdUZhZnBqS2VRSFp4bVVZQXFDSEtCbVBiRVF4U3FzLVNrbjJIYzhqdDBiOE5Qa3JQYmRWNjlWT0doXzJrQnFEa3ZBR3J3WDFvdUtVMmlGZkdpV1ZKbHJQT0QyNGVZRE1IMlBTZm1GVEJZUy1SRDl6SHlrOTR0aVFENk1KTlNtOV91X1YtSjBLa2RHRjVsOEh5WW5pbC1fWGZlMzhseGJHemxobnpLZ01IaWo3TDMtMDZ1bEdrWW5YcVo3enFGbWZ2SjRxU0hOT3FQTERiblNhSnN3VFZlTjZpM2ZFN2xaNkVzTy1hQ3ZIOHl2N3ZZbldhS2lTLVJ4ckhFRGRqZkthMnBpbXg3NUtkQTNQbHo5eEg?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "DIRECT. Présidentielle 2027 : Teddy Riner assure que sa \"priorité\" est \"de protéger la paix\" après les propos de Vladimir Poutine sur la guerre en Ukraine",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNUHQ3TkhXODNkRl9XNTVwVVpSMjByZ1NXWUFmNkZuN2w0ZlJIM1BGWDFtUm5mdGladDZwckk2elpLYjV2Z2hCTUlUWGI3RUwtTFlEZ2hlT1U0UldyMjN5dUpncExfcEtjS1lxLW95b2VYRU9XVjJoX1pQVWRBZjBGaFF5RktMdmRSRkUtN09zTUJjc0M1NGp0M1VMNVpBLTl2UUlUWVJiSVhseDBTMUJfd3l3TnB0N1ZnYkRLR2FjaldBcnFhRk1rcGVfeUhuYWpLdC1uOWtFcG9kQjd2bGZRM3lWLUVHZDNDSFZsTFlzd0Q2VnptTENz?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle : Teddy Riner refait surface sur les réseaux sociaux",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPbGFxM2tQcHc2eGl4eHhfM21MNnA0cHk3c3ZZYnlZZndZM2dsMFIwaEh2NkZiME5EelZBQUxIbVo2cXFGM1J6aE5OSDhHTW9LVU4xWVlzOTFObG9EeGd2SXhLclllWWpoa0xsMnZOakI2WmdxcXZFUU9fVVVqSENPUEhzLUhBQmtIZTRIYTJlOEJFZ0QtaU5GWTdJSF9ic0xPdjlteHMtcllnR3pVNDJ6NFJmandITmdCR2JLYjNOTkRpcHFOUjBYekgxcVdSbTBES2QyQg?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "« À l’écoute du président russe »… Quand Teddy Riner reparle d’Ukraine",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQ1NGdy1YX0w0dmY5YmQ1REEyd1ZxMVRpQ3dHU2w2VTVwNjlFM2VISUZqZWp0OXoxb1BFSHlkSlpqTkJ1WFk2N1FXZjFma01HZGFqNkc0ZElWZ011eTlCUFF1RTltMy16WXRWTkRHQnlrNzMyS3N6N3llY2o2YjJQZE40ZGhyVFhLdGdqaVM4eUN0LVhTNzduM3lYYWxRZVNneW9SdlI2ZldQNy1CM2pDUVc1UjNEQVh5dWpJUWZqZGxCUGNNa2c4MEVUZGdnTFp2?oc=5"
     }
    ]
   },
@@ -4143,6 +4722,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 88,
    "tempsParole": 110,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Huma2023MarineTondelier_(cropped).jpg",
@@ -4226,6 +4806,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_12",
@@ -4471,6 +5052,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPLVJ1V2lCV0U4TlFfanlRakJxNDJWTWE3X3pFdkhQZjBfUWFnSlhhQ01mNUtVdEtobjBsSHQ3U2Z5Rk9fMEdFMmkwekZDX084S1NOUTZoTHQ5b01PMmxYcGRLSXM2RjFEN1VtVGFOZnQ4Ukd4c0ZMTVRMSm1WRWtpUWI1dE9rb1k5cDh1bXh2NHRjMFRZaUZMdUd5X2E5WnVzeFhwTzJrOHg2anEyNjdESElEWlh3UzdhYnhFbXREcFV3cmQyTHhSbUYwSF9NNC1IVkFMcHZka1I2ZnRoSXA1QTdNcVFGTzZlenJwTXdMWS1ILWJIVERWdg?oc=5"
+    },
+    {
+     "candidat_id": "cand_12",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : pour ou contre l’accord passé par Marine Tondelier avec LFI ? Les adhérents Écologistes votent jusqu’à dimanche",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxOR3dFS1RBMTFFVjBuaHJxa0RoU1lmTzU4X1J2TjdiZ2doSTA3VXRpVXR6MUh4U3FiY0ZPN3hsMGVYTzlDeGlxajZoNGF0N3lqc1N6a2Q0eHFGOW9OaWpEUVVlS1p3RklwclBtQklXNFQ3WC1xRzl0YWZOMFRPb1M3ck5feE1tSFo0ZDhmV3Z1b3Q1dU1USWJWb3VjZzNJeDU1V3BQUGowaU1rZ1VFbGRKbkEySnBZM2hHU2lPYUthWVB5NGg4T0hVRGliYmVhMmt3ajRxWUFiV0gtT19JR1pIbTFSRVNIYmhMT2F4VHpvd2JUNHpieHlrZDlNZjZzbDlQNGhRUXo1XzlFZVljcnBaMU9lclNnX2dxU1pJV2RmMVc?oc=5"
     }
    ]
   },
@@ -4486,6 +5076,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 79,
    "tempsParole": 145,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Laurent_Wauquiez_2021.jpg",
@@ -4505,6 +5096,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_13",
@@ -4711,6 +5303,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 85,
    "tempsParole": 130,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois_Ruffin_(cropped).jpg",
@@ -4730,6 +5323,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_14",
@@ -4936,6 +5530,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 120,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Xavier_Bertrand_2011.jpg",
@@ -4955,6 +5550,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_15",
@@ -5191,6 +5787,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Oise Hebdo",
      "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZXJIYVduOHdhN1NiSDBLdm9aZWUxTl9Dcnl0ZU5NYm85ZkVGNU9lWTJtc0NxdHFyUGRRNUJJQ3NBV190YUJmZll0dEItVXZpeU5LYkJ0cFJiMVZ5TkVIQVlIZG9xdFVjVHBhdFlUeDRZWEIxYU9weFQ5TzQtbjQwOW9Sa185aF9UVW1j?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "« Ça va être compliqué » : Xavier Bertrand sur le pas de tir de la présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "l'Opinion",
+     "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcG5BU1BFa3h3aVF3XzE3QmVJMGJaUHhIUkRrMFR3NC0xakNiOWpIbkQxQzA5UjB3cDlnSnlGM1pyMWpicGFZaEswR3VKYUVLeXMxR3pCOUh6Q2tEdXBqS2VuOGQ1V3NyTHhiU1JXcDhzcDl4UXUwUktHb2M2VHEtLWNmSDIwVVNtQlBpRnFyTlN0dUF4MlNsS2Rua0NiWWwtSDU4OEdIRjczekUwb3c?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2026-12-08",
+     "titre": "« À l’EHPAD ! » : pour Xavier Bertrand, le candidat à droite qui « fera élire l'un des deux extrêmes aura intérêt à essayer la chirurgie esthétique ou l’exil »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Public Sénat",
+     "source_url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNQWtUMm1jTWR0NkZWdWVtVmhTYjRCQTVxdl9HT3BrOXdRaEMtSDBhZlZ3T1FQMzBWa01xdkYxSGNBajdxNWRkWkRBdUFHaVRZOTdST1BTSDhtWC1VVjJFMmlyTkhSczNVYU1yR01odk9nWTd0eTZoMXB4V3VTNF9xV0VpVjVpRHZsblpDZlpscFhqRWI5VjBqSno2QVE4TzAyanZCVWpMMzdxY1F6UzB2YWYwUGlYdWQ0WU9HWHI4eXlVWHdPZnl0UHRQempkbWJld3VxZ1h6NVJZcTNERzJpX3A1MWF0Qnl6cGh0OWN3RV80UTFrRDNnb3ZuWEd0UUgxcThTUWR2czZxTmU3SFVKQ1JMejdvS2JReDgw?oc=5"
     }
    ]
   },
@@ -5206,6 +5820,14 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": {
+    "montant_eur": 2000000,
+    "nature": "patrimoine net",
+    "date_declaration": "2022-03-08",
+    "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+    "citation_exacte": "Nicolas Dupont-Aignan : 2 millions d'euros",
+    "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+   },
    "assiduite": 74,
    "tempsParole": 195,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Nicolas_Dupont-Aignan_Palais_Bourbon_2017_(cropped).jpg",
@@ -5289,6 +5911,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_16",
@@ -5525,6 +6148,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Moniteur",
      "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQeldxR2p1c0M2VGsySExleFJJV2NBMXJsWWY4UDNOZjRLeTFOb0szNUJDM3lKd25jZFppcmpDQnY3VTFqY2ltMHBDMVAyRHk3R1c3VF9OX3ZzNEpDM25CMmg4ZUpnaUZUMUJQb25YLWN6S3Nla3JWSnZlMkw4WWFlb2xpaEFkXzE1dnhJcVgtOWRpekxuOW44bXI1LUdkRkhyOWNiYmhXbVduUDY3OTNXaENDZkRlOXpJTDQ1TDZvZHdrVk9XeGtTQkpGNjBrZDdHMUFEQnRYdGJhT3hIcF9wUWRqNmktZjExM2U5djJpTnMwcnRMM3BPZnk4ZFRXWUNhVlZBckdpdGtmeERYZElsVUVBb3RxQXE5?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-11-29",
+     "titre": "Nicolas Dupont-Aignan 2027 presidential bid: platform, polls and news",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Hémicycle",
+     "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1FbFRyLVYteEc0NHRKUzNtZmpwMFV3NVNjcGlHdFFzckg4Ni1DZDJ0bDk5d2xlcWZkVXFqRzc1ZlhOZTV3cTFKS0xMOU1RS05uZy1wa2JWOW00aHNtYVQ1STM0R0JMNlRQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Une maison pour 1 euro si vous la rénovez pendant dix ans : la promesse de Nicolas Dupont-Aignan",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Capital.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWklJVmhocFk5Ty1mNTQ4WVd3VmJlZUpHV2pIOVQ0bklGaHk2M1JiYUxjN3N3aFl2cjJtcFJzTFh3RHJsaFhzazBZRENVWUdLNVQ0QVZOeF9OZkp2TlpGckc3YW5wdy1FNEkwSm1peF9NbW5xN1JKZkEwamZLUUZ1b2N1N25EZ0NYYkt4dXRhZXIxcmprNXdsSkpYYXZpeVFfbzJFMjJqWHRPS2x6TVY4dEZGRFBWMUhVd3cwWmJyMC0tWjZPV1lqRHNQSVlLaUxUaUE?oc=5"
     }
    ]
   },
@@ -5540,6 +6181,14 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": {
+    "montant_eur": 219000,
+    "nature": "patrimoine net",
+    "date_declaration": "2022-03-08",
+    "contexte": "Déclaration de candidat à la présidentielle 2022 (HATVP), reprise par franceinfo le 08/03/2022",
+    "citation_exacte": "Nathalie Arthaud : 219 000 euros",
+    "source_url": "https://www.franceinfo.fr/politique/emmanuel-macron/presidentielle-2022-consultez-les-declarations-de-patrimoine-et-d-interets-des-12-candidats_4998801.html"
+   },
    "assiduite": 0,
    "tempsParole": 140,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Nathalie_Arthaud_(LO)_19-05-2024_(cropped).jpg",
@@ -5623,6 +6272,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_17",
@@ -5877,6 +6527,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Hémicycle",
      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1pV0lSa1ZMeU53Yjl1TFl0V2g4cmxkQnYyVExFVVQzZHBkMDR2ZXl6VGhoSnAxQWZydHNoaHJEaUdDYUw4ZHhxeHNLdW56R0ZEY2JVODM0dUxVbXc2a2c?oc=5"
+    },
+    {
+     "candidat_id": "cand_17",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "À Grenoble, Nathalie Arthaud appelle à renverser le capitalisme",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Place Gre'net",
+     "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQZkNIZnpVeUQ4UnJ1Zjl4OXJkNU1TWkRZUkYydlJQc2RFZ0lLaURTWm03N3JNSmZKSDcyMzhPelhleTdBeXNUd09JSW95SFhobGNNN2N2WGNteGRpOU5VdEVNRjlMTnlKbkdpanFNellvYkxMTllfOUhzUk1WTlRrTU94UkxDQm8yTjlhcUlaUHZRMlBrUDF5c1lfVVl2SlkyRkswM21YRjA1bmVNOW1LSm9Obm9PTWxaanJmOWtnbUNhOW1CNmpHTnd5MXVlV1FxVVNDNlF1bUV0bzFjekJKTHpnb2FJd0dXRzRiSlRSMWY2cFplaXJucG9kUUVYSzgyeTlnOQ?oc=5"
     }
    ]
   },
@@ -5892,6 +6551,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 185,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Natacha_Polony_Cannes_2015.jpg",
@@ -5948,6 +6608,13 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": {
+    "nombre": 300,
+    "qui": "Natacha Polony (« en train d'atteindre les 300 »)",
+    "citation_exacte": "La journaliste et essayiste Natacha Polony affirme, dimanche 6 décembre, être \"en train d'atteindre les 300 parrainages\"",
+    "source_url": "https://www.franceinfo.fr/elections/presidentielle-2027-suivez-la-journee-du-dimanche-6-decembre-marquee-par-les-meetings-de-raphael-glucksmann-a-paris-et-de-fabien-roussel-a-avion_8316843.html",
+    "date_source": "2026-12-06"
+   },
    "axes": [
     {
      "candidat_id": "cand_18",
@@ -6229,6 +6896,60 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOd0VhZXJfcVZoVXZ4a01QeEhWWHhPRGFycGMyUVpxS0tUQkJKeThvSHNac2ZEY2pKRlFwVnMwSk1sclR2U3FWWnVDUVhtcS1OWkdrampVZ09OVjRPSmEydEdDeWlFTGFqUUpSX2ltOXBWSlpzUFNJR3Q4TFNkTElwek1oZ0NJcjFIU3c3TGU2WXA1WUgzdzlqVEM5MjBYUEk0LUJiMG4zckstRGthWVJmV2RVSGVtdjdOUkwyeVc5R3hpVlVJT3EtNWxiVy1zV3QyTGtrMC0wWXNlY0tBZE5EWmFkOG1LeDJadEJzS09sTERITkx3ZFVaU1BwU2RrRjMxSF9kNW1zQ2Z0Z0lkVTdiMVVXdDZJZ0o2WmlmdDFtMnpSdGtpRkYw?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-11-27",
+     "titre": "Présidentielle 2027 : Natacha Polony choisit la Nièvre, ancien fief de Mitterrand, pour son premier déplacement de campagne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "France 3 Régions",
+     "source_url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOTk1KdXA2aDUtRjZpM3AteHBPanFBQlhaclZHVFhkOVlaWHVuX3R5YUhpV2hMY2JNQ3UxOUJqbXBfVERZdGNkcEVKYnRhWk53MnVOTkg1WkR1TlBZTHB4S3hrak45SFlIYUNOV0dXYzRWb2JxNkhsQ1Fmejd4My1VY3V2REFuSXdDUnNjNTZWRWE4eVlJeHFMLWloZWt0STBSMkkxZnlIQzVVSlhmYkE4VnpiT3kyM2NnbVVPd0NrM2RraS01bUJwTEFHUVQ2U1BYZHl1eDMtZ3h5MVBmcFhLNGRraTVJRTNwcjlzRXRySnNjRnBIcklLUHdGOF9fTE12RngwZVVn?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-06",
+     "titre": "Présidentielle 2027 : «Notre jeunesse a été abandonnée», déplore Natacha Polony",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxQbXVRRmozVENIRTU5TDdsR1RlMkVKQ1dHTUczNlp4Y1RxTFp5VElGd3N1RWZQdWxIQ0RRWVdyMHVaVWRZdGhHZVdVQTMzWnNTY2EwY0xtU3p0a1puN05RMW9OOElqcjRWdllZN2wwSXFYUmdOeHhObThtc0hhdENEYzVqVGp5eEx4ZFEyX3ZfSFRZTmFwODNESE9DVlRfVUYxLWZsRUhBX1NOWUNvZnpVVU9yMGlsdDNseXdEdlVsX043azFsbGFKUi1kQ09RMjRIX1JEdFhhbEw4dTlJUUZzNDEtYW5iekRxM2hrSERkd0xacGhreXQ1T2hxMW41UF9KUnpLOE85a2szMzJpZjBoNmdTbnlIQTVRcjh0Q0FKTjFxUEVJVG1CUEhJRG5CTDFLbE1n?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Hausse du salaire net, suppression du bac, fonds souverain… Natacha Polony dévoile ses mesures phares pour la présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxPVEpxTEFzRVJtMDU1cDVmWi1nTEc4STBRWGdYcDZMOUVYNzE2dUlCcnFyRk1LaFZoTmVoREZUakprOHNyMlFjM2k5dW53Ri1RWmdBMkU1LWttbnFYeHZfZjkyQVQtUHkxWmw2QmZka0dNY3BQNGRJMWRqZ1F2RWk4aVZTSW12cjExNm1SV2pESEZLQ2h3S2RZUDM5SzFoamJncnZ3Q3ptR2hwUmFqZlRiNVBmM2puaE9oMFYtVDFrSm5OaEU2ZUhHS2tReldLR1FIdDE0bjE0TGJqYTVfcUxnbmlHOHdSTUN1S2dMbmUxU1c3MnB6dzMwcV9BT3lZUkFVWkg5VTNzOTNrZGFmX2gwSm56WGl1NEhXRlNKVjFqTkJSd0s1RDRrMFotdlhmM0FoN1NGYW9rcWtsSjM4b21YRg?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027. « Avec elle, c’est une autre perspective » : le comité de soutien à la candidate Natacha Polony officiellement lancé en Charente-Maritime",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxQbjNiNmxSSXBMZ29STkNLbzFpaDU2RTZyOEVZS3hKVURwZ2Nxamh3cUNIeU96bVN5LTZENE1IeC1uZ3ZsZTZDT0FHczBWSG1QMjR5aU81eld1WXdJZHo3R252ZEFpbWJiemZrd2VFLWdLUnFWeDZhd1ZxeWZpRGdhb3BSc1FfNHlEZ2lJN2JadU5HaWVsMGlTNXlibW5rMDZubi1VR2NGdnhlT0c4U29PYVJiNFQxZ3ZFZnE2MFI1SVowcUtYN1Mweml2T04xWm5jV1RSeC1rS1F5NTdwZ1QtNHg1ajRfUmtNeUU2YTlPa2xEXzFIY2JQWTN4SXZ4TGg0eDhqOGpmVENJODNuTUpia1BHTk1EVEVqTzF6T2Nlck1PZUxJb19NWU8tVm9ibHVQc1I5QQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : Natacha Polony tient son premier meeting à Paris",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNR1dmR2hNN091cFh6NUNGNVNsamdpck5zV3hlRTNSeTZueWhGNndGMVFRbFhJRXRYdjQ3NDNuRGJMY1N5V19uVjFOQ0M3SnZhaFNuN19xdTFNYjI1MzBGbS0zR3dtVXppS01vckxldTBVN2ktamJWV0RPb3BNLUQ1YkZJUDIzTkpLTWxIcGRGT0wtMGFBOThxZjZNYlpoT1lyc1VNSENKRHdJMTliOVpNOUtR?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-07",
+     "titre": "Natacha Polony présidentielle 2027 : programme, sondages et actualité",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Hémicycle",
+     "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1BMEdwWm1CRDZxdURZX3kwTllLdHBEWnVabFQ5NU85a0dFTjBZUWRtM0Y3YjZpNkhwQVc5Tm02VmJzNjlhY1dfOXY3TmxNWXA1RkxMZUlCaTBkbTA?oc=5"
     }
    ]
   },
@@ -6244,6 +6965,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 86,
    "tempsParole": 175,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Delphine_Batho_(cropped).png",
@@ -6263,6 +6985,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_19",
@@ -6523,6 +7246,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 130,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Florian_Philippot_(A)_(cropped).JPG",
@@ -6542,6 +7266,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_20",
@@ -6769,6 +7494,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Club de Mediapart",
      "source_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB4amhrRW1rQ3ZQNzdtcUJuNTF4MHBxcHNRMkdwVF9yT1VhUnFnWmRTUjlIWGRhcjZKTHhUY3NPSVJxV1NHOE9IQ1U0VTEtVV9SdldNaWJ3ckdVeFRFSE5nWUUtTG1WaHVYUllHdVloaHZaQXBJUHdN?oc=5"
+    },
+    {
+     "candidat_id": "cand_20",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Présidentielle 2027 : «La droite doit se mettre le plus vite possible derrière David Lisnard», plaide George Fenech",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcDM3SVh6Zzg2SVRfd0hrM1JoVGZFM3E1TVcwRUtRY0RfcWVXbjhNOE1RaFEzQm1BY3VrSG5taDVsR3FEMHk1N2VRNmtkYldTTTRfSHY3UzkwSEVuWjRxelVNMTlzZjZwMG9XRU91Y19MZXhUT3VuWTNCc0pLRHMwLUl5WWZzc21xZG5uc21BVGQzWG5TTE5NV1pNVTdjQzI5V3F5V2QzRk9UX1FUaHB5dDR2aFhRM2QxYlY2Sg?oc=5"
     }
    ]
   },
@@ -6784,6 +7518,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 120,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Fran%C3%A7ois_ASSELINEAU.jpg",
@@ -6822,6 +7557,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "Collecte non ouverte (fév. 2027)",
+   "parrainagesAnnonce": null,
    "axes": [
     {
      "candidat_id": "cand_21",
@@ -7073,6 +7809,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Olivier_Becht_2023_(cropped).jpg",
@@ -7092,6 +7829,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7139,6 +7877,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Sylvain_Durif,_sur_une_aire_d'autoroute,_en_2013.png",
@@ -7158,6 +7897,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7190,6 +7930,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Actu.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOdzBhMEdGanQtSmc3XzhzQmhHNDlwSk1xSV9nODA1RWFtNnJRaXc1SEhQamdvbVRMY1B6dDVuUG96X2FtZmQ2c3FJNFFocXVfOTBGdmc3SncxZFdLbkVmR3Jsem5iZzdRZ2F0alhydWpTZThRZHM2azN1cmpxT1dMWUdJM3BydkdJLWJLVVZCbmpQN2RrQTd1WlNtMXJaTlZ1S3ZMSGF1Y0g0RzZCcXpZMTZBY0RWX1dGWElSMFYwano1ZU85cEFhLTFQNEFNUHJsamJLY0NheFZaY3FNUnRvUk9pZ291NW0tU1VJVTJyZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "Présidentielle 2027 : après avoir observé des \"vaisseaux extraterrestres\" depuis l’autoroute, Sylvain Durif affirme avoir vu la Vierge dans l’Aude",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPU005UXhRdlpZaXYwSHFLNS1uby13Q2dxN1JSNWs1czhMbllmcXk0NmJVXzBNSXlyQk5TeTN3UFRIam5PdTRCcE9pWDc2R0RyU1JfamVBNDRQRVVGS1ZubmE4cGVGbU5DOWthLW1WN1lnRnVDRGd6MVZjbDM0WUlsbGd1UFNHNFotX2wyaXd0UmVNczJWVmdWbGpndExiZVdQNDBXelFYZ3k5bm5tc3FmMHJnU254Q3ZBQkFRZTgwM0NsUjlwandmM28xbzlwZEhfZDB3UElUYTFJemhTcVRSRDNkRWlpXzVYUFZxZHFMd2UwWXZ5d1I4M1hBWUc0UUN0LUUtMS1mOUtZZkxEYUFWMTBubEI0SE0?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "« Je vois une grande lumière blanche avec du bleuté à l’intérieur » : le candidat à la présidentielle Sylvain Durif affirme avoir vu la Vierge",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Nice-Matin",
+     "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOY2w3RXJhSWliRVQ5TlltWlUycEU4em5xbi1md2Jkc0IycVVaV09wU0NOYTduUFlJSkdlMi1wa0dVREp0RHRUczktMlcwT3Y5YXV6RWJtS3Y1X2RuZHNLbHh6b2ZpTTNQdm5LNDJQYy13YXllOWx6Zm9FVUw1SDB1QWc3YzdHOHNGOGRSWXZKWnlZTXg3MFVKTGZMODlXd2piUVpXeXg0bmstYWtxMlUtOVVZVHQ1dHdVaEtZcnE1dzdrZHNoNk1qYWxuOWNkc3FCajVVbW5LMERkMzcyVHMxMHFkVnJOU3VYUmRwUTRqd19ZRkNlazdfU1FfSkZaazNnaGYxZnRyQnVXYS1sNjNNUXg2ODEtMjA?oc=5"
     }
    ]
   },
@@ -7205,6 +7963,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Anasse_Kazib,_décembre_2021.jpg",
@@ -7224,6 +7983,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7256,6 +8016,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Revolution Permanente",
      "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPem52ekhOZDBtYTdNTFdDQndCVVk5el9UV1BSc3FHdjFSaGhZOXlVOXhCbnZWRXA4STZHZG5iME9PTjcxNXFXMWpVaVh6NndWYmdSamoxWUlHUXFwWVJhN3V6cVlaR3YtSllUbU9VdVdiMXpYaEJTRFpoSTNtTk5IUjFmOWQ3NDZvWmN4cFhFWmJmNGJRQ2xsYllVeVdMY3FSMnVQcFBpUTg2V0JfR0c4WER4US0zUEJCVEtRenBHVzl6ZFpDNDJ4LTRxT3NIeWPSAdcBQVVfeXFMUEN2dFZ4U3dpQnlhdmI1YmV4ZUluX3ZHNHlESWZpa1Fja1A4ODdrRkRHcmFrVlpaTGQzbk91cG1maEcyN1N3WTl4UldLNEJ5d3hyVTc3bGx2bHdZektKcW9DQ3BSWTZvbnFJMFd4cG9tSEpnOTZZZl84SVZraVA5c0toYlJjZDJzUjZsRzFUM3YzTWdUeU05TjhHUG55c3d5aF9nTEpnckxjVzRfWG9lcDlSemlVOHBpeXdHOXdEUHhJN2R2R1VIN01VU2wwelNuWWs4WmlfMUU?oc=5"
+    },
+    {
+     "candidat_id": "cand_24",
+     "type": "Veille presse",
+     "date": "2026-12-06",
+     "titre": "ANASSE KAZIB à TOULOUSE, pour porter une candidature OUVRIÈRE et RÉVOLUTIONNAIRE en 2027 !",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Revolution Permanente",
+     "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPOF9scVRZU2NYWXExSHZzSEwyWkdDOUp3ZWdwdVJuT3lqNHhiaEV4RjRtMHp4Si1YRnlSUVlKN3NuaFZGVFhhZlktd3FRZklUZnhrSUozT1d4VU1wRUllR3BKSVA5cnliWTFzTHVZeVZyT0N6V21PV05rMm5DY0E2TUNsYmR1cmRwdU9NS2xQclJ1T0R5cnVfc0VkX3lMYjc4bTRTNlBVMTdTeEJBSGMyNER4d1RFLWtzbnNVODVaUUvSAcgBQVVfeXFMUGtLUjluaXh2bk0xWjBicjdKMGtEME1LeGpxanlEMHViMlQ2QXZvU1ZCQkUyd2ZlMG1BVnBTVzQ3ZHVBelE3Z0lOWlBxZkJKQ2hnSWFjUW5hRFRzSU1oQW9fNnZQUENuWGhtRWtCZnhfNGlmY2lDYTRNSEJ2TDhpWVRUSzZHUjhXZWk1OWVWemFDdXcyM0VWd3NoOFF5MTlqQm54OFIzQkExOHd0bjZjMUswSGVnN2g3bzcydzBFai0wM1I4X0ZiVTQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_24",
+     "type": "Veille presse",
+     "date": "2026-12-09",
+     "titre": "« Un budget 2027 contre les retraites, la Sécu et les services publics » : billet d'Anasse Kazib",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Revolution Permanente",
+     "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRWYydXlFcmd2TkJReFRiQldJcmRac2NVeGdyejgyckV4R1lNeEhieFVtRFZsQzRLR2dlNzVqMGF6WHI3Y1ZaLUg3cWprcmh5MHJWc2xkYzk4OE84QmpRWkUzZzViXzlGMnlWXzY0U2RDakh2RDd3dUx3RGdzTGNDcnRJaExGYUY1ZTZJa3JXQ2lxQmNQZ0pIaHJPVVRQMWtqRnRKeUZxaDZsaGdacWZWM0hsQjZNSUxzN2FyM051NkJhd2vSAcsBQVVfeXFMT19zd1k1RHhZenJSQ2ZldnFWYThmTEhuRkkwaDFCRTNobk5ES1hYcmFtWGxHd29XMUpMaThzaGw1aEVublF6d3A1LWp1QXFuOXRROFpUUDJKNms4dlR2ZUYxTnJEcWxvXzhVaXp1dm9YQkZ2Wmt4LXRnbGZsN0R3WkJOUUh6eGN5ODg4QU9adEVXTmJfTGkyclMxR21hNHZZLVRnNDRzWVhVTDdkY04tYkZwUWRlQVdoc2xvRWVMTXNWVjdvbjRGN1NrM1k?oc=5"
     }
    ]
   },
@@ -7271,6 +8049,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "",
@@ -7290,6 +8069,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7337,6 +8117,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Lalanne_2021_(cropped).jpg",
@@ -7356,6 +8137,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7388,6 +8170,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMixgJBVV95cUxQRURCeEloLWVkYTJSelQwZU5TMkdlVUVicVhTOEluNHVPWGN2OGljYVpIaGJ3YUh2OVpSdGJrYTNmYjJTQ3V3U0hQb09JaFBXMU96RVRVT2lvYklqM1NZenZKZXJfQk5ERW5KQUZaN2F5TFFMQzBVMFFmQVdKSTJESmZkdWMwVDZyMVlFQi1fZDJvMkVRQmtvT0x3eXV6OTNYY2tzcGVZMGJneFRERE5MbDVVRnV6MUp6b19TejdTejFnWF9HUlkxWUQ1RzF5UUhxeFlmU2xjOGowdXBhUmVFcTBWRnVWSjNzQmtLX0FvYnlwYnRiTVp2WmRMc1BWWGEtYWZSR3VhZ3hlbXJ0OTVwNnp4R0ZfaFVvbmpORW54bS1wMnN5VTF3NjlqZGxvY3hIQ29ZWTR0VUZLcWJqNmk1NGdsT3dRUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_26",
+     "type": "Veille presse",
+     "date": "2026-11-27",
+     "titre": "Présidentielle 2027 : Ils assurent une tournée partout en France... Le candidat Francis Lalanne et son soutien Dieudonné interdits dans les Pyrénées-Orientales",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Indépendant",
+     "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNcE1ibUoxbUJGalByeVV3RW04cnlKUEhELXRqQ0haVlk2Q0dZbFg5ZF94UzIxMEJJellpUFJYbXNZWXkwN3A1WHNTbS1xbWUzRE5NbXVGVFJLeGZIVHFRUzNNRjNDZ2tVMUUwcG53WUZ5NTFkQkplckFIRVFKa2RwelNOcVVGYnM4NTJLSngySHRXLXgyZGo4ODFDelNCTXZiUEFTNHhJdVVBeWd3ZzVGOHJ6S2lEMFdfVDAzdkx2Z0hscHR3OTdtbHlYRmdDVnNldWptNldRRG1zeTBpYlZfS2JobzJPc0R1SlFVQmJJQWtyempobFpabld4Wno0Vm1sWEV1TnUyRWh5aG8wd1ZQelVMdGUzOWxWUHlQMjJOeUQ?oc=5"
     }
    ]
   },
@@ -7403,6 +8194,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "",
@@ -7422,6 +8214,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7454,6 +8247,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNVlB2cFg5WU9zM3hrbHZmRjZOcUEzYXprVk5aQlNwVXlXeUZQWXRQcmdwNDZPUl9BNUh0UE1xRkNVZkQ2ZlV0SVF1bnVscnZodEtVaFhVTHl2cW9GTldtNDdZT0xfYnNIbkljLUEweGpjWEVXWVZJRnkwR1dmVExNM1dzUGREZ0Njc2RtOHlLcFU4MDRod2tXbk4wTGhTSzdXRXVDNDI5U0R4MnFvVC10TG5LNVUyS05nN3drWUJLVzYwc3JwTE1STTRsNjNjNDdCNUpaRVNxRG12ZDE4b2hMZ3hrU3FmQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_27",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Le bien-être animal dans la course à l'Élysée avec la candidate du Parti animaliste Mira Markovic",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "La Provence",
+     "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQTXpYLUFiYmtWQnZTMVgxdk5uNlBvcEY0Vlc4T2xZNENrX0gwUno4bjVhMzlwTDNfb0JwN3V0LVFSVjlUTTNJbTFaMzZ2UmRNU1pSOFdUTk16UUsyNTc1cU5GZmZkNFlFLUMzSnM0Yjk2VHpJcTg5YW1TTHpiRW9fNzNHYks4UmVXWmRpdl85Ukh6QkNRbEFVTllVYjc0ekkyY1RVcTMydkhKVUtXSHZMZ1dNYl9lQ0wwNU8xMDBTMVJoc1R6aE5aYUFRQW4tTWwzYTU4eW9XX3V4ZHpRM0sxWWVuZTE4ZmJfV3pINDZPeHp3RVZF?oc=5"
     }
    ]
   },
@@ -7469,6 +8271,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "",
@@ -7488,6 +8291,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7520,6 +8324,42 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPbDd1dmxZaklnZ2ZiZ2ZVQkxCNEMtUFZhY3JFUzVPTktHU3Y1WS1hRng3T2I2amlIamkwZ01OUHFYLXJMWDd2UXBhX0FYWWw0dzhOWjZpLUVvdnZFRGktblVlWFduaEtLdzJsZ3hQb2lqLXh5MkExWDBRZzVuM01xRno1WFBicWstbXZPSWhkWV9RTWlVclhZOUNHZ3ZFRVQ0RGRWNjdTTlVLOFhEcXBLVy1YTVFtbjhxejA1a1FVb3RfNUYtYlpLTURWZ2dtX3haQ1lRUlZDOTRieTVPdUV4bEwwd0lBLXlxX25Mb3JDQS0zWnl5ci12SDREYWt3NGpCdFJBOHBTTHc?oc=5"
+    },
+    {
+     "candidat_id": "cand_28",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Benoît veut devenir président : sa campagne originale lui ouvre la porte des mairies",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Actu.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNRlZLUjVvMlZlNGVwRDdTS0RrWElhS25Xb0ctcHBxa2UwUjlULTRCOU5MVmQweWxqb0N0NFpGbElKNmNQeXRRZ21OTXN1WUFhcDBLWE1kTm5GN3RVdFNScC1Sc1FZdFpjU2x0UFZITk5KYzU2ZnBDOHpVVlk3OHVOS2FKekNQanJHYVVCandZRXk3MjJvZTdJUnBTWWhkSjBybHBienFsWHpZbWZTdGJkS21LeHlOdGVsV1ZJNlhrSjBOY3NJMGR4dkNvUlRNWmQyLXc?oc=5"
+    },
+    {
+     "candidat_id": "cand_28",
+     "type": "Veille presse",
+     "date": "2026-09-22",
+     "titre": "VIDEO. Benoît Mathieu : 12 000 km à vélo pour devenir président - Stade 2 la quotidienne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "France TV",
+     "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQeDVZS1BZdWJBMkxHamJhOUF6M2VrWXdpWXJzdjNQUTJQdmpETnZiN09uTUp6eG9MdTEwT2pHOHBpeGZmbzVGaUlBSlozb3RvZnF3akI2am5Kbmp1aUd4SFNkM3RwcGFvNTMtUUhIM0llODRLaktra3JKenIyNTZ6YTFPUlZvOFpxLU1MUzMxYzB1T1I4cTRXQl85dEoydG1Xd3lJcWZuLWsyTFhhT2ZNUzZSeEVBZ2lLZzVrOFVR?oc=5"
+    },
+    {
+     "candidat_id": "cand_28",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Présidentielle 2027 : ce candidat qui sillonne la France en quête de parrainages",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "le-littoral.com",
+     "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdklxTGFiUVZ6QjJWSlFtc3dmOGs1bWlJbkNlRE5kWWdSZFRLWWJieGdFRVBOanFWQzdvUE5lZkowZEZOaURKaEhFR2gzT3RoSks2Yk9VYkJYQzZYUlg5bXowSDFfeTdTT2dmdjFvWllGYVRHU0hvYkRab3ZncmU1clFLOHZ6Q2hNT21vMzFrN0k1R1dWMVdwcEJNQS12M3k1YXU0YmxBRE10VWx3RkhuWXlERHhqQWVsNUNvZkJJSQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_28",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Charente-Maritime. Présidentielle 2027 : ce candidat qui sillonne la France en quête de parrainages",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "le-littoral.com",
+     "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQWUZoZ1BWQWVKTTNSelZNcC1Yd1J3MU5sc0ZFV0kxc1o4WW5QRUNCcmdjYTkzNEhGRE0yRURRbDBvRmg5V0Y5bHhpNzd0dFU0VHBnSTJTZXhOV3BkdTJJTHJCWGJmRGUyeHVBWG9yMng3OG1EdjFhTDdiajVWdWdTUklhVnBHQVFjUXQyaDR5dVpoTWwyUjFEeklCMnVtNlZhVi1HS3RlX2xINjF0ckxJNUU1LTJWMDFVcEhrSElhRENLMEU4b3Q0Y0h1NDB2c1RfOWJtMjNlRQ?oc=5"
     }
    ]
   },
@@ -7535,6 +8375,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "",
@@ -7554,6 +8395,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7601,6 +8443,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "",
@@ -7620,6 +8463,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7667,6 +8511,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/GPlatret.jpg",
@@ -7686,6 +8531,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -7709,6 +8555,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOUWJ2MzFRX0dhNkdGMHBLQUdLSVNfUjlRc1FOVEk2ZkxzQS1JWHdzUFdTTTliRnhJWEVsaWxvN0hITVVvT2pGYkNWOWFaczBLVGpEbjBVQk5xcnppRU05cGRDQms0WXB3WWp0U3BEam1TTllSMEpFa1BQMEFpZ1dxTzVuRkZkeHZidWJWa0hrUnpuMGpvSFloQzhpbzBTdTMzd1pJT0tHSTFBX0xsU21SU0JYTjNnaTZYeEpiZkhsWnppT2phcndfSTJ5bV9vMlYyOHd2UUlxZXZTV3F4d2t1aVV1emt5aGtBbXdoX2xZZ3FhTFZXT01nNWxEX2xVMXVzNEFVR1ZNb0RYUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_31",
+     "type": "Veille presse",
+     "date": "2026-10-09",
+     "titre": "Présidentielle 2027 : le très droitier Gilles Platret présente sa candidature et embouteille son espace politique",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQaElQczFiZjUxQmhtLTF1bjRPV0NEU2NnUFYtZVhkVWxncUQ0WFZwczJaRzdkd0NSb05BSnVyNjdZbDlrQ1pPazQzRWtDWHY5dFgtdkx3TWVuWjNVaURlV0JoZGxEMmVMZzU5NXg0MmRGWjBodnRfRnlwMWpqekpVYTJjVkFHM2ZMR3IxUmNkbzZxTDNXT2E3SWxnUjZkWS1zdUpkeWhnVGRaUDM3bjVwZFlLbTg4QkRtNmdpSEhWRTlyckZndDlxbGlZTm9hNXVfX1d6R2RLblJ0RjZkVnJBNVBzQ1pPNHh2M3BmYW5KZm9KdWdiTjV2bjh3RXBEMVpTMVJaWG5wc3ltS0g0WTJrci1tdTJrMGtBLWtaVUZHMA?oc=5"
     }
    ]
   },
@@ -7724,6 +8579,7 @@
    "hatvpUrl": "https://www.hatvp.fr",
    "hatvpQualite": "",
    "patrimoineDeclare": "",
+   "patrimoine": null,
    "assiduite": 0,
    "tempsParole": 0,
    "photoUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Erwan-rohou-2026.jpg",
@@ -7743,6 +8599,7 @@
    "nbDepartements": 0,
    "maxParDepartement": 0,
    "parrainagesStatut": "",
+   "parrainagesAnnonce": null,
    "axes": [],
    "axesEtendus": null,
    "solde": null,
@@ -8590,15 +9447,15 @@
   {
    "question_id": "Q06",
    "axe": "Economie",
-   "theme": "Entreprises publiques",
-   "intitule": "Place de l'État dans les entreprises stratégiques (énergie, transports, autoroutes)",
+   "theme": "Énergie",
+   "intitule": "Statut d'EDF et du marché de l'électricité",
    "options": [
-    "Privatisations supplémentaires",
-    "Statu quo",
-    "Nationalisations ou renationalisations"
+    "Davantage de concurrence ou de privatisation",
+    "Statu quo (EDF publique, marché ouvert)",
+    "Monopole public (EDF seule à produire et distribuer)"
    ],
-   "enjeu": "La part de l'État au capital des entreprises de réseau détermine leur mode de gestion et de tarification.",
-   "date_maj": "2026-12-08"
+   "enjeu": "EDF appartient à 100 % à l'État, mais la production et la vente d'électricité sont ouvertes à la concurrence en application des règles européennes.",
+   "date_maj": "2026-12-09"
   },
   {
    "question_id": "Q07",
@@ -8695,14 +9552,14 @@
    "question_id": "Q14",
    "axe": "Ecologie",
    "theme": "Climat",
-   "intitule": "Objectifs climatiques européens (Pacte vert, neutralité carbone 2050)",
+   "intitule": "Objectif de neutralité carbone en 2050",
    "options": [
-    "Remettre en cause",
-    "Maintenir",
-    "Renforcer ou accélérer"
+    "Abandonner ou repousser",
+    "Maintenir 2050",
+    "Avancer l'échéance"
    ],
-   "enjeu": "Les objectifs européens de réduction des émissions encadrent les politiques nationales.",
-   "date_maj": "2026-12-08"
+   "enjeu": "La France et l'Union européenne visent la neutralité carbone (émissions nettes nulles) en 2050.",
+   "date_maj": "2026-12-09"
   },
   {
    "question_id": "Q15",
@@ -8967,14 +9824,66 @@
    "question_id": "Q35",
    "axe": "Sante_Education",
    "theme": "École",
-   "intitule": "Effectifs et rémunération des enseignants",
+   "intitule": "Salaires des enseignants",
    "options": [
     "Stabiliser",
-    "Revaloriser les salaires",
-    "Revaloriser et recruter massivement"
+    "Revaloriser"
    ],
-   "enjeu": "La rémunération et le recrutement des enseignants influent sur l'attractivité du métier et l'encadrement des élèves.",
-   "date_maj": "2026-12-08"
+   "enjeu": "La rémunération des enseignants influe sur l'attractivité du métier et sur le recrutement.",
+   "date_maj": "2026-12-09"
+  },
+  {
+   "question_id": "Q36",
+   "axe": "Economie",
+   "theme": "Entreprises publiques",
+   "intitule": "Autoroutes",
+   "options": [
+    "Prolonger ou renouveler les concessions privées",
+    "Remettre en concurrence à l'échéance des concessions",
+    "Nationaliser les autoroutes"
+   ],
+   "enjeu": "La plupart des autoroutes sont exploitées par des sociétés privées concessionnaires ; les principales concessions arrivent à échéance entre 2031 et 2036.",
+   "date_maj": "2026-12-09"
+  },
+  {
+   "question_id": "Q37",
+   "axe": "Economie",
+   "theme": "Entreprises publiques",
+   "intitule": "Nationalisations d'entreprises (hors EDF et autoroutes)",
+   "options": [
+    "Privatisations supplémentaires",
+    "Statu quo",
+    "Nationalisations"
+   ],
+   "enjeu": "L'État détient des participations dans plusieurs entreprises (transports, défense, industrie) ; certains proposent d'en céder, d'autres de nationaliser.",
+   "date_maj": "2026-12-09"
+  },
+  {
+   "question_id": "Q38",
+   "axe": "Europe",
+   "theme": "Environnement",
+   "intitule": "Pacte vert européen (normes environnementales de l'UE)",
+   "options": [
+    "Abroger",
+    "Suspendre ou alléger",
+    "Maintenir",
+    "Renforcer"
+   ],
+   "enjeu": "Le Pacte vert regroupe les règlements et directives européens visant la neutralité carbone (énergie, industrie, agriculture, transports).",
+   "date_maj": "2026-12-09"
+  },
+  {
+   "question_id": "Q39",
+   "axe": "Sante_Education",
+   "theme": "École",
+   "intitule": "Nombre d'enseignants",
+   "options": [
+    "Réduire les effectifs",
+    "Stabiliser",
+    "Recruter massivement"
+   ],
+   "enjeu": "Le nombre de postes d'enseignants détermine la taille des classes ; la baisse de la natalité réduit le nombre d'élèves.",
+   "date_maj": "2026-12-09"
   }
  ],
  "positions": [
@@ -9304,7 +10213,7 @@
   },
   {
    "candidat_id": "cand_02",
-   "question_id": "Q35",
+   "question_id": "Q39",
    "position_index": 3,
    "position_libelle": "19 élèves par classe en moyenne, recrutement de 160 000 enseignants",
    "citation_exacte": "Pour y parvenir, Jean-Luc Mélenchon prévoit le recrutement de 160 000 enseignants.",
@@ -9558,7 +10467,7 @@
    "candidat_id": "cand_04",
    "question_id": "Q35",
    "position_index": 2,
-   "position_libelle": "#ERROR!",
+   "position_libelle": "Salaires des enseignants augmentés de 10 %, jusqu'à 25 % selon la carrière",
    "citation_exacte": "Le candidat de Place publique a annoncé vouloir augmenter tous les enseignants de 10 %, avec une progression pouvant atteindre 25 % en fonction de la carrière",
    "source_url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-proposent-les-candidats-pour-lecole",
    "date_source": "2026-08-31",
@@ -9988,7 +10897,7 @@
   },
   {
    "candidat_id": "cand_08",
-   "question_id": "Q14",
+   "question_id": "Q38",
    "position_index": 1,
    "position_libelle": "Abroger toutes les directives et règlements du Pacte vert",
    "citation_exacte": "Abroger toutes les directives et règlements du Pacte vert.",
@@ -10072,7 +10981,7 @@
   },
   {
    "candidat_id": "cand_10",
-   "question_id": "Q06",
+   "question_id": "Q36",
    "position_index": 3,
    "position_libelle": "Nationaliser les autoroutes",
    "citation_exacte": "Nationaliser les autoroutes",
@@ -10804,7 +11713,7 @@
   },
   {
    "candidat_id": "cand_21",
-   "question_id": "Q06",
+   "question_id": "Q37",
    "position_index": 3,
    "position_libelle": "Renationaliser de grandes entreprises de service public (programme 2022)",
    "citation_exacte": "Nous renationaliserons ou cesserons le processus de privatisation rampante",
@@ -10852,7 +11761,7 @@
   },
   {
    "candidat_id": "cand_17",
-   "question_id": "Q06",
+   "question_id": "Q37",
    "position_index": 3,
    "position_libelle": "Expropriation sans indemnité des actionnaires, à commencer par l'industrie pétrolière et de l'armement",
    "citation_exacte": "Expropriation sans indemnité ni rachat de leurs actionnaires en commençant par ceux de l’industrie pétrolière",
@@ -10861,6 +11770,642 @@
    "niveau_preuve": "Brochure de Lutte ouvrière (été 2026, candidature de Nathalie Arthaud)",
    "statut_verification": "à relire (extraction assistée)",
    "date_saisie": "2026-12-08"
+  },
+  {
+   "candidat_id": "cand_07",
+   "question_id": "Q12",
+   "position_index": 3,
+   "position_libelle": "Construire de nouveaux réacteurs",
+   "citation_exacte": "Bruno Retailleau souhaite également construire de nouveaux réacteurs.",
+   "source_url": "https://www.franceinfo.fr/environnement/energie/nucleaire/construire-de-nouveaux-reacteurs-prolonger-la-duree-de-vie-des-centrales-que-proposent-les-candidats-a-la-presidentielle-sur-le-nucleaire_8318088.html",
+   "date_source": "2026-12-08",
+   "niveau_preuve": "Article de presse comparatif (franceinfo) sur le nucléaire",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q07",
+   "position_index": 2,
+   "position_libelle": "Retour à 62 ans (objectif ultérieur affiché : 60 ans)",
+   "citation_exacte": "On revient mécaniquement à 62 ans en un trait de plume",
+   "source_url": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/changement-de-systeme-passage-a-60-ou-a-65-ans-capitalisation-que-proposent-les-principaux-candidats-a-l-election-presidentielle-pour-les-retraites_8215784.html",
+   "date_source": "2026-09-30",
+   "niveau_preuve": "Article de presse comparatif (franceinfo) sur les retraites — citation de la candidate",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_08",
+   "question_id": "Q07",
+   "position_index": 3,
+   "position_libelle": "Repousser l'âge légal à 64 voire 65 ans",
+   "citation_exacte": "propose de repousser l'âge légal de départ à la retraite à « 64 voire 65 ans »",
+   "source_url": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/changement-de-systeme-passage-a-60-ou-a-65-ans-capitalisation-que-proposent-les-principaux-candidats-a-l-election-presidentielle-pour-les-retraites_8215784.html",
+   "date_source": "2026-09-30",
+   "niveau_preuve": "Article de presse comparatif (franceinfo) sur les retraites",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_08",
+   "question_id": "Q08",
+   "position_index": 2,
+   "position_libelle": "Favorable à une part de capitalisation",
+   "citation_exacte": "L'ancien polémiste se dit également favorable à un système par « capitalisation »",
+   "source_url": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/changement-de-systeme-passage-a-60-ou-a-65-ans-capitalisation-que-proposent-les-principaux-candidats-a-l-election-presidentielle-pour-les-retraites_8215784.html",
+   "date_source": "2026-09-30",
+   "niveau_preuve": "Article de presse comparatif (franceinfo) sur les retraites",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_06",
+   "question_id": "Q23",
+   "position_index": 4,
+   "position_libelle": "Un « saut fédéral » européen autour d'un noyau de pays volontaires",
+   "citation_exacte": "Le projet repose sur \"un saut fédéral économique, technologique et écologique\"",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/",
+   "date_source": "2026-12-03",
+   "niveau_preuve": "Article Toute l'Europe (série « Programmes de la présidentielle 2027 »)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_07",
+   "question_id": "Q23",
+   "position_index": 2,
+   "position_libelle": "Rester dans l'UE en reprenant la main face à certaines règles européennes",
+   "citation_exacte": "redonner la main à la France face à certaines règles européennes, sans renoncer à l'Union",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/",
+   "date_source": "2026-12-04",
+   "niveau_preuve": "Article Toute l'Europe (série « Programmes de la présidentielle 2027 »)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_01",
+   "question_id": "Q23",
+   "position_index": 2,
+   "position_libelle": "Rester dans l'UE en changeant profondément son orientation (« Europe des nations »)",
+   "citation_exacte": "Marine Le Pen ne propose pas de sortir de l'Union européenne, mais de modifier profondément son orientation politique",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-nations-de-marine-le-pen/",
+   "date_source": "2026-12-09",
+   "niveau_preuve": "Article Toute l'Europe (série « Programmes de la présidentielle 2027 »)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_02",
+   "question_id": "Q25",
+   "position_index": 2,
+   "position_libelle": "Rester dans la zone euro",
+   "citation_exacte": "Avec nous, la France ne sortira ni de l'Union, ni de la zone euro",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/",
+   "date_source": "2026-12-02",
+   "niveau_preuve": "Article Toute l'Europe (série « Programmes de la présidentielle 2027 ») — citation du programme",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_11",
+   "question_id": "Q03",
+   "position_index": 1,
+   "position_libelle": "Dépenser moins et réinjecter mieux",
+   "citation_exacte": "Le champion olympique estime que l'on doit \"savoir dépenser moins et réinjecter mieux\".",
+   "source_url": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+   "date_source": "2026-11-10",
+   "niveau_preuve": "Article de presse (LCP) sur les propositions du candidat",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_04",
+   "question_id": "Q07",
+   "position_index": 2,
+   "position_libelle": "Retour de l'âge légal de départ à 62 ans",
+   "citation_exacte": "Raphaël Glucksmann, Olivier Faure, Ségolène Royal et Emmanuel Maurel sont pour un retour de l'âge légal de départ à 62 ans.",
+   "source_url": "https://lcp.fr/actualites/glucksmann-faure-royal-maurel-guedj-quelles-differences-entre-les-candidats-a-la",
+   "date_source": "2026-10-09",
+   "niveau_preuve": "Article de presse (LCP), comparatif primaire PS ; un article LCP du 2026-09-16 indiquait qu'il évitait de fixer un âge",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_04",
+   "question_id": "Q12",
+   "position_index": 3,
+   "position_libelle": "Développer de nouveaux EPR (ampleur non définie) et prolonger le parc existant",
+   "citation_exacte": "Raphaël Glucksmann estime qu'il faut développer de nouveaux EPR, contrairement à Yannick Jadot.",
+   "source_url": "https://lcp.fr/actualites/presidentielle-2027-s-il-gagne-raphael-glucksmann-engagera-les-100-jours-de-la",
+   "date_source": "2026-08-25",
+   "niveau_preuve": "Article de presse (LCP)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_04",
+   "question_id": "Q14",
+   "position_index": 2,
+   "position_libelle": "Maintenir la neutralité carbone en 2050",
+   "citation_exacte": "la neutralité carbone en 2050",
+   "source_url": "https://www.franceinfo.fr/environnement/energie/nucleaire/construire-de-nouveaux-reacteurs-prolonger-la-duree-de-vie-des-centrales-que-proposent-les-candidats-a-la-presidentielle-sur-le-nucleaire_8318088.html",
+   "date_source": "2026-12-08",
+   "niveau_preuve": "Article de presse (franceinfo), comparatif énergie",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_04",
+   "question_id": "Q19",
+   "position_index": 1,
+   "position_libelle": "Faciliter : régulariser jusqu'à 300 000 travailleurs sans papiers",
+   "citation_exacte": "de régulariser jusqu'à 300 000 travailleurs sans papiers",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/vous-allez-voir-qu-il-est-de-gauche-un-mois-apres-la-primaire-raphael-glucksmann-veut-donner-des-gages-a-son-camp_8288081.html",
+   "date_source": "2026-11-18",
+   "niveau_preuve": "Article de presse (franceinfo)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_04",
+   "question_id": "Q31",
+   "position_index": 2,
+   "position_libelle": "Révision ciblée : supprimer le 49.3 (et établir la proportionnelle)",
+   "citation_exacte": "Raphaël Glucksmann promet notamment de supprimer le 49.3 et d’établir la proportionnelle aux législatives",
+   "source_url": "https://www.publicsenat.fr/actualites/politique/jupiter-cest-fini-place-au-collectif-tres-offensif-raphael-glucksmann-reussit-son-premier-grand-meeting-de-campagne",
+   "date_source": "2026-12-06",
+   "niveau_preuve": "Article de presse (Public Sénat)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_03",
+   "question_id": "Q20",
+   "position_index": 2,
+   "position_libelle": "Restreindre : suspendre le droit du sol à Mayotte (maintenu en métropole)",
+   "citation_exacte": "Édouard Philippe propose d'y suspendre le droit du sol",
+   "source_url": "https://www.edouardphilippe.fr/programme/immigration",
+   "date_source": "2026-11-18",
+   "niveau_preuve": "Programme officiel ; la même page dit « Sans revenir sur le droit du sol » pour la métropole",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_03",
+   "question_id": "Q31",
+   "position_index": 2,
+   "position_libelle": "Révision ciblée : règle d'or budgétaire dans la Constitution par référendum",
+   "citation_exacte": "Inscrire dans la Constitution une « règle d’or » budgétaire adoptée par référendum dès le début du quinquennat.",
+   "source_url": "https://www.edouardphilippe.fr/programme/comptes-publics",
+   "date_source": "2026-11-18",
+   "niveau_preuve": "Programme officiel",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_07",
+   "question_id": "Q31",
+   "position_index": 2,
+   "position_libelle": "Révisions ciblées de la Constitution (droit à la sécurité, référendum, laïcité)",
+   "citation_exacte": "Inscrire le droit à la sécurité dans la Constitution.",
+   "source_url": "https://www.avecretailleau.fr/projet",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Programme officiel (page non datée, consultée le 2026-12-09)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_06",
+   "question_id": "Q12",
+   "position_index": 3,
+   "position_libelle": "Sécuriser le programme de 14 EPR, un réacteur construit par an",
+   "citation_exacte": "Gabriel Attal veut sécuriser le programme de 14 EPR",
+   "source_url": "https://attalpresident.fr/programme/mesures/plan-messmer-2",
+   "date_source": "2026-09-23",
+   "niveau_preuve": "Programme officiel",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_06",
+   "question_id": "Q13",
+   "position_index": 3,
+   "position_libelle": "Accélérer l'éolien avec les autres renouvelables (terrestre/mer non précisé)",
+   "citation_exacte": "L'hydraulique, le solaire, l'éolien, les gaz renouvelables et la géoénergie doivent accélérer aussi.",
+   "source_url": "https://attalpresident.fr/programme/mesures/plan-messmer-2",
+   "date_source": "2026-09-23",
+   "niveau_preuve": "Programme officiel",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_06",
+   "question_id": "Q14",
+   "position_index": 2,
+   "position_libelle": "Maintien de la neutralité carbone en 2050",
+   "citation_exacte": "avant la neutralité carbone en 2050.",
+   "source_url": "https://attalpresident.fr/programme/mesures/plan-messmer-2",
+   "date_source": "2026-09-23",
+   "niveau_preuve": "Programme officiel",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_06",
+   "question_id": "Q19",
+   "position_index": 3,
+   "position_libelle": "Accueillir moins (ampleur non précisée ; quotas révisés tous les deux ans)",
+   "citation_exacte": "Notre ligne est claire, ce que nous voulons, c’est accueillir moins pour accueillir mieux",
+   "source_url": "https://attalpresident.fr/programme/frontieres",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Programme officiel (page non datée, consultée le 2026-12-09)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_06",
+   "question_id": "Q31",
+   "position_index": 2,
+   "position_libelle": "Grande réforme institutionnelle par référendum, sans changer de République",
+   "citation_exacte": "Une grande réforme institutionnelle, la plus importante depuis 1958, soumise au vote des Français.",
+   "source_url": "https://attalpresident.fr/programme/mesures/reforme-institutionnelle-referendum",
+   "date_source": "2026-08-02",
+   "niveau_preuve": "Programme officiel",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_08",
+   "question_id": "Q03",
+   "position_index": 1,
+   "position_libelle": "Fortes baisses des dépenses publiques",
+   "citation_exacte": "Il défend aussi l'instauration de peines planchers et de fortes baisses d'impôts et de dépenses publiques.",
+   "source_url": "https://www.franceinfo.fr/politique/eric-zemmour/",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Article de presse (franceinfo, page candidat)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_08",
+   "question_id": "Q20",
+   "position_index": 3,
+   "position_libelle": "Suppression du droit du sol",
+   "citation_exacte": "Il milite pour la suppression du droit du sol et du regroupement familial",
+   "source_url": "https://www.franceinfo.fr/politique/eric-zemmour/",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Article de presse (franceinfo, page candidat)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_08",
+   "question_id": "Q19",
+   "position_index": 4,
+   "position_libelle": "Ne plus accueillir, immigration nette négative",
+   "citation_exacte": "Je ne veux plus accueillir, je veux renvoyer, je veux l’immigration négative.",
+   "source_url": "https://www.franceinfo.fr/replay-magazine/franceinfo/le-grand-enjeu/presidentielle-2027-eric-zemmour-se-dit-le-seul-a-vouloir-l-union-des-droites_8306058.html",
+   "date_source": "2026-11-29",
+   "niveau_preuve": "Article de presse (franceinfo, entretien)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_08",
+   "question_id": "Q12",
+   "position_index": 3,
+   "position_libelle": "Relance de la filière électronucléaire (programme européennes 2024)",
+   "citation_exacte": "Bâtir un plan européen de relance de la filière électronucléaire dans le cadre de l’alliance européenne du nucléaire.",
+   "source_url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+   "date_source": "2024-06-01",
+   "niveau_preuve": "Programme Reconquête européennes 2024 (ancien ; pas de programme 2027 trouvé)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_08",
+   "question_id": "Q14",
+   "position_index": 1,
+   "position_libelle": "Revoir l'objectif de neutralité carbone 2050 (programme européennes 2024)",
+   "citation_exacte": "Revoir les objectifs de la directive Climat sur la neutralité carbone en 2050",
+   "source_url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+   "date_source": "2024-06-01",
+   "niveau_preuve": "Programme Reconquête européennes 2024 (ancien ; pas de programme 2027 trouvé)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_10",
+   "question_id": "Q03",
+   "position_index": 1,
+   "position_libelle": "Réduction drastique des dépenses publiques",
+   "citation_exacte": "une réduction drastique des dépenses publiques",
+   "source_url": "https://lcp.fr/actualites/presidentielle-2027-dominique-villepin-veut-une-nouvelle-abolition-des-privileges-et-un",
+   "date_source": "2026-08-28",
+   "niveau_preuve": "Article de presse (LCP)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_10",
+   "question_id": "Q12",
+   "position_index": 3,
+   "position_libelle": "Poursuivre le programme des six EPR2, tranches suivantes après évaluation",
+   "citation_exacte": "Il faudra poursuivre le programme des six EPR2",
+   "source_url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Programme officiel « Réussir à nouveau »",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_10",
+   "question_id": "Q14",
+   "position_index": 2,
+   "position_libelle": "Inscrire l'objectif de neutralité carbone en 2050",
+   "citation_exacte": "En inscrivant l’objectif de la neutralité carbone en 2050",
+   "source_url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Programme officiel « Réussir à nouveau », proposition 5",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_10",
+   "question_id": "Q23",
+   "position_index": 4,
+   "position_libelle": "Renforcer une souveraineté européenne commune",
+   "citation_exacte": "Il n’y a pas de souveraineté nationale possible sans une souveraineté européenne commune.",
+   "source_url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Programme officiel « Réussir à nouveau », chapitre 10",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_10",
+   "question_id": "Q20",
+   "position_index": 1,
+   "position_libelle": "Maintenir (droit du sol présenté comme fondement de la nation, aucune réforme proposée)",
+   "citation_exacte": "fondée sur le droit du sol, sur le creuset républicain",
+   "source_url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Programme officiel « Réussir à nouveau », chapitre 6",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q01",
+   "position_index": 4,
+   "position_libelle": "Impôt sur la fortune climatique et impôt plancher sur les grandes fortunes (accord Écologistes-LFI)",
+   "citation_exacte": "un impôt sur la fortune climatique, un abandon de la flat tax, un impôt plancher sur les grandes fortunes",
+   "source_url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Article de presse (LCP) citant l'accord Écologistes-LFI (texte commun)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q12",
+   "position_index": 1,
+   "position_libelle": "Sortie progressive du nucléaire",
+   "citation_exacte": "La sortie progressive du nucléaire met également d'accord les partis de Marine Tondelier et Jean-Luc Mélenchon.",
+   "source_url": "https://www.franceinfo.fr/elections/un-plan-de-bataille-pour-la-campagne-des-mesures-sociales-et-environnementales-que-contient-l-accord-entre-la-france-insoumise-et-les-ecologistes_8308185.html",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Article de presse (franceinfo) sur l'accord Écologistes-LFI",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q13",
+   "position_index": 3,
+   "position_libelle": "Accélérer l'éolien (19 000 éoliennes contre 8 000 aujourd'hui)",
+   "citation_exacte": "ça s’appelle les éoliennes. On a calculé qu’il en fallait 19 000. Il y en a déjà 8 000 en France.",
+   "source_url": "https://www.franceinfo.fr/elections/je-veux-qu-on-alerte-sur-les-10-ans-d-inaction-climatique-des-deux-quinquennats-macron-lance-marine-tondelier-candidate-les-ecologistes-a-l-election-presidentielle_8289020.html",
+   "date_source": "2026-11-18",
+   "niveau_preuve": "Article de presse (franceinfo), interview France 2 ; terrestre/mer non distingués",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q27",
+   "position_index": 2,
+   "position_libelle": "Continuer de soutenir l'Ukraine, y compris par des livraisons d'armes",
+   "citation_exacte": "la livraison des armes et du matériel civil nécessaires à sa défense",
+   "source_url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Article de presse (LCP) citant l'accord Écologistes-LFI",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q31",
+   "position_index": 3,
+   "position_libelle": "Passer à une VIe République écologique et sociale",
+   "citation_exacte": "construire une VIe République écologique et sociale",
+   "source_url": "https://www.franceinfo.fr/elections/un-plan-de-bataille-pour-la-campagne-des-mesures-sociales-et-environnementales-que-contient-l-accord-entre-la-france-insoumise-et-les-ecologistes_8308185.html",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Article de presse (franceinfo) citant l'accord Écologistes-LFI",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_09",
+   "question_id": "Q04",
+   "position_index": 3,
+   "position_libelle": "Hausse du Smic de 10 % à 15 %",
+   "citation_exacte": "entre 10 % et 15 % d’augmentation du salaire minimum.",
+   "source_url": "https://www.franceinfo.fr/replay-magazine/franceinfo/avant-le-20h/revalorisation-du-smic-fabien-roussel-souhaite-l-augmentation-generalisee-des-salaires_8273774.html",
+   "date_source": "2026-11-08",
+   "niveau_preuve": "Interview (franceinfo), extrait de phrase",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_09",
+   "question_id": "Q12",
+   "position_index": 3,
+   "position_libelle": "Construire de nouvelles centrales nucléaires, avec des renouvelables",
+   "citation_exacte": "Il nous faudra plus de centrales [nucléaires], mais aussi des énergies renouvelables.",
+   "source_url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-le-second-quinquennat-d-emmanuel-macron-sera-le-plus-rate-de-la-ve-republique-juge-edouard-philippe_8312049.html",
+   "date_source": "2026-12-03",
+   "niveau_preuve": "Article de presse (direct franceinfo) ; [nucléaires] ajouté par la rédaction",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_01",
+   "question_id": "Q12",
+   "position_index": 3,
+   "position_libelle": "Construction de nouveaux EPR et modernisation du parc (position de 2021, programme 2027 pas encore détaillé)",
+   "citation_exacte": "Dans une tribune publiée par Le Figaro en 2021, Marine Le Pen défendait la construction de nouveaux EPR, la modernisation du parc actuel",
+   "source_url": "https://www.franceinfo.fr/environnement/energie/nucleaire/construire-de-nouveaux-reacteurs-prolonger-la-duree-de-vie-des-centrales-que-proposent-les-candidats-a-la-presidentielle-sur-le-nucleaire_8318088.html",
+   "date_source": "2026-12-08",
+   "niveau_preuve": "Article de presse (franceinfo) citant une tribune de 2021",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_01",
+   "question_id": "Q13",
+   "position_index": 1,
+   "position_libelle": "Moratoire sur les projets éoliens et photovoltaïques",
+   "citation_exacte": "-Instaurer un moratoire sur les projets éoliens et photovoltaïques.",
+   "source_url": "https://rassemblementnational.fr/communiques/communique-de-presse-du-groupe-rassemblement-national-3",
+   "date_source": "2025-06-22",
+   "niveau_preuve": "Communiqué officiel du groupe RN présenté comme le programme de Marine Le Pen (2025)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_01",
+   "question_id": "Q25",
+   "position_index": 2,
+   "position_libelle": "Rester dans l'euro (ne remet plus en cause la zone euro)",
+   "citation_exacte": "Si Marine le Pen ne remet plus en cause la participation de la France à l'UE, et en particulier à la zone euro",
+   "source_url": "https://lcp.fr/actualites/presidentielle-2027-pourquoi-l-election-francaise-inquiete-deja-les-europeens-441539",
+   "date_source": "2026-09-12",
+   "niveau_preuve": "Article de presse (LCP), description journalistique",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_01",
+   "question_id": "Q19",
+   "position_index": 3,
+   "position_libelle": "Restreindre l'immigration légale (ampleur non précisée)",
+   "citation_exacte": "nous mettrons en place un certain nombre de mesures pour restreindre et contrôler l’immigration illégale mais aussi légale.",
+   "source_url": "https://rassemblementnational.fr/documents/202406-programme.pdf",
+   "date_source": "2024-06-01",
+   "niveau_preuve": "Programme officiel RN législatives 2024 (ancien)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_01",
+   "question_id": "Q31",
+   "position_index": 2,
+   "position_libelle": "Réviser la Constitution par référendum sur l'immigration (sans changer de régime)",
+   "citation_exacte": "la proposition phare de Marine Le Pen, si elle accède à l'Elysée, de réviser la Constitution par référendum en contournant le Parlement, afin d'appliquer sa politique migratoire",
+   "source_url": "https://www.franceinfo.fr/politique/marine-le-pen/plus-de-cent-constitutionnalistes-critiquent-le-referendum-pour-changer-la-constitution-tel-que-propose-par-marine-le-pen_8278388.html",
+   "date_source": "2026-11-11",
+   "niveau_preuve": "Article de presse (franceinfo)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_02",
+   "question_id": "Q03",
+   "position_index": 4,
+   "position_libelle": "Hausse importante : un peu plus de 80 Md€ de dépenses d'urgence",
+   "citation_exacte": "Les dépenses d’urgence que nous proposons pour les services publics, le pouvoir d’achat et la planification écologique représentent un peu plus de 80 milliards d’euros.",
+   "source_url": "https://melenchon2027.fr/wp-content/uploads/2026/10/Comment-nous-allons-remettre-de-l-ordre-dans-les-comptes-publics.pdf",
+   "date_source": "2026-10-01",
+   "niveau_preuve": "Document officiel de campagne (LFI)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_02",
+   "question_id": "Q23",
+   "position_index": 2,
+   "position_libelle": "Rester dans l'UE en désobéissant aux règles bloquantes et en renégociant les traités",
+   "citation_exacte": "Tant qu’un accord de changement des traités n’est pas acquis, nous négocions avec nos partenaires et désobéissons aux règles bloquantes en parallèle. En cas d’accord, il sera soumis à un référendum.",
+   "source_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Programme officiel (L'Avenir en commun en ligne, consulté le 2026-12-09)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_02",
+   "question_id": "Q19",
+   "position_index": 1,
+   "position_libelle": "Faciliter les visas, carte de séjour de dix ans comme titre de référence",
+   "citation_exacte": "Faciliter l’accès aux visas et instituer la carte de séjour de dix ans comme titre de séjour de référence",
+   "source_url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Programme officiel (L'Avenir en commun en ligne, consulté le 2026-12-09)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_05",
+   "question_id": "Q12",
+   "position_index": 3,
+   "position_libelle": "Construction d'EPR de nouvelle génération et de mini-réacteurs",
+   "citation_exacte": "prolongation de la durée de vie des réacteurs jusqu’à 60 ans, construction d’EPR de nouvelle génération, déploiement de mini-réacteurs nucléaires",
+   "source_url": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Programme officiel (Nouvelle Énergie, consulté le 2026-12-09)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_05",
+   "question_id": "Q23",
+   "position_index": 2,
+   "position_libelle": "Rester dans l'UE en rendant des compétences aux États (subsidiarité)",
+   "citation_exacte": "les corbeilles des « compétences » de l’Europe se sont élargies à un trop grand nombre de domaines au détriment de la souveraineté nécessaire des Etats et de la subsidiarité qui doit rester la règle",
+   "source_url": "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Programme officiel (Nouvelle Énergie, consulté le 2026-12-09)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_05",
+   "question_id": "Q27",
+   "position_index": 2,
+   "position_libelle": "Maintien de l'aide militaire et humanitaire à l'Ukraine",
+   "citation_exacte": "David Lisnard défend le maintien de l'aide militaire et humanitaire à l'Ukraine.",
+   "source_url": "https://www.sudradio.fr/politique/le-pen-melenchon-lisnard-quelle-est-la-position-des-candidats-sur-lukraine",
+   "date_source": "2026-12-08",
+   "niveau_preuve": "Article de presse (Sud Radio)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_05",
+   "question_id": "Q31",
+   "position_index": 2,
+   "position_libelle": "Réviser la Ve République sur des points ciblés (organisation territoriale par référendum)",
+   "citation_exacte": "la future organisation territoriale devrait correspondre à un nouveau schéma institutionnel à trois niveaux : Etat/ Province/ Bloc communal selon un choix à faire valider par un référendum constitutionnel.",
+   "source_url": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Programme officiel (Nouvelle Énergie, consulté le 2026-12-09)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q19",
+   "position_index": 1,
+   "position_libelle": "Régulariser les travailleurs, étudiants et parents d'enfants scolarisés sans papiers (accord Écologistes-LFI)",
+   "citation_exacte": "nous régulariserons les travailleur·ses, les étudiant·es et les parents d’enfants scolarisés sans-papiers",
+   "source_url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Accord de coalition LFI-Écologistes (engagements des Écologistes), soumis au vote des adhérents ; Tondelier dit y souscrire",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
+  },
+  {
+   "candidat_id": "cand_12",
+   "question_id": "Q20",
+   "position_index": 1,
+   "position_libelle": "Maintenir et rétablir le droit du sol (accord Écologistes-LFI)",
+   "citation_exacte": "rétablirons le droit du sol",
+   "source_url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+   "date_source": "2026-11-01",
+   "niveau_preuve": "Accord de coalition LFI-Écologistes (engagements des Écologistes), soumis au vote des adhérents",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-09"
   }
  ],
  "mesures": [
