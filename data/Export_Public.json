@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.14",
-  "generated_at": "2026-12-12T05:57:47.279Z",
+  "generated_at": "2026-12-12T22:28:14.681Z",
   "derniere_mise_a_jour": "2026-12-12"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-12 06:32",
+   "Valeur": "2026-12-12 18:32",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -577,6 +577,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "TF1 Info",
      "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPTzdmU1pNcVFNTXpVejF3aFRhZlhac2tMZVQ1cUtLOVZCYlo3UHZVU3NfVVlFYkVnbngzZVFiWDU2alg3QXB6VnA2QktVNlpXeURfem5PMS1sMTRHcTZtSGNBa21tS2p6Y3ZwSzhuU1VubUw5STJNM3AtWTZtSmRtZ2wwam5UZ2tnbTdsaTUtVDk4NExFenNwME5Bd1p0N0ZGQVFXQUdzT2dMOW9CUkdkcjlXMnc2RUllS1A3T2lBREhIbF9pWUdUTWwtbjUyLTdMYVhkN0l6eHVULVJDZllRRnVLd3d4TWY3Y3A2bTdPY2VNN25Id2ljZXd3M21YYlZpaG44ZVFrM1YzeXAzS0FNUVlWTmhXeHFGaVFXc0V6QXNBdw?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Marine Le Pen menacée par le couperet judiciaire avant la présidentielle de 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOTUZLSkNIU1BwSTN2SjJfWGQ1MFUtSGVpejYtZnRoclJuU25vMU1RWlYyMHAwUGVTWVp5OUlFeWNLalNQalcwaU5lNnhXQjNxdmtDSnA5elU2eW5tVk8xX1NQOXh5NTRlaEZyTGRsQVRpQUJ1bVkzMjJmMk5SV0tpWU5oYmhNUFN5MHNfLUotNWt5UzNrUmh4YzkyNC1saXVmeXlGVk15WkQ2VExjb0p5czBLUTJUVGw4cnNBQ0tjOEc4am00R00tbU95eVFrMW44STRMM0JwM3dYeEc2RUlNeHRMb29HWGM?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "Présidentielle 2027 : Marine Le Pen chahutée à son arrivée à Mayotte",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Orange Actualités",
+     "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNMGlVUWlORGFHSXdXWTQxdkw2ZFM2NzFleUFSN2ZNS19BdHN2aUlYa0d1cGU2WlVGQjBaUkVSUHRkcDdneE91ZVBjMElHQjhCVTFUeWhwYTNsRFJ3WHRDVWFMRGVCRElWeEVhWFNSNUNXTXRDdEhoWHZnQmtvbC1sVEZlcEhQdFVmRGN2bWltRkVxc3FzN3VuSTF4b01xMXBkcmtGem5Ob04xZXA1WFExTGs4cFVfYTBMMGVTQ01ITzlaT2NReXlfN1MyT1A3U0xYSGVfZHFTNnI?oc=5"
     }
    ]
   },
@@ -1048,6 +1066,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxPT0lPS0wtWWF2TF9NQnB1YmxoYkI5VWdhcGNHeUpheGtTaGltTlR3RVZ4SDA2ZkJqR2hacGtzSElMVTFlRDhMZG0zRHZnd1UxYzVkNVNsTXpIQzhaWlVqZURzMjQ1Q2lpSGlpX2NhTnBNbWh2N1UzU2V5dWZTdmVOYWl5WGtWdUpacFdiOWxlanVYcFc3ZnF3TWJCblVOLWJfc0w0RGhpc2ZEMkdZWUJVRXhXOGEzRVp4SFlhWXNhc0RLU3I2bHFMcnUxT2xUc0lHc1M0X2x1MmQzQmFGWDhBMmFhYkwwdXAxSnQ0Sk5La1BXVHY2bS13N252cnZjbFVUUmR2cms4T3U4TlRDbUhab3BJVk03cUVzWHZIeFBRWG8zOHJkZDVGZ0tXQWc1ek9XcEw0?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Sondage présidentielle 2027 : David Lisnard et Jean-Luc Mélenchon dans un mouchoir de poche pour l’accès au second tour",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxPdVBXcWdSRkdsVUp2bDVrWU9SQ052QWZ1WG9QdThiVjdPNDdDMTFEa0hHZXJKcDV2SXllVFE2Z2oweFBuaC1JNUNfSE81U0ZTQ3JhbV9KV1VVd0xYVXB1Z3JpSVJ4Zk9NVEkxMVdPQXpVQWM5OHV5YkZsb1FqWGhQaDY5b0pCSmZmUXNnNnZzMkpoaG84R00wQTFidl92Y0dsWXRGODljdmtrcGEtUlFKOG1EMTlWSk5ENUJ1by11d2pRSTJYb0VzWHd6YzlzYWpTZW1QV1NRQ3JkZDhnX1ZlX3dtSmhvcVI4cm95UGdrRWgzdlVZZGxfSlEyNVVoODNuYlFBbkhTOElXZnJDS195YV83M19lY3Z0Vi1PVlZjY1MycVZfdlVNYWxuN0ZCb2U1bGww?oc=5"
     }
    ]
   },
@@ -1515,6 +1542,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Actu.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPNVlOM3MzM19DMnFJSGw0YzBpdzZXMkFYSkJyZWwxRjFhN19NWEVaclN2ZXFnX1JmT2ZiUzV0MW9PVmNvVmhxSWcwUTBxbUxfVWRNajl5d01XSW9WYTNHUzlJQ1dCcTJqQmtzNlhUTWY2TEJ4MHA5T2RnclJBZ2UyWmF4dzRFTW9UVXhjLW00ektjRTd5SWJwU2ZWRTJIc1pvMjU5N1IwNEE4WkZUQ2RXTnExNkN4TnRNSmJIeHNOeWM4V2xiQjRuZGZ2cm04VjJPbGEtVi01U2VaZUJ0cUJrM0V2U2o1Zw?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "Présidentielle 2027 : face au « moment Lisnard », les confidences du directeur de campagne d’Édouard Philippe",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQblRENlFud0FxMHdDUzl6MW4zUEFXQ0FVRzV5VzdYa2FyUVRrRFdaX0NxdDN6REJuMFFDZ2hEVjNXcmk3RFBULXF2UlYyYzJGRWpYTXpEZjVnZUJEM1otOVIzRm03NUM3MndOOGFSUmJJR1dQVlhsSmo4YnlFZjZVTDd0OHFEYXFzelEyQkFxNEl2ODJkSFdXM3RhQWRKN01kRTJLTDFaS0xsWExIWmpCbjlEcTllcHlNYXRPNVlncXJYNjY3ZVh5ZHR5UVhPM0wzNHVFX2VoMjlpb1dqSFlHVGx3WmhDTzdTX1lfMWpMdHdyZ1loOGZRMXEtWGRFN3lheWFOdml0ZnZkU2pjVjJFczVNLUh6UVp4S3VQQ2RxSQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "En difficulté dans les sondages, Edouard Philippe pressé de questions sur le financement de sa campagne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPckIzMlRJdEhteGhxNUI4WXJQMmlBMV9kaHhiR2h5WDRpeERRN180cXdBTkZudkNwd185X2VpZ3I2QTk4R1B3WW5LQmp4UUpIVXoybXZraE4xNnJ5MUFmd1dWbDRXV0UzcGdXSng3dEVCQjVoLUI0Wm1vaFNmZnpNX3ZxTGMzWHlHUmY0VTQ2ZE03RnBZUVY2N2Q2ZkFSUnNNOFA1OV9wWVdPNEtfTkNkT0FtU1U3V181bEROcWxfaEFDYks0WjF6YzVZaWpHbW9QMUduc3c5NVhVanN6aEZDTEs4QTBVTW1Wc0UwOGc5N2p5Sno1TWVtb3J3ZzcyYmduM040?oc=5"
     }
    ]
   },
@@ -1982,6 +2027,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxONUlTWFU2TGl6bUdLNmhvQnhsUDVqZm84RlllalRXdVhEY2Z6dzdHWTVVcTB2enV2cmdsTXNXTlp6SEdtTzFvZWV1bzIyS3NyRjlZTnNScmRQNHcyUFRXbVZtT19wMzdIQUNXdTlrQnVwbWc4MGo1WW5vRURhdjBsU2ZNRlJaX29hZGhHc240R19IMVRSNkdxLVpfNGdqWVV3VUNHWW9CYTdqS2hRWi1sc2RzWW81dHNSUVFXS19QZHlHbl9QTnlRRkN6R0FxMzJFV1Jpb3ZuYXRIQU9WNkQxX2t4R1NjbVZ0LVdqQTZ1T1d5dF9Nc2FDQVE4M1BlYTJUVFVibnRZQmJtR0xzVGMydFdHUk9qd21lQnVfZU1WU2o?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Présidentielle 2027 : \"Il n’y a pas de demi-Français\", Raphaël Glucksmann s’oppose à David Lisnard sur une \"période d’essai\" de la nationalité",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOZ19WM01fRmotZGcxakQ2eDhYa0wwTUdwYzB0VFRvOGJncFVkVmNtdUV1Qm1NODZ0bDd5Qmx2ZmhoaDZFYUgyaE9mRzI2OGROWFV1OTdKdXU3LXE1N0NJclQ3dzV1dndGeUxScGFJYzUtbkd4NXowTkhILVdHU0w3R1k1d1VZQngyODBkbUxKcFBqUXNjMFEwa0pxQkd4RDIwclFYY3lQaUNpQzNDenQxd3FJSllWZnpJdHNRcWFoY2UzSkJTSzBtaFdINGk2QzJqYzUzaEJSMS1TdnByM2duU3M2WDZPckl5NXd6RFQ1R1Y3aGRFQ0dETWZ5c19qdWdrNE9XcW1GcWxfWjIyLThSSHBB?oc=5"
     }
    ]
   },
@@ -2457,6 +2511,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Humanité",
      "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNdkZmV2xSZ0dQRTk2SFhRbjJIMDEzTzh5b3IxcmVsZDJxMks4Y0JjNy1ZTFE2VkhLaWhudjFIQTRYLXhjVUYxSmtTZGEzSENic1FQX3NTYzI3OWlYUm0yX0xzR2EtUWc1bk9ZUThiQjViVmFCZVNabjYxdGNYNXctQ1lsMTVaMWRxbW04LWNWc1M2dGxaVk8xRmYxbjB2UUJ4TkFITTY2bzZEc3hpUkNvY3hoNjVVLWJrcXEtYVNXSjdTUGQzRzVHUUUxZjJ1T0VSQWZIVlRsNDJuaDdiS25OUnp1YWZaTFdqbXo3eUhtSmY?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "Sur Polymarket, David Lisnard flambe plus vite que dans les sondages",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOYXdRWXZ4M3ZEakVvZUw3b2lDNmhaU1RUVmw0aGtQQVJhNW9FTXdCNGhoU3dFaUpVQmRJanZGY2ltTjlHcGhaWVRrM09xX21uSUJVLTl0bkRpSVJaSTk4b21SYTFyTGxaOThzV2llaGZnbUdBaW5GaFBLdXF6T0JqeXpQU0c0dzZZOGNWWjZWY29ZX1daSHhxNElLb29Bd3lvMUlqUGhTNkdLQVVqenNsaGFXQlpiOEpzTHA3dTR1N1huZ2FCTy02MGhDYw?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "Présidentielle 2027 : la rupture libérale floue et démagogique de David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPTjdrd0xiZU9MN2dGYVRtaGhoaW84YTBEMFpDWl80Z1FmOGZ6SUtBWHJCRnlKVmlxSm1kNmlaTWw1am50dk50MGVhM3E2QlBGSXBqbk5NRTctVTNCdVgxUXRPTDlaQ2pTZ0FhckZuelF1VUc2TU51eHY0U2FIU3lWQTQ2S2ljdlBMUWZFb0NiVkFvX29oUWdDXzlzVEpyN3dub2VuMWRnUXVBQkFjU1hNUnV1ZG5IOVZfQVpESjR4N1EtN0lEMWc?oc=5"
     }
    ]
   },
@@ -2879,6 +2951,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "lamanchelibre.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNcWMwbFhsQ3lzRmFGc3NvZ2xZWnZ4TUJqUGpIUERfVmxFMmdjT2VyNEl5SFdkWm8tc0owOHRIVnZQdk1UYS1LNllWM19NTWFqNzNyMWpBWXhyeWFrT2dDOThsRVh6TEEzSHBCaUdRU2U1VVJ1VzZVdlZrSXFpU2R2NzZNeUIwbWJCakJNZWNsMzh6cmo0anc5VjRiVzRRRDgxYWdyS29qeXNjWWdsMktRaDF5RXkzUVNuZDA4aXRwemh6Z2FvQ3lua0oySFlQZW9IU3lIS3FfcHo?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "VIDÉO. Gabriel Attal accueilli par un concert de casseroles à Granville, le candidat à l'élection présidentielle de 2027 répond avec un cœur",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxPbG01VmJfRkFialFHTmNXT01fQzBqc3Z5Yy1lUUwzVWJoV3k3Vnc4NVlCN1FhdnFqZ1BBbHRYU2FnZTRpcUJVRWtZY0FBRlhZUElYb3N1RnpOcjlOMUN4OEpuOW1jdjdIWGVDeEJjalRIQ2FBNDlVWEtEWktmTlAySndoaHVxTTVkczJ5QXhyRnFSTEJpdGNkZ25DdVg5cmhyc2lsMjR5RzJhUmptOGhNZHY0N0pCWkN5b3psYjVTRm9NSmFzOFRORm5lY1dlek5lNC1CWGtrd3lxQ3pHbHVVU3d5cVVOV2txaG40MGdDcnFJanFTeUVOclROblZldGVLWE10cWx0cjRwSDRnaWc4X0pwcmEydUlZd0tGbm9BRldPVGpscmp2QU5LM0RIVi16bW5mVENENkdta0t0TzNJQXN2MnVkMlRfUnc?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Campagne présidentielle : Gabriel Attal en déplacement dans la Manche promet des mesures sur les salaires",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNNkpkbFZBaHd4OTI4Rk01dlJPV3BrSUNxLVB3bmpuRndUTEk1OGdMaWtFbVRyWGhyclFhU2kzd25NWWxNWm9qTlktdlFMS0dleE0xWUxjRWpLWThWaEI2UF9WU1QxTGdNTTYtUkJHSlF1TUJfZjlEYm42MDlpdlhJQzNxaU1vblhHWVp1am8wQVJHb3RQanI0U3hRYlN1ckJ0Wlhta2JldmI2RVdyakZLMTR6VFJVLUN0RVQ3TEZCaDdmTHl5Qmg0UWZKNVg1ZU9rRnVxX1RjMG5YaHVXNmI0Vy1BNjRMa2NORWVhYlZQNDJ5Q0tLR053YmVSNjhuX1ZTV19FdjNCUXo3YTRwdVo4d1lZQWFIZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-11",
+     "titre": "Elections présidentielles 2027. Gabriel Attal a fait un arrêt surprise à Coutances",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "lamanchelibre.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQd3dodGVjeG5ncWx2SkNGelFKY29rczlVZjNrNzdvb3NuSnVrc3luZnNzakh1NWhlVzRadG0ydmZLSmNEaGxkRF9OQmhvZ3Zfcy0wTnR3QTNOa3Y1RlRuMGFlb0M4OHNKenZYeExoNm40ajhOZUJYQVROaHRSbTFSQUllZ1FBZ25jZ1hmQUx1b0tUU1FFdFZwNTJLZlRWOWh6NVZxTTF5S3VQUEdFN1JKNUFaMVdyWU9KMTlYSDNlUXZrSFhURTBV?oc=5"
     }
    ]
   },
@@ -3711,6 +3810,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Valeurs actuelles",
      "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxON2dfLUcwbkd4OVZnd2NEZXpveGViRWlVZjFBeGtsM2RaUHJ2a01PN3pzZkJmbkNIWXl5OGhkWEw5ZEY1UmI1T3hNQlQwWTZSWVJHZkZ0cnZMdUQycHJhekZGdng3ejdBYUEyN3FOXzc2TGxOSE1IdWNWTXktWWdJdDZjQVhfVjZyTXRpTHBFUWEwY3pzRjFvMEI5QUZoR1huZlJRX0FlbVBkRHVjUk1sRjc4VzV0c2dRQ2pId2FBRHREUDdSZjhMU3F5YUQ0ZzZSbV9tSmYzOVZ4N1I0TG1xX1cwUmZGQl9a?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-10",
+     "titre": "Présidentielle 2027 : Eric Zemmour souhaite supprimer 800 000 postes dans la fonction publique",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQS2tTNVlQTUpwX28zYzVoODFLRmlJelVUZkk2RjV1Z1NJaU9fa2QxSUU0WWdUb09QOTBRZWtUSEk5MFdERExCZmViV1Y1SFVXakRjOW9RVng3ZWxwdVV4LW8tSndHN3lJdWpUUFlWazZBbF9PNzJLZWJ3RnptMkIxcGFFbnFWLURTb0JyRlNTc2cwMG1GMmVERV9hUmI2ZEFHOWZzZE15YmZWRXhweHVkbFJvUDBQTjBXYUt1STVwUXFBU1RmX21HdVp6VEJrN01LT0lVZmhMOUwzcW9LUWI3Ylp1aUFMUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "Politique, le choix de la semaine - Éric Zemmour et Sarah Knafo: un tandem à l’épreuve de la campagne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RFI",
+     "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNalJRNjJ4UDZnaEdGdk9LbkFnWWZGaFZuMklON1FRZGFhTjBsM2g2WWJzY3I1UkZYNkV0RWFGTzdvUVRPQ2k5ci14alRsXzFwM2daSHN5OS1BMVA3cnpOcEV3T0hHUDhMRFV3U3NEYmk5LTk3RjJOZ0xuYm9odUpxNDgwMEk4Q2tEclhnRXlZZlRrcF9WSjlfcHpJcjFYcG9UTmZoUWdsWXZzOWdIZE4yWkhpQlhTMnlXZkVvZXRTQjlSRjdHbWYxYWdEVHNobkU0b2MtTzlmOXlhRXplWmNNRTdRdGtlR0U?oc=5"
     }
    ]
   },
@@ -4878,6 +4995,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOQ1NGdy1YX0w0dmY5YmQ1REEyd1ZxMVRpQ3dHU2w2VTVwNjlFM2VISUZqZWp0OXoxb1BFSHlkSlpqTkJ1WFk2N1FXZjFma01HZGFqNkc0ZElWZ011eTlCUFF1RTltMy16WXRWTkRHQnlrNzMyS3N6N3llY2o2YjJQZE40ZGhyVFhLdGdqaVM4eUN0LVhTNzduM3lYYWxRZVNneW9SdlI2ZldQNy1CM2pDUVc1UjNEQVh5dWpJUWZqZGxCUGNNa2c4MEVUZGdnTFp2?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "Présidentielle 2027 : Teddy Riner en visite sur un marché d’Épernay ce samedi",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Union",
+     "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNanRCbmNBNldjM2w3RTFybHBiQi1mMWFJVTYzbzA2NzBzck5UMUFlM1ctX1R3dGJKNWIyR3VOQjhKX1NlbWVqNGhoMktxX3NqSGJLSGhuc0pITEUzbl9vWWxmdVBITGFzOHVObUl4TnZLemtaQXNrdDJjRW42VkNmMlJua01mSF9iYmJJSkd3MkdGNzdHc1RwbVFoTVBWZmtmMklVd0ZNZUJkeGVZVGFHWUdtSE5vc3hIQk1HWGpRYkxwQQ?oc=5"
     }
    ]
   },
@@ -7148,6 +7274,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Dauphiné Libéré",
      "source_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOSlVMVnBuS0tFOE9PRC1JeXZpWFkxU2ZUNDMyM3lLOHU2bzVvYU95QWZrUm51bTkwQ293NGIzbnRxTWtJTG83aU5EZXF1N1JCeE9hbnBxSy16ai1zOXRrRWdEMVliMFB1c1pHcXlYaW5lQktYWnhWNnhwOEJlOE93cUpGeXBZa2VHRllUVHZjbFFsT3l0WGd3eXYwcnRub2p1cjBzMHF0OXFfSVBKNDl5TjY3LS1fOVFpc3g2aDh4QzB3UTY1SUtJNGhDbWVXdU1uOXBtRkh5cTRUaS1mQUN5NQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "Présidentielle 2027 : Natacha Polony en meeting ce samedi à Paris",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Presse Agence",
+     "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQWE43cE1UenZWTWdjT2t2Xy1QVV9ZNVhsNllVcjFrcHRpQlM1amFMa21rbEZNeWlKd3pGeGFGR1JlNUZyRXF0LVY1dHFabENfU3lHSzFiS1hMUmtjQUJDUVpWZHpaaExHQktualNJUnZ5ckNKd3lNd21aRVJ3emxXaXNJZ09DUG5fUVRfS0VFaEtDTFlmRnVOVlk2TTMzOUNzYmFYOFk4RGZ1OFNQRnpwZUl2SHZWODNubUp5QktWN25Vdw?oc=5"
     }
    ]
   },
@@ -8078,6 +8213,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Actu.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOeGxNQjl1cnFmekw0MkpfaEhyTWZ0NWFhWkM4Vk9XOHFYbFZtTDhtUS00YVg0MlVnV3p4Y2U0OUJzQXl4Mk9jdTVhSXRHWG9yMkpsV1A1TkhfZTBqXzQzRnROVTR3V3ByWUFYTkZ0WDQySHZPSTJFZmd0ODZFQjFXZ2N1ZmJ0VW1RcFRpVFNmUlcxNnRfYXdnMmRiWFhIR2dJQ09wUWprSmlZMlJ6dUxBSGZqZ1FLQ0NkYmRKYndSdGl3TGVCQWdOS2hTVHozaUJJdC1kVVJ5V3UyT1VDd2c?oc=5"
+    },
+    {
+     "candidat_id": "cand_22",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "\"A la rencontre de la France des oubliés\" : De passage dans les Hautes-Pyrénées, ce candidat à l'Élysée mène une campagne originale en minibus à travers les départements",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNanRRSWw4YW0tNjd3NTViUDNsdHRQdjdYU2x5ejhGSXNxNVkxNU1TUjh2T2VFUGFDUkdpNmZFQVNiV3d4cjE0eWhuQkN5eHZlR19uRFZFbm5PNkZ5bGZYRDNSLXhtWHJRNTFPRHdmYkRJdzNseUdEYk03OEhnQ2JYR3E5MEhBLVlNQkpTUHJwNG5mZ3A2azg1Q3ZWZHhsbW95c1FiWVpLZkt2eV80NjNDQ1pqTXhsckllMkR1OThqYkV3UnBFNVhaSUdBUFFvbzJrUi1XZk1tY2FDcVNlU2xfTTBidi1wZXhqU3hmaFpfdHdtS1FIbGxMenNXRng5VktRNGdmOWU0ZmxPS0IxSEtxNExjcS1JakF1RzRCdUNJdl8tTm9ieGc?oc=5"
     }
    ]
   },
@@ -8164,6 +8308,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Nice-Matin",
      "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOY2w3RXJhSWliRVQ5TlltWlUycEU4em5xbi1md2Jkc0IycVVaV09wU0NOYTduUFlJSkdlMi1wa0dVREp0RHRUczktMlcwT3Y5YXV6RWJtS3Y1X2RuZHNLbHh6b2ZpTTNQdm5LNDJQYy13YXllOWx6Zm9FVUw1SDB1QWc3YzdHOHNGOGRSWXZKWnlZTXg3MFVKTGZMODlXd2piUVpXeXg0bmstYWtxMlUtOVVZVHQ1dHdVaEtZcnE1dzdrZHNoNk1qYWxuOWNkc3FCajVVbW5LMERkMzcyVHMxMHFkVnJOU3VYUmRwUTRqd19ZRkNlazdfU1FfSkZaazNnaGYxZnRyQnVXYS1sNjNNUXg2ODEtMjA?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "Sylvain Durif : la face inquiétante du « Christ cosmique » qui affole Internet",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Point",
+     "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQT2w3cTNiUzYzWmpmNHRhSHJKNFUtdGVGMTFrZnN0aUw2bzFhNHhqWnEtNjV6TnNqTFNxams5dXdRVGpGTW1KY0EzaGMycjduWFRJRzVCNGxLQnNiQVV3TDFyQWJjV1dXNzlWYllpTm9sWjF6YjIzdWdjMEphOERkR1hWMVFjcTJ1d25WTUF5aW05Nm1kT2dKTzJ3RlFLRjZ4SXNHbFdJNGZrd1J3OUxyYjBob2xYQkZfbGlLRUxuajcyczV2SW1Ma2pjNA?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-12",
+     "titre": "Présidentielle 2027 : \"J'ai vu la Vierge\"... Dans l'Aude, Sylvain Durif, le \"Christ Cosmique\", raconte son étonnante apparition dans les Corbières",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Indépendant",
+     "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPbGNQVTVtY2VvWlllc0FQa2t1MWNBMjF6eXVMSUhEUkhiTHhrRGpZY2lKSzlGMklrNW9vUW1IQmRwU1VIN3ZJUGdvZUQ2Y0NKeEsyZGYxY1lmaVBiYjdmVGRFRWVHWFJzNlpYc2lXMDF2ZElDWDYzc2hLN096NjZUd3Q0TDdrMFgyNFlNUnFqbkh1Sjd1ZG5INTBtWFdzQ1lEc1M5cFRIOXVFUk9LbHBsTk9kNjZ0YThHQWpsZnR5dk5CT05UakdZdE5od1lrUjNTZjlvdl9pbDBaaHI5OF9kNkJ3b3JhUkRaVkREdnJWSW54cm9MaEg0?oc=5"
     }
    ]
   },
