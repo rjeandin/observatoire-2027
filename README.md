@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.15 — site et Apps Script)
+## Architecture (v2.16 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.15)
+Apps Script  apps-script/Code.gs  (v2.16)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -28,6 +28,7 @@ GitHub Pages  (ce dépôt)
   assets/js/app.js         rendu des onglets
   assets/js/questions.js   « Mon choix » : questionnaire (rapide / complet) et classement
   assets/js/revue.js       « Mon choix » : départager fiche par fiche
+  assets/js/outils.js      recherche globale, nouveautés, lien de partage (v2.16)
   assets/js/fiche-avis.js  fiche candidat : « Mon avis & mes votes » (v2.14)
   assets/js/indicateurs.js « Positions en bref » (marqueurs, mini-fiches, grille)
   assets/js/axes.js        « Grands axes » (carte, radar, ★ vous)
@@ -62,10 +63,17 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.15 | 2026-12-11 |
-| Apps Script (Code.gs) | v2.15 | 2026-12-11 |
+| Site (index.html + assets) | v2.16 | 2026-12-16 |
+| Apps Script (Code.gs) | v2.16 | 2026-12-16 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.16 (2026-12-16) — site et Apps Script
+- 🔍 Recherche globale (bouton dans l'en-tête ou touche « / ») : candidats, positions sourcées avec citation, questions, programmes, revue de presse (`assets/js/outils.js`).
+- 🆕 « Depuis votre dernière visite » sur l'accueil : nouvelles positions sourcées, nouveaux sondages, nouveaux articles depuis votre dernier passage (mémorisé dans le navigateur ; bouton « Marquer comme vu »).
+- 🔗 « Lien de partage » dans Mon choix : un lien qui contient vos réponses et avis (rien n'est envoyé à un serveur) ; à l'ouverture, confirmation avant de remplacer les choix de la personne.
+- Apps Script : `synchroniserProgrammesEtStressTest` ne recopie plus le résumé judiciaire du candidat dans `analyse_juridique`.
+- Données : colonne `analyse_juridique` du StressTest nettoyée pour les 21 candidats ; mentions HATVP non sourcées retirées pour Attal et Retailleau.
 
 ### v2.15 (2026-12-11) — site (Apps Script : numéro seulement)
 - Fiche candidat : le lien « Référence ↗ » de la situation judiciaire n'est plus affiché quand la ligne n'a pas de source.

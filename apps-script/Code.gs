@@ -1,11 +1,12 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.15
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.16
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Numérotation : depuis v2.13, le script porte le même numéro de version que le site
  * (index.html, assets/js/config.js, README.md). Un changement de l'un ou de l'autre = nouveau numéro commun.
  *
  * Historique :
+ *  v2.16 (2026-12-16) — StressTest_Juridique : la colonne analyse_juridique ne recopie plus le résumé judiciaire du candidat (sans rapport avec la mesure)
  *  v2.15 (2026-12-11) — aucun changement fonctionnel (numéro aligné sur le site v2.15)
  *  v2.14 (2026-12-09) — aucun changement fonctionnel (numéro aligné sur le site v2.14 : avis et votes dans la fiche candidat)
  *  v2.13 (2026-12-09) — patrimoine déclaré (accompagne le site v2.13 ; numéro aligné sur le site)
@@ -55,7 +56,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v2.15',
+  VERSION: 'v2.16',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
@@ -561,10 +562,6 @@ function synchroniserProgrammesEtStressTest(ssOpt) {
   const ss = ssOpt || getSpreadsheet_();
   const propositions = getSheetData_(ss, 'Propositions');
   const stressSheet = ss.getSheetByName('StressTest_Juridique');
-  const judMap = {};
-  getSheetData_(ss, 'Judiciaire_CNCCFP').forEach(j => {
-    if (!judMap[j.candidat_id]) judMap[j.candidat_id] = j.resume_factuel;
-  });
 
   if (!stressSheet) return 'Onglet StressTest_Juridique absent';
 
@@ -588,7 +585,8 @@ function synchroniserProgrammesEtStressTest(ssOpt) {
         badge,
         p.explication_juridique || '',
         risque,
-        judMap[p.candidat_id] || 'Analyse de conformité constitutionnelle et conventionnelle requise',
+        // v2.16 : ne recopie plus le résumé judiciaire du candidat (sans rapport avec la mesure)
+        'Analyse de conformité constitutionnelle et conventionnelle requise',
         p.source_url || ''
       ]);
     }

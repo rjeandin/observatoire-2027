@@ -209,6 +209,7 @@ function choixSaveBarHtml() {
   return `<div class="choix-savebar">💾 Gardé sur cet appareil
     <button type="button" class="btn-small" onclick="rvExport()">⬇️ Sauvegarder (fichier)</button>
     <label class="btn-small rv-import">⬆️ Restaurer<input type="file" accept="application/json,.json" onchange="rvImport(this)" hidden></label>
+    <button type="button" class="btn-small" onclick="shareChoix()" title="Copier un lien qui contient vos réponses et vos avis">🔗 Lien de partage</button>
     <button type="button" class="btn-small danger" onclick="choixClearAll()">🗑️ Tout effacer</button></div>`;
 }
 function choixClearAll() {
