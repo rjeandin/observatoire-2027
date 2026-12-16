@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.17 — site et Apps Script)
+## Architecture (v2.18 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.17)
+Apps Script  apps-script/Code.gs  (v2.18)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -64,10 +64,17 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.17 | 2026-12-16 |
-| Apps Script (Code.gs) | v2.17 | 2026-12-16 |
+| Site (index.html + assets) | v2.18 | 2026-12-16 |
+| Apps Script (Code.gs) | v2.18 | 2026-12-16 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.18 (2026-12-16) — site et Apps Script
+- **Pourquoi le retrait de Marine Tondelier n'était pas affiché** : le statut d'un candidat (`Candidats.statut_candidature`) n'était modifié qu'à la main. La veille presse avait bien récupéré « Marine Tondelier se rallie à Jean-Luc Mélenchon pour la présidentielle » (13/12/2026), mais aucune règle ne transformait un article en alerte ; et `toutMettreAJour` n'avait pas de déclencheur automatique.
+- Apps Script `detecterChangementsStatut` (étape de `toutMettreAJour`, et menu n° 9) : analyse les titres de la veille presse des 60 derniers jours ; « X se rallie / retire sa candidature / renonce à… / ne sera pas candidat / ralliement de X » crée une ligne « À vérifier » dans l'onglet `Alertes_Statut` et un courriel à `admin_email`. Formulations négatives ou hypothétiques ignorées (« ne renonce pas », « va-t-il », « pourrait », « envisage », « ? »). Sur la revue de presse actuelle : 3 alertes, toutes sur Marine Tondelier, aucune fausse alerte.
+- Décision dans la colonne `decision` : « Confirmer le retrait » → statut « Retiré » appliqué automatiquement ; « Confirmer (ralliement saisi dans Alliances) » ; « Rejeter » → l'alerte disparaît du site.
+- Site : l'alerte est visible aussitôt, comme « signalé par la presse — à vérifier » (fiche, mini-fiche, cartes, accueil), jamais comme un fait.
+- Menu « ⏰ Activer la mise à jour automatique (toutes les 3 h) » : installe le déclencheur de `toutMettreAJour`.
 
 ### v2.17 (2026-12-16) — site et Apps Script
 - Nouvel onglet `Alliances` dans la feuille : `alliance_id, type (Retrait au profit de / Ralliement / Accord de coalition / Soutien / Retrait sans soutien / Rupture), candidat_id, partenaire_id, partis, date_annonce, date_validation, statut (Annoncé / Validé / Effectif / Rompu), description, citation_exacte, source_url, date_source, citation_2, source_url_2, date_saisie`. Une ligne n'est exportée que si elle a un `source_url`.

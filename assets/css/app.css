@@ -1510,3 +1510,8 @@ tr.jud-row-red > td:first-child { box-shadow: inset 4px 0 0 #dc2626; }
 .ally-timeline li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .ally-date{font-weight:700;color:#0f766e;font-size:.85rem}
 @media (max-width:600px){.ally-timeline li{grid-template-columns:1fr;gap:2px}}
+/* v2.18 — signaux de presse à vérifier */
+.alert-box{border:1px solid #fcd34d;border-left:4px solid #d97706;border-radius:10px;padding:8px 12px;margin:10px 0;background:#fffbeb}
+.alert-box h4{margin:0 0 4px;color:#92400e}
+.alert-item{padding:6px 0;border-top:1px dashed #fde68a}
+.alert-item:first-of-type{border-top:0}

@@ -50,17 +50,33 @@ function allianceItemHtml(a, cid) {
     ${a.citation_2 ? `<blockquote class="ally-cit">« ${esc(a.citation_2)} » ${a.source_url_2 ? `<a href="${safeUrl(a.source_url_2)}" target="_blank" rel="noopener">source ↗</a>` : ""}</blockquote>` : ""}
   </div>`;
 }
+/* v2.18 : signaux de presse détectés automatiquement (onglet Alertes_Statut), en attente de vérification */
+function allAlertes() { return APP_DATA && Array.isArray(APP_DATA.alertesStatut) ? APP_DATA.alertesStatut.filter(a => a.candidat_id && a.source_url) : []; }
+function alertesOf(cid) { return allAlertes().filter(a => a.candidat_id === cid).sort((a, b) => String(b.date_article || "").localeCompare(String(a.date_article || ""))); }
+function alerteItemHtml(a) {
+  const c = candById(a.candidat_id);
+  return `<div class="alert-item">${c ? candChip(c, { short: true }) : ""} <strong>${esc(a.signal || "Signal")}</strong> · <span class="badge badge-warn">à vérifier</span>
+    <div class="ally-cit">La presse titre : « ${esc(a.titre_article)} » ${a.date_article ? `<small>(${formatDateFr(a.date_article)})</small>` : ""} <a href="${safeUrl(a.source_url)}" target="_blank" rel="noopener">source ↗</a></div></div>`;
+}
+function alerteBoxHtml(list, title) {
+  if (!list.length) return "";
+  return `<div class="alert-box"><h4>${title || "⚠️ Changement de candidature signalé par la presse — en cours de vérification"}</h4>
+    <p class="rv-hint">Détecté automatiquement dans la revue de presse. Tant que l’information n’est pas confirmée par l’équipe, le statut du candidat reste celui de la base.</p>
+    ${list.slice(0, 4).map(alerteItemHtml).join("")}</div>`;
+}
 /** Bloc en haut de la fiche candidat. */
 function allianceBlockHtml(c) {
   const list = alliancesOf(c.id);
-  if (!list.length) return "";
-  return `<div class="ally-box"><h4>🤝 Alliances, ralliements et retraits</h4>${list.map(a => allianceItemHtml(a, c.id)).join("")}</div>`;
+  const al = alerteBoxHtml(alertesOf(c.id));
+  if (!list.length) return al;
+  return al + `<div class="ally-box"><h4>🤝 Alliances, ralliements et retraits</h4>${list.map(a => allianceItemHtml(a, c.id)).join("")}</div>`;
 }
 /** Ligne courte (mini-fiche au survol, cartes). */
 function allianceShort(c) {
   const list = alliancesOf(c.id);
-  if (!list.length) return "";
-  return list.map(a => {
+  const al = alertesOf(c.id).length ? "⚠️ retrait ou ralliement signalé (à vérifier)" : "";
+  if (!list.length) return al;
+  return (al ? al + " · " : "") + list.map(a => {
     const p = a.partenaire_id ? candById(a.partenaire_id) : null, o = candById(a.candidat_id);
     if (a.candidat_id === c.id) return a.type === "Retrait sans soutien" ? "⏹ retrait sans consigne" : `${ALLY_ICON[a.type] || "🤝"} ${a.type === "Retrait au profit de" ? "retrait au profit de" : "soutient"} ${p ? esc(shortName(p)) : ""}`;
     return `🤝 soutenu par ${o ? esc(shortName(o)) : ""}`;
@@ -71,9 +87,10 @@ function renderAlliancesTimeline() {
   const box = document.getElementById("home-alliances");
   if (!box) return;
   const list = allAlliances();
-  if (!list.length) { box.hidden = true; return; }
+  const alertes = allAlertes();
+  if (!list.length && !alertes.length) { box.hidden = true; return; }
   box.hidden = false;
-  box.innerHTML = `<details open><summary><h2 style="display:inline">🤝 Alliances, ralliements et retraits</h2> <small>(${list.length})</small></summary>
+  box.innerHTML = alerteBoxHtml(alertes, `⚠️ ${alertes.length} changement(s) de candidature signalé(s) par la presse — en cours de vérification`) + `<details open><summary><h2 style="display:inline">🤝 Alliances, ralliements et retraits</h2> <small>(${list.length})</small></summary>
     <p class="panel-desc">Chaque accord est affiché sur la fiche des deux candidats concernés, avec la citation exacte et sa source. Onglet <code>Alliances</code> de la base.</p>
     <ol class="ally-timeline">${list.map(a => `<li><span class="ally-date">${formatDateFr(a.date_validation || a.date_annonce)}</span>${allianceItemHtml(a)}</li>`).join("")}</ol></details>`;
 }

@@ -1,11 +1,12 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.17
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.18
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Numérotation : depuis v2.13, le script porte le même numéro de version que le site
  * (index.html, assets/js/config.js, README.md). Un changement de l'un ou de l'autre = nouveau numéro commun.
  *
  * Historique :
+ *  v2.18 (2026-12-16) — detecterChangementsStatut : retraits / ralliements détectés dans la veille presse → onglet Alertes_Statut (« À vérifier », courriel à admin_email), décisions appliquées automatiquement (Confirmer le retrait → statut Retiré) ; export alertesStatut ; installerMiseAJourAuto (toutes les 3 h)
  *  v2.17 (2026-12-16) — export de l'onglet Alliances (alliances, ralliements, retraits ; citation exacte et source obligatoires)
  *  v2.16 (2026-12-16) — StressTest_Juridique : la colonne analyse_juridique ne recopie plus le résumé judiciaire du candidat (sans rapport avec la mesure)
  *  v2.15 (2026-12-11) — aucun changement fonctionnel (numéro aligné sur le site v2.15)
@@ -57,7 +58,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v2.17',
+  VERSION: 'v2.18',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
@@ -86,6 +87,9 @@ function onOpen() {
     .addItem('6. Recalculer Audit Budgétaire & Qualité Éco', 'recalculerAuditEtQualiteEco')
     .addItem('7. Synchroniser Programmes & StressTest Juridique', 'synchroniserProgrammesEtStressTest')
     .addItem('8. Vérifier Judiciaire, Équipes & Référentiels', 'verifierReferentielsEtChangelog')
+    .addItem('9. Détecter retraits & ralliements (+ appliquer les décisions)', 'detecterChangementsStatut')
+    .addSeparator()
+    .addItem('⏰ Activer la mise à jour automatique (toutes les 3 h)', 'installerMiseAJourAuto')
     .addSeparator()
     .addItem('📦 Générer uniquement Export_Public.json', 'genererExportJSON')
     .addSeparator()
@@ -123,6 +127,7 @@ function toutMettreAJour() {
     { nom: 'Sondages T1 & T2', fn: () => synchroniserSondages(ss) },
     { nom: 'Parrainages CC', fn: () => synchroniserParrainages(ss) },
     { nom: 'Actus & Polémiques RSS', fn: () => synchroniserActus(ss) },
+    { nom: 'Statuts : retraits & ralliements', fn: () => detecterChangementsStatut(ss) },
     { nom: 'Axes Étendus', fn: () => recalculerAxesEtendus(ss) },
     { nom: 'Audit Budgétaire & Qualité Éco', fn: () => recalculerAuditEtQualiteEco(ss) },
     { nom: 'Programmes & StressTest Juridique', fn: () => synchroniserProgrammesEtStressTest(ss) },
@@ -673,6 +678,10 @@ function buildObservatoirePayload_(ssOpt) {
   const polemiques = getSheetData_(ss, 'Polemiques_Declarations');
   // v2.17 : alliances, ralliements et retraits (onglet Alliances) — chaque ligne avec citation exacte et source
   const alliances = getSheetData_(ss, 'Alliances').filter(a => a.alliance_id && a.candidat_id && a.source_url);
+  // v2.17 : signaux de presse (retrait / ralliement) en attente de vérification — affichés comme tels, jamais comme un fait
+  const alertesStatut = getSheetData_(ss, 'Alertes_Statut')
+    .filter(a => String(a.statut_alerte).trim() === 'À vérifier' && a.candidat_id && a.source_url)
+    .map(a => ({ candidat_id: a.candidat_id, signal: a.signal, titre_article: a.titre_article, source_url: a.source_url, date_article: a.date_article, date_detection: a.date_detection }));
   const benchmarks = getSheetData_(ss, 'Benchmarks_Macros');
   const features = getSheetData_(ss, 'Demandes_Features');
   const banque = lireBanqueQuestions_(ss);
@@ -788,6 +797,7 @@ function buildObservatoirePayload_(ssOpt) {
     thinkTanks,
     changelog,
     alliances,
+    alertesStatut,
     questions: banque.questions,
     positions: banque.positions,
     mesures: banque.mesures,
@@ -1178,4 +1188,141 @@ function parseGoogleNewsItem_(item) {
     : Utilities.formatDate(dateObj, 'Europe/Paris', 'yyyy-MM-dd');
 
   return { titre, url: link, date: dateStr, source };
+}
+
+/* =====================================================================
+ * v2.17 — DÉTECTION AUTOMATIQUE DES RETRAITS ET RALLIEMENTS
+ * Pourquoi : le statut d'un candidat (onglet Candidats) n'était modifié qu'à la main ;
+ * la veille presse avait bien récupéré « Marine Tondelier se rallie à Jean-Luc Mélenchon »
+ * (13/12/2026) mais rien ne transformait cet article en alerte.
+ *
+ * 1. Chaque titre de la veille presse (60 derniers jours) est analysé : un candidat déclaré
+ *    suivi d'un verbe de retrait / ralliement (« X se rallie », « X retire sa candidature »,
+ *    « ralliement de X »…) crée une ligne dans l'onglet Alertes_Statut (« À vérifier »).
+ *    Les formulations négatives ou hypothétiques (« ne renonce pas », « va-t-il », « pourrait »,
+ *    « envisage », « ? ») sont ignorées.
+ * 2. Le site affiche aussitôt l'alerte sur la fiche : « signal de presse à vérifier », avec le titre
+ *    et le lien — jamais comme un fait établi.
+ * 3. Un courriel est envoyé à admin_email pour chaque nouvelle alerte.
+ * 4. Dans la colonne « decision » : « Confirmer le retrait » → le candidat passe en « Retiré »
+ *    automatiquement à la mise à jour suivante ; « Rejeter » → l'alerte disparaît du site.
+ *    Pour un ralliement, ajouter aussi une ligne dans l'onglet Alliances (citation + source).
+ * ===================================================================== */
+const STATUT_VERBES_ = "(se rallie|rallie|retire sa candidature|se retire|renonce a sa candidature|renonce a la presidentielle|renonce a etre candidat|renonce a se presenter|ne sera donc pas candidat|ne sera pas candidat|jette l eponge|abandonne la course|abandonne sa candidature|se desiste|soutiendra|appelle a voter pour)";
+const STATUT_NEGATIONS_ = /\b(ne (se )?(rallie|retire|renonce|soutiendra|sera) pas|va t (il|elle)|pourrait|pourraient|envisage|ouvre la voie|refuse de|exclut de|dement|dementi|rumeur)\b/;
+const ALERTES_HEADERS_ = ['date_detection', 'candidat_id', 'nom', 'signal', 'titre_article', 'source_url', 'date_article', 'statut_alerte', 'decision', 'commentaire'];
+
+function detecterChangementsStatut(ssOpt) {
+  const ss = ssOpt || getSpreadsheet_();
+  let sheet = ss.getSheetByName('Alertes_Statut');
+  if (!sheet) {
+    sheet = ss.insertSheet('Alertes_Statut');
+    sheet.getRange(1, 1, 1, ALERTES_HEADERS_.length).setValues([ALERTES_HEADERS_]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  }
+  // Liste de choix pour la colonne « decision »
+  const regle = SpreadsheetApp.newDataValidation().requireValueInList(['Confirmer le retrait', 'Confirmer (ralliement saisi dans Alliances)', 'Rejeter'], true).setAllowInvalid(true).build();
+  sheet.getRange(2, ALERTES_HEADERS_.indexOf('decision') + 1, Math.max(sheet.getMaxRows() - 1, 1), 1).setDataValidation(regle);
+
+  const appliquees = appliquerDecisionsStatut_(ss, sheet);
+
+  const candidats = getSheetData_(ss, 'Candidats').filter(c => c.id && c.nom);
+  const actifs = candidats.filter(c => String(c.statut_candidature).trim() !== 'Retiré');
+  const noms = actifs.map(c => {
+    const parts = String(c.nom).trim().split(/\s+/);
+    let nomFamille = normalizeText_(parts.slice(1).join(' ') || parts[0]).replace(/^(de|du|d) /, '');
+    return { id: c.id, nom: c.nom, cle: nomFamille };
+  }).filter(x => x.cle.length >= 3);
+
+  const existantes = sheet.getDataRange().getValues();
+  const dejaVu = new Set();
+  for (let i = 1; i < existantes.length; i++) dejaVu.add(existantes[i][1] + '|' + existantes[i][5]);
+
+  const limite = new Date(Date.now() - 60 * 24 * 3600 * 1000);
+  const items = getSheetData_(ss, 'Polemiques_Declarations').filter(p => p.titre && p.source_url && (!p.date || new Date(p.date) >= limite));
+  const reVerbe = new RegExp('\\b' + STATUT_VERBES_ + '\\b', 'g');
+  const nouvelles = [];
+
+  items.forEach(p => {
+    const t = normalizeText_(p.titre);
+    if (/\?/.test(String(p.titre)) || STATUT_NEGATIONS_.test(t)) return;
+    const sujets = new Set();
+    // « X … se rallie / retire sa candidature » : le sujet est le dernier candidat cité avant le verbe (40 caractères max)
+    let m;
+    reVerbe.lastIndex = 0;
+    while ((m = reVerbe.exec(t)) !== null) {
+      let best = null;
+      noms.forEach(n => {
+        const k = t.lastIndexOf(n.cle, m.index);
+        if (k === -1) return;
+        const fin = k + n.cle.length;
+        if (fin <= m.index && m.index - fin <= 40 && (!best || k > best.k)) best = { k, n };
+      });
+      if (best) sujets.add(best.n);
+    }
+    // « ralliement / retrait / désistement de X »
+    noms.forEach(n => {
+      if (new RegExp('\\b(ralliement|retrait|desistement) (de|d|du) ([a-z]+ ){0,2}' + n.cle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(t)) sujets.add(n);
+    });
+    sujets.forEach(n => {
+      const cle = n.id + '|' + p.source_url;
+      if (dejaVu.has(cle)) return;
+      dejaVu.add(cle);
+      const signal = /rallie|ralliement|soutiendra|appelle a voter/.test(t) ? 'Ralliement possible' : 'Retrait possible';
+      nouvelles.push([new Date(), n.id, n.nom, signal, String(p.titre), String(p.source_url), p.date || '', 'À vérifier', '', '']);
+    });
+  });
+
+  if (nouvelles.length) {
+    sheet.getRange(sheet.getLastRow() + 1, 1, nouvelles.length, ALERTES_HEADERS_.length).setValues(nouvelles);
+    const cfg = getConfigMap_(ss);
+    if (cfg.admin_email) {
+      try {
+        MailApp.sendEmail(String(cfg.admin_email), `Observatoire 2027 : ${nouvelles.length} retrait(s) / ralliement(s) à vérifier`,
+          'La veille presse signale :\n\n' + nouvelles.map(r => `• ${r[2]} — ${r[3]}\n  « ${r[4]} »\n  ${r[5]}`).join('\n\n') +
+          '\n\nCes signaux sont déjà affichés sur le site comme « à vérifier ».\nPour décider : onglet Alertes_Statut, colonne « decision ».');
+      } catch (e) { Logger.log('Courriel non envoyé : ' + e.message); }
+    }
+  }
+  return `${nouvelles.length} nouvelle(s) alerte(s) de retrait / ralliement, ${appliquees} décision(s) appliquée(s)`;
+}
+
+/** Applique les décisions saisies dans Alertes_Statut. */
+function appliquerDecisionsStatut_(ss, sheet) {
+  const data = sheet.getDataRange().getValues();
+  if (data.length < 2) return 0;
+  const h = data[0].map(x => String(x).trim());
+  const iCand = h.indexOf('candidat_id'), iStat = h.indexOf('statut_alerte'), iDec = h.indexOf('decision');
+  const candSheet = ss.getSheetByName('Candidats');
+  const cd = candSheet.getDataRange().getValues();
+  const ch = cd[0].map(x => String(x).trim());
+  const ciId = ch.indexOf('id'), ciSt = ch.indexOf('statut_candidature');
+  let n = 0;
+  for (let i = 1; i < data.length; i++) {
+    const dec = String(data[i][iDec] || '').trim();
+    if (String(data[i][iStat]).trim() !== 'À vérifier' || !dec) continue;
+    if (dec === 'Rejeter') { sheet.getRange(i + 1, iStat + 1).setValue('Rejeté'); n++; continue; }
+    if (dec === 'Confirmer le retrait') {
+      for (let j = 1; j < cd.length; j++) {
+        if (cd[j][ciId] === data[i][iCand]) { candSheet.getRange(j + 1, ciSt + 1).setValue('Retiré'); break; }
+      }
+    }
+    sheet.getRange(i + 1, iStat + 1).setValue('Confirmé');
+    // Les autres alertes du même candidat, encore en attente, sont closes avec la même décision
+    for (let k = 1; k < data.length; k++) {
+      if (k !== i && data[k][iCand] === data[i][iCand] && String(data[k][iStat]).trim() === 'À vérifier' && !String(data[k][iDec] || '').trim()) {
+        sheet.getRange(k + 1, iStat + 1).setValue('Confirmé'); data[k][iStat] = 'Confirmé';
+      }
+    }
+    n++;
+  }
+  return n;
+}
+
+/** Déclencheur : toutMettreAJour toutes les 3 heures (la veille presse et la détection tournent sans intervention). */
+function installerMiseAJourAuto() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'toutMettreAJour').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('toutMettreAJour').timeBased().everyHours(3).create();
+  try { SpreadsheetApp.getUi().alert('Mise à jour automatique activée : toutes les 3 heures.'); } catch (e) { /* sans UI */ }
+  return 'Déclencheur installé (toutes les 3 h)';
 }
