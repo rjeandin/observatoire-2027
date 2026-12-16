@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.14",
-  "generated_at": "2026-12-15T14:09:06.211Z",
-  "derniere_mise_a_jour": "2026-12-15"
+  "generated_at": "2026-12-16T07:02:16.519Z",
+  "derniere_mise_a_jour": "2026-12-16"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-15 12:32",
+   "Valeur": "2026-12-16 06:32",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -318,7 +318,7 @@
      "theme": "Régalien",
      "statut_juridique": "Révision constitutionnelle requise",
      "base_legale_ou_constit": "Nécessite le recours à l'article 11 ou 89 de la Constitution",
-     "analyse_juridique": "Affaire des assistants parlementaires européens (recours suspensif en cassation sur la peine d'inéligibilité)",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://rassemblementnational.fr"
     }
    ],
@@ -685,6 +685,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Indépendant",
      "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOejZjTFJvNEVqNjNhNWpZcllDeExVVDBiaHJBRXhfVWNjcktKOExEd2tpZk9RQzlqcm9mSEVoX1BrUUZjRkJBMUI1V3p4TnZxOGs5R18xdFczQS04aFpIeXJLUHVVb3dDdFRYenlFRlNwLW5oN2xQS25TZWVJMHJ5bVpSY3NRbFFrRm9sUlNhdFUzQk5UNGcyZHlSNkQxWjFyNHh2WFc0X3FqV21lajBBQUt6akdKUjJZaGhZcEQxaWJwTVNqazA1aHl1X0dDQmdfYkhCNnR6Z1h5TURUcnRpeElFSVFUS0kydXMtenoxVk9QeGFfOGduYU1lMTZKbm5Sd1FSX1B3RGowZ0VJQTVnZHdDSll4b25vaVFYd0NwX0xCUktuOHFBNXZn?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : à Mayotte, les derniers chiffres du recensement contredisent encore Marine Le Pen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPOGcySEZDSG1fNTM0X3QxcWN5OVJBNmswdnZ0bWMwZmdSZWdxNXVNYmVZMnJaaUZHNVoyMGhvU3pZOU5fdlctQ3lJbm9sTmhiRW1wZzFMUEVjOWhBQlJHeXZvM1MzenRUSWdYSHZ0MVJvYk4xS3J0d3VZV051TkVfUnV5Ukwxa2wtZHV6SHBfd2FzM2xfcmpCZFl0NTA2RDFNTjMzT1ZGQ0o3cXNiR21ONllJbmFvcU5pNHdTWm1sSGhuMS0yVjFaMjRwVE5hMlBVVi1jLWxhYW5lRDdCTk1YOGFrVWJmSWp0VHBTdnJtWERKZ3VxYWlaQTMzcjVvZjlXN3dyd3luMlRLTFZ4QVlwSE85ZkppaXJHdWEzdA?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : Marine Le Pen tiendra bien son deuxième grand meeting de campagne à Vannes",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNWWlxVGJhVDFXWEN6QTNTLWRrRWNOS0hsY2xMQkd5VXhBazZITVEwZGwtU29YbXRQWUJxS0JfRldpRzBYMnNHeWZVcmZpdF9fbzJCQUNXbWdoXzEyWTRTd3k5N3hFVDJpckZRYXpzOHVtZFlZMGx0MUtzdlFaenFub1hwM0JUdnpaem80d2d4c1Y1Wk1vNXp6MG5XZi1UTFRDUVlqV3UwRHM3NmU1dXRPRTJaby1fU0xhNktKTmVCM1locExhenBUNnlUWF84allDOUZSVmRZSHpZOWppdExpdjV6X0FlWUVyVGtib3BWMDdKS3pBZEhDNUNYVHNWVWpid3R4b05UV0lOQWo3elo0Ug?oc=5"
     }
    ]
   },
@@ -942,7 +960,7 @@
      "theme": "Social",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par loi de financement de la sécurité sociale et décret",
-     "analyse_juridique": "Compte de campagne 2022 approuvé après réformations mineures",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://lafranceinsoumise.fr"
     }
    ],
@@ -1481,7 +1499,7 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Mise en œuvre via les lois de finances annuelles",
-     "analyse_juridique": "Enquête préliminaire du parquet du Havre visant des frais d'avocats de la communauté urbaine Le Havre Seine Métropole (aucune mise en cause personnelle à ce stade, présumé innocent)",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://horizonsleparti.fr"
     }
    ],
@@ -1794,6 +1812,42 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOdExfbkplazNMNzJ2UVllbVhOQXQzMlRjdkpWelpCYXctY1J3WS1Ca3Q0U3dwU2NOLXdTT2JvQmRwRVJDRFhXZDJ4ck93M25ydlV2UzVGRVY2TS1zcEVrZFE5eFRQOU9LM0NDWkxsNnZDUjgzanhOMG8xcXJTSExxV0JUOXgtcXJaV0dVNzdZYk5mV2NDZFExWktHRnhHSk1RSXdRbF9Hc241Q2xReHA4MjJqNGQwY0c0MnpZY2Z0ZEc0OGxaUi1hSDBzNFYxX19Ba2FlLTNTMFpETTNmOFF6LU90M0RPVzM0dTRMaEV6NkhPQmVwTUZjTU50R3pxQzQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : David Lisnard poursuit son ascension dans l'opinion, Teddy Riner et Édouard Philippe décrochent, selon un nouveau sondage",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RTL",
+     "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOcGEySklVNkJWeHZLenM3REswQXlLUGRTSGpZbEtSQVRKSzJNRnF5R0NScTc5Zk9oOHAxcTRxTkZWVHY5OXVjWTJRWVF6c0YteURwOEhlUG1tZEJIUFhrWkpjRkZWeDVNaVRPdnpqWUUzdU9tazU3a0I3WlRXYjB5UHNneHdLbTZVREJZZW5ZWjlvZ3I4YlM3Vk9pZS1KV2tqaDFzemFPN0lSUUt6bGhjaWw5bURnb0VMQm1tQVgwN05lUWNCOUtWZnYtMDVfS2JPQmJTVDd4OHhMT3JvZGRoSHFKaWYwVk42Qk1kQTFYYmM4NXVCbnp2ZVpGTTVyWTlNejNPajRfVXRVZEFMZGtJUDB3?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "EN DIRECT - Présidentielle 2027 : Édouard Philippe met en garde contre toute alliance «avec l’extrême droite»",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQWkZ5SG5pRVpSV3FBVk9hM1pmWndiX0VxZGw2alZObC1YcDZDZUt3bTZiMFZoUnNSQVk5ZTcxMHpEd0dXdmptR1R4cVpqUnNMOThBTjQ5NFFrNlcyR2EzQzNsY3VWVlAyVmx1Qnl5ZjRXMkhrcVRyMFg2VUNqR3lUcFgxN0FMeVNpRDQ3N1pDN3V2M3IwdllLWFQ0UEJ3RjY0M2xOblhiRzFxR2huVnNGNGttS0tLOXJBSHpYMzA2eGVQOUtqQS1LR0FMc2dHUDY5VXM2Y3FGSXV0R0xZRnJJekdmd1BodTNRTnJYSENR?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "SONDAGE. La cote de popularité de David Lisnard s’envole, Édouard Philippe et Teddy Riner en forte baisse",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQanVvYjJtVEt5MmhqbTlLWlF1M1MzeVA3UG5vbDAyb3Z5RlNlVE9SX3ZtaE83dHVEOEkxdUpfdm5UUjI2eHc5bllOYkxURGpYTmhCZERENGJibWtRdVVRRGR1SllqTkF4bUlOMnIzUi1SUktWX3l0M2RndWdBMWFtV2x1aUZPdG1lUjNUakhhTEFrWjJVdDVTd1R0Z2tXSWRJd09scEV6RzgwaXhiNzRDWmpMRkE2STNlX0R5QllybHdYQzQ2cUVyVVREblI4bzJqLWpGekxtc0pYSnpvNkNmdnJvaEdNdw?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "Présidentielle 2027 : Edouard Philippe et Gabriel Attal lestés par leur statut d’héritiers d’Emmanuel Macron",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOdGJBUWUxOTU4MzFsOU16TmFvbm9OeGZKUGV4NmZERGNtZzM1aTQ3Y2hmOGZHUVFhQmc1QnlQZndLcmM2MmNjNVl1R1ROY3pGVXRUdUIzTVAycXhKOXlQY2drWjY4Um9tUlA3cnhPbFNSX2Z2QThJZDNsdkk2NkNZUHgzLXViaU81LWQ2NFlnaE1hSFIySUFzd2ZKeXpnUGhpbG1KSHcydGxhdmUwb1BhMFJjX0E4OXVxOEFEUTV2OWJCMUViTkRIRVltRWRwWmZJNGxOOTVfR3JlNW9JQXdMc0xucVplSnEyOUF5czR0R3pycVRYcmFBWjBCdDl6QTA4WnhwMU16QnpuZw?oc=5"
     }
    ]
   },
@@ -2038,7 +2092,7 @@
      "theme": "Europe",
      "statut_juridique": "Incompatibilité européenne",
      "base_legale_ou_constit": "Requiert l'unanimité des 27 États membres du Conseil européen",
-     "analyse_juridique": "Déclaration d'intérêts validée au Parlement européen",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://place-publique.eu"
     }
    ],
@@ -2315,6 +2369,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Linternaute.com",
      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTFlaMXNiZkMwQ2F5X18yNnVpT3pDcWtiQ2x1Z3ZvYVFjMl91S244V0otYW1qRkxlMXBteHVTQkpfU0lSdmk0bDdiVXBwbXpjMDAwUVlxZWhCaDdlLWJCOW1UUVJoX3FVMTlBTGNMaDNhZ0NmUzlIM2hDSnRRZGJmS01NYnpYc2VyOUxSTEUwSmp0Q1NEeXY4UGJPeVZRdTBaYnM2WkV5ZXhiTUhMVGNscm9ObFZSRXdIVEZFYkg1ZlhycXJiX3JRZDdWRTVBOGV5MDBiTWRnaEFOczRkWDRMaDhWVUNkcVRHRGxjNTM1QnBlRVpHNXFr?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Raphaël Glucksmann au marché de Noël de Strasbourg : bain de foule en compagnie de Catherine Trautmann",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Les Dernières Nouvelles d'Alsace",
+     "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPQk1LLXk3NjhZdnl0cHFsOThack5mNWVyWl9WLTEzMGlaUEFzOEFoaFk3cWVvdWstOWw0LXNzMml1Z09ZRHpwTE5yWVFCUXFnY2FiY2FMU24tZTdRZTZTQVQ0T1RjUFM2TDJiMVNaeUMzWkVlMFdvUFZKZjlRVlRqZzU0MHphM1NORW44dzJJUm1mRWVHaXdUNTZsNHZlVFNEYmJhSm1VVGZYakdfU0JCZ1ZrZU9yZGYwWWIyVlBkWEJDM0VIb0JWa1JUYzZHb3o2TjBqa3EwYw?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : Raphaël Glucksmann en déambulation au marché de Noël de Strasbourg",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ici.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQbkVUQlY4Mmw0cEJmVTRMNjlYZk16WTlYaFFxV1pSZE1DcHh2VDZFVk9yejY5RDJtSGI0U3NDdzBEYjBZY2lOYjBjZXVybEVvQkFMY21HZlVPUnl6aHpNRnc4bllwdldERUNDVllDZ3c1VWIzRHhfRmdqTDlzemxtM2xUNEtreXdnUjNGSlZhQkY2Zk0tVEV3Vld0bUlVdHlOeV9RTnRoQnZ4LVg5Uk1FbkJDVHVfOUVveE5Tb0xuaXUtdFhSenBqNHBUNGp0c0g1RGkwNWxLSGJGblRHQ0E?oc=5"
     }
    ]
   },
@@ -2853,6 +2925,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOUTU4Sms5UTBEdUFIb3FZVGZWRW5QYnZNRjBXQ3I4ZjFKWVBaOUNtbENFWjdwSWlEaGQyYzN4cXR4dGZKU19sOUVraEJnbzZQeWRJTkYtZFFyTzZGbnhJUV9oSnVoYkw0dkphTW0wNk94ZVRDTWNmN3BRVkxhei03M052V2IyV2xNMFExb2ZxMG9Fcy02ZmIyU1RvTjZYOVZVMWJPX1JJY2txWnpRNTRMaWtIbXdvWjFTME5vYWw0LWZ5VmlETGlkTi1UbFlIYUJQUks4bkdMakJ3Nm9NcUQ3dW9TVkc3Skd2NGtDNVp4bVhnNU1sS0ZFSlpGUlFaN0d0cloxcg?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : « David Lisnard, en développant un discours simpliste mais positif autour de la baisse des normes, bouscule le jeu politique »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQYk9MOEIxcVdHRDgySzMxWGRxd1R1b3hNYjI0dWFvUXd2NjllZkJlTlQ4TDdsajFMLXh4TEdxZ2F5eWhtTWljbnRNSVpsdkdfX01SZ2h1SlNCN2xwQmZEY3dZTUd4RWUyaGE1bnFmRVdlbXQ2dThyTHc3RWNQRkxtMXlkSzdEU2RTczR1dkNMOHFvdFpmaXhQMHFKalYzT2FUanRhV29wMm1NSXc4ZWdEYzY3QUZIWEJuR1pLRXVyX0h3RjBJT0VMTTRMemdyYlJtUjdQbDNHNmlNb2JsZEVPWE1PcVA2NWdpeWRVZld0S3Nqam1TQjRLZzRzdkh6T0RaNUdtcWdRenNCNDRFQXBpNGRvbWljSVBRMkItbGRpN1dYSklkaDNKdUY2VkktTm8?oc=5"
     }
    ]
   },
@@ -3072,13 +3153,13 @@
    "juridique": [
     {
      "candidat_id": "cand_06",
-     "type_info": "CNCCFP",
-     "statut_exact": "Aucune procédure en cours",
-     "date_fait": "2026-11-01",
-     "resume_factuel": "Déclaration de patrimoine validée par la HATVP",
+     "type_info": "Judiciaire",
+     "statut_exact": "Aucune procédure connue",
+     "date_fait": "2026-12-15",
+     "resume_factuel": "Aucune procédure judiciaire signalée à ce jour. La mention « déclaration de patrimoine validée par la HATVP » a été retirée : aucun document HATVP ne l'établit (la déclaration de candidat 2027 n'est pas encore publiée).",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
-     "source_url": "https://www.hatvp.fr"
+     "source_url": ""
     }
    ],
    "stressTestJuridique": [
@@ -3088,7 +3169,7 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable via le Projet de Loi de Finances (PLF)",
-     "analyse_juridique": "Déclaration de patrimoine validée par la HATVP",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://parti-renaissance.fr"
     }
    ],
@@ -3557,13 +3638,13 @@
    "juridique": [
     {
      "candidat_id": "cand_07",
-     "type_info": "CNCCFP",
-     "statut_exact": "Aucune procédure en cours",
-     "date_fait": "2026-11-01",
-     "resume_factuel": "Déclaration de patrimoine validée par la HATVP",
+     "type_info": "Judiciaire",
+     "statut_exact": "Aucune procédure connue",
+     "date_fait": "2026-12-15",
+     "resume_factuel": "Aucune procédure judiciaire signalée à ce jour. La mention « déclaration de patrimoine validée par la HATVP » a été retirée : aucun document HATVP ne l'établit (la déclaration de candidat 2027 n'est pas encore publiée).",
      "ineligibilite": "Non",
      "cnccfp_plafond_ok": "Non applicable",
-     "source_url": "https://www.hatvp.fr"
+     "source_url": ""
     }
    ],
    "stressTestJuridique": [
@@ -3573,7 +3654,7 @@
      "theme": "Régalien",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par loi ordinaire sous réserve du contrôle du Conseil constitutionnel",
-     "analyse_juridique": "Déclaration de patrimoine validée par la HATVP",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://republicains.fr"
     }
    ],
@@ -3805,6 +3886,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Linternaute.com",
      "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNQlNScGhGcUdzRW0yMGdMQ3FwMTlWWDZpMjhOWXloM2pwUkNwaE0zRGZjYUFPVzVjSy1kV0l6R0lFU3dCeGlXbF8ySkEtd1JEZWh2eTk1M1lHUS0zcU5QQXNsOU5hbW41TlluTjlSZUJUX2NPZ1N4Y25lVy1XeVdIZmdiTlExSXpFRC1lc2RERUo0NC1EYW1MbDV3dkJUMXZGVFUzVkVlZGxsUE1BYWlCVGRPY3RWbmZfS0VjcEg3alJ1Y3N5SzdtY2dodG56QVhDdDlmN3d6aURUVFB4RWVYTmZFZFJQc29YbHYwbUJ5Yw?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Ces élus LR qui soutiennent Bruno Retailleau et en même temps David Lisnard pour 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOejFHdmt4elNKYUdrMnBqeFA4cWUyMHp0Tkx5c3V4SDloYWhBcnJHX01XY3hnUjVvRjJ2V2E4S3BTVHdJR2VVZVhpUC1OZzYzYU5wTmlBLS00MmoxY1JPMlFoZ2p6TGdkUXlZRUdGdHk3ZVRFQjlqYnBwcEluSjh5Tlo1V1pBVHhid2stXy1scms3VmhyanluRjhQOExBU3pYZUdweHRrVlNTNzBzYkI3NC1rS0wtakxRWmtPVlF0bC1TZUNxTktyNUt0clVPZlNmN29sSEtiZHd5aUthcWc5Y2ZUNHR2NDBNWnJaajBSNA?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : « Il cherche la porte de sortie… » Bruno Retailleau va-t-il bientôt rallier David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Yahoo Actualités",
+     "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUHlnUzlJbW1yRXNRTDVqWHNzbU56OXVYTnh0WEhVelRJMXlDWGF1MVdyak5yYk1ZTkJyQlpqSG9mVE9oRnhLbmxmeDN1aUdZcDlMbWMtRHAxLXVNY3ptTV93d3JFVVVQcUFNbHlTSmw2dlNuTjJHOXl0YzJFTjZ4Q1Q4ZTRJQTE1XzVJMl94SQ?oc=5"
     }
    ]
   },
@@ -4062,7 +4161,7 @@
      "theme": "Régalien",
      "statut_juridique": "Révision constitutionnelle requise",
      "base_legale_ou_constit": "Contrariété avec le principe constitutionnel d'égalité et traités UE",
-     "analyse_juridique": "Placé sous statut de témoin assisté dans l'enquête sur le financement de Reconquête (prêts de particuliers) et visé par plusieurs condamnations/signalements pour propos discriminatoires (présumé innocent sur les procédures en cours)",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://parti-reconquete.fr"
     }
    ],
@@ -4475,7 +4574,7 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par loi de nationalisation avec indemnisation juste et préalable",
-     "analyse_juridique": "Relaxe dans le dossier d'assistant parlementaire européen",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://www.pcf.fr"
     }
    ],
@@ -4628,6 +4727,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Humanité",
      "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOMlo1ZGhiQmhSZVJjbGRUeUEtZDB3QndLWFVodDRjbU9JR3QzaFkyTFNHd3dqdXJiam1VOW43QnN1WGJUSmZWNlppNi02eGQ2X2Q1Mnh3cmZGMlpPejBEVXJWUS1vb0FpRVdxajZSN0h6d3dJUFlnWWdCNXJ6OUtNQ2JwNWM3VWdmZWlzTW1fVjB3T3JFalpIeU1PUEljQWEwYjN5bFdoMFRUT1F3N0JQclFGbDVBQUdNRTZqRFU2RG5fU29qMGRkNXZyLWg?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-14",
+     "titre": "L'interview en intégralité de Fabien Roussel, candidat PCF à la présidentielle de 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQaV84MHFjcWdFVTBFa1FMSE4zM0gzNFlOeXhFRENLUERqV1ZHSjRaMHhZYXc0V0daZzhRWk1BQWNfc3dHYktiemptcXIycU9JejRiWUIzbWwybUdQb1BmZ1NrREZQTUpUM3NkejBPdmhPYjN1WmZ5UURpMWd6NnB1Q2lkOGlLWHV5VDRhZjNrTF9HSk1BTWRSMlU1Yl8zNHEwc1BXcTlGOFhiSkFDTnIzY1U5QTlPMDExNnk2dHVnQ1VUYTd4MVFMallTYXlGdUlPODFxTkJENkFEam5xb0QweE1senRGN2pkTExjUVF6LTZSSXJCRXNrT1g4aWtNQQ?oc=5"
     }
    ]
   },
@@ -4869,7 +4977,7 @@
      "theme": "International",
      "statut_juridique": "Voie réglementaire",
      "base_legale_ou_constit": "Relève du domaine réservé présidentiel (art. 5 et 15 de la Constitution)",
-     "analyse_juridique": "Relaxé en appel dans l'affaire Clearstream",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://lafrancehumaniste.fr"
     }
    ],
@@ -5317,7 +5425,7 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par loi de finances ou loi de financement de la sécurité sociale (LFSS)",
-     "analyse_juridique": "Confirmation par la CAA de Versailles d'un redressement fiscal (bases 2016-2017) sur l'usage de véhicules de société avec majoration de 40 % (contentieux fiscal administratif, aucune condamnation pénale).",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://lafrancequonveut.fr"
     }
    ],
@@ -5526,6 +5634,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQemgxOUlWSWl2ZkI5VWQ2OWNmUXlBR3JaeElJTDhCclc3YmZlWVJ6NWwzUzJwbFRVdEpUcjlVMHVRREV0MFBBRDB2bm5CSlRZOHQ2VHdWYjV1RVZNTG5kdGtUYi0zbHZCU2IyYmZIRk94LWRYTW9ENmJoczFPOHllbEYyclgyV1U3QUR2RDh5YVRYX0g1R25hTG1Qby13bENWYVZVY0xxR3p0ZDlJLWt5U3A4ZUNoeXNad19pSk5MaHY2RkZTOW1sbTVPeHZMSm5FM1lUYndLZ0stYW5fUmZCSDlQYWx2dGQ2WEZRejVHMngzaVVkV0Q2bVdtVkdiU1ZlNmEzM3FnOXVsZzAwT2U0dlpSYWtyc1NORGw4TFd1UnRpM2xQLTV6NHlOb0R4Wkd6U1pEVDVTUi0?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : déplacements, QG, équipe renouvelée... au tapis dans les sondages, Teddy Riner tente de se relever",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNRVNxSnhfQ1o4cmk4MTJEMmQyRHE1R1gwQ3BlUnVXaUZYNEwtMDRLYk92dkc0WnJrWENrbU9WWEp0ZmcxQjNQRDVNUC1KMjJEMzBYZ19OLUZmTUFnaGlRQzNWOUxJcklwNWoxeXZSdWNTdDJySG1CT3NmRFB6cjRXSlNSQzdMWFBObmg4enNMUGhCQkNsZi0yTEdTMTlEcXpOaFBBbGYtdjkycHNVUDdBSFdpOElJTUVIeDFKejE4dW9NdllaS1N5X0ktaDlldWpBcHBtZkJpM2hrcG9EZUx0a2owS0JmbmdweER1XzZkcWxnOU5iNTVDN21Ld1JfakhOMGVKN05QVlVxN09Ec1BQMGhTd1J3WFJsdWdINjNndlE3TF9mck1XZFpzd1N2QQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "Présidentielle 2027 : comment l’ex-chouchou des Français Teddy Riner s’est effondré dans la course à l’Élysée",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNVVQ4VWlKYnh1c1pUdjRZaEdreUZYNGF0cGw5eWRVOThNZ2hCVnMtcTZ1S3NuNTc3YUxZaXloSm9iR1o0b1U5Skh4UEtTQjZBclAzU2VtaFhPVHhkZkFrRHVxZGNYSmI2VjQ1djRnYVFJLTEweWRVRUcxMm1FY3lhT3lhZDNaeHFYY1oxSmVSWmIybE5wQUxZVk1zUkFsaTRYSjMzX21pQU1fUlprUDFUSjJIRndnLU9RekFWb3pVd05TWkRtNXpGYkpFUUxHUE12RmtJUU0xMFJEdGZrNmVMaFF4Ui1sWUJF?oc=5"
     }
    ]
   },
@@ -5770,7 +5896,7 @@
      "theme": "Fiscalité",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Mise en œuvre par la loi de finances, sous réserve du respect du principe d'égalité devant les charges publiques et de non-confiscatorieté",
-     "analyse_juridique": "Poursuivie pour diffamation par deux viticulteurs de l'Aude en 2024, relaxée par le tribunal correctionnel de Narbonne",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://lesecologistes.fr"
     }
    ],
@@ -5961,6 +6087,51 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbXFwWTY2UXVEVmlROWtTY0dEUGYxX3FfVV9Ha21CZk16R0NIM3k1blhUYU41MjJyMDIybm9fRW1ianE1RTVrN0l1Z3RiVndfaWpyOTF1QXpVM2hKWFFraHFwaUthamYybHdVYjVoMU5jdHFXdnZrWEozeHVMa2ZDSUhQd181Y3JKZWtId25oOFliNmFQd1hxZ1A2V1hibHFyUjhtZ1c2LV9DLTk4a1l5YXZxZUo5cS1GVkluVk5KVWoxTWNl?oc=5"
+    },
+    {
+     "candidat_id": "cand_12",
+     "type": "Veille presse",
+     "date": "2026-12-13",
+     "titre": "Présidentielle 2027 : \"David Lisnard veut la fin de l'État-providence\", affirme Marine Tondelier sur LCI",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "TF1 Info",
+     "source_url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxPUldTemZFVXlNbVN3OHMyLUhjRXpZY0NEc3JZZmNVZjQ4N3dQMmRJd1VvSU1KY29zV09EbG1adXR3SjZqQWRZaHYybDhvV256SzN5cWUtX2VPXzlfM2dMcHAxamtHSXpLc1BmS3VuT1RLWDA4ZjYtSnhDU2JXc2kxNzhKenFIVnNFbnRqQmZmNHhpMWU3b2xjUmY1VDBMNEVxb2ViLVdjXzdOX2NFaEFQbXV0N3E1ZnpsT1kyUDg5cldlVnV5Z1d3YkRmTVh6bWVCSE52RFBLV3I4YnVwSUVhbFVsc2V0azZGbmo5NUpOclFuZU1vUDhrbnFHNGItTGVQRnV0OTlfWnFiaGlXYTdUeUdOVm5hLTJFT0hLMWRQRVgxZUhJYUVzUmJna0x3MlljeHlXblFhbGoxVmZMWEo4S0RqZndKX0k?oc=5"
+    },
+    {
+     "candidat_id": "cand_12",
+     "type": "Veille presse",
+     "date": "2026-12-13",
+     "titre": "Vidéo - Présidentielle 2027 : l’annonce par Marine Tondelier du retrait de sa candidature",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPMllCRGQ4bEJ1NE9XRlNkeGhjT3BlMzhGR1k4VDZEYTg0UlVjMnlRT1pMUVNxWGtmYWFhcWhIT0syQW03V0t5VkFIeDNhdUVKZlBMNzg0ZkZjcEE1YURHNGpaRm5yRm5UUHhBUThrN0h4VWJaaDBseEpUT1RBRFBFU2pNdklMeEFJSzBwSnZGUFRRV2M5c2FYTjN5TmdrWHhsZUo3bG0wQTN0d0xoc1FJekJ0SjRBalRvNWxGdVBZTVhaMzNmZ21RQzZpekVlMEN2N0tOejBOTEpDbk0?oc=5"
+    },
+    {
+     "candidat_id": "cand_12",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Hommage national pour Ginette Kolinka: Emmanuel Macron juge \"légitime\" que le RN soit invité mais appelle à \"l'esprit de décence et la dignité\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNQTRQOXFkVHRUR0N6bElqMkhubGMzek5EZWFTN0NQU3ZTU0JZNENMdjMteDFHZjhUYjFSMi15WkpzMkh1WTdPSm5oVVIzNWZET1paNG5wdktyUUZGb3AyTHJfSjRYMllmNDc5UjdEWWYyUGw2N0JiVE45SkdPOHpUUjc3d2pTWjVpVFlGdU1HN01GMVRVM05TeWNhNFM2QV9LS0E4MWFnV1RVNXU4OG5WWVd2ME5BdFZqZ1BBWGpuUlhZel9fckZuRVhXcnp6blVnTmtrRVladGVkR1JianQ0cXBZdWVISWVtSDBTNFpnLTNVVElyTmh2cWx6ZHF1OHBJc3RWeWhSWGxlVW5tc25SNjJqWFZ2NlhGS3BrSEt6WVVwaU9ISVFv?oc=5"
+    },
+    {
+     "candidat_id": "cand_12",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "LFI n’a pas d'« injonction » à recevoir de Marine Tondelier",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQUpKV3dIYVJ4WEpwMVI3SVdXT1BsemREMmNyRHRzY3J3Yk5ycmRiblR5Z1VWVTUyTXhpOEtkMEMzMk5rOTlyaTR1clk5REh2cnpYTW9PWjJXT0xqSWFTcVNpa050RGdaRlpUU3AwWUJUa2JXb0tSNHJyRTVXWWJUakxBUEFKRUk2S0l5bHF5b0dseUJLNWtLd09QYWstSko3Nl9weE9HR1FVdjBEMTUxNmxB?oc=5"
+    },
+    {
+     "candidat_id": "cand_12",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Marine Tondelier cause toujours, ça n’intéresse pas LFI",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbk5xN2o3UzF3UGFFZERkNVBnelVpNjE4a2V0Z3Bhd2liVWNmZ0JKemNvYy1hekFQUk5VLUN5azJqTjVCUWpDZF84cXZpYUw2T1FyaDNzR2FTZFJTd3k5NG1HR1FtTWJXSHZ1YzlZdlI3V2F1T2RNdVVaRUFvNGhhb3NvSmV0VDVwd0t1Q3dPT1ZSRVFlZGxPdUl0M2FSWUlOQTNESXNqdFdGam1Td0xTb3lGUHNDUlkyNlBybllXOFlKOVZQ?oc=5"
     }
    ]
   },
@@ -6141,7 +6312,7 @@
      "theme": "Régalien",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Admissible par loi pénale ordinaire sous réserve de préserver le pouvoir d'individualisation des peines du juge constitutionnel",
-     "analyse_juridique": "Enquête du PNF sur les dépenses du dîner des sommets de la Région Auvergne-Rhône-Alpes en 2022 ; présomption d'innocence totale, aucune condamnation ni inéligibilité",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://republicains.fr"
     }
    ],
@@ -6368,7 +6539,7 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Applicable par voie législative modifiant le Code du travail et encadrant les contrats d'aide publique",
-     "analyse_juridique": "Comptes de campagne des élections législatives 2024 validés par la CNCCFP ; déclaration HATVP de député conforme sans anomalie",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://debout-la-france-insoumise.fr"
     }
    ],
@@ -6595,7 +6766,7 @@
      "theme": "Social",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Requiert une disposition en Loi de Financement de la Sécurité Sociale (LFSS) avec compensation par le budget général",
-     "analyse_juridique": "Comptes de campagne des régionales 2021 et primaires validés sans réserve par la CNCCFP ; aucune condamnation pénale ni procédure d'inéligibilité",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://nousfrance.fr"
     }
    ],
@@ -6723,6 +6894,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxQSV9hanpxWENUZTV6WXVrMnV3UlVHV01YeXo3NWVDOWF1REJuelVYYTR6aTRQUEdpVTI4dk5PRXd1dHF3dTFBMTB4TmJjWmpxNFltTkJKSl9VLVYwMXg2UFhWTWt3cHU2ZjVtZUQ0TlJiOU9IbjlDVVlPTlduSFQ1Ung0ZzdvS3UyUTYxM09JQTlicFRzY0lBcXUxTnRJc2NKNVZndkM5dC01b1FmbG9ZN0JnQ0ZYUEpLU0kzUnZQdElfUjY0ckxmamY1ZWYyVXRqd2JnXzd4VmVvenEzLV9mVFVRbGo2UnlGM0dHbUFGQ2p2NXI5RXphUWcxMllFazVLdVl6bWhnTFh1YXpiTGZLdzJUaHBCd3NGLVBpVGNlTHU0d283TTh5TlNvUDdwVGpTNVMwUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : Gabriel Attal, François Bayrou, Xavier Bertrand… au centre droit, grandes manœuvres dans le brouillard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxQaXJJRVN1blJnUmc2ZHdqU05HMzJkdmJkTGhwU0N3eDVYUWwxWDAwa0NxdGhydzJEejRMN0p6NHRjcnFoRTNHdWFrTnRlZzg3Ukx4OC10MjBXVjFvQ1ptR0dvOUxXbGJkaFJRTWQ2TGFWRTJLQWE0LUdDR1FLUDhVWmljME0zTnRjeHZkemlNSllfT1ZCd1dCaDUwZGd6cU1LS0RVUUhmUWZCM2JXZ3NhT1dVaHluYjdNQzNQX1VhRlhsN2tmTHYxWG5rSzhtSWtWLTI1MHJIcG1fYVJ2YUVRRWZXU2dmSkg3cElqM18zTjlqRTB4YnBNRmFTRHY0MlFvdm42RExGVjU3azNja0RrblJ3SVVPY3o1UjBxQVhKUkpTTlRsdEhIUk9PVG5HMnUy?oc=5"
     }
    ]
   },
@@ -6974,7 +7154,7 @@
      "theme": "Régalien",
      "statut_juridique": "Incompatibilité européenne",
      "base_legale_ou_constit": "Contrariété directe avec les traités de l'UE et le code frontières Schengen, nécessitant une renégociation ou révision constitutionnelle",
-     "analyse_juridique": "Comptes de campagne 2022 approuvés par la CNCCFP sans procédure pénale en cours",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://debout-la-france.fr"
     }
    ],
@@ -7093,6 +7273,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Hémicycle",
      "source_url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE11NnRIVjhabUhaWm5rMEJ1X0ZQSXVQM3BnbDAzbUZBaDV5LUE1NTZSRVhJSkY5MTlWTFBwSVVRVmpONmtpekd0V3Bhb3pFcmRDT2pEOXJ4OS1WNDNteFNqNjdQVlo?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "En direct « Objectif Élysée 2027 » : Nicolas Dupont-Aignan est l'invité de Laurence Ferrari ce mardi",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Europe 1",
+     "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUnFmNEdvbWdvdXhkcTVqMEVCWFZFc2NELTNpX2lKajJrVFpTd2RFZzhoR09TcE9ST1RaWVE3c2d6QlprZ2szN0kzN1JCUlFoN1BMT1Ffd0VqTXlIcFRoUlRiTWkwbzY3WElVNWd6NWJONVNFakF2TDFlNzNtM1d6N19KT3pzRXFmazIyVHNjTVlzd2Vxak5zQnFxRDFrcTd6QnZpLXlYWktuejNLNU1WcFAyajd3bGkxUUtMV1YzWVNmcEEzZHdOV2lGYUNZbDQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "En direct « Objectif Élysée 2027 » : Retraites, Union européenne... Ce qu'il faut retenir de l'interview de Nicolas Dupont-Aignan",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Europe 1",
+     "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNdkpBZW0zWXpfOFJpeF8zMl9IZ2ZNOXdIbjV4eHh4VGxjTHpoTU5wMWJsVzBwSlJyOGtpRVlCQm5zTG9lSzh0X0NyS3pkU3ZYNHB6eEhhTFZtZWkzbTQyQmRlaVd4S1lqTXFlRHBjeUM2bi1hX0xRc24wMy1MYTVDQmh5UnFRU29kM2ZISUJUMER1bjcxOVB2dWEyVTFoTHNjVlUzNFBVaVNYR0dDSVdGb3QtNndPakNhUU1fVG9IWWc5LVAxRUdrVWU1cUUwTXN4NzlFRGtHdEFRU3F2LVVTc2pWNnRMOTJEUTcxa2NUYw?oc=5"
     }
    ]
   },
@@ -7344,7 +7542,7 @@
      "theme": "Social",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Susceptible de censure constitutionnelle au titre de la liberté d'entreprendre (décision CC n° 2001-455 DC)",
-     "analyse_juridique": "Comptes de campagne 2022 approuvés par la CNCCFP, aucune procédure judiciaire",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://lutte-ouvriere.org"
     }
    ],
@@ -7490,6 +7688,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQbFk4Ql84NVhpLUxnZUVGTVZVcWVtVkJ3TDBIMWI5MG5wZzVMQ1JPU21DX1A4WGJrM2lfRlB0bngyMFQyWktkVDlPdE9sWUJOcnRTR1NqMmlqY2kzU2ZqMjJ4UG1fal84T2V5dGYtYTdIZ3hHRms3cG44ZF9JMlhpVnRFTTBiaVV3ekpuR25GbWZHdHZRNVFXWEh1MXFTRXpHZVRKZ0FZSFBOWkd4TjBHYmRHcXVKTXRMREtYTGl3ZVUzYlB4Yk9GQ0N4bTQ3MkptMXZ3VGV4X0M4czBZNW8xNWg4M1VOMERkOHR5VFRUMjJyVnVrTU1tU2h6T1RCazBXTmk4T0dRaHRMNkdUMlk5SnBac2FPWXdWUEhhUDIwWTUzbkhUZ2E4?oc=5"
+    },
+    {
+     "candidat_id": "cand_17",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : Nathalie Arthaud, candidate Lutte ouvrière, animera une réunion publique à Lanester ce mercredi 16 décembre",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Télégramme",
+     "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQaU9CbXJ5QjJWQ1l4QUQxdWpaUE5qSEFHb3kzTjBIQ1lMMlpaai1IRzF1SXhnSzMxd2VYQUNRN1Q3dnZzVTlmMS1ncDJBci14OEg1ejJJU0x1b0xQc0hraHg3djU4VE5tZ3ZrQklaejZmZEV4OFdua3hKSGRrbkF5eUFTZ0FJTjIwNFhRakk1QjliUFhQLTRHM0FrMWNHOFZUdTFNNjdaRXl1SkYtQXk5aHdYenpOcTRoTWJrZlFueGZERG5YS2ZsdHFrQ3ExY2NHeXY2T1FOUXFPRDFHbXBlZTdwRVl3NGJoNFl2ZXFyNDRyTFY5dVhnM2JGWHpwdm84TnExTWs4T1ZjR3JJQy1QRGpxTXNvN3hN?oc=5"
     }
    ]
   },
@@ -7713,7 +7920,7 @@
      "theme": "Institutions",
      "statut_juridique": "Révision constitutionnelle requise",
      "base_legale_ou_constit": "Exige une modification formelle de l'article 11 et de l'article 89 de la Constitution de la Ve République",
-     "analyse_juridique": "Aucune procédure judiciaire pénale ou financière connue",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://www.npolony.fr"
     }
    ],
@@ -8147,7 +8354,7 @@
      "theme": "Écologie",
      "statut_juridique": "Révision constitutionnelle requise",
      "base_legale_ou_constit": "Nécessite l'intégration d'un article spécifique dans la Charte de l'environnement adossée à la Constitution",
-     "analyse_juridique": "Déclarations HATVP conformes, aucune procédure judiciaire",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://generationecologie.fr"
     }
    ],
@@ -8284,6 +8491,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxPZjBjMFZxa01GeHVWN2xFRm00aGdzSHZBSTI1SHExYjlyX1lYYVlKWFhZNmV4NGxCT3FsTDVKZWZvMUtla0ViQk50aGprcnNKRnZ1b0lNNGx1VWRMV01GOGU0N1NQcVhGbURVVTJNLWl0cUtvOG4wOWZqOG9VNjIxR3JSTGxSSlB1bENsek5iQWd2RGR4NkFTbndVM1Nub3hEWEN2dmV3d0hLS09JUUdsc2piZ2Ffd05raER4WXVLQktzWThSZlRPWDFCZW44ZmVnNVNMSWtDU1ZZUk1wZUthcEJCXy1UczAwVk1LT2Z2cXdKZ2NGRHh1aWdmVnd1Qk5sTWlxZktTS1A2UzZEbDQtdzM0OEJDeWxvOFhoWWhoeWp1enVneDVlRE1LQlo2Y2xEeTM0VzlONlFZQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "ENTRETIEN. « L’écologie n’est pas une sous-tendance de la gauche », affirme Delphine Batho, candidate à la présidentielle de 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNVmtFUG9mNXpYSkNuQjNvS2c1TWM5VjlOdmRfSFVLYURqbmU1WkpqRnZNVWJ2a2pOdTZacXpWNUQ5SnM2dlAyOHVkYVhWaHFIQWtqMVNzeW9jTmxBLXc2YmlJemNyMnRiV3Z5U0s3eVQwY3JCSF92bGJnTXFHZzVHRkF6bHJ3ejgtVWVtY25hdTJLQnB3RmJGTmJWeENNMjhzZjg5b1JQVjVyTGRibUNHaWZBbWJpTkYxZGdoYWVnYVJjeHJ3cWc3UFhfOGNNTlg0Z1gxM0t6QWNLREN3TWVPNWNXY0pGSUkyN05RWkhsQkRsck91LURQbE5XcF95c2l5TUxKcGh6X2NNQXVaeTFkZ3FZNG1QUHdxbjB5ZVdVdm5UQjVIUGZmSVdKQ3RacVFKTmdQTA?oc=5"
     }
    ]
   },
@@ -8464,7 +8680,7 @@
      "theme": "Europe",
      "statut_juridique": "Voie réglementaire",
      "base_legale_ou_constit": "Mise en œuvre par acte du Président de la République en vertu de l'article 52 de la Constitution (négociation et ratification des traités)",
-     "analyse_juridique": "Comptes européens clôturés, aucune mise en examen ou condamnation pénale en cours",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://les-patriotes.fr"
     }
    ],
@@ -8764,7 +8980,7 @@
      "theme": "Économie",
      "statut_juridique": "Voie législative",
      "base_legale_ou_constit": "Admissible par loi de nationalisation sous condition d'indemnisation juste et préalable conformément à l'article 17 de la DDHC",
-     "analyse_juridique": "Relaxé par la cour d'appel de Paris en 2024 après d'anciennes poursuites internes à l'UPR ; casier vierge",
+     "analyse_juridique": "Analyse de conformité constitutionnelle et conventionnelle requise",
      "source_url": "https://upr.fr"
     }
    ],
@@ -8951,6 +9167,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNanRRSWw4YW0tNjd3NTViUDNsdHRQdjdYU2x5ejhGSXNxNVkxNU1TUjh2T2VFUGFDUkdpNmZFQVNiV3d4cjE0eWhuQkN5eHZlR19uRFZFbm5PNkZ5bGZYRDNSLXhtWHJRNTFPRHdmYkRJdzNseUdEYk03OEhnQ2JYR3E5MEhBLVlNQkpTUHJwNG5mZ3A2azg1Q3ZWZHhsbW95c1FiWVpLZkt2eV80NjNDQ1pqTXhsckllMkR1OThqYkV3UnBFNVhaSUdBUFFvbzJrUi1XZk1tY2FDcVNlU2xfTTBidi1wZXhqU3hmaFpfdHdtS1FIbGxMenNXRng5VktRNGdmOWU0ZmxPS0IxSEtxNExjcS1JakF1RzRCdUNJdl8tTm9ieGc?oc=5"
+    },
+    {
+     "candidat_id": "cand_22",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : \"Un vrai projet de rupture\"... En déplacement dans l'Aude, ce candidat à l'Élysée mène une campagne itinérante à bord d’un minibus",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNRi1sZG9INXRlZUc5bnZIRTgySmVhMERlbWZaUi1TSkVTZThEQmh2ZU9HUncweW5VUFpCYlJjUGtueXYySjl1a1JnU25qV3ZCOXhfd3dIYm9LUHA3RjlwamRQNzliRktjYThTUDVxUmpxQnNFazZyLVphTjVJNDFwUUp6NmdkNkw5YWxWd1lYTHNVVXpETVZkblh6RkpocjF3THlicHRSWWZ1YUZmSjV2U0p6cV9mcVFUc21hUEloT1NucjZ6bjRmNjEtRm1XcHBVTm1Fb1NXM3Z3aXVUbTJWbkcydXp0YVZDZ05qSWxxZU9ZVG1hX0FGaDIxdktTdHg3SVVlWWdRd0RBTjIxOGF1M0ZXWjlPUUtnTEE?oc=5"
     }
    ]
   },
@@ -9358,6 +9583,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQdTQ4TzlMWmZtS2s5Q0VkN3k1U1Y0VUZaN240UlNxeXJqRlpqVldLTk1HZ0o3aEdRaGpEUlZfWVRZVFNYaW5ia214UVRZZUlvQ0xiQko1TVo0bzJSQlJmWUgtcExtNVh1cXFlaHQ2cUtzeklPZEZ2dWtlS2xxcjNHV1h4elRwZThJWEM1c185SFFqRndRT0l6WmR5QV90Yy1UaHpaU1UwazNPeC1QRDdGMkZOamZzUXJrOWVjT3p1ZGM1eU56SjlxRWJGU3hZT2gybjhJSjdiSHpyeW54OW9uZVJ5d3NySml0U2YyNw?oc=5"
+    },
+    {
+     "candidat_id": "cand_26",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027. Pourquoi Francis Lalanne ne viendra pas en meeting dans les Yvelines",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Actu.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOb0VBd3oxbjBWWGJ3aHV0SFRKeDJwVHN1ZG95dUs2TnhPbTl1X3pXcHVJX0xFUDg3V3RhTWNSd2VZYWUzcDB6NkxJb180VVVZd09CN0pjMWR1TnFwR0haeGlJelRQbmpJXy05TGtEZkVKVUhsRGpzRFNsU1gxRkdFdzhOS1VzTTMwZDh2WWJrVnlIc3NhcHZ5dERlc3dQNUhkc3ZUaHl3Z2M5WG1jZEc1TE9KdWRXOXdheGtiUUZqMUZvbmN2RDVOdUtaeExvR0ZFV0cwTVcwTlo2VVFRcHFFUE1zNmxvQUltUVU0NQ?oc=5"
     }
    ]
   },
