@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.18 — site et Apps Script)
+## Architecture (v2.19 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.18)
+Apps Script  apps-script/Code.gs  (v2.19)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -64,10 +64,13 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.18 | 2026-12-16 |
-| Apps Script (Code.gs) | v2.18 | 2026-12-16 |
+| Site (index.html + assets) | v2.19 | 2026-12-16 |
+| Apps Script (Code.gs) | v2.19 | 2026-12-16 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.19 (2026-12-16) — Apps Script (site : numéro seulement)
+- `detecterChangementsStatut` : le sujet du verbe (« retire sa candidature »…) est cherché parmi tous les candidats, retirés compris ; un candidat déjà retiré est écarté seulement ensuite. Corrige la fausse alerte de la 1re exécution : « … soutenir Jean-Luc Mélenchon ; Marine Tondelier retire sa candidature » avait été attribué à Jean-Luc Mélenchon (alerte rejetée dans la feuille).
 
 ### v2.18 (2026-12-16) — site et Apps Script
 - **Pourquoi le retrait de Marine Tondelier n'était pas affiché** : le statut d'un candidat (`Candidats.statut_candidature`) n'était modifié qu'à la main. La veille presse avait bien récupéré « Marine Tondelier se rallie à Jean-Luc Mélenchon pour la présidentielle » (13/12/2026), mais aucune règle ne transformait un article en alerte ; et `toutMettreAJour` n'avait pas de déclencheur automatique.

@@ -1,11 +1,12 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.18
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.19
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Numérotation : depuis v2.13, le script porte le même numéro de version que le site
  * (index.html, assets/js/config.js, README.md). Un changement de l'un ou de l'autre = nouveau numéro commun.
  *
  * Historique :
+ *  v2.19 (2026-12-16) — detecterChangementsStatut : le sujet du verbe est cherché parmi tous les candidats, retirés compris (corrige une fausse alerte sur Jean-Luc Mélenchon)
  *  v2.18 (2026-12-16) — detecterChangementsStatut : retraits / ralliements détectés dans la veille presse → onglet Alertes_Statut (« À vérifier », courriel à admin_email), décisions appliquées automatiquement (Confirmer le retrait → statut Retiré) ; export alertesStatut ; installerMiseAJourAuto (toutes les 3 h)
  *  v2.17 (2026-12-16) — export de l'onglet Alliances (alliances, ralliements, retraits ; citation exacte et source obligatoires)
  *  v2.16 (2026-12-16) — StressTest_Juridique : la colonne analyse_juridique ne recopie plus le résumé judiciaire du candidat (sans rapport avec la mesure)
@@ -58,7 +59,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v2.18',
+  VERSION: 'v2.19',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
@@ -1227,11 +1228,13 @@ function detecterChangementsStatut(ssOpt) {
   const appliquees = appliquerDecisionsStatut_(ss, sheet);
 
   const candidats = getSheetData_(ss, 'Candidats').filter(c => c.id && c.nom);
-  const actifs = candidats.filter(c => String(c.statut_candidature).trim() !== 'Retiré');
-  const noms = actifs.map(c => {
+  // v2.19 : TOUS les candidats servent à trouver le sujet du verbe (y compris les retirés),
+  // sinon « … Mélenchon ; Marine Tondelier retire sa candidature » était attribué à Mélenchon.
+  // Les candidats déjà retirés sont écartés seulement après, au moment de créer l'alerte.
+  const noms = candidats.map(c => {
     const parts = String(c.nom).trim().split(/\s+/);
     let nomFamille = normalizeText_(parts.slice(1).join(' ') || parts[0]).replace(/^(de|du|d) /, '');
-    return { id: c.id, nom: c.nom, cle: nomFamille };
+    return { id: c.id, nom: c.nom, cle: nomFamille, retire: String(c.statut_candidature).trim() === 'Retiré' };
   }).filter(x => x.cle.length >= 3);
 
   const existantes = sheet.getDataRange().getValues();
@@ -1265,6 +1268,7 @@ function detecterChangementsStatut(ssOpt) {
       if (new RegExp('\\b(ralliement|retrait|desistement) (de|d|du) ([a-z]+ ){0,2}' + n.cle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(t)) sujets.add(n);
     });
     sujets.forEach(n => {
+      if (n.retire) return;
       const cle = n.id + '|' + p.source_url;
       if (dejaVu.has(cle)) return;
       dejaVu.add(cle);
