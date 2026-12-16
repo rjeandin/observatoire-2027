@@ -153,6 +153,7 @@ function candHoverHtml(c) {
       </div>
     </div>
     ${c.mandats ? `<div class="hemi-hover-mandats">${esc(c.mandats)}</div>` : ""}
+    ${typeof allianceShort === "function" && allianceShort(c) ? `<div class="ally-flag">${allianceShort(c)}</div>` : ""}
     ${st.level ? `<div class="jud-flag ${st.level}">⚖️ ${esc(st.label)} : ${esc(j.statut_exact || "")}</div>` : ""}
     <div class="hemi-hover-stats">
       <span>Statut</span><strong>${esc(c.statut)}</strong>

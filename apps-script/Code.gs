@@ -1,11 +1,12 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.16
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.17
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Numérotation : depuis v2.13, le script porte le même numéro de version que le site
  * (index.html, assets/js/config.js, README.md). Un changement de l'un ou de l'autre = nouveau numéro commun.
  *
  * Historique :
+ *  v2.17 (2026-12-16) — export de l'onglet Alliances (alliances, ralliements, retraits ; citation exacte et source obligatoires)
  *  v2.16 (2026-12-16) — StressTest_Juridique : la colonne analyse_juridique ne recopie plus le résumé judiciaire du candidat (sans rapport avec la mesure)
  *  v2.15 (2026-12-11) — aucun changement fonctionnel (numéro aligné sur le site v2.15)
  *  v2.14 (2026-12-09) — aucun changement fonctionnel (numéro aligné sur le site v2.14 : avis et votes dans la fiche candidat)
@@ -56,7 +57,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v2.16',
+  VERSION: 'v2.17',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
@@ -670,6 +671,8 @@ function buildObservatoirePayload_(ssOpt) {
   const changelog = getSheetData_(ss, 'Changelog');
   const equipe = getSheetData_(ss, 'Equipe_Campagne');
   const polemiques = getSheetData_(ss, 'Polemiques_Declarations');
+  // v2.17 : alliances, ralliements et retraits (onglet Alliances) — chaque ligne avec citation exacte et source
+  const alliances = getSheetData_(ss, 'Alliances').filter(a => a.alliance_id && a.candidat_id && a.source_url);
   const benchmarks = getSheetData_(ss, 'Benchmarks_Macros');
   const features = getSheetData_(ss, 'Demandes_Features');
   const banque = lireBanqueQuestions_(ss);
@@ -784,6 +787,7 @@ function buildObservatoirePayload_(ssOpt) {
     features: featuresPubliques,
     thinkTanks,
     changelog,
+    alliances,
     questions: banque.questions,
     positions: banque.positions,
     mesures: banque.mesures,

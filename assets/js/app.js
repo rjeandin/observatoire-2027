@@ -239,6 +239,7 @@ function openCandidateModal(id, activeSub = "programme", keep) {
     <div class="sub-tabs">
       ${subTabs.map(t => `<button class="sub-tab ${t.id === activeSub ? "active" : ""}" onclick="openCandidateModal('${esc(c.id)}', '${t.id}')">${t.label}</button>`).join("")}
     </div>
+    ${typeof allianceBlockHtml === "function" ? allianceBlockHtml(c) : ""}
     ${typeof faStripHtml === "function" ? faStripHtml(c) : ""}
     ${html}
     <p style="margin-top:16px; font-size:0.8rem; color:var(--ink-muted); border-top:1px solid var(--line); padding-top:10px;">
@@ -870,7 +871,7 @@ function renderFichesTab() {
       <span class="fiche-txt">
         <strong>${esc(c.name)}</strong> ${judBadge(c)} ${typeof faBadge === "function" ? faBadge(c) : ""}
         <small>${esc(c.parti || "")}</small>
-        <small class="fiche-meta">${isDeclared(c) ? esc(c.nuance || c.statut || "") : "Candidature retirée"}${nPos(c.id) ? ` · ${nPos(c.id)} position(s) sourcée(s)` : ""}</small>
+        <small class="fiche-meta">${isDeclared(c) ? esc(c.nuance || c.statut || "") : "Candidature retirée"}${typeof allianceShort === "function" && allianceShort(c) ? ` · ${allianceShort(c)}` : ""}${nPos(c.id) ? ` · ${nPos(c.id)} position(s) sourcée(s)` : ""}</small>
       </span>
     </a>`).join("");
 }

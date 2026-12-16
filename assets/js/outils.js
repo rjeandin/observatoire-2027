@@ -169,4 +169,7 @@ checkSharedLink();
 
 /* ---------- Branchement après chargement des données ---------- */
 const _onDataReadyOutils = onDataReady;
-onDataReady = function () { _onDataReadyOutils(); renderNouveautes(); };
+onDataReady = function () {
+  _onDataReadyOutils(); renderNouveautes();
+  if (typeof loadAlliancesFallback === "function") loadAlliancesFallback().then(() => { renderAlliancesTimeline(); if (typeof renderFichesTab === "function") renderFichesTab(); });
+};

@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.16 — site et Apps Script)
+## Architecture (v2.17 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.16)
+Apps Script  apps-script/Code.gs  (v2.17)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -28,6 +28,7 @@ GitHub Pages  (ce dépôt)
   assets/js/app.js         rendu des onglets
   assets/js/questions.js   « Mon choix » : questionnaire (rapide / complet) et classement
   assets/js/revue.js       « Mon choix » : départager fiche par fiche
+  assets/js/alliances.js   alliances, ralliements et retraits (v2.17)
   assets/js/outils.js      recherche globale, nouveautés, lien de partage (v2.16)
   assets/js/fiche-avis.js  fiche candidat : « Mon avis & mes votes » (v2.14)
   assets/js/indicateurs.js « Positions en bref » (marqueurs, mini-fiches, grille)
@@ -63,10 +64,15 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.16 | 2026-12-16 |
-| Apps Script (Code.gs) | v2.16 | 2026-12-16 |
+| Site (index.html + assets) | v2.17 | 2026-12-16 |
+| Apps Script (Code.gs) | v2.17 | 2026-12-16 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.17 (2026-12-16) — site et Apps Script
+- Nouvel onglet `Alliances` dans la feuille : `alliance_id, type (Retrait au profit de / Ralliement / Accord de coalition / Soutien / Retrait sans soutien / Rupture), candidat_id, partenaire_id, partis, date_annonce, date_validation, statut (Annoncé / Validé / Effectif / Rompu), description, citation_exacte, source_url, date_source, citation_2, source_url_2, date_saisie`. Une ligne n'est exportée que si elle a un `source_url`.
+- Site (`assets/js/alliances.js`) : bloc « 🤝 Alliances, ralliements et retraits » en haut de la fiche des deux candidats concernés, ligne dans la mini-fiche au survol et sur les cartes « Fiches candidats », chronologie sur l'accueil. Repli `data/alliances.json` tant que le script n'est pas redéployé.
+- Données : Marine Tondelier passe en « Retiré » (retrait au profit de Jean-Luc Mélenchon, accord validé par 67 % des militants écologistes le 13/12/2026, franceinfo) ; retrait de François Ruffin sans consigne (21/11/2026) tracé.
 
 ### v2.16 (2026-12-16) — site et Apps Script
 - 🔍 Recherche globale (bouton dans l'en-tête ou touche « / ») : candidats, positions sourcées avec citation, questions, programmes, revue de presse (`assets/js/outils.js`).

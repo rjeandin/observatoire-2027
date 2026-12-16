@@ -1,0 +1,25 @@
+{
+  "note": "Repli tant que l'Apps Script n'exporte pas l'onglet Alliances. Mêmes lignes que l'onglet Alliances de la feuille.",
+  "items": [
+    {
+      "alliance_id": "ALL-001", "type": "Retrait au profit de", "candidat_id": "cand_12", "partenaire_id": "cand_02",
+      "partis": "Les Écologistes → La France insoumise", "date_annonce": "2026-11-30", "date_validation": "2026-12-13", "statut": "Validé",
+      "description": "Accord de coalition entre Les Écologistes et La France insoumise, approuvé par 67 % des militants écologistes le 13 décembre 2026 : Marine Tondelier ne se présente pas et soutient Jean-Luc Mélenchon.",
+      "citation_exacte": "Marine Tondelier ne sera donc pas candidate en 2027.",
+      "source_url": "https://www.franceinfo.fr/politique/marine-tondelier/les-ecologistes-se-rallient-a-jean-luc-melenchon-pour-l-election-presidentielle-de-2027_8328324.html",
+      "date_source": "2026-12-14",
+      "citation_2": "accord de coalition conclu le 30 novembre avec La France insoumise",
+      "source_url_2": "https://www.franceinfo.fr/politique/marine-tondelier/"
+    },
+    {
+      "alliance_id": "ALL-002", "type": "Retrait sans soutien", "candidat_id": "cand_14", "partenaire_id": "",
+      "partis": "Debout !", "date_annonce": "2026-11-21", "date_validation": "", "statut": "Effectif",
+      "description": "François Ruffin retire sa candidature sans appeler à soutenir un autre candidat.",
+      "citation_exacte": "François Ruffin se retire de la présidentielle 2027 sans soutenir aucun des candidats de gauche encore en lice",
+      "source_url": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de",
+      "date_source": "2026-11-21",
+      "citation_2": "Présidentielle 2027 : François Ruffin annonce le retrait de sa candidature",
+      "source_url_2": "https://www.cnews.fr/france/2026-11-21/presidentielle-2027-francois-ruffin-annonce-le-retrait-de-sa-candidature-1958831"
+    }
+  ]
+}
