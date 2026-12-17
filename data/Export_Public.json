@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-17T00:18:50.755Z",
+  "generated_at": "2026-12-17T07:23:11.737Z",
   "derniere_mise_a_jour": "2026-12-17"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-17 00:28",
+   "Valeur": "2026-12-17 06:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -784,6 +784,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Les Echos",
      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdzFEaVpfY1c0WURyZjhlSmJNeTNlRmY0NDBqOEVwSWVBQ21oWHVBZGZNWlBXeW4weUdVQU5Jd1JTeDJuMVNScFlZWnU4UGNzTXc1QW9ya1ZkWl9jMHQ5UDZQRTc1X096T0tIa0h4d2NSdFZzYTFnUWRwTk53eHpqTTBzMUlGdlhjYWdlblFjOGszNG9VVjAtSXZWbVNwNkRfVW5NT1F6YVc3Z202UGFYSGVPRmhXa1V1WUdkSGVxUVlOTGhnTk4ycjN6TDF2d0tx?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "Présidentielle 2027 : la Cour de cassation rejette la demande de Marine Le Pen, audience au fond le 4 mars",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNVE5NNk1YUktkbDdTcHdPdjhSaC13SnhRR2FXc0ZCend0Y1FjeGxoX1UzN2R6N3JGcXlERFFjbmZiRFQwLXVySlRlMFRfbU5GY3pyejIxLWFvUmM4ZVJ0Q0ZPUWcxQ2s5Z1c3V3pPb1gxT05DMS1zQWdUT1lkeVVOQ28xdXVoTVRsN2loX2JzQTR2ZjNXUkFqRmFrcFZxZWtLUkxZeVgwRGhaVWpVMnd1NlVUQ2lPWlprakV2MUFiMHI5UlAtUGZ5Z0wzY09CMkJKMzNMUTJITkVxZzVxLXRnRXF4ZHA0TEFsVldmREdybUxzWHktaGVJ?oc=5"
     }
    ]
   },
@@ -4961,6 +4970,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQaV84MHFjcWdFVTBFa1FMSE4zM0gzNFlOeXhFRENLUERqV1ZHSjRaMHhZYXc0V0daZzhRWk1BQWNfc3dHYktiemptcXIycU9JejRiWUIzbWwybUdQb1BmZ1NrREZQTUpUM3NkejBPdmhPYjN1WmZ5UURpMWd6NnB1Q2lkOGlLWHV5VDRhZjNrTF9HSk1BTWRSMlU1Yl8zNHEwc1BXcTlGOFhiSkFDTnIzY1U5QTlPMDExNnk2dHVnQ1VUYTd4MVFMallTYXlGdUlPODFxTkJENkFEam5xb0QweE1senRGN2pkTExjUVF6LTZSSXJCRXNrT1g4aWtNQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027. Fabien Roussel en meeting à Échirolles : « Quelle chance on a de vous avoir, vous les jeunes ! »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Dauphiné Libéré",
+     "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQQjJnYmpWdFozTi16T2dqMTQ0T0VKRnRJcnJXVkNJai10Sk9GUi1XZ19nWE1fOGd6WW1kc2pxRXJZVGdlM0d1YVVia1BYaHlOM29td190c2cwUEpUOWxvYi1jRHNQSU5ubkpqZ0NVZXg4TVY3Tl9uQUdxR2RlSzhwQmNfVjU4b3Y1c1lucGlvOXNtQ2pXbUM0c25zcWl3OUJPVnVuOHl0MlEtYjEzaFR0aUdoQnk5dzVxeG9nMkFCVTBNQURLQnM1dVZEcTBkTE5jaXVVRmdhRFdGY21Wc3c?oc=5"
     }
    ]
   },
@@ -9087,6 +9105,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "CNews",
      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWjM3UWZwY3lxMTVNazRYTU9lSERwV1RBakFLaFNuLWJQQm9ZNGY4V0pJR2g0ZXpsQXBNb1k1OFJXRW5WTUFQY2Nudk1za3NCZXNCRFJVN3B6NnU0VFlRVEkwNk4zeEg1cGplNXV5WnRhTl9IcDFZX1hxR0Y3UTVKcnpoVHd4QVBwSU9DWkMwWjFFVm9rbzdCZnE5RHAzV1V4YmNydXp3SGRDOGRyOENPZThvNFRaMng2?oc=5"
+    },
+    {
+     "candidat_id": "cand_20",
+     "type": "Veille presse",
+     "date": "2026-12-14",
+     "titre": "FN : Florian Philippot claque la porte",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "TF1 Info",
+     "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWTQzYlpFWDJmYW9JZ0RmcDZUS2hJVG41VDZJMU16YmxUdHZSLS1GUS0xNDVYamFrVVFGMVQxRTA5Y1AtYnYwZm9ucG16YVB6Um9sYU1DYnpCZFhiNXdEdUFNcVc4U0pjNXUzWlNFVFRrQTZENElxWXR6NV9oRFNndjVxVXYyeE44?oc=5"
     }
    ]
   },
@@ -9735,6 +9762,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Revolution Permanente",
      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOM1lJN2x3Wk9lQ1pVVzl1a0ljMmNRX1RhbldXMlVYa2RpclJaZkhfdTFFTXphVFZhaG40dm9BMVVCbThTT1piUTQxSVBMYlRVUkVBLXhfNll1WUkwVTdpSmVSRjRUNFBET1RWaGtZUDJNTmpvLTdPTHJBZlZ1OHBVNEtJNTlMWVNOTmIwNjdNQlA5dFpuX0JsX1VzR3ZMNGV1d3ZCYmk2NHBsS0RoN2hKNzJzcEtUdFd5QjlTQlVn0gHGAUFVX3lxTFBJclRMeXEtUktZMVF2Ri1HbHlKRDdVSWdrRVp5aU0xY3o5Nm9vZjJpQUlPdEtJNy04clB2MHNNREQtTXAyS0Z6MlhCTkZTc1VMSDZWTjhLSkxGckxvUGdvV2FNVmZ2d2hTTWY1SGFmVUl0WExyU3FnSGJzeDRPR3Bmb05qUnYtbGFtdWtNMTBNN2llWHlyMkxzRVVlLUt1ZU9nbVNmS0hVUU5ObWRfQlp0Ym9ZZktlS0ZreHVPcXB1eG52RHlFUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_24",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "Anasse 2027 : RP lance un comité média pour faire entrer la lutte des classes dans les présidentielles",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Revolution Permanente",
+     "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPY2hMMl9QYS1zckhycTJKN3ZMd0x4b1dhRWNQWGl3UEFnUWRDZkFYX2JiWTkyeU0xb2xldEFVSWtIbWlCdXh6aVd4QXFnbV9TY1VHRXE3QjBoT2RfUWZyZGhNT3NrbUFUc3ZkN09yZ3ZKam1IXzJxQlRUdkFHMS1PaE5tSDc5d2ZSU3lYOWxtS05NVzZ4WTNQc3dHV0ZBS3E4blpaaEpfZ0dMaFhPZzBpUGhJR09iaGtpMkJYctIBxAFBVV95cUxPeG5tS0hNaTBNOWNCWnp4SlhrRHViakFOTVdIUFJya21JSFJYSzhHS2JYLXFITUNQck1UaV9lemp0bG1ZNWFpbTZXTTJKTFhDSW1mODQ3ODNubTFwQjlsaWpwRXVZZVhUZmpuMWI1c3liQ2FoUk1xc2VoREdOZ0ZJRFYyd010OFpzcXBfTTNPdjBfcFJTSURGTVRoS3o0d3draXJyakI5aEl4dU4wUWw4TWxfM0MybkNDY1BTbGt6elVSNXpI?oc=5"
     }
    ]
   },
