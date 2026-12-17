@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-17T15:11:27.593Z",
+  "generated_at": "2026-12-17T19:47:45.360Z",
   "derniere_mise_a_jour": "2026-12-17"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-17 15:30",
+   "Valeur": "2026-12-17 18:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -802,6 +802,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "DHnet",
      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNM05tb2JvNG1WYjR4U05zaUtpeHotS3VIRlJnclE5ZElUWkNXMV9YMVFqekVvZ01jWUVQTGhhNUxNeXhqVnBwTV9BWjJpZFBSdkdLbXhibXZzMW56RFhwdHBTSS1PN3JsTmkyT3dxeXc2Zkpoci10T3FFdlR4d2VRaTJEVjlPZDZxTzRoTjBFaWcxNnVZSjY5UzdoQW1ERV9sVEtzQWRCMWpTckJfakNvVGU2QmRYWUVSeDE3QzYyZHh2bXc5LVVXRTNhVkswVnJzMkNYRHJnbnM0NVM4YUNSZDhPQzA2bDVPS3E2VkdtVUt1aUtfRnlReg?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : coup dur pour David Lisnard... Eric Ciotti reste fidèle à Marine Le Pen et apportera \"une centaine de parrainages\" à la candidate RN",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Indépendant",
+     "source_url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQLUE5WjN0ZFhpaG1DeUJOWF9ab2E4UlhIS0hGcG5rTWlxLWQxTV96a21qRURNMEtrMkljSXpjZUNPR3k0VjJtTEt2c1E5TUxoMHNxUHdYWm9nbXVnV0haN1NXT1ZBMExfdDc2SWFOLUpsenhQdlMyalRKSi1va0Q0MWdFRXpSNWlkcnV0RzZQUzRBYmlLS1U5RkJ1QWQ3Z0pIakwydkExN214ek90LVhEakdJTzF4SXZBc2VVdkI0S3BjVmpVQ09ZZENuREZvZVFlS01tZE9YQi1POVNlSWlmR3phaTFxUmxQdWVaV3lqUENvVmpoRGFTcVp4dGlzM2ZHYU1wNnFQOFB4U29JR1gwV1N6ME5KWHdGM3Y2akNwQzhRUXBuaFE?oc=5"
     }
    ]
   },
@@ -2567,6 +2576,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNNE5ieWV3WEhMWkJ1aC1EVnk0YWhFVmtlVmZNOE03YmFrakxfblZkc2dEOW1tTFk0c1pKeEROM3VCd05abzlJY2YtdVdFWjF3ZG51SWg1SDJzaVA3QWpzSkNxT2ZyTlZWYTdSOUw0LXdlSU1qaWlqRXdLVmJuaU1icHhQQ1lJWnFkWUpZSTl4NFNSRHU4ZTNTSXpuenFtRnhOT2o2R043WWNCOC15NVRGenRVeWhsR0wwdUVJQjNobTV0bFdReHEySE5WWXo5bFQ1amVMX19hcWxjOWg0Q2pzTnZxRFlRLUJUZXhpZjlzVWduZXJNV3F2bkxGQ3poSzdCRkE?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : à Florange, Raphaël Glucksmann plaide pour la relance de l’industrie française",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNdmhGSHpoNXZhNjRBREFTaEE2dUJlcXZRNE13OWlvRFpUR25xbURxaHU1RGI0UGNoSXA5TlpRN2szc1JCZlVjbDAzdXROMVUxbmpXbUwwYVZCMWhISUR0eThTOHNzeGFnRnVJTDk2cDZIcWxubDI3SW5SR0pqRlY2N1dZYndSMExSNXVxM0dNbTZBcm9zWWNpV2NvSWtwdVMzb3hmR1hyRXhkYnFHSnhlVDBNYy1ZSms1YlNpeDJOajJDU1FjUjhzX0Z1cGJROGhqODRwcUNfTVIzZFVGOVhOX3JLSUpUX1Vrbl9PcjVRcG1xY3pDOUE?oc=5"
     }
    ]
   },
@@ -3168,6 +3186,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNRk51Sl9ZTXF0NFhOWmJMVFNnTTdWZFhLWHcxSHVxaDRQR0lHQWVuckp2eWJwTExOT2VHak1ieHhmeU9tTHYwMlVqYk1OSldrLW1Pc19TQllVQW5ycFZlckpsNUhHQWdWbk13cWd4WUd6TDJSaUJoUFZnNHF3TXc3UVhPOEREOGRmSWZOLTk4cnBMaVFxVnZwX2ZYUHkyMjhmS1Z1eTNyODBWaWI1aFlGUEpLWDZPaFNhcU4ySmkxQzJaWHVRcC05RW1pQTdVakhDSkVJTldEWXNTOFhkaGJhMW5sU19COWdQWFhZNUl1NFlJVW1oMFVJVm9MWFFCU0NXTXZvSTVOS1FQWDh5WEV3?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : la dynamique Lisnard met la pression sur l'UDR de Ciotti",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Les Echos",
+     "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ0VmRWVid3Uxb3lJOWdDNHMwVXZscDJPSTdnVk5MaHN2UGpNMG00RWREQ0NHd3AxZ0l1VXo3YW9IMkNxRFRmWDhtQWNCM0labmtCdk54cklyWHBMdlR6cVdXLW9SemhIZklSVGJiVWpLVm1jb2Z5c21CbEgwM0trU1dvY2tOTTZGZGhhSnFqLTJIQ3BWTFlTblNjZlNmLUNfWEhHTm1KeTFoUnE5RTdGZUtxa3pmaFhxQ2d4WjAtUTZVQ2llZzBHMVJQVVg?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : et si Knafo finissait par rallier Lisnard ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTTRfcnE1TzN2QVY1SHFMUlJTWFBKQ3FsMlZYcEROM0tIQy1SM3FvOGhRZXZNWXZKbjNOQXlfWDNXUk5IeE1GYmp0WmktWHdzSTFBejVqUHQ3OWJWRVh0UFg5YjlnTF8xcUZETzRrWWlZMG96bVZEQ3plTHhkYlI0eWdFVlRkVXNvOWRCeHZhYTNINlFCQ0V6eHVlTDdRLWM0ZnJzWVZLV3JKeGFXQUE4aXozWEZSSmlIdm44aTQtVmJBR19jc2I1SkhGVHRvSkk?oc=5"
     }
    ]
   },
