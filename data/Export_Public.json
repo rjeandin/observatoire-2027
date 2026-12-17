@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-17T19:47:45.360Z",
+  "generated_at": "2026-12-17T23:40:58.492Z",
   "derniere_mise_a_jour": "2026-12-17"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-17 18:28",
+   "Valeur": "2026-12-18 00:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -811,6 +811,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Indépendant",
      "source_url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQLUE5WjN0ZFhpaG1DeUJOWF9ab2E4UlhIS0hGcG5rTWlxLWQxTV96a21qRURNMEtrMkljSXpjZUNPR3k0VjJtTEt2c1E5TUxoMHNxUHdYWm9nbXVnV0haN1NXT1ZBMExfdDc2SWFOLUpsenhQdlMyalRKSi1va0Q0MWdFRXpSNWlkcnV0RzZQUzRBYmlLS1U5RkJ1QWQ3Z0pIakwydkExN214ek90LVhEakdJTzF4SXZBc2VVdkI0S3BjVmpVQ09ZZENuREZvZVFlS01tZE9YQi1POVNlSWlmR3phaTFxUmxQdWVaV3lqUENvVmpoRGFTcVp4dGlzM2ZHYU1wNnFQOFB4U29JR1gwV1N6ME5KWHdGM3Y2akNwQzhRUXBuaFE?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "L’ultime option de Le Pen pour lever le doute sur sa capacité à se présenter en 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le HuffPost",
+     "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQRTB4Nk9feE5CQ2ZqVjJNczNwR0VjSUJNZWp6OEtJMkp2dkdremZYeUozOUQ5X1J6NzhmNVZnYXJ5UFV5WWdmQVpYaC1VOE52RUdTTjQxYXRRWmN5NFAwTEwzVE54blVuYzBuQkZDRXhJUmdWNGQ2R2d2SlVNbVI1bjF1N3RfQkVtbDJ5ZmhGU0w4VldSYXo2dGJyQ1U5eEJ6cm1ydW5qc0paXzB1QW1senNISzRXUzAwUU1MRGQ2MElxWXhCaDM2V1NLWEtTdDNWUEszYlpiYWJYNksyWV9iLVo0MXdJZ2UtUXRPV01rdHpwc2NxbkhtTTRn?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "SONDAGE LCI - Présidentielle 2027 : un match à trois se dessine pour le premier tour, découvrez les résultats",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "TF1 Info",
+     "source_url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxNWjl6cnVFOG1UVnlBQTYxdVBOTEU2bXBFSDcwWW53UjZJNVVnd2hEU3kyMmtkYmNQcVBDSHBQZjFoOTFRVGhZMk9SLTVic20zUFlGSzQxbEJRX29rc3A4SVJFaTJYd25ka3I2SUxrRnRNVU9GY0FuOTEwU3huOHdZZFp2WU5jSFdNVzFIS0U4a0s0X3M1MmlNZ05Gb3BmVEhEWVNDR04xOV9wbEZfQ2ZTdmtWTDQ3WS1FdU1wTlVmS0xhTjZvSW85eHlaOVc4QXNzVmttT0NQOXJXNnNiSGlIZVVxTVRjd0RPVm9mVkZqVHhycTRESk0tSGFQTURDOWQ3Qk8yVEJDc0ZibU5VQ0dINUhGcDdnVjZ3clFZT29yelhkOWVYME83VXBWRng1UnJSWGhuUDdLOExGWEJHWFZHaGtGQVpuS2VpU2NNSVU5TXNNTjI5?oc=5"
     }
    ]
   },
@@ -1408,6 +1426,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxOdDdjbGd4UDkycWI5S25zVUM1UWEtelRTSWV5T3U3RE56RFFfaWVhY3N0dmlkMGlsdnhDYW42M0ZZekM3S2V3bjF0eUlHTkVWRnlIZUtHVEVIaHpXOW44MTVWOGRIWlFmSEs0cHJwQzB0X0FTM3d3VE5WR3FfdUljX0tUNDNHbThidng4dEQwZFlYNHJYam1Jc1BlbktBUnRRLUNXOFlXdE9TMjE1NVk4SVBiTHdvN2ExTm40OXFUOE9kTUYyRkV4ZDNxNkcyMzBfR0hFeF9iWEV2WnNQU2NUVUVuc3dCU19fRmk4V2RYTDNnUFc5Qm40dDgybGpuN0VFN296aVZqX1NLU0FpUFY4QnJ3aFJIX0dKRVp0SkR4b1Q5OUxhbWNlSVlJQTljSmNtOEJhVmlsSHYtdjV5a1hlWGFNbWxnbEtzOHI5LW5YX2ltSTg?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : en Martinique, Jean-Luc Mélenchon assume son alliance de campagne avec les indépendantistes",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxQaUFfM1M3VXpscjBOcFhQTjc1UGYySFkyQVdJeEFDSGkyZ3M1bXAyd2JyX1B2WF9XdHRxNUF2RzVlejlndFo5cGp2ZnVJOWJHSU9fX1lXOFA1VFRKOXJVMVFyVl9Rd1VxQVppVzR5SXEtLWhtdE1ZNXBwcVE5MmZ5clhKVUlaSEt4Yzd1S0ZnT0tfMVNMeFMySWVYQmd5d0tiUkxCTjZMNUI1MnFYTmtoODNFeUNEMGxaZHh3Y3lwUGlzRU1mZWk3ckQ3eXRza0Fyb01SaWo4RWJ2ZEJVUUQ5ZWRzNXlfSDZCMDdXUkNxYS1KeFhYbC0xSktaWHh4bnRLX2ZCdHcwS2JRMlZXdW1HbVU1c3hKMnhUZHF5OFBzUkQyaXB0UDAtSHpB?oc=5"
     }
    ]
   },
@@ -2010,6 +2037,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxQVS1jZFpxa1o4SnItZ3FkSE5fNDdVc0dFTmpueXNEa3RPUlJJUl9jT2VVUk1oMlU0TEpPamVPQUFTSUlzNGxfalFpV2pfMXctY1V3X1lPWGluM1F6dDl1T29VbkktbW43dU4yUDVENUhrSkRNLTRFTEw4OTJXbTZON21Xb1NhODd0YWtlZkt5Y3FSdVp1aWdmb1g5U2dKMFFDczlFSW83OGsxeTdEYW55ZXdicHluWWt6bldoSFdZd2taWEpZeTFseWF0OHY3VF80RHc0dFJUbU5ELXVtMDJHaUlULUJ4M2VQeGZjOVR5anBiUk83WGFKZXRLVzk3WEZuMTh4di03Slh3V05WODdheFg3QjhMSm5EMlpCeGwxY1VXWG93Nkdsaks4QTdjbHhPMW0zd3pmajFHUkxtWDRJSFQ3eXlES1RKR0VN?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "EN DIRECT - Présidentielle 2027 : Édouard Philippe promet «l’ordre dans les comptes» pour éviter une «crise financière» à la grecque",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQR016SWlmbTFKOWRkbzRENzhobmo0VkotNnVTSnZhZ2RINUthaFIxSjJFOEQ1QVlLTDdhNnVKRUFkczlrUUZWQ3E1Tl9ZRDZKQ041cndlYXF5NnhrOUR1RHpPOG5VQk9XRnV5VHkzQlZZTElUZVB5TGFsazVtMG9aRTB2ZDVwQzlIUXN6SmxNRHVTS1F2c192LWJ0VHE5ZUxocXFkdWRSS1I5YXB6TTRvTVkxVDhaMzlkRnpCZnBQZkRBYk43RDJvazdTSDMyc2FEY3VlRVRnMUhPMUl6TUU5RWp3THNQY1FqeUE?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "Présidentielle 2027 : à Bordeaux, Édouard Philippe en campagne pour éviter un échec à la Juppé",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRjk5SWc3aEp2c0NVN01ZUmw1MEItaVdXUG5xSktGcWlqQlcyLWs2RHc5bTd1OVZkNmNQS3N5bWRlem94RVFmOGI5OTVtczdDTXBXVjdxdjVwOE5YbEhQdXRnRzZ4aUhScmRfenltNjViS0daVmZaSU1TRkhIUkRGbDktV3Y2d3FvV2QyUWthcDFnVEpGQUlqc2FaZzliTzFXRTJwN1ptcU9IQ2RDWVJsZGUtamtOTmxXV05NcnhHckFaU3ZCcGp4UkFVcGs5MGh0SS1LYlVyeTU0c3BvQl9rWjd4YmE?oc=5"
     }
    ]
   },
@@ -2585,6 +2630,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Ouest",
      "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNdmhGSHpoNXZhNjRBREFTaEE2dUJlcXZRNE13OWlvRFpUR25xbURxaHU1RGI0UGNoSXA5TlpRN2szc1JCZlVjbDAzdXROMVUxbmpXbUwwYVZCMWhISUR0eThTOHNzeGFnRnVJTDk2cDZIcWxubDI3SW5SR0pqRlY2N1dZYndSMExSNXVxM0dNbTZBcm9zWWNpV2NvSWtwdVMzb3hmR1hyRXhkYnFHSnhlVDBNYy1ZSms1YlNpeDJOajJDU1FjUjhzX0Z1cGJROGhqODRwcUNfTVIzZFVGOVhOX3JLSUpUX1Vrbl9PcjVRcG1xY3pDOUE?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : Raphaël Glucksmann en « activiste de la réindustrialisation » à Florange, avant un ralliement de Bernard Cazeneuve",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPNDRBSENsS2ZkUEZaWEVnSXBUSEc1Wm90R0JHRHZveE5URDdMbGRZclJlQWJReWhkY2ZIal9nX1AyenVpaG5YeXcyRzViemlJUEpGbktwWk1KQW5ra1lEOVZpZ1luYlcxVHJ6dC1vVVFWNmdWVTd1UWNOUDNTVTB0N1dZbnhaTU01WUxHZ0dieGdqcWRrWTNERWxtMndwTGQxWGlPWkRad3pWZ2NfdGtuaHliMURYQmNnbE5tRjZ0RVRvZGY2V1NhRDQ5M3BoRWdRQlR5TWkxeFVtLVpMU0tvUTFqTVhmOEw0TnVYYm5fS21QOUdmcmdLT1RUMDhsTml0emZYbWF1Y1JnQnQxeXh6amxXNTBVTDRleU5kVlEwdi1xaDdYUkhEYg?oc=5"
     }
    ]
   },
@@ -3698,6 +3752,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOcUZWX3pVclBKdFRhUkJtVl9zTTRoTGRHY3J6cUN2T0M5R0M2RHdFMHN0cU1QX19tRE9PcHhPRXNMWEdMQUxFVzg2V3ppeVRsUXpXdEk5aUVnZGFrdnVubUl3cDJ0aHRxMHFndExPWU1ueDVWTGVjcW16aWNsWmk0eC1BUlE3VjB1WElYZFpTbE5zRFNaRWtOTnVVR0g4YTVha0RyZjBjSUxMZGdqOWlXdzFqOFgxUUFVZzA1RFBWWTluTnBocEMxaFZYbWxCaG5Ia0dJaUxoQ05MeVhzWVBBYUtBUTlrUVVlR2hKcHFBU3lDbEdV?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "\"Il a perdu la main\" : pourquoi Gabriel Attal entend aller \"jusqu'au bout\" malgré une campagne présidentielle plombée",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQbm9CaFdfQ01MY2JBdFFsWFdPTzNaREV2eWtVYW1KT2c3X1B1aWtaQjBRVjl5clpZb1R2ZVlHRFdwSEZNZUJNbWIydE5tdG9qT0VpckJRZGJqY25JMmU5enc5VkZvUzdNODUwa1N5RWc1Q3hIS3VCQ2dFV1ZQSGtwMDZ6UVEtNlAzZC04dU1tNXR2VXBxTS1US1Y5dlhtMjVsa25VLWpyYmpCMnozM0xwTUJOLURrQmc3ZnBIczBsaWtsX0plOHZBVU1jVkdqVllYdF9VczYyeWJhaEJTNEtRbmhKbDVNT29MRUdaZ3VvUF9yQQ?oc=5"
     }
    ]
   },
@@ -5562,6 +5625,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Outre-mer La 1ère",
      "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPblVKd09BdlQ1V25qUnZITVpmZmV6eTZ1ZFJCcjF3TEhMclRBb3FycjJIbzZNZnlsT3ZCQlo2dGdENDFyckg0YmhCSEV1M3VpOFg1dXRaQTh2M3FYclRyNVBPUkcxeFBOR0NHbWQzNjJqTGQ4Nk9Qd2tuUW9oZkI2bmhoV2JlX3BmdVpqSzEyb2dfSnJxYUx2VktUUERZRUJIQzdNcWtVU1VucmFHNVhRMW8wamNBUVFJSWdSNDdaaWYxdVRLbDVjLU9DbUxkVUNlMDRsbjhWeHNIdGZhS2tCMTB4S0xHT0E4QVlnZTlR?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-14",
+     "titre": "ENTRETIEN. Présidentielle 2027 : Dominique de Villepin, en visite à Toulouse, entend porter \"un gaullisme du XXIe siècle\" en réponse au RN, au macronisme ou à LFI",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQQ19wNGJpcU41anA4Z3E2TXBOS282eEtYM29PY2RqMnAtQjZ4a1QwY1p4SENnbi15QzlmZDBJN0dEUmFxWDBVUmFqM1ptLTNhd0s5aExtc2I0bVJ2elpHdC14cV9LVkZpQTJIemRqMXUycXd4SkVqbFZ0OUZTeXJ5NXduelV5SERWYTBhR25kWVphWjZrVHhQRUZFdmYzTktfcWJJQ1RySlI4QzJmd0ZlRUE5dnJRc3VlSzF4THhoUlBaUkU0dExhcTlQTDdQRE9EbWY0TFE2VWlPMEUtWFdtTTZhdlhOUWpVcmlrd3hDVGJIRDl3dFJoeHVDZkpzbTlBeC12Vnk2Uk56NldYMW4zSFpuV0NMT3dUTHJPTFZVOW00ZU1UX3c?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-14",
+     "titre": "Présidentielle 2027 : un amphithéâtre complet pour la conférence de Dominique de Villepin à Toulouse",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ici.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNSzJjSFlKZDVxMEZvUGVpSWw4WlF6TG5RTVdMbzFQZ0VQS2NHWXJwVkJMd1BLazlfQzZzZ0NnZzFWdUxuZXR5RldqdTI2SUV0SjgtYXByZFJhU3NCX2E5OXZubV9PWlNUTmUyWGFLc0JMOXZOMGZrU2lJM083UW93RnlmWUFPM3R1SkxrbUZmSG1ZV3FlUnFxd283d2Q2N0NTdE01WHpuSjJaUzdncE45VHR3cHN4SnBKSU54bGt3cUttMmlrX0F6elBvTkRNeFYtaWNHeXAtLXVxTEh1YS1MS0lxVl9zQlNJTk05dXhqQjRZd3dPLUhza1VsM2ZTZEFNVG5ZZnVMSVhxLWVz?oc=5"
     }
    ]
   },
@@ -9662,6 +9743,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Alsace",
      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWnVGNUl4eVNiRExOMmxxdkxwZmY3SVB6Nko4dHZESUVtLUtSWUVyUjA4VGhVblladmFGb2ZpbVpJN0w5X2VLdFJPT0t5NWV3RGd5UmhXc20xeG9RYzYtNDlUd3JkaDhDVV9PU0dPbmd0c2o1U1g3MGJ2YnZXOEV2c3NOZXpZMUp4cldNSGYyUml4ZDNKa2FBN2p5bHAtRmUzRWNnZ2V5ZXZRSHF5MVE?oc=5"
+    },
+    {
+     "candidat_id": "cand_22",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Olivier Becht, candidat à la présidentielle, appelle à de \"ne jamais laisser s'éteindre la flamme du combat contre l'antisémitisme\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxOT19HQzNsZXNNOTlYWW5IUnRGVC1CMTJlcXJiTVR5eVc0NWEySm9Fc2hxYzQwOTRtWTdHMTJQV291NUc5d1NOaTYwRDdfcnBLLWM2bEdhNFJWRGxHX1FVcDZoWWFkbDlGdExpcENiS3pKM1ZZLW1vVHloalV3VzRESmgzWE40WEJOb2h4dHVWc0t6RkFqMU5kam5xeF94VkhjSWRJYjNVRlBBVkRsaDZ3UFFPX2NnRUoycWZUNFBKY0xMVXBIWjlVbURjeHNTcGp4dzBEU0ZvT21kblNVUWRSZmZtd2gzUnRkQXBrWEE5cEFHQ3VSSmoybnpsRjV5SXFrOV9jN0tPeTJONl91RFNRSW5DZFdic2plM2Q3cDdBSVZrY1BtS0VHZVJXUlE3c2M?oc=5"
     }
    ]
   },
