@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-17T07:23:11.737Z",
+  "generated_at": "2026-12-17T15:11:27.593Z",
   "derniere_mise_a_jour": "2026-12-17"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-17 06:28",
+   "Valeur": "2026-12-17 15:30",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -793,6 +793,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Ouest",
      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNVE5NNk1YUktkbDdTcHdPdjhSaC13SnhRR2FXc0ZCend0Y1FjeGxoX1UzN2R6N3JGcXlERFFjbmZiRFQwLXVySlRlMFRfbU5GY3pyejIxLWFvUmM4ZVJ0Q0ZPUWcxQ2s5Z1c3V3pPb1gxT05DMS1zQWdUT1lkeVVOQ28xdXVoTVRsN2loX2JzQTR2ZjNXUkFqRmFrcFZxZWtLUkxZeVgwRGhaVWpVMnd1NlVUQ2lPWlprakV2MUFiMHI5UlAtUGZ5Z0wzY09CMkJKMzNMUTJITkVxZzVxLXRnRXF4ZHA0TEFsVldmREdybUxzWHktaGVJ?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : le match Le Pen-Mélenchon-Lisnard se précise à quatre mois du premier tour",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "DHnet",
+     "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNM05tb2JvNG1WYjR4U05zaUtpeHotS3VIRlJnclE5ZElUWkNXMV9YMVFqekVvZ01jWUVQTGhhNUxNeXhqVnBwTV9BWjJpZFBSdkdLbXhibXZzMW56RFhwdHBTSS1PN3JsTmkyT3dxeXc2Zkpoci10T3FFdlR4d2VRaTJEVjlPZDZxTzRoTjBFaWcxNnVZSjY5UzdoQW1ERV9sVEtzQWRCMWpTckJfakNvVGU2QmRYWUVSeDE3QzYyZHh2bXc5LVVXRTNhVkswVnJzMkNYRHJnbnM0NVM4YUNSZDhPQzA2bDVPS3E2VkdtVUt1aUtfRnlReg?oc=5"
     }
    ]
   },
@@ -1363,6 +1372,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
      "source_url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQS3NsMmVWbXdjVjJHVGthOTdZa0ZrMmh3a29WdmhiQUFfS09kR1VpM3c0eXA5UVQ4U05leVRDWDU4M0hBbzktLWdkZHg5VXlSUl95cWJoc1NWT2tqa0p6ZGd2b1Q0UTB4WjFfd00tOW9ra0VYbXZwWkpzMkhSSG9HUGJwTnZJeXhNMXhHMmZheFNQZ1o4c3RlNEF5Rl9kZFJXdjkxaTZyNEZQajV2VU5kSGl2eHY1X3cwa2w0LThnRFh0TkU0bHFwT00zaHd6UEFoVEFCckFneDBfdXR1VzQwRlEyb29IY3dCSEFxS3VkNFJFOFlxeG1XUjJvZE93NkpzUnZveXl5MFdPOWdhb29nQUY2LVhhWUc3RUhBRUlnSzVYczNtU3c?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "SONDAGE. Présidentielle 2027 : Marine Le Pen toujours en tête avec une large victoire prévue face à Jean-Luc Mélenchon au second tour",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Indépendant",
+     "source_url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPbjZjZmFtd0xxeDRpdmtSRUJIT2tMWV8weTBlei1WbWlINXQzNURac3drQ0xfWVNwTl9MNVQ2TmV4aUhDdVFoWGJlQ0I4SzRaaHB4ekthcjRtWXdrUzQ3RzN4c2N6SzY0MVV4TllvcG43VGdsbVRuLVRmVFhUVFh1aU03N2FEYV9CSWNmejI5V0dZVFdyTlJYelpTRzVoZXlzTHZCZThLUlMzMklfRnN0bnIwRTI1V1BGZ1YxYmtsc1N2TXhieHhJLWtyNUpwWXF1QkQ0NGNCb09jSkRsdW9CZ2M4aEpfTWRsVlR5SURKOGw0UE9TRHg4ODJZbktidzN6UURDQ0hENEZfbHpMekxGcVMwQjNyM1hud1E?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "DIRECT. Présidentielle 2027 : Jean-Luc Mélenchon se dit \"très surpris par le calendrier\" judiciaire de Marine Le Pen, après le rejet des QPC par la Cour de cassation",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxPYkpNUG4tMzJPOF9rWmNXWWllbW9pcjh3dDZsNTduT21UdFZfQ0hvYXFaNHZ1TlYxSVhIQUFnc09HSHhxLU5aZTREQl8xMmNqVHRhVVZLc3NHRWwxc21Hbk1kQkVhSDBwZm5Ba1dnY0NjTWVEMDNFbkpuS0JxR2JRVFEwOVd1UDJNWlp6OVp6SkZVcDRjY293R2dXcHk5RmdWTHIwZVZhbDFGWENDSVloR3JoNGhvc3JYRUctTW5wOTFPSXpNOFA1R0lNZllWNElHU2c1Q2JJOGY4ZGk1SHlzcWoxSnF1MnZJTndrNkdHR1JsakRrNFhZSGhHSHBYRFdLbDdjN0ZvM0hPeHZ1MHNUTDMzQTVseFo3SmNNMll6YUhucERRejFHc3VGbGpud0JhT2c?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "Sondage présidentielle 2027 : Jean-Luc Mélenchon en progression, David Lisnard marque un peu le pas... la bataille pour le second tour se resserre",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxOdDdjbGd4UDkycWI5S25zVUM1UWEtelRTSWV5T3U3RE56RFFfaWVhY3N0dmlkMGlsdnhDYW42M0ZZekM3S2V3bjF0eUlHTkVWRnlIZUtHVEVIaHpXOW44MTVWOGRIWlFmSEs0cHJwQzB0X0FTM3d3VE5WR3FfdUljX0tUNDNHbThidng4dEQwZFlYNHJYam1Jc1BlbktBUnRRLUNXOFlXdE9TMjE1NVk4SVBiTHdvN2ExTm40OXFUOE9kTUYyRkV4ZDNxNkcyMzBfR0hFeF9iWEV2WnNQU2NUVUVuc3dCU19fRmk4V2RYTDNnUFc5Qm40dDgybGpuN0VFN296aVZqX1NLU0FpUFY4QnJ3aFJIX0dKRVp0SkR4b1Q5OUxhbWNlSVlJQTljSmNtOEJhVmlsSHYtdjV5a1hlWGFNbWxnbEtzOHI5LW5YX2ltSTg?oc=5"
     }
    ]
   },
@@ -3114,6 +3150,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNVmMtTzE2UDI0R1NUWlJDazFOXzFlTkVLMmdQTXNmVFBnQ0FQWEI4TVVRQThCYTdxS2dOZmdyRDc1d01JLTN1U2tCSm1kaWpfRzRha19CQmJ3SHBlamhYMDRFWV9peWZDX1hZSjcwYy0tLWJReWVCVVYteG5uYzVTY2JxalVPQU4tMl9uOHpOSjc3Mm8tVkFNWFozTmY3dEMyTFF4eEVGejhmdFQ4aW1jbnBZRmIycUtqcG42bnZScXFkSmx0VVlZNnBtTXZObXM?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Sondage présidentielle 2027 : David Lisnard devance Marine Le Pen auprès des retraités, au premier comme au second tour",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxOenZxdURKZFpBaGFFZmhKVTJ4dnZFaDdrS2loVy14c1FjNUpCcm1oUU1xZ2tKNmxaU3F0QXBYTGpuMmo0NmNLRVUzYTdwXy1Lc2QyeDdnN1pCeEFabncxWEhOYzg1RE9ZOEozWEZVVmFVWmhHbDVwU20xeEl6aGJkdkR4djdHMnJ4Z1NsMTEwbDFxY3BBamdKWGltN0tiYXZIUmt0dlNVWTF2M3dGcmNnaDdzWXdneDNtcEdFaDZqaUw0aG5fVGxaT1VycFNXaF9UVWU0YXN1SUVPYVR3bVEyVGh4b284dEJ1Y1dybjE5SG9aU3VpOVM3YjhCa1NTS2NKaFNhc05lUUJZZkhFZGxmc2hSVUh5enJZWTBQSklYQlc5My1YdHJVaW9FTnUxeHBpSF9n?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "Présidentielle 2027 : tirée par Mélenchon et Glucksmann, la gauche se remobilise face à Lisnard… Découvrez le sondage du Figaro",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNRk51Sl9ZTXF0NFhOWmJMVFNnTTdWZFhLWHcxSHVxaDRQR0lHQWVuckp2eWJwTExOT2VHak1ieHhmeU9tTHYwMlVqYk1OSldrLW1Pc19TQllVQW5ycFZlckpsNUhHQWdWbk13cWd4WUd6TDJSaUJoUFZnNHF3TXc3UVhPOEREOGRmSWZOLTk4cnBMaVFxVnZwX2ZYUHkyMjhmS1Z1eTNyODBWaWI1aFlGUEpLWDZPaFNhcU4ySmkxQzJaWHVRcC05RW1pQTdVakhDSkVJTldEWXNTOFhkaGJhMW5sU19COWdQWFhZNUl1NFlJVW1oMFVJVm9MWFFCU0NXTXZvSTVOS1FQWDh5WEV3?oc=5"
     }
    ]
   },
@@ -3599,6 +3653,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQSnhmRkdSTm9pY2dNZEpuOUQwQTlBSUszUWxDWDlwOVhLdm8xUk1aelFzTFNCVlljS2lrX0F3RFF5YVFoYVh4ZTktdGdZNms4ekUwOGdzVkpkTHBhajVVNzhiV1hSYTYyRWlGd1kyaXYzZl9LMk5qc2p3SnJUTEsxTDFkR2NFUjg1U1I1RHpONlRBOVdOQmlWWWE5LXduSUV2YU12UW5aak5CUERaZWU1LU45VUwyZmJsTUFETjBvaXU5bVNOY2pXTXdLQTBYYVlIRkdXbjU2NjdwazVqVDNvNEJ1QkpiNG5ZQmRRNDNkREJ1UQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : Renaud Muselier exhorte Bruno Retailleau et Gabriel Attal à se retirer de la course",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOcUZWX3pVclBKdFRhUkJtVl9zTTRoTGRHY3J6cUN2T0M5R0M2RHdFMHN0cU1QX19tRE9PcHhPRXNMWEdMQUxFVzg2V3ppeVRsUXpXdEk5aUVnZGFrdnVubUl3cDJ0aHRxMHFndExPWU1ueDVWTGVjcW16aWNsWmk0eC1BUlE3VjB1WElYZFpTbE5zRFNaRWtOTnVVR0g4YTVha0RyZjBjSUxMZGdqOWlXdzFqOFgxUUFVZzA1RFBWWTluTnBocEMxaFZYbWxCaG5Ia0dJaUxoQ05MeVhzWVBBYUtBUTlrUVVlR2hKcHFBU3lDbEdV?oc=5"
     }
    ]
   },
@@ -4557,6 +4620,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOQzBjVWl2RURMVDNFU2c0VGpNLWZxT29XRHhtMFZLbjMtbzJhNi1OcjlqSzdpTHpBeTc5NmJCV0R5V0tVblpPd1JRaElobWh4M044SHlvdTVVX0xWVS0ybHEweGxhQ2c5T3R2VHJCQlBtaUhMei1QamdpdkVsZTlmMEl3SjdaaDMxdjhFZUxBMXBMNDZTeW52TGF5T1ZlamFpaHdac3g0aHBxSGQ1RmpXQzJoeVZ0czhDVnA5VDloOExadmVXYnVWckRYX19uaEdxQXE1NC0yc0V4MnVDYUZyUDlvRGc3d2FFMzdUdHAzZnZHYkJCRGRaU0lsbnE5TEM3bzRtTEc5dw?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "Présidentielle 2027. Visite d’Éric Zemmour près de Nantes : près de 200 personnes manifestent contre sa présence à Port-Saint-Père",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNWkNpeGJPSFJqX2RFQXJXYXVCN3ZmZmEzSUZRNDA2TFVGSmxUd0RDaVFTSl9KNklJYlVQcDhOd2hQODdTYlh6WWZPMGt2M050amlHMXdrdXdZcWIwdWQzTWxNQWE3cjZ6bm9zQUpuUFQxTmVvcTdRRkhVNWtwdVlKeG1XbGdKQTNoQndDa1BWSVdqNkNkRzNzNjh6TkJJZktDb2JzbC1RVkRVbmMwME1oTFVvbW9XTGk4OXdSME1vQ2tqUmlyLU9kLUQwZWZUNkJTTkpZV1ZNakJJV2ZRN3k5VExsS2doV01WQkk0elB3Y05pQ1JmUmU2UXFMYmUteEpoNHRudEhYc0FWdXREQWltYzFGQ2VKbVdfVUM4Z3VaTDJ2cV9Gc2dtbGdRbw?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : Marine Le Pen voit Éric Zemmour et Sarah Knafo rallier David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "lejdd.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNV9GTVFwbG1IbHpzMHQtazlHb0Z1RkF5Nnh5R3lZaWE4XzlackNSRUl0QThndE9YUldxNjR6YkIxVVJMMlNLQy1DUUhRR0V3X0pHMGhCaXVrdklVNndzY2lMZnItOW1IVkxIWkU2RUJnYWUybnpGMXlDRFk3OTJnY2xBZ2hIelh3ZWxoSll5TFNfUFAtcFd6a01hVDV1V0plUGpRT2xMR21GeDJ1cEVrX0xkN1NLU0I5QWZ6cnpuTjBqdjlU?oc=5"
     }
    ]
   },
@@ -4979,6 +5060,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Dauphiné Libéré",
      "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQQjJnYmpWdFozTi16T2dqMTQ0T0VKRnRJcnJXVkNJai10Sk9GUi1XZ19nWE1fOGd6WW1kc2pxRXJZVGdlM0d1YVVia1BYaHlOM29td190c2cwUEpUOWxvYi1jRHNQSU5ubkpqZ0NVZXg4TVY3Tl9uQUdxR2RlSzhwQmNfVjU4b3Y1c1lucGlvOXNtQ2pXbUM0c25zcWl3OUJPVnVuOHl0MlEtYjEzaFR0aUdoQnk5dzVxeG9nMkFCVTBNQURLQnM1dVZEcTBkTE5jaXVVRmdhRFdGY21Wc3c?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : Fabien Roussel en Isère, \"Je m'en fous des sondages, mon combat je ne le déléguerai à personne\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ici.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOaThhVmdwX2t3enVOV183Z0FGRmFYdzJnNmRpNG9OV2ZDMlVaMHhnb21lNzZlNVhjUV9Fel9MQnR6VkZNZmU0aUh2a1JEamdXakpIcFY0ODBVRXE5VXlfcm00RlMxVFRUeWJNc1pob1FxSDkyeV84cWM2VjdPeGp4TjluWTF4NFdlQVdHZVViQ3lwVFMwVzRFeWFKVkU2VG4yT3N1UkxGWUNOOVkzVVhkM2JZSXhTWE1tV2xTamppWkpnMmpaTm5OTGxmQ01OSXBqdHlVU210dWlVT3hGV2VTNmNtSE90Nm9EU3NjNmJn?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle: le candidat PCF Fabien Roussel \"respecte\" le choix des Écologistes de se rallier à Jean-Luc Mélenchon",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxONy1SRkpibEFvYmlnbEw3ZjR3a2xPY3JhT3g1eGV2UTRvRUFNejNHV25lQXlvMk1XSGlWZDVrM2FEQzNBanpOd21DX3EzalE4SzduaEtON2xBcFlsSWhEUE1XS0t2RkNuZHZ3THBmOFlsTWJ4dmpvRU5mMzMxampjRkhHY09VTkthdGhJTVJtNHdNUlUtTUkybDZzajVlcTNYMGI5MW9QWENVaVd5MHA5TEJhMmhIQUZJMkRUM3lSQkRXdEt6ODdBaWdzN1ZHN2V2MjJpUGtiZjlPRE5iaVRtZ2xQSUtWVENmc2RwdEVUOXFpenpaODJzR0ZXZGFQemh6Tk0wRFJGMVY3LXlPTXc?oc=5"
     }
    ]
   },
@@ -10196,6 +10295,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Actu.fr",
      "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQUEhtamtoZUJtcTF4TGhDMnh5VXRYeXlncC1sQnhuYU9YRi0tQnBSUnVWR19tbGl6dWIxNU5DUHlfWGdSQ29SMlBSTi00b25hek53NHM2MTdxVEd2Vlkzb3ZrVUhPaGJ1VUJETTRzZWNqOE5RLW1wMEd3RGpKVEJRSFdReV8ySkZOZ3hhZWZ0bW5FOUJxZEc2dmd5WnRFeTNqbUFidFNCSVpmVC02V0JWdTNoUEZrbmJNbGMxc2RMSTY1ekZhVEFVNHE1dXJaZkFUTURURktxTjRWWGtaS0N4RS1WelQ5d1hhWEpPYjhkcW5FLUFLdnBGMmwyUXlVN29QTzRIYjlzLUZVVGpfTFRJ?oc=5"
+    },
+    {
+     "candidat_id": "cand_28",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : dans quel but ce candidat fera une escale de son périple à vélo à Vannes ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Actu.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNR1J0QXNTZl8yR3ZZeUctVWFhdjJXNW53U1d1NkhRdldlZ1VCRUxIZ1RkODVBb09oV2J2SVJQT3JzcHZydXZfNGxvbzZSMTZFRVF4TllNQlpiTlRYcWM5SXNnYVVCZ0tDWU1yeU1mZHBuNnpXeXItWEdUcXhLVnhPTHJNWWRsb3Z0V2V2a0dROFJ6QUUyVmhtSlUzYzE0bXp5cFY0eXI3bUZEZ2k5bU5DZWFBVlFQblVLRF9TWmV1OFZablpXWnJwaHZFZWxfcjNKQzdGaGxHM1FfcEtl?oc=5"
     }
    ]
   },
