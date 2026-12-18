@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-18T18:11:55.303Z",
+  "generated_at": "2026-12-18T22:10:14.094Z",
   "derniere_mise_a_jour": "2026-12-18"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-18 18:28",
+   "Valeur": "2026-12-18 21:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -847,6 +847,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOVHRCTWZfWmpVNTh0ejllN1BpQml2cTJIcTVqQ1J6SDhMWXIzZlZ6YUhLWXVLLXYxeWN6clNFbDctQW1rbXJHNDIyTjMyQkJpTGR6TXJhQmV6MWRrbGlBTFlhcUNHLTNBckV2Y3AwaGkxNGJVUll4aDR3U2sxUnFWSk9QTzdNaFYyYUN4c3luZk9PQjh2Y2haa3hCeUNRMXkxQU91cTRIem5UQzM2cmNvX1NGRDdXbDBqVEZ3NUp0Y2tEckhZSjA5R09wbW4xY0tiWWpGYXlnd0M0ZmZKZjdBbVlFaF9QRy1OWW1nQXlIaVJfaC0ycmc?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027 : Marine Le Pen fixée avant le scrutin, Cazeneuve rejoint Glucksmann, le récap hebdo",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "France 24",
+     "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYkZmZ2tPYTNqVGNFU2dLSnl6SnllV2hzN3Z6cldTekxoOWlUM3VfVzA0cTZfRWFYaDJjX3FDYmVxTlFxMlJpOGdPWS1DeDRzNjFGRzcwa252b0hacUxOTjRGUXdMc1hWQ3AyS2FHUWFFbjNpU0o5UkhUM0R5UUY2bDFoSWRWVmV0Y2lBUmpPMGExZjNtem9icG9FUjl4eFNqWUIyZUV1WXJ5dTA3eHkxVE42dUU1bUNUTlROQi1xekV4cGZVZi1aWWVlR0ItVmRfamF6b0YwVmVDcV8xOGc?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027: \"Vladimir Poutine veut la victoire de Marine Le Pen\", estime Gabriel Attal, candidat Renaissance à l'élection présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxOZjZqZ1lGeTFBVFYxR2t1dWFTdDh1ZTNkMXpKYlBTcHhBOC1BV0tfN1Y1djZrLUlGZkVPdXRTSjBXZjJNVXFaZmpudWxBcENTRjc1dGtndXkyXzBIVHk0X1c4QW14MHF2emNzZVJOcGJCNjJ3NFVHZlBDVWlTUWhPQl9tWF9iRzZPaGlfbnBhaTB1eVotaTZIRHVIZXZ4R2FHaGpJbXNHa2VlVHVycVNQckRlWUJQdzJBRXJ6MWk0YjRTQXhsbEZIeXNHQi14VmRLTjIyNzBadTNMQllnTnpCd0p4R1hXb3o2OGZWOGNPQjdhR1djSTlLdzBPV3hjRThVNUtiTDV3XzMxa1FpcG1UU0w2LVJUOTV5ZlhuTHk2cllvNVE2SWRUS043eXBZQVJoWXk0QmRsMmNxT1k?oc=5"
     }
    ]
   },
@@ -2091,6 +2109,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRjk5SWc3aEp2c0NVN01ZUmw1MEItaVdXUG5xSktGcWlqQlcyLWs2RHc5bTd1OVZkNmNQS3N5bWRlem94RVFmOGI5OTVtczdDTXBXVjdxdjVwOE5YbEhQdXRnRzZ4aUhScmRfenltNjViS0daVmZaSU1TRkhIUkRGbDktV3Y2d3FvV2QyUWthcDFnVEpGQUlqc2FaZzliTzFXRTJwN1ptcU9IQ2RDWVJsZGUtamtOTmxXV05NcnhHckFaU3ZCcGp4UkFVcGs5MGh0SS1LYlVyeTU0c3BvQl9rWjd4YmE?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027: \"Je resterai fidèle\" à Édouard Philippe, confie Jean-Pierre Raffarin, ancien Premier ministre",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQbUpzNDJaTm92a0xEVHFJejc4cmt1OUM0UWxLTXIyZXplSWJpSk9PcWJxSTNfbnIwWUxIYnN2YmowcDd1YkZyWGJTcGx2RURHbWJyemtmbjFEb2czaDE3MDRyajZxNzE3ZldvMk1hTmNQdi1vdnNKbXV5VktaZGNSNVdCQW1sNG1LdWFBOEpkYUxtN1pfTXpCeHEwOXZlT1J3dmJxWEJyZlFPbEJvRDZfeUVCMWs1LWloSFIwWHk5YnV0cVpSLWhHOTVTaDlZLUNuWmE3RkRwaV9NY1dpbmNDRWRoR3JseDJaQVJFdEM1UU92elBmN1VKZ29HR0lKZGVhVW40ZFdOcEU?oc=5"
     }
    ]
   },
@@ -3815,6 +3842,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Ouest",
      "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPNmNZa0k5eUhBZjRlelRIY1AwZlF6cG1OeVczNnVacVVRR3EzYTlmc2FZVGNLblVOMmhUSXk2MjBEYkhOR1hEbXBfWFoyWGp0ejBIWjdLTW55VVhjbGtuSFFhN2t4V2g3WWNmQUdkUzVDbVR6TG5hTUhCU1dGRTE3c0pMZFo1UW4tNldpSE40ckRqOFYzV3drYi1ja1A3U3dzMTlDbnJ0UV90WTRENGJKVHN2Ykw2RFROZjFXMXJOWmM1QlpzcmtDNTVTTVh0WU01SGJoX3VfTFJ6T2d3dkRlQlFLbFlnR1dieUY4Z1cxMUxvX1U?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-15",
+     "titre": "Présidentielle 2027 : pourquoi Gabriel Attal passe en mode franc-tireur",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQWnpiWUJoeTc2ckZYeVR3S1JwU092djIzN2RWUEM4OHdqeVMyQUpyMkpPY0ktS1l5NXdVREZpcTI2UkJDMi0zdWFRcm1sd3ZnRDBYaVJfNWw5Wk9FZ3NhclV1aXROVzRpSnl5UVlEcjRvdEpzZmVKTWFvZnBJVVlRR1lpMHFwSk1sWHphMkRSNHFvdm1WM29SM3ZWOXItQnlxcWtpR2gyQndvT1U3WVhiTWVZaVFBWVhwRW5WZjRJX0dsTGtGN25DWDRMbERqS3RaRVJtUTQ4eTEyYVlKSFJzYk5vczVpN3ZGeUJiZVhRalNRLVpr?oc=5"
     }
    ]
   },
@@ -4336,6 +4372,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La Provence",
      "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTmV1OGZidUN4S3lSdHlvOFQ5SmZuUWZyZWgwaVdUQmhldHlXTVFOUjVhTXNYTlJWVTU3UzNFYXB3LVFkbm1fVlUxNkNxakVpemV6VEtzbjdKNEZJOWlRcmVfWlJ4bG92S1RnUEhrejNNTF9fdENpdi13LTlQdjU2Z1ZtSk1Kb3V5Q3NDNVFwczVDZUhuSTFGSDFYZDdXLUNITFBxa2hKOTRyaWk1ZUpvNXRycERmdHl3U19kOGFreklpMVA3Rll3cndVZTVKYWI5Zm5leDVSTjZnYWMtVUE?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027 : \"Put***, pas lui !\" Bruno Retailleau débarque par surprise chez une famille pas franchement ravie de le recevoir",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPbUJTZ1h0RWlRbU1MR1pKZ2RXaWJqUjNiYnZIcGRKWG5qWm1MS3kwR2tBQnN4T3NMMktxc3lrRXZ2c19uaWsxLWZnRDNLMVJqREtnSHJMYnZ3Ym84VU5xclZVYnFPM1ZRZ1lSZ3lQNnpvaDZidXA4RWcxTUVmVDYzeDZKc0kxdUVaem55N1dobGRfdnNlZmo1Szc5VTM2cEhOWDM0Vy1fOHN0bFZsbHJ3V0pINkNxcnc1bG1xdGdsbDYwZjEtcUt1YzI3d1BqNkdNU0lFRHdJb1ZibmpSTkNVZTNOMDRUdGVWUFA5UTNQc1Zkaklrc0FzTVFxYWt4MUJ5NFRJ?oc=5"
     }
    ]
   },
