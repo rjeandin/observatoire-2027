@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-17T23:40:58.492Z",
-  "derniere_mise_a_jour": "2026-12-17"
+  "generated_at": "2026-12-18T05:36:35.728Z",
+  "derniere_mise_a_jour": "2026-12-18"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-18 00:28",
+   "Valeur": "2026-12-18 06:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1435,6 +1435,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxQaUFfM1M3VXpscjBOcFhQTjc1UGYySFkyQVdJeEFDSGkyZ3M1bXAyd2JyX1B2WF9XdHRxNUF2RzVlejlndFo5cGp2ZnVJOWJHSU9fX1lXOFA1VFRKOXJVMVFyVl9Rd1VxQVppVzR5SXEtLWhtdE1ZNXBwcVE5MmZ5clhKVUlaSEt4Yzd1S0ZnT0tfMVNMeFMySWVYQmd5d0tiUkxCTjZMNUI1MnFYTmtoODNFeUNEMGxaZHh3Y3lwUGlzRU1mZWk3ckQ3eXRza0Fyb01SaWo4RWJ2ZEJVUUQ5ZWRzNXlfSDZCMDdXUkNxYS1KeFhYbC0xSktaWHh4bnRLX2ZCdHcwS2JRMlZXdW1HbVU1c3hKMnhUZHF5OFBzUkQyaXB0UDAtSHpB?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : Jean-Luc Mélenchon se dit « très surpris » par la décision de la Cour de cassation sur Marine Le Pen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPSnZYWHlKNWxFR3JFeEVKc1EteXRDUGJ3UXQySlBOLUdEbjRPMjE2dHB3Z2JEWTdBZ2J0UzdXRWZSclF3dGtIdnVZcFFMQVdpZkcySnVtTGpRV0tDSzVVdTlETl9lcUVOVzItdnhYb2c5LWxTWHRrZmFUYV9NWDNubEg2WEhZbEdnWUttZmdDazBYdTE4ZWZ0eWhHZEdaOFRNVzRmSHpadi1qaFk1eU1RZWEwNk84UXNGUFZuSldlMW9NZlBrOFd5cDZCWmZEekIxNGRLY3FLUlJtbTFnM0NnYjFmZUoyU3B3eVVxQ0NtR3hDWTZKR2pzNFc2cHJYUzFvbGlOQWNSOElpeFppUUtmc21vUWUwUUlheWNmMnk4RQ?oc=5"
     }
    ]
   },
