@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-18T12:59:24.720Z",
+  "generated_at": "2026-12-18T18:11:55.303Z",
   "derniere_mise_a_jour": "2026-12-18"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-18 12:28",
+   "Valeur": "2026-12-18 18:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -3806,6 +3806,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQOVhWTmZMQ01mVHR3dWFsZGZheEpBVE9NVWdOUGMyRlhOOUFtTnRHYXJ5SVB6eGlWMENNOEdHejdqbExtclZFM3NZbWZFdlZXNFgzWC1pcm40LXNCTVZCOXNXWkNGQ0xBYjZ5MVJKcVdVOWkzLWdEUkoycGRSZURjUjFFMHlMekFXUkhXcjhDT2RrNXNLaktFeDFyZWxUdEFVcVZ3emxqWGJ1UTcxVXo1aDhyR2c4RFY1VGl3UXdvVVQ5NlROOWhtWldaeVc3dDA1bldfWS1WVG9yaDNTQkhFOS1xRDFCcVFfdC10b3NuX285SXFsT3A2d25MWl84Ti1ncWplWEs3bkRpeGV5WkFUdXdJdmNzSFJOT2lydg?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027 : Gabriel Attal affirme que Vladimir Poutine souhaite la victoire de Marine Le Pen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPNmNZa0k5eUhBZjRlelRIY1AwZlF6cG1OeVczNnVacVVRR3EzYTlmc2FZVGNLblVOMmhUSXk2MjBEYkhOR1hEbXBfWFoyWGp0ejBIWjdLTW55VVhjbGtuSFFhN2t4V2g3WWNmQUdkUzVDbVR6TG5hTUhCU1dGRTE3c0pMZFo1UW4tNldpSE40ckRqOFYzV3drYi1ja1A3U3dzMTlDbnJ0UV90WTRENGJKVHN2Ykw2RFROZjFXMXJOWmM1QlpzcmtDNTVTTVh0WU01SGJoX3VfTFJ6T2d3dkRlQlFLbFlnR1dieUY4Z1cxMUxvX1U?oc=5"
     }
    ]
   },
@@ -4791,6 +4800,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "lejdd.fr",
      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNNV9GTVFwbG1IbHpzMHQtazlHb0Z1RkF5Nnh5R3lZaWE4XzlackNSRUl0QThndE9YUldxNjR6YkIxVVJMMlNLQy1DUUhRR0V3X0pHMGhCaXVrdklVNndzY2lMZnItOW1IVkxIWkU2RUJnYWUybnpGMXlDRFk3OTJnY2xBZ2hIelh3ZWxoSll5TFNfUFAtcFd6a01hVDV1V0plUGpRT2xMR21GeDJ1cEVrX0xkN1NLU0I5QWZ6cnpuTjBqdjlU?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Sondage présidentielle 2027 : Jean-Luc Mélenchon jugé plus dangereux que Éric Zemmour et Marine Le Pen pour la démocratie",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxPWFg0YkFNNnNFR016MjZmcFR2S09XY3pQRmFMNDhQa3UtREI0M05Ici03c3ZNQjV4QmI1UW9JbHZidXc5WThSQW1nTUtvZ2hXU2hGWnZEaWFDbkg3MTlRZ2NtYVFwb2VoanpRUmMzcEZqeHBUaXNBT3FPVTJuTlVJeGQ0V0ZaVzM1SXlMM2dEakhqQzhXcU13bnlLSV9lTndmMWwwWEJLZEM4TjRDSFJGbzVRdHRZUHR3QTVTc1N0SnlDMG1sdEhWZTNGR2k2UV9HYWV3eDBXSi05aVZKTm82NzlGUnlqSmM4VkptNERFZ0psN3dFZ1RDcy1wS0s5RER4T1cxUmlKV3pFRFhSQkNXc0ZKLU1lam9wa2MyTF9EMWN0ajhXWWxkRFphVEd5MkVIM0RpMHh5bw?oc=5"
     }
    ]
   },
@@ -5715,6 +5733,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Outremers360",
      "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPTWhxV2t2VHNUSXpVQ2tMVUJsdm9ONUtQYlMwVWxWT0ZHQkhhRi1oc0tzZHhjU2JtY1BWcFFvWDZBWmVsSHluU0lpbzh4VnJ4RUd0WXRSc0F4YUp0dGZRNHkzN1NTdXJpb0xodGtYZkh6bWRDVlByRW1QU3ZYTzhBTkVGZ2dRTUplc25TY09pMktMX0J4YmN4dnFZeDJLU1NmNWRsam1KMzNkMjl4d1JtTzNPY1BCX1pzZTNwMHYzekIzSTl3RHFsUzVSUUREX1U?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027 : Dominique de Villepin en campagne en Martinique",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "PÉYI GUYANE",
+     "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMlUzaURSazhMUFdNMk9uaE9VWE93VWdIYVhBWjA1clpKOXBzNXBKTF9HNU9DT2lJZHZMMjlzNzc3YkdEMkMyVzBldXhTVWlKUE4xOTc0M1JfRjJ3Wm9CalctNGMxMGpXS0hOdXBUSktLcVJmcGFVSDlYS3pPV1dyb3Rzc2ZHdXkwWkd0MlJRcEl3VU5hSlFyeXlTN1U1LVBhanVzeTR6WVk?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "[Vidéo] Présidentielle 2027 : Dominique de Villepin veut rattacher les Outre-mer directement à l’Élysée",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RCI",
+     "source_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbnBoaHA4aU91WUgxb0FtTWgxcWR4dlZxVE1UeHBLVmVDaWRFdVlsUjlIQ0tFQzFIY29oMXdnRXBzbE1hUDV3WW9COUZhSHhHUzRzS3drSHpMUnl5R2UtQ2l3aEJnalQtNUNJV1ZNR0c0S0pkWWc2TXhIdVV5ZVZ5WXNjdC1tMHZseE1jOGZXVFQ1ZDhkX2l0TUJRTVN0X29oOTh4c0FXMm9YeXg5VFVYTEwyeTkyWk84Nnc?oc=5"
     }
    ]
   },
@@ -8795,6 +8831,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La République des Pyrénées",
      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQRl9kREhDbENhdkEtM0wxbkNWSzRKY3NkdHdOeE8tVDNTX3hIcndVVFc2UDBESHRrTDJzV3kyRjJqeW9jbzFWZ2lrcnhaVHhNWFJWTnk5b3ZrZzBBekJUNUdKWThsbWVwLTdfN0R4a0tPVjRYeURWNHJHLUxnNElEM3BaeGZ6MFRfRTVLSExfaFBuNGFpWkotV0hKN3ZTODI0VHFDODdZSFhDTm83Qkd1bmoxWUJSSU1iaXdIaGg4UnJTUU1xOTU1ZjdacEI5b3JwVXZQWXhMTWpDRExWMk1tbHI0c3k1anBQdGphcFB4Y3Z2OXN3?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-16",
+     "titre": "Présidentielle 2027: \"Il y a une inégalité dans le traitement médiatique...\" Un comité de 80 soutiens se mobilise dans le Tarn pour faire émerger la candidature de Natacha Polony",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNbkdqR0NoR3h3akVsQWNTUURDNTh3UHNkR2tvNklKVVRXNlBrYnlnUzJMcVl4NHo0UjBOSF9aV3FMT2xlUWM2Q1ROM0xtLV9iZnJsckRRSEpnd1VKWDVrZDZrNzh4bUlxYmVzOFJnYk5fUHc0b3RwczN4NVZVWDZibHJuNGhWUFJjcXFZd1J5d0djT1F1SWhFeVplSUpwUEgyVnV5dF9SZEhNbjhvS1Q0SGV4T2o1MUo5RWtMVGJXNWR3UGwtLTZFTlVlenhtMDVpbzhYeFlGS3FnMnl4OWdGSGE0S3QweG9UbFQzWUJYTVpOYUxqVkV5U3U3QmNsU1FMcGVzY1YwMEhVc3V5Yk5Sc0FhLUlSUTI2dS1r?oc=5"
     }
    ]
   },
@@ -9411,6 +9456,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "TF1 Info",
      "source_url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWTQzYlpFWDJmYW9JZ0RmcDZUS2hJVG41VDZJMU16YmxUdHZSLS1GUS0xNDVYamFrVVFGMVQxRTA5Y1AtYnYwZm9ucG16YVB6Um9sYU1DYnpCZFhiNXdEdUFNcVc4U0pjNXUzWlNFVFRrQTZENElxWXR6NV9oRFNndjVxVXYyeE44?oc=5"
+    },
+    {
+     "candidat_id": "cand_20",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027 : le candidat souverainiste Florian Philippot attendu en Dordogne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQNnYxcHN3SnU4UTdXenhRRXFCd3Q2VER5YjdVcS1ZTnpQdE4zdWhWQWQ0R3FCTVNCbW5vXzhpZVBZSVpJeFVGREVZMXpISGE1RlE4SDY4VGFidy1YanN4RnJCQ2NpN2ZiWW5jZWpSNEdFUWdhcEJUNmxUdkVVRU9aLWJpRjZrN0J2SWRvT2VMRnVPZXVENVZVcDJQY1hjT094MXpEdmhzbG41amJKa2E4Q0FMNF83MFNVb09XeU45RkpNLUFmT0F3eG1GV0JxelNmRXlzby1mS2Vfa2syN3c?oc=5"
     }
    ]
   },
@@ -9711,6 +9765,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPTlcyU0lCcUR0UVpwUHVQbFhmeUlOdGRXMUpfa08takhGS0tXczQxZjFHWUoza0V4VlI3MFUyRmZWd2dTdERQTmJCLUhhb3AzQWN0OFNRaV9qMkw3SFJXQmk1bDRZYUU1X0VLcnBRUngzOE9GYWNOS2ttNVFka3NVS3ZqQ0lPbTVHX0JOTmNvWlRJTlNRWFctVnRZQVhJeXRNUFp0bHdEV2dTWnpUNXhrNUpYNmdOd09pY1JzM2hneHZORndrZUw0dDJ3d0g5WGN1ZklYOV9ETUpGUHVMc0JJdlZTaW5UdjBWdGNkeUFTRVBWYWdyVGgxdnExV2Z1WTNKbEd1WEdBcEJrNHp6NTNVbQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_21",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Le candidat du FREXIT ! François Asselineau (UPR) est FACE AUX JEUNES 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "VL Média",
+     "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQb2xvdUx1RlJZWEphdS1oVHEtejJJdzZlREFmSFgyaHNzdWFraWs4VFJBeWJYR3lYbTJ4cFNBLTBMSFVDSktuY1N2NnFGUnlMdDdSTDBuQW9YUW9aZjZjc21LS2kwTUpTeEUteFpsZktGMTc2c3dCVWNnQmdXQzdLMHVhcmpiUFpuNEFPZmxtY3FqeE9ib3c?oc=5"
     }
    ]
   },
@@ -9833,6 +9896,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
      "source_url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxOT19HQzNsZXNNOTlYWW5IUnRGVC1CMTJlcXJiTVR5eVc0NWEySm9Fc2hxYzQwOTRtWTdHMTJQV291NUc5d1NOaTYwRDdfcnBLLWM2bEdhNFJWRGxHX1FVcDZoWWFkbDlGdExpcENiS3pKM1ZZLW1vVHloalV3VzRESmgzWE40WEJOb2h4dHVWc0t6RkFqMU5kam5xeF94VkhjSWRJYjNVRlBBVkRsaDZ3UFFPX2NnRUoycWZUNFBKY0xMVXBIWjlVbURjeHNTcGp4dzBEU0ZvT21kblNVUWRSZmZtd2gzUnRkQXBrWEE5cEFHQ3VSSmoybnpsRjV5SXFrOV9jN0tPeTJONl91RFNRSW5DZFdic2plM2Q3cDdBSVZrY1BtS0VHZVJXUlE3c2M?oc=5"
+    },
+    {
+     "candidat_id": "cand_22",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027 : au milieu des vignes biterroises, Olivier Becht défend son \"projet France\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Echo des Tribunes",
+     "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQX3hQYjlKdUpGelBJZmxBRF9tRHJacXduZkY3dDF2azVDYXlmdFI5R3dlbk4weXNPTVZNQWJZNVpkMFZ2RXBrdkVWWk04Y2ZPNkY5bVB5QXVtNWxzMXlrU0F3RWx6LXNaUDdTUE82S0o4V0dSNnA2RjhreElCV0pvelNUNm9WRzFSSnhGU1o4WmZqbEtHOVdIX0VnejZkWEk5eTBVaXFwa3o1U3ZfYmtDUUtUdFRPSm5MekYxc3pvRUk2bXdiZmtNMFp4VFEyT0hMb1FkR1pDcVVZdXlweEFR?oc=5"
     }
    ]
   },
@@ -9937,6 +10009,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Indépendant",
      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPbGNQVTVtY2VvWlllc0FQa2t1MWNBMjF6eXVMSUhEUkhiTHhrRGpZY2lKSzlGMklrNW9vUW1IQmRwU1VIN3ZJUGdvZUQ2Y0NKeEsyZGYxY1lmaVBiYjdmVGRFRWVHWFJzNlpYc2lXMDF2ZElDWDYzc2hLN096NjZUd3Q0TDdrMFgyNFlNUnFqbkh1Sjd1ZG5INTBtWFdzQ1lEc1M5cFRIOXVFUk9LbHBsTk9kNjZ0YThHQWpsZnR5dk5CT05UakdZdE5od1lrUjNTZjlvdl9pbDBaaHI5OF9kNkJ3b3JhUkRaVkREdnJWSW54cm9MaEg0?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Sylvain Durif va lancer un token sur Solana pour financer sa campagne présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Cryptoast",
+     "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQNzc4YU9vai1VWGgtdHRxTHppcnozeDI2TlBiX3lVdi1oRUMxUVVnNlpYQlFZTDBJMnd3ZmstelpZWGhDenVBU0VqUWsxNS1QVWZ1eVJPaVpzdnBGcVd2Y0w1TkF3dml2blBJZS1hencxQURpMk1BRDQwZzNmS29nYWhJaw?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027 : Sylvain Durif veut « naturaliser » les médicaments",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Moniteur des pharmacies",
+     "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQkpaRkdJd1VDMlU0RXh0U0tDbTZKVWNVaVVtekRnMHBfdl9VVmNBSFpqZGRLd2RLNzFOeXJWMXA3bnZxc0c2WTdGbjhoUFdtMHc4SHhaT1hmdGpsZmRWNjVfenVaX1dTNFVCcUJNV2g4U1liYzF6S2p1a1h6cmxmaUxNM2ozUFd1bmVrREp5STVFeEwwX3pTb2JackViVWNuSUcyYlVRTUFiWUdhSjhfaEVmdzE4UVlzcE96Q2oxNzQxSVMwYlI1VmlCS0plMUFGcWc?oc=5"
     }
    ]
   },
@@ -10276,6 +10366,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Actu.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOb0VBd3oxbjBWWGJ3aHV0SFRKeDJwVHN1ZG95dUs2TnhPbTl1X3pXcHVJX0xFUDg3V3RhTWNSd2VZYWUzcDB6NkxJb180VVVZd09CN0pjMWR1TnFwR0haeGlJelRQbmpJXy05TGtEZkVKVUhsRGpzRFNsU1gxRkdFdzhOS1VzTTMwZDh2WWJrVnlIc3NhcHZ5dERlc3dQNUhkc3ZUaHl3Z2M5WG1jZEc1TE9KdWRXOXdheGtiUUZqMUZvbmN2RDVOdUtaeExvR0ZFV0cwTVcwTlo2VVFRcHFFUE1zNmxvQUltUVU0NQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_26",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Saint-Maximin. Le candidat à la Présidentielle Francis Lalanne a finalement tenu son meeting",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Oise Hebdo",
+     "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbWd4V2JReGtZMXI5Szl0WnM3QURKa19TSHdFTHlYX3ROcjA3MEpnbmcxWmpOZDJoOUc2U2RCUkxTZFpnYjgzcUdyTEE4dFlNN0REYUJYQlVRVFF3bDczZEhYVjlyYTgwNWIyQnBHTmt6TWR3U3dwUVB5T25WUzhIQ2k2YVR6d3dzaUZGR1dSXzNkV0dMbmVzUmpMRFlYUEhRbzVZelJHdTBXUG1sUkV5MnY5b1RLZndKTW5uQ0wtemlKSkMxbDYw?oc=5"
     }
    ]
   },
