@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-19T19:10:33.203Z",
+  "generated_at": "2026-12-19T22:17:47.415Z",
   "derniere_mise_a_jour": "2026-12-19"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-19 18:28",
+   "Valeur": "2026-12-19 21:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -4040,6 +4040,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPRkZqTHdQM0tkUm0wY1lVR0lnZUpwRHJIYzJGWm9YWlNQdE9rUEVVRVRIYThfMUZKelcxTTZFM2dtTVB2N2dZVnNZM3h5clFvdjJQM2ZCdTBoY3FMZl9hTVRHd3puSmVTc3IzNG80MTdPYkxsU1d4M1RKdUlicnRzek15Ri0tMGxDWFJKRTBmbEVSSldVeUI1eUMzUXdiME1oWkgzWmVfc0JmRng0WVlEZG1zNnpyOWxJdEx3STNsejJXNGlHeUt6ZkExQ0lWUHVYODM0ZUhMamFPVWRlMDVKa2V4dDVMLUhTeGlxaHlfeW56T1RlNzdmLWh3NXowSzhFWU5TbFBpVG9tUFk?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027: \"Le fait d'avoir été aux responsabilités ces dernières années rend difficile, à première vue, d'incarner un changement crédible\", reconnaît Gabriel Attal, candidat Renaissance à l'élection présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMirgNBVV95cUxOd3M4UGRYVnd1SDAwSUpILVdOZThteWhESDdBR0w2ZzE2azlidl9QTzVWWDY0cTlJUHJxdkVKeEZTOXoyWjJVckhQRFY1dWVkTnlWM0lsTGdrMnF4MzVMV1ROUGFyMC1EemU0NGJRRy00eUktODFFQjhaSGRNZ3EtZHpEZHh4ekE0SVU0NS0yeDcwRlkxczV2MDdiSkhGWm5tOXp6LW9vTGJtMzJVQUxFVVZPejAzYTQ2LXVlN3k2U1FIOXZjN05oTzRaVEVmZVgtMmx4dTQwQjRBSkhoMUt1R2JfZFEta25YVjMxaHo3WGNxWTYxNGlUMXMyOU11Mk44ejFTdW1RZTBmMFpQc0FOSmhtbTJvTWhMa1BBUUtPdk15Mzd6NTFXOTVSZUExRlZmSDV2bWhrYVliV2hLdlFLTXUxLThjT3NWR0JEcWIwLTJfZHVqNF9JRGkwUk0yeXJ6LVFsVXBRQVg2Yzk3MWxFbUpBQk43Q0JleHRaeVUxcHlVUjZrT3M5WUhSOE5OX2owZmNrQWxNaGs5S3F2cFlIc1UwZGk0amlLWmVnVFlB?oc=5"
     }
    ]
   },
@@ -4606,6 +4615,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Dauphiné Libéré",
      "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPUXZ3TTgzNDR6aVJ6aDhhTzFfSWZzZ2tEUjI0alhDOHZEQ1kwSzJ5a0xNT29mRWVaM3FIb2dhckprNHM1bnVXS0xkclNTN2N0d3BnTkVmTGIxYVNFMmJFOWhpbC0wVnhpMXNTYXhaX3VfQjNqVHc3dlRIbXI4d1NXTXZoYXRGcjV4bjZmc0NibzBOSFBXWG1JeWFzSDl2VUxodVVPUzBoMEJKU3Y0Rnd0Q3gwLU9yWW9Ld1V6d0NhZ3JrMjFuSEpkcTBZR0otYjdUQjBsWTJ0MA?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "\"Devine qui vient dîner\" : à Marseille, Bruno Retailleau invité surprise d'une famille d'origine algérienne sur LCI",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "La Provence",
+     "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQRF82WlZ3ejItZmlDaUVRZ1VpOGNYVW9xb3ZmTl9RVE4xVTJDb20zZ1ZkOXluVUJjNWpNaGpRQVlRV3MxZ3dIQjhUdFFHLUluc1RUMTdMZnVqaTFZX3hNRHpIVDRUVy1ydTY5bWZTcG9LcmxxV2E4SWREVVl1WENueXJEcWV3dzJtR1A5OG1vM3pEZUxSS2RPNFd4Z01VSDl6aFMtUlZoRXVwM282aVBYRDZ5c25aQ1BQZ2JtUVVkNDRUd0lVa1A2Zy1SU0QyQmhjc3c1UTF0cGdOSUU4NlJNWElQRnRyMF9wVEdULUpVWXhwcHFKbmFmcA?oc=5"
     }
    ]
   },
@@ -10125,6 +10143,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "VL Média",
      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQb2xvdUx1RlJZWEphdS1oVHEtejJJdzZlREFmSFgyaHNzdWFraWs4VFJBeWJYR3lYbTJ4cFNBLTBMSFVDSktuY1N2NnFGUnlMdDdSTDBuQW9YUW9aZjZjc21LS2kwTUpTeEUteFpsZktGMTc2c3dCVWNnQmdXQzdLMHVhcmpiUFpuNEFPZmxtY3FqeE9ib3c?oc=5"
+    },
+    {
+     "candidat_id": "cand_21",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Le candidat du FREXIT ! François Asselineau (UPR) est FACE AUX JEUNES 2027 - YouTube",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Howl.link",
+     "source_url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFB3VkxqSXV2RzdGUm5BdjBGR1ZpVWNzV1Q1eUlLSVBRc25rT19nNEZfdWk5X3Ewb0p6ZlpF?oc=5"
     }
    ]
   },
