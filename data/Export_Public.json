@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-18T22:10:14.094Z",
-  "derniere_mise_a_jour": "2026-12-18"
+  "generated_at": "2026-12-19T01:24:51.544Z",
+  "derniere_mise_a_jour": "2026-12-19"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-18 21:28",
+   "Valeur": "2026-12-19 00:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -865,6 +865,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxOZjZqZ1lGeTFBVFYxR2t1dWFTdDh1ZTNkMXpKYlBTcHhBOC1BV0tfN1Y1djZrLUlGZkVPdXRTSjBXZjJNVXFaZmpudWxBcENTRjc1dGtndXkyXzBIVHk0X1c4QW14MHF2emNzZVJOcGJCNjJ3NFVHZlBDVWlTUWhPQl9tWF9iRzZPaGlfbnBhaTB1eVotaTZIRHVIZXZ4R2FHaGpJbXNHa2VlVHVycVNQckRlWUJQdzJBRXJ6MWk0YjRTQXhsbEZIeXNHQi14VmRLTjIyNzBadTNMQllnTnpCd0p4R1hXb3o2OGZWOGNPQjdhR1djSTlLdzBPV3hjRThVNUtiTDV3XzMxa1FpcG1UU0w2LVJUOTV5ZlhuTHk2cllvNVE2SWRUS043eXBZQVJoWXk0QmRsMmNxT1k?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027 : Marine Le Pen affirme que \"le projet de David Lisnard\" est \"éloigné\" de celui du RN",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPZ0ZHZXJMSEllNlUzOUhPQ1IxbWFaRDN1ZW1GTkthUTRpVllSa2xoRW5SV3hpSmQyLUZ4T01pOThoZlFNazQtTUllV3EyV2V5R09DN1VUS0R5NDNsNUV2cWhXdlVfOUFVMUNsQkJPNFZtMXFhdXJwdFh3OVNZQ0w4V3FMemF6WDhwTjZwX1hXOUJuSUp2Q01FUEdSSzlzUEg5cXRnR1hEOHpIM0NLV01raWZDWllLVy14Z2l2SzhwWWhMSGkwUm9kR1d3SkRUSXhXMEtWeWVVSEJGUkVueXlTcVRvQ1FBVTdlaFQ1S3BqNUc1NEdyTTMwbXVpcUlVNGk2cFRB?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027: Gabriel Attal affirme que Vladimir Poutine \"veut la victoire de Marine Le Pen\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOTUJBeXJYdWRjNC1ESmRiOXVvanRtVER6dXRITDJGUVczd3RVSEhKbklFY2FLSzVpTlJjbGFFbnMzYkhHaUFuM19EQzNtRXJ0X3pPWFZiVjZRdTBhWG1uRFZtSmFZaWdFaWZBUS1wb2lQVjliS0RDRnY2eGZMVDd3cTQ3TXdmNzZXQ2R4aTVKN3hzVlVvU3NaOGpwOU9HU2hfUHNxcUtvZnAzdVItMjQxT054S1hnSjNGT0NwTk8ta0JsYl95NjRPa1VUOElrWjh4UXZJNlVOaVltaUlZbzF2ZEpBQ2FRM2wzeG12OFhoOUxvOW5WX3B2TFo5ZFQxVTVyaTZMbA?oc=5"
     }
    ]
   },
@@ -2118,6 +2136,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQbUpzNDJaTm92a0xEVHFJejc4cmt1OUM0UWxLTXIyZXplSWJpSk9PcWJxSTNfbnIwWUxIYnN2YmowcDd1YkZyWGJTcGx2RURHbWJyemtmbjFEb2czaDE3MDRyajZxNzE3ZldvMk1hTmNQdi1vdnNKbXV5VktaZGNSNVdCQW1sNG1LdWFBOEpkYUxtN1pfTXpCeHEwOXZlT1J3dmJxWEJyZlFPbEJvRDZfeUVCMWs1LWloSFIwWHk5YnV0cVpSLWhHOTVTaDlZLUNuWmE3RkRwaV9NY1dpbmNDRWRoR3JseDJaQVJFdEM1UU92elBmN1VKZ29HR0lKZGVhVW40ZFdOcEU?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Ce lien de famille inattendu qui relie David Lisnard à Édouard Philippe... Les indiscrets du Figaro",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQTRVWkdQaVloSmprYVNBclVVOUZGcS0tX1dNZ3Y2ekRzLVc1OUpjWEJsV1VSMmpncUEyQk8zUXRSNjg2Y2t5b3ZVeGtnMlZtLW1FSXBpTzNidWF3eE1PdWRxZkk0Zko2NW9zY3VMYk4zUkdBMFJUc0swNlZsdm0wWWtyaGFaYjJnZDlQTm9QcVF3MkNNMm1SYUZDMElmQndfYmxHMU8waFZBRnF6MEgyQ2hfTkFPbmlJWVcwZ1BaM1U2RldxMXQzVFZ2aWJ6S28zR1lSWEJTVnZfci05ZUhyd1Bod0ZLcEtJZk9n?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : Edouard Philippe campe la «stature» face à la «rupture»",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNVVAyLTg3NlFSTV9fLVJINlZ0SXFBdHpRWlhFakRJSEt3ZFRlLXc1YTU1eTJrN3NBMi1xT0xrU0NOdnY4Qzd0YUJ5UlNRLWVlbEUySWxPbVZ6dGVpTU1kUHpac3loRC0zQ2NNTlZFRWxyUHFvZUFhUkstMVo0Uklqb2MzTEdXZjB4dFpBRThNRmlKWVJWejJBUjdlaXU2RDlxZE5xNWxpaHcxNy03Rkt6eGFoU0hwSzc4dlNnMWRvTnRXLTFMbnBOWjAzUGlFTFZKenJpcGtZcGo1d3E1WkU2SXRubGRGX1pXa2c?oc=5"
     }
    ]
   },
@@ -2702,6 +2738,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPNDRBSENsS2ZkUEZaWEVnSXBUSEc1Wm90R0JHRHZveE5URDdMbGRZclJlQWJReWhkY2ZIal9nX1AyenVpaG5YeXcyRzViemlJUEpGbktwWk1KQW5ra1lEOVZpZ1luYlcxVHJ6dC1vVVFWNmdWVTd1UWNOUDNTVTB0N1dZbnhaTU01WUxHZ0dieGdqcWRrWTNERWxtMndwTGQxWGlPWkRad3pWZ2NfdGtuaHliMURYQmNnbE5tRjZ0RVRvZGY2V1NhRDQ5M3BoRWdRQlR5TWkxeFVtLVpMU0tvUTFqTVhmOEw0TnVYYm5fS21QOUdmcmdLT1RUMDhsTml0emZYbWF1Y1JnQnQxeXh6amxXNTBVTDRleU5kVlEwdi1xaDdYUkhEYg?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027: Bernard Cazeneuve appelle à un \"large rassemblement\" derrière Raphaël Glucksmann qu'il espère \"voir gagner\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxNRHg0NE5PZ2RQcnNiR1A0ckRiMG5iR1N4bTgtNkM2OXMzaGQ4bzBRYmtTOEd4RDNSX1Z2UWNraFYwbVdPV3ZpUHdqUGl3bVpmTy12OXBkcTlrb2R4dFd6UWZ1UWRSaFJvRVVheXd4WEhMNHN6bkFJQ19XcktVNGZUSVp6VEt0dDlzREQ2eEpVUjgzZ3hoUk1xd0R2Y2QtZWdBaUhBSmVLcjBXZ0xOOFJaSURxUTdiM09ubEloWTAtc2g2Xy1kZU1EeFowb1lzLUJWemRuemE3TDBRcjJSWFB6bzBjeXpmUjZQZXc3MWdpeFU1YXhBeTExTlZVdXVablVIdWoyUW9sWTZWbGIwSzBsa1dqa0xiSFpfZlFUcVc1bFdBcHlkRHg1Tw?oc=5"
     }
    ]
   },
@@ -4381,6 +4426,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPbUJTZ1h0RWlRbU1MR1pKZ2RXaWJqUjNiYnZIcGRKWG5qWm1MS3kwR2tBQnN4T3NMMktxc3lrRXZ2c19uaWsxLWZnRDNLMVJqREtnSHJMYnZ3Ym84VU5xclZVYnFPM1ZRZ1lSZ3lQNnpvaDZidXA4RWcxTUVmVDYzeDZKc0kxdUVaem55N1dobGRfdnNlZmo1Szc5VTM2cEhOWDM0Vy1fOHN0bFZsbHJ3V0pINkNxcnc1bG1xdGdsbDYwZjEtcUt1YzI3d1BqNkdNU0lFRHdJb1ZibmpSTkNVZTNOMDRUdGVWUFA5UTNQc1Zkaklrc0FzTVFxYWt4MUJ5NFRJ?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle 2027 : Bruno Retailleau invité surprise d’une famille d’origine algérienne dans l’émission « Devine qui vient dîner »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNbExuMjB6UzNMRTl1YUotTWMxWmIzS3NEYkw0aThmNUk1NDg4Z1BMckdLci1fRURjSzBDekxSRXEtODRNZ0s1eHhNVDJGcVM0NGxMT1pJWU9iMUcwN0xpd1RteHFoQ0xKOF9YSE4wVUtDOEdiRHZPcnREOWdVUFlUMFltYXp2TTR1RXFpWXZIMEIxQzk2NUNPMk5tTTBwSzNyeVU0T3dYQmtHQTdxTG5fNmJadUIydkhuYVp4ZEVXclhFWkhtaW5yN2wzZ2U1VGhfSkYtMVdMT2JBOHNBaXZZVktqNHVWdDJVZUV1U0J4NDYyUkl4WVVUSkcwNk1tUXlST3AxbEFEUFVFbEdKTlhJMWR0U1VuMk5SZ3c?oc=5"
     }
    ]
   },
@@ -7966,6 +8020,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Touteleurope.eu",
      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPeGFBSEw3QkFmOEQ3RTNQOTBnbUk3NFZybWh1S1VjN05GaXVhMURPa3lGREZlQzFmek5jWUt6bVZ4MmlsSl82NGVkY2RxTk9YQ182S1hJdjJjZUg5a25NTXBaOU01T3pnZ3VfZXFTcEt5Y3pEUnZHLVpfd3pCSF9Nam9jSVRLY3Y3M1k4Zm5CLXhFMlNwbzlTUjFPTzlnT0ROZ0dIWjJGNWFDUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-18",
+     "titre": "Présidentielle: \"Je propose un doublement du budget du ministère de la Justice\", déclare Nicolas Dupont-Aignan, candidat \"Debout la France\" à l'élection présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxPMEJObjNaZnB6Y0lTNER1VHowaUFhcGhValI2S2pDcE45VUwyRXZienU3VXpOQUIzT3ZLZklQa2JuSmp3NWZhdklWUWFidEtVeE1HRWxCTzBUTlRGVFlyUVJ5S3dwVGNxVnRNNEhhNFpMckRBMkFqTWF6OUZhSFhSeDBvWmpHU0hDWDBMUjE2X1hyZ3Q0a3hmank3Nk01cFBhZHFxNm1SQ25xbHl4Zk9YdEZXVzBMMGRKMXpVUkd6OTVINkRDa1BBUUJKaHdZX3kzQ1MxcndMR09Pdm1oUEItVlpYaUhtdTVlZ2RsUTNraFNrLUxsRFg5dGJxNl9hcVdtQUhGbUJSTTZFYnRCNkxGUWh6M0tTM3N2aEo5dlA0S1Q2ek53V0JMeWNEVzV0MFdiNUNjMjFwMFNMQ2ZLRVFOUGw0RWxTRFBLd2VVa0lkS3JmQlRyNWd2NmZNS1FSblBoanc?oc=5"
     }
    ]
   },
