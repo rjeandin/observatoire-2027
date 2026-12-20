@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-19T22:17:47.415Z",
-  "derniere_mise_a_jour": "2026-12-19"
+  "generated_at": "2026-12-20T01:59:25.674Z",
+  "derniere_mise_a_jour": "2026-12-20"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-19 21:28",
+   "Valeur": "2026-12-20 00:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -2226,6 +2226,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxPMTBSX04tN1pSSFJoSkR0Und1aFBfeWtHS3VXcC04cGRnUUpGbENVN0U5TzdBNEFxRTRwRjZONnpNZlAtbDZ1el9vbHdIMnpuOGtoVHkxREZibzdfRVpZRFJydDZlbHFaVkROQlBHd3FBbTJtWV80b2VyVTZMQVotdFJlUTRsaGpOV3BfNjRLRVVWTEttbWprbWxuMVVEaUdCNGxDTDk1b2VwNEowYm5DMUtWSFlWVXptVm5YRUJXMmhNWFA0ZDFUUWFVZEtzNjBIY1pfbnJ0aXNOQk53V3ozLUFmSmdWelhVN1N6VDBMazZ5YUZrX0ZLOTM4NlVZeDVXNGtxeC0xeV9VNzVaTEU2VnRjOUlvOHBTWE51Y0MzcXFPNXQ4NXhpMjh0NUM?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Présidentielle 2027 : dans le Nord, Édouard Philippe poursuit sa campagne sans «renverser la table»",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOZmkxbEp2aXhuVmpQNTBkWV9XUXVIZk9JTXA2Q3hpaGg1TUxjOVRZRmNfc2MzdUpHTjNiZ1hBV3VSUVYtOG9iam5XdDIxcVV4ZnFTWkViUU9LaHBZc2F6czExTktENVVTZnAwWm9Pd2JleXdXcUVORmR3SFRtdXVEU3FLY3dTQ1VkV2h5QTF0UWhNSnI0LUo2eFV5Qk80NERKV3J0cFhQSVBPNWNNUTJ6TG9QRHVvejRrU2J2V3NVYnkxWHZCZENLQmhaLU9MMkNFemtacHZubjdLaUE0VGZ1SFRhLVpSaGdTMDZSbXV5ZWw5X1ltZmc?oc=5"
     }
    ]
   },
@@ -3501,6 +3510,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOMjdBekZtTURqSTJWdHFLWDRhajQ5MmNYd3BXbGR3aFNsdUUzZ01qQ29TXzZSZ2JsQVB0YnM5aWduUXR4c3JlMXpfYjkyczF6Znh0S2dVTHVrblBqYmF0TE1uTnF3X2otWXRaVXVFSDIxUUYxUzRHcmM3dWdaMGx1c1BsT1gyVFNfdkJGYW9xWmROOU5wZXdEcTRSR2xUV240T2pscUcwOTRaR0tDZWc5U0kwMFg1MVFKMGxvaVBYbzdnRHNDVHpjXzVkY2lITndYYjBPQmo4eGpwbkpOajBRTDNIY2ZmUDRJa2tEdW1EWHFtYU04cy14YUxRQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Présidentielle 2027 : la victoire de David Lisnard satisferait de plus en plus de Français, selon un sondage",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPUV9yVnp6R1BmaVY5UGxMNFNaTmtfdVd3YXlpSUxwdHRiOFFtREJFX1dCdzFrSTA0N0VIaG5IV0pDRVN3akYwUEpvMGxqMnJ3cGtFckRWRzJqanpicUJ0Smp6RWxfbUVNbHVCS1J0cUZjNDdZR3hvVVk5QjJESm9tV1BlcGxJbE9JZmdEVDRsZUh1a3IzZTdvTXF5c0UyQnNJWHgyUUJocXhhS0xGZjBvMm02TU90VUxHcWU1WnZtMXktbVd2MWtPRVE2R1JEcUxTQ2JCME9YRm9WbE9EMHFMbW1lR19KYk5FdlhtN2wtU2gySDNxYWhQNUFkc3pTS3hCTUFv?oc=5"
     }
    ]
   },
@@ -5564,6 +5582,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB3Y2ZjXy1WQmhsOEh4SGU0clY0aThwNHJWMEsyZ0N0WXRUWVZWNGExRVVRelhUaGxzVFlObDE5dEs1R1RCSndrWFhOaVBHY1Nhdjlqb1lRY0dNdGtuNXZJZ1RhX2RtVDBuQ0ZxYVN4R3VVY3R2dGNsSw?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Fabien ROUSSEL / Gabriel ATTAL : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVHh1U1VSY21nSmNndGlMbVJSVGtxTlROaWMtVDJBSHJUY0hOZl9WTVdST1pNMmlUNDZuX0xGZ2ZhcW82aGtVcWJaRXpncWZ2SF93emlQX2xVRHoyQ3k3ZmFqYUcwWjJRQ25jQVM4cFBTRmJEN1pTMzFILTVmT1RVRk1nUlJsVUZpZ1BydURGMi13cXBo?oc=5"
     }
    ]
   },
@@ -8687,6 +8714,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxPYnVIbEl2dHl0ZG5mclBmdHEzN2ZtaHo0WDRCU1ZBWWt5TzhIT2V4X25EZ3hCQkc5QVJqanZ5TVhObmNxN0lJMkQ2SVBPNXQ0MFVTQU0yckI5MzQycDZjakN1ZHR1cEtsSWtoNmxOdG5uUEhLalF5bnpwU0E1S2RHQmFsUnlSQWVrMjZOcmVtRTUxSE9XbXlTZ0VxSUVfRko3MTlzTEE2Z3VZc3cxdHdReTVDdGo5TVQ3VFA3WmxCOTVrQUpYUVhxOWc3QnBmT0l4Nzh3RUdVMTNjV3FRZGgxTXpkbm9lOVdEdVA0N1B6U3Q2RUVFd19ydWFSM0NGYTZMeGN5WkxEUnRacDEzSWJNNzh1TzduU0s2YWp1RjhWR2tiSXZwZ3NJWFlqTmZpOWtCTVpnMVI2UkIzdkFFc0E?oc=5"
+    },
+    {
+     "candidat_id": "cand_17",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Natacha POLONY / Nathalie ARTHAUD : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbUlyRlVrWWNvTlkxQjRXVkIzbi1vYmRqZVZvbnhIZ3gwX3c5b0c0b1g5aVNablplN2NRTmhuSnpJRGI5RGZIU2FfTUtKaVp4WmVzNkFyOThsVTBOQWVMNkc0NGcyNDFIWXFyNU55eGFlVDBabEp4OHM5Sm45SWFXMU1SeGdVeUxlbHNsZk1LY1gwOTBJUk5rNQ?oc=5"
     }
    ]
   },
@@ -9526,6 +9562,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNVmtFUG9mNXpYSkNuQjNvS2c1TWM5VjlOdmRfSFVLYURqbmU1WkpqRnZNVWJ2a2pOdTZacXpWNUQ5SnM2dlAyOHVkYVhWaHFIQWtqMVNzeW9jTmxBLXc2YmlJemNyMnRiV3Z5U0s3eVQwY3JCSF92bGJnTXFHZzVHRkF6bHJ3ejgtVWVtY25hdTJLQnB3RmJGTmJWeENNMjhzZjg5b1JQVjVyTGRibUNHaWZBbWJpTkYxZGdoYWVnYVJjeHJ3cWc3UFhfOGNNTlg0Z1gxM0t6QWNLREN3TWVPNWNXY0pGSUkyN05RWkhsQkRsck91LURQbE5XcF95c2l5TUxKcGh6X2NNQXVaeTFkZ3FZNG1QUHdxbjB5ZVdVdm5UQjVIUGZmSVdKQ3RacVFKTmdQTA?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Delphine BATHO / Marine LE PEN : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZ3JUN01zLTVDenktUnNjWEowNk9uQXFaNVM0ejlicmxidzZRQkMwV3VNXzFMSkFVVzBlWTliYk1hVnpUTkJzSUFVU3ZFYXZ0M1JkZHJhT1FJaEVuZzEyMTA3SEZtaEtzQXhGWFdtT05uV2V0RVNSNFJIUXlQdXJBMS1HZE9nS3hsNWhnUGdJNXRZUlpn?oc=5"
     }
    ]
   },
@@ -10152,6 +10197,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Howl.link",
      "source_url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFB3VkxqSXV2RzdGUm5BdjBGR1ZpVWNzV1Q1eUlLSVBRc25rT19nNEZfdWk5X3Ewb0p6ZlpF?oc=5"
+    },
+    {
+     "candidat_id": "cand_21",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Éric ZEMMOUR / François ASSELINEAU : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQVU0bmp6ZllkLVF1RFEtVkdzZlRIdlRteTRUeGRFLTBWUVVXbTN0eUdPNkxQcVN3SWhuRHpxTkwxdGZKM1RSTXp3ZEZjM1dPWFpSd3R0QThSLWRMeEVJakxDUzNRNVFWNXk4czRuOG8zOThYUkdjX3hGSlItaEI1LWdMX2NCd3dNbWI1cTJMdnF0MF9rUUZiZEN3?oc=5"
     }
    ]
   },
