@@ -89,11 +89,19 @@ function visitSnapshot() {
   const pos = QBANK.positions.map(p => p.cid + "|" + p.qid);
   const news = allCandidates().flatMap(c => (c.polemiques || []).map(n => c.id + "|" + (n.source_url || n.titre)));
   const polls = allCandidates().flatMap(c => (c.sondagesHistorique || []).map(h => c.id + "|" + h.date_sondage + "|" + h.institut));
-  return { at: new Date().toISOString(), pos, news, polls };
+  const cands = allCandidates().filter(isDeclared).map(c => c.id);
+  return { at: new Date().toISOString(), pos, news, polls, cands };
 }
 function loadVisit() { try { return JSON.parse(localStorage.getItem(NEWS_KEY) || "null"); } catch (e) { return null; } }
 function markVisitSeen() {
   try { localStorage.setItem(NEWS_KEY, JSON.stringify(visitSnapshot())); } catch (e) { /* */ }
+  renderNouveautes();
+}
+function nvAddToSelection() {
+  const prev = loadVisit() || {};
+  const prevC = new Set(prev.cands || Array.from({ length: 32 }, (_, i) => "cand_" + String(i + 1).padStart(2, "0")));
+  allCandidates().filter(c => isDeclared(c) && !prevC.has(c.id)).forEach(c => SELECTION.add(c.id));
+  onSelectionChanged();
   renderNouveautes();
 }
 async function renderNouveautes() {
@@ -111,7 +119,11 @@ async function renderNouveautes() {
     .sort((a, b) => String(b.n.date || "").localeCompare(String(a.n.date || "")));
   const pollKeys = new Set();
   allCandidates().forEach(c => (c.sondagesHistorique || []).forEach(h => { if (!S.has(c.id + "|" + h.date_sondage + "|" + h.institut) && !/^Moyenne/.test(h.institut || "")) pollKeys.add(h.date_sondage + "|" + h.institut); }));
-  const total = newPos.length + newNews.length + pollKeys.size;
+  // v2.20 — nouveaux candidats suivis. Les instantanés antérieurs à la v2.20 n'ont pas la liste :
+  // on prend alors les 32 personnalités suivies jusque-là (cand_01 à cand_32).
+  const prevC = new Set(prev.cands || Array.from({ length: 32 }, (_, i) => "cand_" + String(i + 1).padStart(2, "0")));
+  const newCands = allCandidates().filter(c => isDeclared(c) && !prevC.has(c.id));
+  const total = newPos.length + newNews.length + pollKeys.size + newCands.length;
   if (!total) { box.hidden = true; return; }
   const since = formatDateFr(String(prev.at).slice(0, 10));
   const byCand = {};
@@ -120,6 +132,10 @@ async function renderNouveautes() {
   box.innerHTML = `<div class="nv-head"><h2>🆕 Depuis votre dernière visite <small>(${since})</small></h2>
       <button type="button" class="btn-small" onclick="markVisitSeen()">✔ Marquer comme vu</button></div>
     <div class="nv-cards">
+      ${newCands.length ? `<details class="nv-card" open><summary><b>${newCands.length}</b> nouveau(x) candidat(s) suivi(s)</summary>
+        <div class="nv-row">${newCands.map(c => candChip(c, { short: true })).join(" ")}</div>
+        ${newCands.some(c => !isSelected(c.id)) ? `<button type="button" class="btn-small" onclick="nvAddToSelection()">➕ Les ajouter à ma sélection</button>` : ""}
+        <p class="rv-hint">Leurs fiches sont encore peu remplies : seules les informations sourcées sont saisies.</p></details>` : ""}
       ${newPos.length ? `<details class="nv-card" open><summary><b>${newPos.length}</b> nouvelle(s) position(s) sourcée(s)</summary>
         ${Object.entries(byCand).map(([cid, ps]) => { const c = candById(cid); return c ? `<div class="nv-row">${candChip(c, { short: true })} ${ps.map(p => `<button type="button" class="link-btn" title="${esc(qById[p.qid]?.intitule || "")}" onclick="openFiche('${esc(cid)}'); openCandidateModal('${esc(cid)}','avis')">${esc(p.qid)} · ${esc(qById[p.qid]?.intitule || "")}</button>`).join(" · ")}</div>` : ""; }).join("")}
         <p class="rv-hint">Si vous avez déjà répondu aux questions, votre classement dans « Mon choix » en tient compte automatiquement.</p></details>` : ""}

@@ -28,7 +28,15 @@ function pageKpiSet(tab) {
   const leaderCard = kpiCard("En tête (sondages 1er tour)", silence ? "Masqué" : (leader ? fmtNum(leader.poll) + " %" : "—"),
     silence ? "Silence électoral actif" : (leader ? esc(leader.name) + " · " + esc(shortInstitut(leader.pollInstitut)) : ""),
     "Moyenne des derniers sondages publiés (une photographie, pas une prévision).");
-  const declCard = kpiCard("Candidats suivis", `${declared.length} ${unitSpan("déclarés")}`, `+ ${retired.length} candidature(s) retirée(s)`);
+  // v2.20 — contrôle d'exhaustivité : décompte de référence publié par la presse (onglet Configuration)
+  const refN = parseInt(getConfigVal("candidats_recenses_presse"), 10);
+  const refSrc = getConfigVal("candidats_recenses_presse_source") || "presse";
+  const refDate = getConfigVal("candidats_recenses_presse_date");
+  const refTxt = refN ? ` · ${esc(refSrc)} en recense ${refN}${refDate ? " au " + esc(formatDateFr(String(refDate).slice(0, 10))) : ""}` : "";
+  const refTip = refN ? `Décompte de référence : ${refN} candidats déclarés selon ${refSrc}${refDate ? " (" + formatDateFr(String(refDate).slice(0, 10)) + ")" : ""}. `
+    + (declared.length === refN ? "La base suit le même nombre de candidats."
+      : `La base en suit ${declared.length} : l'écart vient de candidats dont la déclaration n'est pas confirmée par cette source, ou l'inverse. Les listes de la presse diffèrent entre elles ; seule la liste officielle du Conseil constitutionnel (mars 2027) fera foi.`) : "";
+  const declCard = kpiCard("Candidats suivis", `${declared.length} ${unitSpan("déclarés")}`, `+ ${retired.length} candidature(s) retirée(s)${refTxt}`, refTip);
   const sets = {
     accueil: () => ({
       mini: `${declared.length} déclarés · 1er tour J-${jours} · ${npos} positions sourcées`,
