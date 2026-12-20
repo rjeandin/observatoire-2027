@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-20T08:22:11.975Z",
+  "generated_at": "2026-12-20T15:18:32.407Z",
   "derniere_mise_a_jour": "2026-12-20"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-20 06:28",
+   "Valeur": "2026-12-20 15:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -937,6 +937,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ifop Group",
      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTFRUdWdJakNFYzVKUnRVNF9NN241c0swaWJIYXFhYkR5TzhFTlpSMER1U1BFT0RlNFhBQlc2RnVleTdGZHhud0ZuUWwweUpiQmpUMDR0NEZQTC1QZnVXU0p6d2ZrMHhYaUxoMDd2d0lKelRLb3Q1UW04RVcycjdzb2dmNFkyS1FoYk8wdQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027 : Emmanuel Macron remonte dans l'opinion des Français d'après ce sondage, Marine Le Pen et Jordan Bardella font la course en tête",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQdDIzZmFKSWlfYjJoZEZpWFk2cU5wVFpOQ0pqNy1mZmplck1GakdVRFpFNVlVYjVLNlFrOGdlNWdldXB0V0w0RVBmTGE3MFcxWnpfT2lYTWZhTWViUDh0bDU2NzhtM0sydVhUZWJvMXBSeGFqVjlyZVNfZ3Zma25taUJGcDNBYVFleVRtcEl3dElwNzdFbUtweml6TWYxRkdDMk9jU0ViWEJZbXpXYmVvRFEtZDVVX2NYeVF3bGprQ3F2RGx1bVYtc3pYbG9GdjhOcXpRdzl4V1JoQU5TemxMdGxvXzlZZGhoc19kQi02cE13SmIwa2wwaGhnVW9ldExPR3E4eEpDSVV3OVFKZUF0UFNqSXRRbWlFbGhFTTR3?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027: Jean-Luc Mélenchon prend la défense de Marine Le Pen face au calendrier judiciaire",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "LCP-Assemblée nationale",
+     "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdHpvaEliS3ZKc0JGQjI3ZDA3Tk5zWHR0MTdMWXROd2xpc2xoX3hSU3ZDbUxkYkRhZ3N3SkM3d21xeDZDZUxFLUEtbFhIM0pDcE11dXdVN1R0OEZUQko2S2dLMEd2RURGRW5wSEk3dk5pQ3B2TXFuZzJoUHhhd01EcXhCV3B5ZDBHbndEYTVPNUNad0JyZTFld0FreUNkeHhSVjg4NV9rS3Rwdw?oc=5"
     }
    ]
   },
@@ -1570,6 +1588,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxQcHBPaVJCLVhZdUVsS18yTXZ5TnUzaUw0M1U3cE5rVEhESGozeU5XM3liTmYzQzlfckhBZk9IUXFRWnRvU0VWZ01WbVpOV0pDXzFldzViSWdMd24ybVp1M1YwTW5qcTdkUHpRTmhqQjR0blpHZGNPNkxEbmZ3aHNvOXphaU41MTJUd0FPTjNydW91M21oZmJpZjdERGNSS2FoakhWZUlfYXpWUlR4cEFvR0FaRmt1UDhzYklBdXRSWTc2a3I1VkZITmRZajN0QldWLWpzdy13ZGluUlJ3dEdQaHZESTVtV3hwRHBKOUVKa1J6SjdOU1lsQVhrWERvWXdwOW5GeTE2TkFyMzA2NlNZcDdTWDJtVHJBYklsT29BUG9RSk1wYUYyMTBSRThEY3doNEE?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027: Jean-Luc Mélenchon et David Lisnard tous deux en progression et presque à égalité pour le second tour, selon un sondage",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxNOVg0NmR1bEpZV3hSbThhd2VqUVVBdWJxNnRoQTRmVGdtaUtHWW9LYzBaSUVrdFR0WTBreEVkS0Y5YW44d2dadHFKTFg1MjFTUTFzS29sUlVXc2RxTG4tTHUyOVk3NV84eTJaUkRab080MW5CdF9lUzIxbjU1WnpYVHBOMEFMT045azVCRzVyYnBVOXQ1cHNGNGJNMGE4UXVRdUFoV1I5ODQ5YTNycmMxTEpDTjZVMWF3UHN3NE5hdm90Um9Lc1dVM1JxMnE3Y09VNFdzTDNjOHE2VTV5US1CUUdLQTY0bFl6Rm12VnJkdFRiSUNDbVgycHhfODVqTXU2WktvYVUwTldHY3diSGRUTUZOZFp4UGhZYkxBN1RUU1pmZk1pMmEtMmNuOG1vXzhoa21lc2dab3kxcjB4?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Présidentielle 2027 : Le Pen, Mélenchon, Lisnard, Glucksmann, Philippe... Que disent les sondages à quatre mois du premier tour ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RTL",
+     "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPaFQ1eEtVdGZqQVNzY0h0MHFCdDc4SzFZWnZFOE1ldllQZ3E5bE44dmEwc2xoZXR3SmVjUkgyVWFFa09qSmR2S05taWFNcjI5RW5TemtYblR3UkpCU19vak9tazlLRk9EOVc2UGw4RGUyTVdrMmdTWmZQMFF4YUctZ3FZcnF4clh0Q2tZekNPNFA0OHNzaWlQOEtNcXFEVUttZWxOQmFWZFFNM2dCZ0wwOE50VTFwbUxDN0F1UEhMbUFvLTJoOTVmMWtYWFZCSDVINWtOaTd3WW1xUU5VMmYtTER5U3dkU0xBNjRiX2FaWWc0QkdRWmc?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027 : Jean-Luc Mélenchon et David Lisnard se talonnent pour accéder au second tour, selon un nouveau sondage",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSmN1d2lKU3B6M2dRaFgtVTRFVVVjWGtzNTdTZ0tzbTJtUEtSSHRnWnRLNzRJMUp3d0RFaUJ2NzVYVWZMbDBET25paVkwWDZiNElZRHJxazB0NzRwRWN4WkFlQ2w1Y3RTdUpZZjZzWW80X0tPYkY2ajNGS0h4TEdFTXdYU3pSQkhrSEJrRGdGeEg1ZFRRVjBETjZnUHRKRzlZaXVlY2hiMFRrbW5iNk5UTnZEMHA0dHZRNmNHWA?oc=5"
     }
    ]
   },
@@ -2244,6 +2289,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOZmkxbEp2aXhuVmpQNTBkWV9XUXVIZk9JTXA2Q3hpaGg1TUxjOVRZRmNfc2MzdUpHTjNiZ1hBV3VSUVYtOG9iam5XdDIxcVV4ZnFTWkViUU9LaHBZc2F6czExTktENVVTZnAwWm9Pd2JleXdXcUVORmR3SFRtdXVEU3FLY3dTQ1VkV2h5QTF0UWhNSnI0LUo2eFV5Qk80NERKV3J0cFhQSVBPNWNNUTJ6TG9QRHVvejRrU2J2V3NVYnkxWHZCZENLQmhaLU9MMkNFemtacHZubjdLaUE0VGZ1SFRhLVpSaGdTMDZSbXV5ZWw5X1ltZmc?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027 : d’Edouard Philippe à David Lisnard, l’errance des patrons en quête de leur champion",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPYzZnZjFQcUI4WTdfQllSVnAyOVJxbzRyNzE3X2NyeVhVaGxoM0RkUDB0Vy1yZ2loT3lkZVNYbnV1RlFJRksxWGpXYlZ0TmtwQmx3WGtWd2J5MHBmUnhDaGtHOEd3cmt2UlFuSmdzYjU0RmliSWFoOXhWcl9qOGp6QXB2cU5iT2ZvbnQxall4RW1DTGRfTTZWTlU1RXNoQnNFdk5NX0VHYnlwanZXLXhoS1NqMzRXRlNUcEQ3Z2tDS2xLUDM3T2ZhVkVRVXpfSXVwNWZyMDlBQlRUa2x5TXg0ZWh2bFg1Z2hNZi1OeWVWTjMxUGQxaExWN3ZJWnV4WE1K?oc=5"
     }
    ]
   },
@@ -2882,6 +2936,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxObVBxNUVkOUQ0Y0NzLWk4LVA1WjA5T2RVS2JmVXZLd3dUMEFRWXNEZ3ptMmw0bzl1NmVQUVgzN2RnSkpUY3RQWUJUbWhBc3dLNmR2bzh4LVh4V1JreVJ5WXF4QlhBdXoyRzJCd1BnVERPaGx4bUZsb0tUMXNKWndPZ2MtQU9mcmx1Y2dCX1BfbFptSnlnV0JvVHo1YXN1Y0ZYZHdoSWg0RE1sZlRlY2M5NGV6aVJFeENaU1FKQUZoOWRIWEI4RGd6b0ZBcndxRTBWSXNpRE9WZ3gyWGgycVZta19LMU9PVmZGVFhqalFXRGE1QXFRb25iNkhLZWRhYXlJOVE?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Sondage présidentielle 2027 : David Lisnard et Raphaël Glucksmann progressent de quatre points en un mois dans l’opinion",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOTjVtV0k0VHVsR2sxd01fQ2FqVG9rUFBKT21fT2JNdE41THQzVFY3Y2NUVGExSW5Vc3h0ZDhaOUNucW1yUFl1djJRYmsxQkFpcXZya0Z4M2J6dWxrMVZQdFo1T1lkTk9HRlFTVWQtdU5oZDNmYkJEWUJ3YkJyb0ptQnpTdHJZUFB3ck1yU2RVbTVHUzZxdW9DRUx0ZFQ5M0dDMUQzR25qSk5IWlVZb0ZtOE83akRvQzl6Q0VxZzRMNndNaGVjRmtzRHk3ZFlxVFA0VzdYd3ZyOXBMdTRBT05QaEtsRFFGS2xtNlhqamt2S0k3U285akg1allBTmI2ZzhEZzNyYkJDNU8wRGZhVGhIWHNObFRjWGxVTFZxRktWRk13ZGhWMWN0WDZ4NV9HSmF0d01zNg?oc=5"
     }
    ]
   },
@@ -3546,6 +3609,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPUV9yVnp6R1BmaVY5UGxMNFNaTmtfdVd3YXlpSUxwdHRiOFFtREJFX1dCdzFrSTA0N0VIaG5IV0pDRVN3akYwUEpvMGxqMnJ3cGtFckRWRzJqanpicUJ0Smp6RWxfbUVNbHVCS1J0cUZjNDdZR3hvVVk5QjJESm9tV1BlcGxJbE9JZmdEVDRsZUh1a3IzZTdvTXF5c0UyQnNJWHgyUUJocXhhS0xGZjBvMm02TU90VUxHcWU1WnZtMXktbVd2MWtPRVE2R1JEcUxTQ2JCME9YRm9WbE9EMHFMbW1lR19KYk5FdlhtN2wtU2gySDNxYWhQNUFkc3pTS3hCTUFv?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027 : « David Lisnard surjoue l’écolophobie en sacrifiant aux mises en scène caractéristiques des droites extrêmes »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOajNFTHNkLTBPNkFjQVJ4ZlU2d0lJQWNSZHIzWTR2aW8zS0hKWVllOGl6SlJDVE9WV0pEUk1QSEFXeS0xU2p3RExrY3piZHZxQWwyUTl6OW1YY2ZNQUp6MVZyOGJ4VzdKSndZRGJkeksweGxMbEp5VFlQb0FCUkMwZ1VFSV9BYURsUF9ubVVfWnBqVVk0TTRIdV81TERlcTNYb3dnZFc1c1JlM3VlQnpjX0k4b040V2s1RElNTWlaVjVCUGkwb0o5NGQ1Z0VnaGNiSTR6SHBFWU9TT01IRW5DWlZxQkZ4elFKam5Dc0x1bW05cDJ1eXZDZWQzYk1GMlBnUnV4ajFhcVUwSUczRVhHWERtREhmQU83bWdTSQ?oc=5"
     }
    ]
   },
@@ -4094,6 +4166,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMirgNBVV95cUxOd3M4UGRYVnd1SDAwSUpILVdOZThteWhESDdBR0w2ZzE2azlidl9QTzVWWDY0cTlJUHJxdkVKeEZTOXoyWjJVckhQRFY1dWVkTnlWM0lsTGdrMnF4MzVMV1ROUGFyMC1EemU0NGJRRy00eUktODFFQjhaSGRNZ3EtZHpEZHh4ekE0SVU0NS0yeDcwRlkxczV2MDdiSkhGWm5tOXp6LW9vTGJtMzJVQUxFVVZPejAzYTQ2LXVlN3k2U1FIOXZjN05oTzRaVEVmZVgtMmx4dTQwQjRBSkhoMUt1R2JfZFEta25YVjMxaHo3WGNxWTYxNGlUMXMyOU11Mk44ejFTdW1RZTBmMFpQc0FOSmhtbTJvTWhMa1BBUUtPdk15Mzd6NTFXOTVSZUExRlZmSDV2bWhrYVliV2hLdlFLTXUxLThjT3NWR0JEcWIwLTJfZHVqNF9JRGkwUk0yeXJ6LVFsVXBRQVg2Yzk3MWxFbUpBQk43Q0JleHRaeVUxcHlVUjZrT3M5WUhSOE5OX2owZmNrQWxNaGs5S3F2cFlIc1UwZGk0amlLWmVnVFlB?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027 : Gabriel Attal, Édouard Philippe, Jean-Luc Mélenchon... La stratégie des candidats pour s'inviter au réveillon de Noël",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQaGZOWWNLRFoyQnFCVy1qY1R1aEEwV3JkVUpmY3I4b2loUnpxLVc2ZkdQVzFwZURPOXBmSDZWQ1dZOS1uNWJlS1RUaTNHZUtGclhaMmtXYUkybXZsR25LdVBUS21tQ3dQNVJqWDB5S2E2aHo2enh4ZTJoSjBqNjJhS2s2ZjJpRl9pOVlPVnd4ZVU5M3ktTEZROWE4d0VNQ29vVlJtZzJFNUEtM2IxSGtYVWpIcHdiUlMyUU9JZVdwUFNZR3N6cE1LNmR5Vy1oM085dlN4T1I0QWZLd095YUVkTWgxbXN6ZGUxMmdpNW9LeWlYNnRVWE5HTHJ1WkVBakVSSEZ3UEU3SEVWM1hT?oc=5"
     }
    ]
   },
@@ -5160,6 +5241,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxPWFg0YkFNNnNFR016MjZmcFR2S09XY3pQRmFMNDhQa3UtREI0M05Ici03c3ZNQjV4QmI1UW9JbHZidXc5WThSQW1nTUtvZ2hXU2hGWnZEaWFDbkg3MTlRZ2NtYVFwb2VoanpRUmMzcEZqeHBUaXNBT3FPVTJuTlVJeGQ0V0ZaVzM1SXlMM2dEakhqQzhXcU13bnlLSV9lTndmMWwwWEJLZEM4TjRDSFJGbzVRdHRZUHR3QTVTc1N0SnlDMG1sdEhWZTNGR2k2UV9HYWV3eDBXSi05aVZKTm82NzlGUnlqSmM4VkptNERFZ0psN3dFZ1RDcy1wS0s5RER4T1cxUmlKV3pFRFhSQkNXc0ZKLU1lam9wa2MyTF9EMWN0ajhXWWxkRFphVEd5MkVIM0RpMHh5bw?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-17",
+     "titre": "Présidentielle 2027 : Eric Zemmour se fait du mouron",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Canard enchaîné",
+     "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBSUWVhSE4zdGwwR1RwdTJHYlhrMF9PLXVvaDNUUG5aNXVTVldDSWprOXUyYldPdXFJZC1Xb1RrcDZDN2ppRjdybkNvREdpTWtXRjJjMTZXREhJLXRKaTE3SWp0eE9nZ2JBMEh6QXRKMnp4SVR1bm54bG8xRFgyUQ?oc=5"
     }
    ]
   },
@@ -5636,6 +5726,42 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVHh1U1VSY21nSmNndGlMbVJSVGtxTlROaWMtVDJBSHJUY0hOZl9WTVdST1pNMmlUNDZuX0xGZ2ZhcW82aGtVcWJaRXpncWZ2SF93emlQX2xVRHoyQ3k3ZmFqYUcwWjJRQ25jQVM4cFBTRmJEN1pTMzFILTVmT1RVRk1nUlJsVUZpZ1BydURGMi13cXBo?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Fabien ROUSSEL / Raphaël GLUCKSMANN : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcktBYVVmcDctQ0N1bGJzQzI2ZW9FUV83dGtveXRWeUhhenlaVzVCM25Hc1JIdzJ2aVlpeWUwWGZHY19sR2dvalhFcDZkSTZGdk53dnpKZElCT01lTW5RYXRSUkZYTF83OUhVbjFNTDA4NWxUSTFrZS1ua0tHVVhkR3JFZldPakstV1NoZ3B6OHFFWDNrWl9oaXRLYw?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Éric ZEMMOUR / Fabien ROUSSEL : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObGtSLU9mcmhJa2tvYjVuVm1KUkREcTdtcWF3S3N5d0tEMGRsVU8wc0NjYl9ZRW9tWVRIWEFuOHplVE83bmFtWjVWekN1U0VSTXE4RmRLRDBFUm8yOTVmS0dfTU5OcjBoNjhNOGdJQUtISThOTDhLeGRpb2ZfU0JDanZndWEwR2tVTFAwY3BfZk4tTjg?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Fabien ROUSSEL / François ASSELINEAU : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcVU5TTRXUFRNOUlaNG5YUnRDbEdXcVlzOWtDQmpKTFZVb2ZnZTRrcXNFSzEzVzdNZk4xYTNHNE9GZGV2Z0lpNzA2NzRhWVV1Z2dKTDZudDVHcEFFc180aG05aGd6ZE0ybjBvSGwxd3ljRUZmaTRxMHJ2UldkRG9lUlF1WmVscjFaWFFZRy1QUDdtejJQSlhXY2xhYXM?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle: Fabien Roussel espère \"bousculer la gauche\" et faire une \"percée\" dans les sondages en s'inspirant de celle de David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNVlp6U1o1cmxtYTRabXRUclV4REVzOW8tT0hrdFFTVGlrTl9nOXJNa1Bid3hjb2tIYkliNmJyQl83MDRYRDBnZS1NVHRVRWZXZEtyUUlkbVVacDRkazN0eDFiOVZBb3VRdmw4c3VTbTJOVk1jXzdpUVUzM21nZ3JzR2M3ZlpkTk5RcUdMN2dRcjk1ZlBrc3p0MXJPZU1qS0pzMVIwUUdpcVg3OTNiZFBqVkdzSU9vMG1MNlRyejJYUEF4VUt1bHlhOVdPZGhfQVdwS01xcEJPeEhDT3RXY29BaUNKdjlfcjdMMjItYUp1VHFsX2k4T2tmOGVCRlprWDNLd3B2QWdPMVFOWWIzVF9KaVhreDVmOFlCMFljQVBVQjY0Zko0dnFKQ0g3N2JhOW1kT1NHRXg5ck4?oc=5"
     }
    ]
   },
@@ -8353,6 +8479,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPcV9yUFpoM0VUSTAwakJtOXB3VjBJdG5xd25jbm1CcFluNGJtdXB3UWdqcC1yWWFqZTNuWklHd3ZlMnFaTnNYb0ptbm9PbVZWdTBGby1NcU4zbU9ENVJ3OEhRcHBXMURYTmhsTTdGNXlkcV9OdkM0TzNiQ1kxTWs4NDFzcEQ4Q3BTR0dLVm9VYk5EOVVnWVdMRk5oUGJubXc?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Marine LE PEN / Nicolas DUPONT-AIGNAN : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOeC1xbV9ON25YeTBnMTBLQXBBeW5fZUtrZUVYSXZPRVhKYVpDSHExQkhqcVl6LV9EWFlsUHgzSVh6al9ocDJSQUdpbk9TckN0Ym13ZUs3dGdkU0hnVk02NWVjMmlWWXh4OGVMWGRhUUQ5ME1uS24wajdWQ3I1S2tEX2YzbkVqbEpoYW00MmE1R0ZnNWRZT00xMkdzTXlWUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "François ASSELINEAU / Nicolas DUPONT-AIGNAN : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNM3d2OElhQWpFZ0gwclk4YnVXcGJobTlnOVlNRkN0djhyY0NHbU5EdTNJTGRIVHA3SWFRaHVWRFg1MERRZG40T2paeEx1MUd6REh2ZkM1SVdfTlA1RDRaRUpmazJ0VVVwYVd4NVRPeEpiMktQaGdCRVpuNDNLS08wMmdKaTdhMEN2cWljc3BQOFFZVXE0Y284Qnhmd1Y2a01kamZxM3VR?oc=5"
     }
    ]
   },
@@ -8777,6 +8921,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbUlyRlVrWWNvTlkxQjRXVkIzbi1vYmRqZVZvbnhIZ3gwX3c5b0c0b1g5aVNablplN2NRTmhuSnpJRGI5RGZIU2FfTUtKaVp4WmVzNkFyOThsVTBOQWVMNkc0NGcyNDFIWXFyNU55eGFlVDBabEp4OHM5Sm45SWFXMU1SeGdVeUxlbHNsZk1LY1gwOTBJUk5rNQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_17",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Gabriel ATTAL / Nathalie ARTHAUD : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPOVZuNUtzVXc4MW1MTEtMTmpBcnpMUkFqeXJCRDRyRHN2R2VkU0ZlS0dZaUpvLVREVXp2S0JENkVNSHliR2VmNFRKTEFiX05BSV9yNHdCeTJzYmIwU1lNc1A4dnFIaW9QWk9xc0JiNUw2Q0hXTWtRc2w2M2hNdS14T0YybWdmOGFSdDd1OVZYSlZIQTlVNmJJ?oc=5"
     }
    ]
   },
@@ -9290,6 +9443,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "lecourrierdelamayenne.fr",
      "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPWmY1VV8zOWk3Q3o2YnVMUFVndnlOWGhBRkNQYnY1V3JBS2huM3V4MnE3SVZVeGxnaFhmZmtLVnBZRThNVE9PSDVCUWZzWVZVUHhRdEdZSnJzLUpjNWtoMW9JYmdiQUdHT1NIUG5sYjRqQVpjd0kzMkVleWZDSEZZRl84anczZW5KYmtqQmNna2V0ZzNIQWJBSlJoaVRNbHFwbjZRbThSMVV4YmFaSWlhbmtJcUl0bVhLR2xiZ0RyWWdOMUxYRU9LejlWelJIRmxCTTRCZ3NZQVQ2TEhMbTV5bmQteTA4ZXBIXzFERUt1YWRmdjlLMkg1eEEydnZwZkJQdUM0?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Tractage, parrainages pour la Présidentielle 2027: des soutiens de Natacha Polony sur le terrain en Loire-Atlantique",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Actu.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQVVRDT3pqMEZSSE44OTRuc3ZyNjA3Mk81cXQwY3U2WDRfdEZlRThjcHFrbHQ4eEFHU0FOMDg0OXpwSFUxZ3JZM1NmeGd3LV8zQ2IwRG1IYWw0R3dTUzYxajRxbHdrYWtUQ0dfUzJwTmN5NTRfZHVpWUM0dExCYWZ4azdDQjRtejZEdVpiNTZXVVNsVnZFREVna0R2eDdxSnJqamZuV0RyMktJajFybmFKNFhzNjJtTGMwd19ZLTJiUFctb25DMTlyYnp4YTZ1TU9NRXI3MVdsRXZQMlo5MlVjZVFrVEtNZFpvSGhUUDhiZGxIRzZ1a2Izc2x1T19KMVpzal80Y0x1dm1BcGpXeXVPMTN2bFFFanE2?oc=5"
     }
    ]
   },
@@ -9625,6 +9787,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZ3JUN01zLTVDenktUnNjWEowNk9uQXFaNVM0ejlicmxidzZRQkMwV3VNXzFMSkFVVzBlWTliYk1hVnpUTkJzSUFVU3ZFYXZ0M1JkZHJhT1FJaEVuZzEyMTA3SEZtaEtzQXhGWFdtT05uV2V0RVNSNFJIUXlQdXJBMS1HZE9nS3hsNWhnUGdJNXRZUlpn?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027. « Je me heurte à un véritable black-out médiatique » : dernière candidate écologiste en lice, Delphine Batho s’accroche",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxOQ3Bkd0xzRjR6NDR6aWNVWkJhNVBBYWV6QjFNdllydXlNblBFR0ZnSXNaeXNTLXRoa2dWTXNobWtGNzlLbjh1TUhaNzBXcXdKQnlaRGNmMXBXcktiTjRhQ3Ywdk9YbG9RSVhDU2FnSkNoMWxhTFBGSlVMeEJwWEIzS0JvZzQwM2hLeGE3QUIwcHc4SWFNSGlyN010ZXgzMEp6NHhCbkVUdjZad1hKdXRNY2syMklCVmxfU1kyeDVpeGlOMVdNSGxoQTNjdDlISFlabk8zWEQyb3lfTHBfMkdGTm5LTWNHbHpzZG8tVV9TQW9yVlhxYVR0NC1ERjhRY3hreXk0V3NFWEsxNS1jaTMwdlBXSXpHNElWbnBGSlBjTWJKUFhMNmtWM2x6dERkS3NZTzJ2VmtzQkd0Mm5yMER1U3JmVQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Delphine BATHO / Nathalie ARTHAUD : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNUNZOHl3V3N5cW1DTXVMUDZWT29OdTFQNS1wYzMtZFQ4SzV6MzZLeGtzRzFjak9tZGh0ZDEwMVFfX0xzYWt4YUI0MmVCeFdRYmpSczdOc0dZeEpGZTZQb3loU0kzSnJONmZTdE5Nc21XaGZBWmcxaG1Lc0RzdmdHek5CUEd0cDVqNHJQN1NFOTY3VDVOSTJKSQ?oc=5"
     }
    ]
   },
@@ -10260,6 +10440,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQVU0bmp6ZllkLVF1RFEtVkdzZlRIdlRteTRUeGRFLTBWUVVXbTN0eUdPNkxQcVN3SWhuRHpxTkwxdGZKM1RSTXp3ZEZjM1dPWFpSd3R0QThSLWRMeEVJakxDUzNRNVFWNXk4czRuOG8zOThYUkdjX3hGSlItaEI1LWdMX2NCd3dNbWI1cTJMdnF0MF9rUUZiZEN3?oc=5"
+    },
+    {
+     "candidat_id": "cand_21",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "François ASSELINEAU / Teddy RINER : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRXBVVDVLUmNTVC1HY3ZPU2kzNGNXQUQzcHF1Vjd0aFJYRlk1WDR1NmlqcUtCaE90ZDFqVHZGN0VuaDZfcHctVVlJTkI4d0tXdzlsX05EbWZ1WEhUc2ZKVzB4SlpyUUxibUUyd1ZlbkhHbkdicmwxQ0RmT25paXQ2RjYxM2Y3Mk1YVUVJdWRMYTNVUExpRUFjcA?oc=5"
     }
    ]
   },
