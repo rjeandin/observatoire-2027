@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-20T23:41:47.408Z",
-  "derniere_mise_a_jour": "2026-12-20"
+  "generated_at": "2026-12-21T05:53:21.408Z",
+  "derniere_mise_a_jour": "2026-12-21"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-21 00:28",
+   "Valeur": "2026-12-21 06:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -984,6 +984,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMixAJBVV95cUxQVDllUXp5Rk1PLVBSVWUtZXU0TDlDVmZxQWd2NC1TMmVQNmZnMzhpdmZ1TmxPeUNidW5NcjZHX1JxT05tMm1JTTd5UkZ3ZEN4N0RuSWxLbEhOd25aNURwTnhfbnFiSjItakp3NkROSlN6S0hHaHNST0cwZ3NpN19yMG4yaTZSUXdyQ2dUUUZBYXhaMlZ4Q0Z1YVFpenFfS0o2T2lJQ1llc0h0clBJSllMV1RPM0VSbUloUm91eFZtUDlxZUdhcDFMX0dSN0E1MUx4bVpqWkRKTDZpVTE5RktBbXJPVnIwTWdNcFktczBRRXp4NjRXeF9SWXFCODBTRHo1RmVvd3VENnJTRExTM0hUQ3RDbXNESEF6YW9obm51R1BhUG9kUnZjc2NhSFNKS0pJX1hoWHdjQ0plQVRlX1VPMENBYkE?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "SONDAGE- Présidentielle 2027 : Marine Le Pen en tête, Mélenchon et Lisnard au coude-à-coude pour le second tour",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Indépendant",
+     "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQX3hwenZvZXE3bURTbEIwaENFeEpvT1IyOXhoM3FXc2JYYzM4Ml9wdzVoRDJzNFRPN1Q0QlZvVUJ4MFBDcWpPWTBsMUVVdnhyMVZJbjVNMUlISGlsaEh2aDNURTcyUmdqd1VLVWlJTGcyd3hzd3owSEpzN0RfMm9xN3BualQxVFN3N25EZEhxMXNFN3hNWHVWWHZRdXZjcGtGU3NyV0JySEVwQll1LUtPM0lKTy1EdFNGZ2lMbTZHbnJlSDh0RmsyNURaZ1pQdjdxZzgxVHVRLVRCYjRpdGpjY09aUUtaT0lLQ3dGTDZZdXk?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Présidentielle 2027 : Sarah Knafo, fidèle à Zemmour et courtisée par toute la droite",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "lejdd.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeWE5dF9WMGpqenVkdUxsWDViUTFRTW1kS2wxSGFPX1ZtbS1xSHA5SzF0YnhzMFdtZ21nNi1RV1JPMUdvemxvdmlPcFlWLWF0dWFFVTdGemNudjk3YXJ3YThMTkhVV2loQU9zVDlXOG5WUzBFTVB3cDlPRjV6V1c1am1maUpnaDNJRWxHYnV0T0E0NXJrVFlKSW5YUTVMTDFFT1pNd0liMjdKeFhoMUNWRVRoQkltR3FxUE5J?oc=5"
     }
    ]
   },
@@ -2992,6 +3010,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOTjVtV0k0VHVsR2sxd01fQ2FqVG9rUFBKT21fT2JNdE41THQzVFY3Y2NUVGExSW5Vc3h0ZDhaOUNucW1yUFl1djJRYmsxQkFpcXZya0Z4M2J6dWxrMVZQdFo1T1lkTk9HRlFTVWQtdU5oZDNmYkJEWUJ3YkJyb0ptQnpTdHJZUFB3ck1yU2RVbTVHUzZxdW9DRUx0ZFQ5M0dDMUQzR25qSk5IWlVZb0ZtOE83akRvQzl6Q0VxZzRMNndNaGVjRmtzRHk3ZFlxVFA0VzdYd3ZyOXBMdTRBT05QaEtsRFFGS2xtNlhqamt2S0k3U285akg1allBTmI2ZzhEZzNyYkJDNU8wRGZhVGhIWHNObFRjWGxVTFZxRktWRk13ZGhWMWN0WDZ4NV9HSmF0d01zNg?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027: le nombre de satisfaits en hausse en cas de victoire de David Lisnard ou Raphaël Glucksmann, selon un sondage",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQZnROdFZqeTJfbjFsdnlGSjdLaEJycGJWb2RDUGx0QWItRXU3V1dOZlI3TmxSSWlHaGN5MnhJR0RmMUdobEV2Vm1kNXdqR3VudW5yOFE3aUVnTkwwNDUzaHBGY3Y0MjVlNDdpOHJyblZLTk1XeEFmOFhFekFYVlZoUkZzLVJES2FLY1ZuYUg0WFNGcFBzdWFUME4yckY1eVQ0Q1RyTUlJbmFTZnZ6TW1BenppTV9xRjhkMkFHcGlXNmJlalB0VktRc2dVX2dNbEFNQmU4M1U0M0MwRnl3NzUydUdOMXRvcWZnUE4yTGp0WjNZejFPaWlCSTZXYzVXUk0zYVJYdUExUXZHMDJpNVNUaldpX1VydzFVMHZLNjZtb0lVR0hjX1FHOUFtc2NQV0k?oc=5"
     }
    ]
   },
@@ -5333,6 +5360,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPWEVic3lsZUF5UWlRay1aZVJQa2xoY0NBVExfN2xkemY0dFpsZTNaOGxsa1lqTUpoa2VkRzV4c1hLdzBCdWVtdEpKYk15dm5Qdnp6OHlrYS1LdTNpQklnUy1YN0xiMF84VjBoSFdfWGVTU2Z4R0tPVE1pNUFWZ09ITUlzTF9sZVJKMzZ2SXhESUtmOUk?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Éric ZEMMOUR / Jean-Luc MÉLENCHON : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc0p1MGNHQk41NV8wenNoTm1paWZGaXY3Qk9EODBSTWtpNmpiNVZ5cTBpQk9rV3FEdTdSdWlGWXBpS1NSYS1fMGNlVlJrWGh4VVlIalhvU1B5bEpabTNjdmFDd2tfcWZ3Tm9HUjhqTF9VWWdSbXowaFFwYmM1RW14dmRjQkd6c1dGRXpBcHVEeDdWdUNielQ0cQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Il avait parrainé Eric Zemmour : un maire de l'Oise épinglé par des habitants avant la présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Actu.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPX2lLMW1RdThySmlGQ3FoZ3BqVDR3SU90SlVYd3dfYmFwX181MHZwa2ZJZExlOHU4bTllU25YWWgyOGswbld6Yk9tVUxDeXlsSWpPOTJmcUNwSnpIRjZVZUlYNVFHWnJCcE96b2FoMjJzVDlucUhlOWR6eUQ4OUJXeGhLU3ZCNTRHdTFEdFFabW5hLUlYU3Z4d3oyUVRKb0R6d3p0bFlWU1lKOXdkTmNKOV9BSWtGOUx2Q0tMR2FyY2JTMXU4UUYzQWZaSDVKenpyTS1MSlNydFl4Y19PdFF6bmU4RW0ydm43Wk5fLXJ4OGN3eWFxNXpEQQ?oc=5"
     }
    ]
   },
@@ -5863,6 +5908,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQMm9peWtvTGJPREFaQkFsUnF5Z2luZzN0XzNSRnU3elhnbDFVek9zdDFITDF5RlAzT0FjMlNoQlF5WlpCQnRaMm9IMVE2YVlGZDUzWlRGN1JKMFI2dktZWks4cjR5VmhQUUZ4a3F4UTJtS2lhbkpRSU9tVTZOaVhjOHRNRk9yVUZzaGpUenNXMkF1Z00zRTE1ck16dlNWUVFZR0tmOGN0Tld0cFhOaHg5WnFSVlloY1NtN3lZQ1hYeW1GeTQwNHpDbGZrMHIwUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-11-24",
+     "titre": "Présidentielle: Fabien Roussel assure qu’il ne “rejoindra pas Jean-Luc Mélenchon” et souhaite “convaincre les abstentionnistes”",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxQam9CYU9jR1NBV1I2aUU3SU8ya2phQXUzSzJGSFh2c05xVUhyU1pCdUdFa3Y1dXZBdFhMNXRiN3FUUl9ZVVNEWFVJM0hKTjFvaTdyZ1p5SkZTZDh1dXBqQVN5WWdaMmNhVUhIYWZYTXBMMG9oZ21uT201cHpOeXpBUElQS3F0OHVSeElKUkNpM2FselBSUWk2ZEhoeXRsSGtkNUZWMDJ6TWhCUlJ6UTl2clZhZ1pLcTRTZUU2SHZsZVhvUk8yU0phT0NBQTUydnVRSHg5bzBBdUg0eEVXSTJtMjdsZkNFRU5nU01zYWVyOGlNek1Gb2gybzZBSzhKWUIzcEE2LUR2X0Jjc3NKZnZPYkJqRkFKQWwtSWNMQTE0OW1qTmdCTXR2bW1tMHlZUHNvUXhKYUxqMEdBeUgwcURSeEdnT1Nwbnd3VzNvczAyOA?oc=5"
     }
    ]
   },
@@ -8598,6 +8652,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNM3d2OElhQWpFZ0gwclk4YnVXcGJobTlnOVlNRkN0djhyY0NHbU5EdTNJTGRIVHA3SWFRaHVWRFg1MERRZG40T2paeEx1MUd6REh2ZkM1SVdfTlA1RDRaRUpmazJ0VVVwYVd4NVRPeEpiMktQaGdCRVpuNDNLS08wMmdKaTdhMEN2cWljc3BQOFFZVXE0Y284Qnhmd1Y2a01kamZxM3VR?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Jean-Luc MÉLENCHON / Nicolas DUPONT-AIGNAN : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVEJNWk5WVDVzRnRlQl8tUkZ5UE96akZPb0FiWlhsNWM3UUVZS2JEaUM3M3FrZFhyb0dtclFsbEtna1VuN1hkRTZLVUU2dkktUi1tS3EzdFpqakt2MDU3b09mb3RYV25kQmU3dFZJNU4xSHp6MVhKT1hjbFlxalpqdVk1QTJPVnlaZ3hVOThMRzlzNVJqYzR5cVJDU09xeXBnMS1nQw?oc=5"
     }
    ]
   },
@@ -9058,6 +9121,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOalBvQjd5ai1aVEl2c3RnYVRXWG9YeWdqZ0VFcmpEbTBEelowNG5Zbmhnd21qaWIwdzhmOHJmNTZ4NTBWRU1RUTZuX0RLOEhnMVBDMGY3dmFpWi1kZzRhblFwNjc0YmNJOV9qcUVOZURGaGw1V3lNcWc0UG5VVW81TmtBdUE3aDhsUXhFd0lnU0pUeTNOa0E?oc=5"
+    },
+    {
+     "candidat_id": "cand_17",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Fabien ROUSSEL / Nathalie ARTHAUD : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZWR6WUFsbC1PQ252c3QxSDk1ei1hOGxMMzVlSVRybjZSOGR0ZmtxLWhwcGxOYks2MkZXcXhWWlpQSG4wMzFvd1l1SW15MGRPUy04UnYxaGVoM0hGTUNSTlVpaUhGU2FYSGRWdjA5bFNsZTA2U1ZDbmU2SE8wcDMxWXJfSk5GNHlTcVQ3aTBWLUlReEMxbXd6Tw?oc=5"
+    },
+    {
+     "candidat_id": "cand_17",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Nathalie ARTHAUD / Nicolas DUPONT-AIGNAN : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxObzBnMnlUTXRBV3EweURHZlU0dEp3MUpabjFtTFJTWkhXcEg0Y3R4aGc4MTRSbVJUNGNDX2lkVFlSRERaUTg2VXdVa3h2Q1F5Q3Y3SUxBeXdPMFFFdUlJbXZTWkJ4N1lQRDlhNHI5SGw2MFBUTnJZNE14eGVvdllYSGJITEdtN09PSHB4OTF5dDhkQXdDNjBHYkJSNnZINHpCRFE?oc=5"
     }
    ]
   },
@@ -9978,6 +10059,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZDdiSzd1clhJSW1oNXhxMGlkOEtOd2VPYU9uRXI2TWxERGJrR21EbGNNd0hMNTJSM3F0TEc0RmRkdWtBUS1NOEdLQm95TVhoYVZlOHo2aTJRbjBxMnp2dzQ4dENjYmZmaGIyd1E1eV9wZ0wyRUh3SEx0SFV0czVKcFdLZEh3andFU3hueEdDWi1ENEg5d2szVkRqOA?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Delphine BATHO / Éric ZEMMOUR : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNODFNVXBnZWIzM3NPYlRoczVaRTdNV3IyRWFIMUM3d21LOFNPMF9DNm5GZGN1MThZd2NtSVFNUTJMdmxOR25wNm55R01KTy1aMHZPenZsYkdVYmlGdGZtUzF5THlGWS1YTXlnNFBmZ1hYTHI2MjltTllGbFlTcXE5NmhSV1E3Umt0LXg1Znl2bWpadzQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Delphine BATHO / Raphaël GLUCKSMANN : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNmJveFJsTXZwSjhZSkFzZXBRVldDTUQ0NTdRUGN5MC1vSGxYTzhIT1VlNXV2djNaaU9vWkRhWnpnVHBVakU5UFVVM0dFeEpOWXJjSldLRXp5RWNTZVltczhEcXVld2FCUktZY2VTeDRid3JvdElhN3VOLWNYTUFFbDVXVnpHUFVDUnhXR2FfOU5mVjZpQ2VXbFRrUQ?oc=5"
     }
    ]
   },
@@ -10640,6 +10739,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOanZYbm9qNWdEUTIzQkI1OEhIQWtCckMzZHpfVlRXWGNXTWN6RUdESm5pRllBdDNCblBPQ1ZCUWl1TVRScEd2aUJWdGZEVDd4R2lnemR1TEM4Sk1rMUVOREVoYTVKOTRld2RmZ3ZtNUc5Vkw3LURiZmN4RThSVWdvY0VDVlNqUFVxOXBMMmJ1NF9sVWxKdXdUUFhzOHk?oc=5"
+    },
+    {
+     "candidat_id": "cand_21",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Edouard PHILIPPE / François ASSELINEAU : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYmljbkJMaFF1ZHhUTjZOcUxtZlA1emtIM0dDcVhUYXFFbkZnV3ZkSndOSV9FSFd2UTk3dWJjX2dpZXdxRE12RVA5emN5SzV2RjVraUJ2aTNzcm9UdE5YMk1KaHJ0SjJJRDBBZ3B3enlaQU5tSW5jc1p1c0I1bDZUbDhMNl90VTN4MDJZN0hWdjFGSGVCb0VMWHdhQjlPc2c?oc=5"
+    },
+    {
+     "candidat_id": "cand_21",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "François ASSELINEAU / Marine LE PEN : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPeGRwYlVuMU5iUnBWdTUtLURhWnlqdFYxWHZfTHNrcmViQkN3V2lMY2tLSjkzblcyc2V6aFN4bVdHa2U5UU9TQ2ZxQXR6RFNkT0lSa0RrNFI4a0pBMHd3V3JEVTh4SlF4WGQ3VkVxdGNqRHU3TnIxdmo3RFdtRy1BcG5QYWd5ZXlHamZaVWNEb1F3NUtWblFJRWdDNA?oc=5"
     }
    ]
   },
@@ -11336,6 +11453,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "INF la Rochelle",
      "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNbnc5X0JXREFfMmRCMG5DX0xibXlmTUNYYVRsSUxmTWRLb0xWcm9XY0F2V3dkMWlkbzZaY0VCUXM5UTZQeFlLellocWNwQ3VrdldtaG81SkJxY0dYbGJjVGRFZE5fX1FqVEVMWG1raXBZQVljNmFqTU9TN3cxdnNIa1l3dTVOM3hiNUY1QTFhcmFjWW43V2JDZUpIOUg5WkFqeEZuUkpyVDJHYm9YQ3RjR2tWaEg1STBXdFZlNEpmZ190Y3VVUnFqSmFONW9ZRVNoMFJhckZranptdVRfMjh5Q2VUOUpid0dmanRRNERUdw?oc=5"
+    },
+    {
+     "candidat_id": "cand_27",
+     "type": "Veille presse",
+     "date": "2026-11-01",
+     "titre": "Mira Markovic, candidate du Parti animaliste à la présidentielle : \"Nous pensons qu'être animaliste, c'est le futur progrès social\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "TF1 Info",
+     "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNZ3Zzbm1tQ2JFZEpMVHZCckFmcGxQQ3RnSlY5b0xqVnh5SDRITnpDaWNxTTIyWTlYcHFrZTREVjZZYjAwZkRXbkxtdTJDbWFzMWMxT0ZlNkdwc01rMGZjR3hTWkVoV2Fac0ZrN19zYlp2WHVMQjFjWmgxak50cGk5cGZsVUNmZVZLWU5Id1M1SXE5X3hDUGtFTzFFekt1bnNaTktDX3ZXUU1DT0hsN01mM3dsMXBUUWJsQ0VQRGlPXzU0ZGtrZFdrbDRmclZfVUJHblVMVnVMcUxyTW5vSWpXbzI2YkdpM2tKaWo4UTJZRE1lX09fQjFHMWNDTXU0TzBIeEoyT0xuV1k2d0g1cVVEODcwOWN3bGtVVzNpbl9vbUItV0xLcUZVMm00Rkw?oc=5"
     }
    ]
   },
@@ -12155,6 +12281,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZFBBcHQ2cUVIcnR0NXYzcFNtNjZHWlFNTXR5RHRtS25OLW5aak9pbnNCUzc1NUN2N25lOVplU3Z1eHY1RlIyR0lKODZ5b1hadHc4SVhWclNxR2d2eXh2b2xuNEU5Y2RBTjhIR2pDSE1yOVI1VW1CbjFZLXA5TUxkdS0zdlAyWmc?oc=5"
+    },
+    {
+     "candidat_id": "cand_38",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Saint-Jean-la-Fouillouse (48) : élection présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPQlI3Q3E5N0t5aFEzTWRoNlZsZ0ItcVFtQWxkV3A2N1pEZDFQQlhyNDIyb1B6bHZsMWhPajl1aFFUNkh0QXFzWkJOeTlVRXdLdXBUM3picF9mVlUtM0huaGd6M2ZqOUpONnBxZHBUb2ZZSWdpLWRmcGdRVGhRdWR3S2FoeURjR0hSSng5bVN4cw?oc=5"
     }
    ]
   },
@@ -12291,6 +12426,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "martinique.franceantilles.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPRmE3MTdNanQ4Uzh0WGFMeDFkOTJZVUd0YUI0d05BVTRDN0RUa0xDWEFxN3RCQU5jZUJ6WnJJeUQ3ellsVzhKdEk1WXQyMHFkQ3ZtejVWVGtfSUNBaGNMNlp2bzVLRmhnU1VxMU55Y0dtd1VUelNTbHBlX0FCaXo2RVpiUnpqellCMmhsV2pmZ0NfdC1MU2h4X0JtRjdMNWtFcUxmTEg1NUpCeHc1V1l0VzJ0VzAtWEtCQjJqdFg3QnNTVDdqUzYzUUtfakh0cDAxSnROUzd0VDVXQ0dj?oc=5"
+    },
+    {
+     "candidat_id": "cand_40",
+     "type": "Veille presse",
+     "date": "2026-09-06",
+     "titre": "À la recherche de ses 500 parrainages pour la présidentielle, le Martiniquais Philippe Petit fait étape à Niort",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "lanouvellerepublique.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxONUxuaWY2cTIwZU1CekpRdzdhNkI1c0hDT1pONnUwNEpFODlIbnJ2R1hlYlpId3A2dGtDTG9EQlAxX1JhTVVZNEY0T2c1Mk5vTFhJU2pJdzc0b2p2dHpLMkxxXzBFZnA2UVJmZllPQUptUUt3a091TzBOLUp1ZVZiTk03c0tEaUlUc2lESmFZbVJvdU9qd1JXRGR5NXVoRkoxSXFmeG4yT29VTVBnQmRGMlgtUi13bXpVN1Q2OUZ4N2pSN29iNzhRTkxYWkFrU2VKSnRPTWpDcm42YXlwOERVTFc2T2dJSkVpaXlFQ3dRRDRPbjJhbXc?oc=5"
     }
    ]
   },
@@ -12350,6 +12494,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
      "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQcEpXYWFTdGF6Q0tjNXFTdlplLVBWSUE1cVdKczlHaHBEYkxHMEwzTVUzV0Zwc19SUGRZQV91ZnluaFFFNC1xa2ljY2M0UENXNk9HdHI3a0RhTU9KYlQxSjNTSHVOX2lGb0V2TnVvR0VZREMySGI4VkNBbXBfLXo5cG5zbEo5c05fNDNLcWkxMU5NZDQ2NjJQdWRBRFU2bWh0OU5nd1I1UnRWSHU3Wm5jS2haTlFSc2dZS0ZmazUzVGU0TnRsZGRsTWZ3bWEwUTV2eU1PVW41SkFiSGJqUDZaZlZkQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_41",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Qui sera au départ ? La grande course à la présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPeTJSWFU0c3FWV0ZpY1VIaVdfR2d3aF9SeHhsdmEzaGtoRHZxbGlpel90MTZSU2JnUkV3dXIyMDlDcGIxb1VDV292VzJEbDdOYjVmTGZNY1haVFVhVmY1TVVjMnpTN09BVFV2YmRRQ3JJUGdGMU8xT2NVbU1Vc2N0cVpMall0dXN6RHZwY0RmNnNSb2ctczItZ1pobWRqUkxtcEZCc0NNdG85cWVTSkx6Mlk4ZWgxSHBiZ3JHRWRjLUR1djh6VURiLWJ2Z3NqZWlKVjA2R2dCazF2ZE0?oc=5"
     }
    ]
   }
