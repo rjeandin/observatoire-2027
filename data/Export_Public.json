@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-21T23:06:10.144Z",
-  "derniere_mise_a_jour": "2026-12-21"
+  "generated_at": "2026-12-22T03:58:12.721Z",
+  "derniere_mise_a_jour": "2026-12-22"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-21 21:28",
+   "Valeur": "2026-12-22 03:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1047,6 +1047,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMitgJBVV95cUxQazJSOERpZWJOUGp4RGd5NHhnbnp0X2lwYUw5eXZkR1JoZ1RHWC12UGRBdy1iZk0yMWFLazVTSGxjN1VGYW9tRmlsM0hXQzVjaThOdXNYWmxkOTN3ZXpJSEYzRkI5aC16XzBia1J0R1NuZlNEeXRjalpfblB2Z3pFa1pSRHJOOEtxQ2xLS3gwVUNiNTFQM2QtSWZTY0d1MGtOSjA4WDNDVTVubkpQLWxkS2g2bHlVM0hHTXJrTlFsTlVfN2dSbjdGb01TME1HSHVjTU1IR04tLWVqVkF3X29PZ2lBV3BTeFFFRDByQjlIZmZNMG9fM0VHd0JadkFzLW02MVhXV3VNNWs4SWVmU24zYmh0QVFrWl94elV0MXV3WXVuQ3dfNjczWEU0TUtFQXowQ24wcVJR?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Présidentielle 2027 : « Ne croyez pas tout ce que vous lisez », répond Marine Le Pen à Marc Levy sur les accusations d’antisémitisme au RN",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxOY2piM0gyLU5NU1hpN196VHdSdnY3eTFuSTgwUkJEcVhzZzZKenVkMkxJTndBYmIyUnkxbHkzWE1QRkJNY2FyUEt2eHlkTFBZZkx6a1Z5VkdoZjFVWVU0M21jTGR0Ynhldi12MHhDMU43SjVTemRXci1kVGlGelRsdXJrdWZRMWxXTmdPMEFXU0hIelFqSmNVRDgxMTVJUFRUZVRKdTN1QzlMS1FtOW13SnJyMERXd01aQ2hKNmhpVE1VWkRXb3hHRnhaTzZ4dkh2WVlLaTAtNWtyQ1hxLWFIQTkzdXc0ZjRGTEhFRl9waTQ1QU9XS040M29palA4MVpoRHlWeXNUNEk2d0pLeG4xMS0yb2ZPdE1qTnpXZzdwZFZTOXd5X21FbVk3Ml93eDdJSWhuUG9TdTdMQnFUQ3VwWFllSFI0OUtOcFFlZUlTNzJMQmtEVGt3?oc=5"
     }
    ]
   },
@@ -5477,6 +5486,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNODJBaU9YOTNweWlwalJYZ0c3WFk3WjgzQ2NyTWlYdjctdkVsWUs5SWRobjBxMHN3ZXRsZGUyWDBpaUZIRDZHWDZneGtMU093Z1A5NU4zS09Ra3lxV0VFNERKTmVsNUNIWDBaSG1TT2JPOE5QNXVHd1lRZ0lvY2FOZTN1VFo5eXdnZVIwY0J2NEo4bHFWTzRWT2RfaXc?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "David LISNARD / Éric ZEMMOUR : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMjExOVZUYk5CTnVIbmMtMjRUdTRuTnlGRkgxX3FDaGJ2aXRTYkIxTlc5elJ1ZDVjLUF3dGRDV3dST2llUlp0SGVMSU5ybjlXZGk0N1p0b2ZMcHc1QUkyMElfMmFadUdHRTFyTzhwQ2Z6RS1lR1BRaTlLdUNGODhibFN2T3cxX212VXB4YktQNTRiZw?oc=5"
     }
    ]
   },
@@ -8832,6 +8850,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Radio",
      "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU2h0bU9xRWYxVUlXMHdjakVrV0JaRnJsSjZ0MVBqNWdDTHlhdUdWU1pPQXVoVzQzMGI4dUNCR3BxbXZPVEVZS01GcW1fNExIOHNzai11TmFDRnR3MDZ2TjJpZ2RlSTBrNzJwX1N0Q2pmb1JCRlFCeE1aUjctanRURkMyZXBaYlhaWHBRRkMwcHlQY1FVbmd2ZUN6SlZnTHNwX0NZRDVJQXZfbXllV0NDNXAtem5HS1pSQWxzbFlkbHlFcEt2aTI3bUpIX2thZ0UyX3FLNm8zOTVsN1hxa094VXhSWGtoZjR4VU1B?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Gabriel ATTAL / Nicolas DUPONT-AIGNAN : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNREdYbzRXZUhRT0NoSnpZTDVmNDRTX3E0Szc5WGtWV1Y1bWplazljZGl5VV9DUE5IOWwtZnBpamt1eGFHV1QwOEJMT2pWd2R0ZDc0d2FIRlFNTW5KX3BJN21ZMk5ZcURpZ2hhY1RZR3hMZFN6cGduT1YyN2o5akJsUTJjc0FJcXRjY181bmJLTkxENWpRWGJvaEVJSlFPZw?oc=5"
     }
    ]
   },
@@ -9328,6 +9355,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQSnVVeXE0M05OMkNzd21LbkdVQUI3YnVWZmRrbnlQV1U5bWZidlZ4LVFFdlNGOTNzQWQwWU5jdnhSdUVOcGswNTRNd0NnbnRmUERqX04wblJpVkNZZEpQanR3WGlaelNpN1JKTjhhcTBJWUh5akthYTZPeERjQlNCYXozVmhYZlhrUjUxQjJUQzhxWmtyTjBHcXZPUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_17",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Bruno RETAILLEAU / Nathalie ARTHAUD : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdWlrMkthcmVLeU4tOVJVY2Fnd0M1MXV4ZG13dHFwMmtWRWRVTVpCQmpWTldzcGNJRVdBYVhYVXRFSlJzY1dhNDV0cGxWQVVyMjdQTXF5bXgtOWhBdjJhMFpHOUwwYS1RNC1sdm5NY1BKM1NyVTBEaTY0c0t6S3hCdUpBZGczZTJiWVhQQ29oRkZPUjl6THk0MjlsQQ?oc=5"
     }
    ]
   },
@@ -10973,6 +11009,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOdHVVTDAwT19GSF9iaU5hLUZTZVJ3dzU5R0E4a1ZkZ1BkT0ZhckpSX05ORjhCODNrY09DYThPMlJPTEtzNHlhMnltQWdvLVpxaXFKeUxZbXpvVlV6VUVWZ3ZET0otT3ItSDMtNjFrY1VVYzQxX1A4X1l1bjkwamVuVS1NbkNGQ3ltNlJIMWtYeGIwQWM5Skl6ZG5raDJJR1E?oc=5"
+    },
+    {
+     "candidat_id": "cand_21",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Dominique DE VILLEPIN / François ASSELINEAU : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNl94dGJPNjFZdlQ0bGRISERsTEVIVHNjVVJubzQxV1g5TUZtQ09WU0ZRRmFoczQ1ZmtuS1NWVU1JSkVtZndadThFS3IzVl85c0xLMHpfaW5WTXVUNTRqY01GTUVyZEtHNmpia1pmUjhNRmZ0NmxWRHlWeUE5Mloyekttb0Q4VUJEdVNqVlVlOWRsUTVyZFhpS2xGRkt6N211VzZuXzN3?oc=5"
     }
    ]
   },
@@ -11836,6 +11881,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ici.fr",
      "source_url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNcklMSjdyS1JoSE1tcVdJTmJHbVE3RE52TjlWR2hFdlFIN1FEVHgtS3lUMEZRWmlqWHJvOHF4dVJETVNRcFNwWHF1T05TVTU0TGF6b09XOWdPemRBeGpyU0hDSzVtYUhsLUZxbGRQMVFNeE9abzdTT0ItQVd4WjJWUzJjQ05nVXpkaVNVdXVMYndxZFIwZG9tdW42S0R6Y2ZYUUdvZWpVTkluUEpiTzVGMERtTDM2NW1RcFNXS2xZWDZUSWRhNFJoUUl0X3dJemRIZG5RdVdVN3R6VnpoLXo4cUEybkU3c1BmUW9ieXZrdWF4WGtZbzVJaWc2dmN2aHl4WTdMOFFDNWxOVnB3dmc?oc=5"
+    },
+    {
+     "candidat_id": "cand_28",
+     "type": "Veille presse",
+     "date": "2026-12-04",
+     "titre": "Candidat à la présidentielle, il parcourt 12 000 km à vélo pour récolter ses parrainages et sensibiliser à une réforme des institutions",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "France 3 Régions",
+     "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNdzQ4YjhuOUdyQW51eFhHOEl2bGxEb2E2SnVLVW52ZkhfN3ZuTXowYTF3UkladG1wYy1RZjljd0VjazNaWElJT01QUnhGTTRQWE9odjZvY1Q3Tl9UYkRlR29yYS0xVXN4c0FRZXNwV2pGaERfOC1oZ2xWRzhEVHJmQkVIb05uRVdWbGx1c1c1cl95SDltakNYN0tpSTR2Rk9uMEJNV2tDbVRNZS1ZczNWX0NYX0JSZGF0VzB3Q1FjaDZsSVZ6QmNkZnJ0UDJ3RWVPaDU0QWJBTGJrNlo2R1hTNzRJYVh2YVdvWnMzTEtncXA5R1hLM0N6dnpadFpqMkxSeXpCbHQ3MlVPMHd6R3RzdjZQRVZEU085cG80dWg4dDZnMHFicy1veFNn?oc=5"
     }
    ]
   },
@@ -12728,6 +12782,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPeTJSWFU0c3FWV0ZpY1VIaVdfR2d3aF9SeHhsdmEzaGtoRHZxbGlpel90MTZSU2JnUkV3dXIyMDlDcGIxb1VDV292VzJEbDdOYjVmTGZNY1haVFVhVmY1TVVjMnpTN09BVFV2YmRRQ3JJUGdGMU8xT2NVbU1Vc2N0cVpMall0dXN6RHZwY0RmNnNSb2ctczItZ1pobWRqUkxtcEZCc0NNdG85cWVTSkx6Mlk4ZWgxSHBiZ3JHRWRjLUR1djh6VURiLWJ2Z3NqZWlKVjA2R2dCazF2ZE0?oc=5"
+    },
+    {
+     "candidat_id": "cand_41",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "INFOGRAPHIE – Présidentielle 2027 : suivez la grande course des candidats",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQYjdHMDBFUEtRUW50NTJjMmpRMWVSMnVCcDVFVktCcWswc2FsVFpLU1NnSTMyZEdiYlEwNnZsU3ZiTDRKQ0QyT21FMmtCU0hCV1p3TE4wYUFVTEFMOER1Y054WVdPZW9GOE9VNGtrX2x3bHRZR2plNmxsWTQ3bW1lU0pxU3psOGhlRjdzTjREZ3ViNXJLTElfc2Z0OXFoVHdMa3NfdU1SeWlOUXRtTUhFZFVxUWVSSWswT0hBT3NtcHYzZWNFN2NaV2dISHU3Q2pHZU90cWduM1JOYjBaYVpJN0R6QXMwMUE?oc=5"
     }
    ]
   }
