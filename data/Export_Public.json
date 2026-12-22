@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-22T11:45:49.679Z",
+  "generated_at": "2026-12-22T19:27:53.616Z",
   "derniere_mise_a_jour": "2026-12-22"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-22 12:28",
+   "Valeur": "2026-12-22 18:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1752,6 +1752,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Express",
      "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPUHNiV251UFE3Qm9IS0FUc3JXakYtT1Q1bl9Pam5rdFZvTjdrdE5HZ1FBSlRtTWlCODNzT2JJSVM0eEhhakk5NHFuVjBMZHpldDRQc1Iya2VjU3VybXhpY29taVM2elM4MTZSLXpVdGlyVnpvNmR5QlNnTkVKTko5MWhTLS12TXIxakRpWHdVV0xNRjk0RjdjSlI5ek96Y1g5Wlk2dDljZTA1ZzVUdzRQcTlzbDNJdy1Ldi1UUnItcHpsSUJwT285RGdPLWhmX1kwYW1jRnJBWnFRZERUazE5Qk4zZVpraTFnY0FDcTJVNTI?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : Jean-Luc Mélenchon est-il malin ou bêtement obstiné ? Par Gérald Bronner",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Express",
+     "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPV0hvaVN4OXZ6YWlNTmRmZVBjdEdzdUFmUFI5ZGJJUUNuWVhsNTJBWWItRzhycDN5TlRISXltQkxMTlA2RHd2dDVmRnlZdzlVcTByRFM0STdrZExEY2xqTjk3c0Z2bjhFTzJ0ek1nb2JzaDhVamdKZS1ITGpFeGxGNVUtUlNKLWIxeXRUU2pmTlAzQ1Y1Q1p0VU5MeGVGSmVhTlU2VTdvSHVWTGlhS24yYld5d2lKTzNFUmlfcTYtTnZkVFQySGhpMEI0Q2RzZkowejMwYllhU3p1bEtPNXhXa1VYVEJSVkRTMENJWi1LMA?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : Jean-Luc Mélenchon veut limoger le gouverneur de la Banque de France en cas de victoire",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPbWhMQkxORENSVmhhNGxrR3RrYW9MVUp3X21GcmdtX2Jlc3BCSmFhWlFWWXJiUENrQzVVc05tMXp4Wm84SzZaYktyOU13QUlxUFhibmp4QVN2MUhKNjJSQ2tKUVp1Z05fVDRBeHJ4V0ZWZ2hOUnBWek51YmdWazZNWVNWSkpFVERTV0otNnlTSGZjTnE3UGxGV0RUM2lLcjdHbE1MT3JGZzFxMXQ1dTZ1UEUtU1pNWmdtM3dkcFlWX1JhdDVaakdzTWM2RDM0S1RaY19jZlh4cGZDSTJiODRPaExnNG04U2h4eFRIUHVHajBZQ3VKRzMxUURn?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : la campagne de Jean-Luc Mélenchon décryptée en trois citations",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQSkdTdlBPeW9LUm82Q1hWTHhHMVhwMEVMRUNuUlo2ck5iSVljdHlrUmdDU0lmTXlhaHVRdG51MXVkM0JKaW15TVk0TS03SVBHbG5hRkN6R005QlJTRGc0YjFBY0M4YnBrT1ZQTjlWRmU5MWtiWEIwMnVQUHJGbUhKWDItMlN3YkV1VDAteVJDNGdtYXZlQk8zMmNrOGMxSDc0cTl1aVJVYjZCSlhKTVZxblJEWGZkVlNnbXRWZDJ2aHNlSTVzN3diNw?oc=5"
     }
    ]
   },
@@ -2462,6 +2489,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOb3lDQXdXTXNNNTNGaEtrLUhzN3RhLTZSQmdONHExdk5IZlQ5X0NiY3puRGo5N1kxdkpZa2NSY3dpLUh4Ql9meGNzTFZIbXdiaTF4TkdVajUwS1ZWdlh4aG1fVnoxelBmVXk4YWFsb0VsYXJNTXlWYVNyMzlnZllyc2swUm5wRFo4d2hERFVvaS1qTV9hdkRTeHZ2MEdCYTdjZHZWNDF3UGRxZUU1ZV94bE9lQ1pTZ21aVV9obDF0RUhRVy1XNkdNSGlkUlJpazcwdW1za3B5TlNsTko5VlVFbjRGSkstY0JnMWt2amhDajVVZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : « On a envie d’un côté Chirac, plus tactile », Édouard Philippe sur la corde raide",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPYkVnM3JFV3VnQ0hOYlFiWnk5bHpMR1M2MDljODBnbEhOT0Q5OC1BeFNGUElBcW9DanZ4dTVBNmluaGU1d25odGNxWnNjNFBpNUxzdnJjbGE1cUtrekxVcVdoR2RMcTRBMXVScnZoMV9vdDNrWng5V2VIOGp4cTBhN1VqdDRHdXdkV2wtOEtlQ1BGS3dKMHlSdnRYRXlaSGtUblJUMjZidWpJaXNGZTFpOGNURFlfb3FLcW5EcHNuY01QTGJsVnJIMlVqd0ZGZ1RZeTBvWEhWZ2N1bXhZR1E1djh1U0tYanJnbTA0ZTlLcFpRTkdaaG9jd2d4WUVXWkRRc3NUeHpoMWVUZW1aaEsycHlZMW00YWc?oc=5"
     }
    ]
   },
@@ -3127,6 +3163,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQdGdlZlZzYVBJaGpMNk5JVXJTS1lMd2h3MWZqTXA5WkZJbDVfQlFVeklNbW1SOXEwN0J6bXNKZXBQZzVwRW9LSVQ2Vm1TMUNNYVJCMUJrWmtwVDJVX0xIazRxNUNMT1FiT21MdFg3bXNsMHZZRHRTaHNHUUpVVkRpMVJMNDN1QkFZXy1DNnV1V21xUU5PdW1hYW5jWlVpcEowUE9XenJTZXYySkhRbWg3UThvRkxRQkREdkZBYURZN3dLUE9VWlNadlVwbWpvSG5SbUdtQmVoTUlnQ0hwVXpEWjhmdmdxelhhWlZ5WURvVkRwQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027: \"Je suis très fier de rejoindre Raphaël Glucksmann\", annonce Amine Kessaci",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNNUk3WVhUcHhHS2VnTTR2QUhGcjVTYWRGTGl0YlpIMDR0U2tub25MbWFlWnpnUXBDN3NXNFNjMGwwWEhmWVI4R0pobUhmME9TdnNpby04VGMzT19HVDBkTm11cUZ1SlNuTW5LSzB6T2xseXdWNGxBd1RUUGZHZW4xTkNaYy1TWmZ6NnpvNnM2ZnpLRzUwYmx3anlLWEZJazdiRlRzZXpZSnQzekNpRndpOG5pSjhpWlJzaUFaNjFzSFZsbjQwZmNIQUZPUkkxa2pjY2s2cHFJd0JQaGVyVnVIV1pOazVCWDRMNUg3MWhCWWhhUWhYZ21yc2xVNjUzZzh1M0g5dU93?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027: le militant anti-narcotrafic Amine Kessaci annonce \"rejoindre Raphaël Glucksmann\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQQ294amVkMWlJVkZZM0Nja3VGcmswUi1IZ3Y5NndlbDRPUEVqZ2Rvc3p1bzdXT0I3dWdGZkZhNlZLTl82U0kzM3RHdnFsMmZ5V2tQZTl3cjhRNzBxYWJlcC1iYTBOWTB3WmpKWlNWdS1zd2piX2pZWi1iOVBvOVFveWxpd0N3OXdXQ3N5VTZQWEd3SGpRRm5vU2l2eUN1eDBxeWZ3TnVjV0FNNkU2YUNwRXpfWThuUDg1alNHaG5rRV9PZWo5LWVMbmNydnhqU1R1MVg3aXdZdThnZDc2RUk0TFExc005VFhTdzJXMWw5Y3dCZFUzNjY0Vm9pd2Z0TEpBVG15YzBwSW0?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : « C’est le début d’une deuxième campagne », comment Raphaël Glucksmann prépare sa rentrée",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPSzJJTG1GTEd2RlFqejVVbFMyWGNubmhQZ2JQc25INmxWbFd4Tm9takNGR1M0dXJ6ZV9fYzdSLTM2RGJnU1lMTWxySUVTdGxqR2M4R0VneHJUaE9acnJPSnRhZFhpZFEyUnNORE9NdXlmNUtFTzR2TVFpc2d3eHlqcEd3a19vTGRFYnNKeUExRHNyUTVLNTJseGxCQUg5YWs4M2lKOGhpbkhTMHpsdE5rS1dqOF91eFR4LVVFei1ET1RYS0txOVZKUkx2dzM3akd5MEJ3MkU1SVRsdnprMGoyYVFYMkhjdUFwaWxwUTJQQjZoS0hjdTZ1TmhEVWpUZllaRTVVWkdYMGRDMmlxWUVoaUViVmVrVlhPaVV2MWdiSXA?oc=5"
     }
    ]
   },
@@ -4393,6 +4456,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "letarnlibre.com",
      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQRGJEbDVtZmw1X2J0V0NOd2Yxa185R3kycEVtQ1NGMjFDd0x4dGdsdUlnWVhpRjdZY2JXVjFDNndpdDdLRDVqN1FHMGMwYTlvaFNNcE0tUlMzOENDN1dWMXBjYmtCNTVqZUZMdjNYUGhGTTByUTdsd3ZrSUhmci1uVGxqWVh4V2s4YzVmREYtMS1PN2hZNENOaG5ka2d6QlpZNjhiTE5iV2gzekhEVjV1anZJZHVvQm9QcHhGcWtoTUl2UDdwNzNoWGZodWxaMmxwN1hQZF9zVnF3UjlkMnFmVVROeUl2Q29oTENlZVNWSF84NzZuX2sxUDNR?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : qui est Gabriel Attal ? Parcours politique, prises de position, dates clés... tout ce qu’il faut savoir sur le candidat Renaissance",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNRzlPNDQ4NzQyUjlhYkJERHR4a29ub3VzTFdOaWNtTjdBQUZYc1ZlTEFZSjQyeWgxSTZtcFV5OHVZVnQtaVNPckFBd1RjS01VUFR4OFZ0VlBna0dPZ01wcHlhZlhpcmhPMHpHTjRLbGtDMWJleVR5RGZQNjRfSEVaZ1R2amNUaFZXdGptUk1JclZudzh2eTJxTnFmU0tHckhyV09Odzh1eXktYnJHZTJpMko0N0dXaEp1Xy1SNXBOUzFpNkR0cFN0c2ZvdnZ0OUszdlluQkNXc0tPTDRXeWdMRGlkbFhHeDVtZ0EtUHcySGxDX2d6Uk5yTDZCaURfbDIxbEI0T2Z2QVlqMUZSVTZVSVg0cXplVk56bEtuMw?oc=5"
     }
    ]
   },
@@ -4995,6 +5067,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Valeurs actuelles",
      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZ2Q4N0ppejBZYnpMc0E1UG5lVXZ6dGRtR0xHRXpENFN1R2lrejhiV0dPZ0p3d2NfSTROa2U3YzloMEVYOTlpVWdaRnZxcldTMzRINFRWVTRBQ3FtcV9YTndaQ1N1WWh3ekI5Q2tyX0xUUG1Kd25zQ2xEN0l6ME13M0xvY2ZaMnBrcHVuWmJQYkV4aW9IQVJUTnJOaXFjZVNjMWFsbnZtZ3lBalMwb1BfNmZNa0VXdWI5dFh3THlfN1R3c2JzNjVpQU91aGlTWGU0bjJlNQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : vers un rapprochement entre Bruno Retailleau et David Lisnard ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Europe 1",
+     "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOMFpqSG1CalZVYmpZN3hkQmdhUUYzWi1rRzFIbzFXT3lYYzg0OHkzWXAyUlNjamFibTI3ZUdYdXVMSnREVkhONWM2QldZNG9oMGVkZHJzbzlTeUlYSWJwWWw4Qm44Uzk5eTJJaVZYOGRDRmFjalprWDdGeWFLUGxBYm9mYkZzM2llVFVwR25FNWdYa2FiMnR6YTB6RU9hOXp1RlVGbmlHdi1NeU40SmdhUmtXelZtbEx4MklTRXVmSQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "\"Fossé identitaire\" : Bruno Retailleau invité à partager un repas avec une famille pour une émission, l'édito de Christophe Barbier",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "TF1 Info",
+     "source_url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxNNlNkdzc1QjNoVHVyeDhPcVdDaUY4d3QzbWV3MDNCZnhjbjVpQUJCNHRPLUpYTkZ0VGVGV2dDVUowR3VyUUMza3M5Qmk4Q2EtMFlyUWZYS2Z2aUl2ckpmblJFMS01OXcycjlmRmFfZGNNSVdUbURHTUhiQTlXaDRIZnFKSzNUSlN2X2xFMzJOSExhRFB3am9BOVdxSldqN0pPMkNJLURwckxpVXVjSGFZeWgxX2Q1YXJjc3djS2NVNkVJd0dWY2podmRIeVhxZlRzcHNRWnlfcUNyV0lOV2tWYnV4T2tKUEdITFZqZzZmQWVqNkplTXJ0bzF6TkFnaGUyeWRFMHRQaWVJT0xCZ0JoLUhKcW5XZ2pIaXAydEtpdTZnQ3prMjBHQmp1bWt5TVJqWXlZZ09wanN3bkVFd0JfVExtbXMxUHY4bVF0X0ctR3Y0UQ?oc=5"
     }
    ]
   },
@@ -5531,6 +5621,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMjExOVZUYk5CTnVIbmMtMjRUdTRuTnlGRkgxX3FDaGJ2aXRTYkIxTlc5elJ1ZDVjLUF3dGRDV3dST2llUlp0SGVMSU5ybjlXZGk0N1p0b2ZMcHc1QUkyMElfMmFadUdHRTFyTzhwQ2Z6RS1lR1BRaTlLdUNGODhibFN2T3cxX212VXB4YktQNTRiZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Pour Eric Zemmour, une campagne entre l’ombre de Knafo et la menace de Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "l'Opinion",
+     "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcDBhb2lVdVFvQWdqZTlBTnMtajh3VmtWTXA2TVR4eFlhN2VjdWxFdXdXV0kzTlo2T1Z5T0p6U0ktNGZCb2hxZ1c3QXViX1ZveGlqYUt4bGJHSHlsbU9yc0lXY0hLNmtrNlBuYXFBSExlYm96QTN5WDB5UU9kcDIwaWtXcU1YMnBLVHdFN0lJWmdWTXJtVE5Ebk12ZTVqQnhmbzQxWjhqbnZkdmtmc0gw?oc=5"
     }
    ]
   },
@@ -6070,6 +6169,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxQam9CYU9jR1NBV1I2aUU3SU8ya2phQXUzSzJGSFh2c05xVUhyU1pCdUdFa3Y1dXZBdFhMNXRiN3FUUl9ZVVNEWFVJM0hKTjFvaTdyZ1p5SkZTZDh1dXBqQVN5WWdaMmNhVUhIYWZYTXBMMG9oZ21uT201cHpOeXpBUElQS3F0OHVSeElKUkNpM2FselBSUWk2ZEhoeXRsSGtkNUZWMDJ6TWhCUlJ6UTl2clZhZ1pLcTRTZUU2SHZsZVhvUk8yU0phT0NBQTUydnVRSHg5bzBBdUg0eEVXSTJtMjdsZkNFRU5nU01zYWVyOGlNek1Gb2gybzZBSzhKWUIzcEE2LUR2X0Jjc3NKZnZPYkJqRkFKQWwtSWNMQTE0OW1qTmdCTXR2bW1tMHlZUHNvUXhKYUxqMEdBeUgwcURSeEdnT1Nwbnd3VzNvczAyOA?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : qui est Fabien Roussel ? Parcours politique, prises de position, dates clés... tout ce qu’il faut savoir sur le candidat du PCF",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPMVo1RnF5ZncySXlyem1lNlhTX3hUcnpiSzNUcHI5Q0kwMXJqczZWaVVLcW82ZjQ1aXplUmk4U2Y0RFpMNkEyNUhVRWl6RklmSkUxa3hxb0IzSV9XZG1FZEdlU1pEUTR3NzNlbHlQWW84My1telV4U2E2WEQtN0RueFpsa3R6RkhIQ0pmMC1mWVlIMnhLbXU5Wm1ZUzZEdjd4bzNYdmlUa1NGZ1QzMktNZ2J5WGxjQnBVbXFjSnE4S0J5RmJfeDBVcEpQb2t5LVNFN2Eyby04Zl92eHQ3TEwzR29zNHF2ZlROQnFaZHRrX2tJTG4xYVJIUFdpUDlSOEUySHJ2QXdyM0NXYjItRmZuUnRIWlpka3M?oc=5"
     }
    ]
   },
@@ -11483,6 +11591,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Revolution Permanente",
      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNk80MzVPSWVxWU9xYm56UTRXODBoLV9iV2xjeG1EckRhbTJwck9rWVYxWmpuc3RfV3BHb1M4UExSZkpiLWlrd1RabTdsMWZrbDBYVGtISlJacEpJNTZkbnVZdnZRbzV5Ymc2bXhNSS15ME5OcENqT0lLNExBNGdkM3FPaC02YXI0aVdiRGlFeTlVc0EwY3l0WENYZC1vUHdSZ2N1RmRyaEk2UF9DbW03c3p3X1hiUjkzQW5FUjQ4N1RZd9IBygFBVV95cUxQcTlFRVlrT09jQ3NQQzdlYlVRVW5DTTk2b2REaGIzbE1MN1JDMGt3M0loRXBiNFFzcThIb0V2eU1vY3pXVFJxT21mSjdzeDV1T0s2RGpPVFpiNGRQUEw0NXBJcGVQb0k2X2kwZlRjVUQ3MXJiWkRPaXpWa2F0a0NZRkZTVmhOVW84cTNVRHRadVNYckFnYW1sRlZyRUVmcUJnV1FFNDBvbUlCQkdKZmVJZFpHSm9zS2doNmZTSWRGTm1wOVo0d3R0TmV3?oc=5"
+    },
+    {
+     "candidat_id": "cand_24",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Anasse Kazib démonte David Lisnard, le candidat ANTI-SYSTÉME préféré des PATRONS",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Revolution Permanente",
+     "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWW9TQ3NDN29INGZrdnFvQV8zRFhhMnd0TnpYeWFMSVhwZmFnTVlHYlFlNUhkSU1fZnlzSk9yS1Y5VDlOVzl2YUswUS1zb19MbFV1SFNoZEpzYnhBX0hua2lYMXA2WWVfUnNlTmdkcXVkODJON1VIWWlycHlWTWhhZC1pZ2hPM2RRVDdiOVlLOWJRRVEyNURvSkxSenNpalplcl9tLVFzZFJUNGcwMFhqWThxT2JlUdIBvgFBVV95cUxONnhwY0c0bzlYaHBKNEZjbDRJSW96VVc4X2xUNjRRQjhrNkZLaFBhbVhOTzRzV3hmbE5ORVhZcEVwajV1RkRuNWZ6UWtqMC1pOHZoQ0Q1QkZDM3lMREFyWDVycTBuTXRveDhkd2xRQmNucUstV2YwazR2Um96akhpRHJVU1hYV1FmUW5qTkVPNkNJMzRNU0lmTG5rOVZRTXREOTJnNzdkV1I3VG1JV3UyNGlpS2ZOME40Y1dmaHBn?oc=5"
     }
    ]
   },
@@ -12505,6 +12622,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Aleteia",
      "source_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1md1Byd2QyV2tiRXBDTDc1UnlYakFiLU9IYTRuMEU2ei00cHM5NjdPZDh5S2xnRmdRUEVtVWM2ZXJNdTNPTFdQLVBNdjZoX2xYc0dvYmhMZWRVN3VhaEl3SE0tWjhBYThVVlE?oc=5"
+    },
+    {
+     "candidat_id": "cand_36",
+     "type": "Veille presse",
+     "date": "2026-12-03",
+     "titre": "Retrait au profit de Glucksman, accord de coalition entre Tondelier et Mélenchon : notre fil rouge de la Présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Moselle TV",
+     "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9Lc3B6QXp2emIxbl92WnBIVl9Hc29hWW5fMTFTVktnM0dUUlJOZ3Y5R0RVQjdEVTAwZkJWcEhmVk5fd1F3RUItdERxOUtPN0x3M1pMZk4tQWpQTVBfeHk5SWVaQ2FndmJlZ0treUdzVFo2R3B0TWNrNTBjaW0?oc=5"
     }
    ]
   },
