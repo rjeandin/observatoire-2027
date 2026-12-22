@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-22T03:58:12.721Z",
+  "generated_at": "2026-12-22T11:45:49.679Z",
   "derniere_mise_a_jour": "2026-12-22"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-22 03:28",
+   "Valeur": "2026-12-22 12:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1056,6 +1056,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxOY2piM0gyLU5NU1hpN196VHdSdnY3eTFuSTgwUkJEcVhzZzZKenVkMkxJTndBYmIyUnkxbHkzWE1QRkJNY2FyUEt2eHlkTFBZZkx6a1Z5VkdoZjFVWVU0M21jTGR0Ynhldi12MHhDMU43SjVTemRXci1kVGlGelRsdXJrdWZRMWxXTmdPMEFXU0hIelFqSmNVRDgxMTVJUFRUZVRKdTN1QzlMS1FtOW13SnJyMERXd01aQ2hKNmhpVE1VWkRXb3hHRnhaTzZ4dkh2WVlLaTAtNWtyQ1hxLWFIQTkzdXc0ZjRGTEhFRl9waTQ1QU9XS040M29palA4MVpoRHlWeXNUNEk2d0pLeG4xMS0yb2ZPdE1qTnpXZzdwZFZTOXd5X21FbVk3Ml93eDdJSWhuUG9TdTdMQnFUQ3VwWFllSFI0OUtOcFFlZUlTNzJMQmtEVGt3?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : quelles sont les 5 principales différences entre Marine Le Pen et David Lisnard ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQVHpnemZYMTE4ZjZ2aURWTHVZaGZJanZnanp6NVFULTNHb0xndEcxY0hvWTF2Q19GT1JSc001WGZRNzVjVko4SzViTThCeTI4YzlfUGJybW5RRVlybmsyWnVxWHlDWUNIWHEyMGhQYVlKVjg4SXZnclNfRVFjTEVyNU8xNVp0bE5wZndJY3hGUUtkaThTUU1tRjNVNWplazViMWE3ZURnMV9fc01MeHU3SmV6eF9rRmY5?oc=5"
     }
    ]
   },
@@ -2444,6 +2453,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
      "source_url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNTVd5akRFTzVYU29Jbm1WdzJNMlR3YXZfaEM3MkFfaGpueXZmRWJfcVd3Umxod1FpNTNMbE1uRXN0dkpTa3dsYld0ZXN1Z0tJQzJQMlNuS1d0LTlELWxOeDE1Wm9iY2F3MVdfem5Jc3MybUhwNEpySlF3cnVvd1ZZTXQyX21YNHdsdGZyOElqYUptYkR0TlRTVm1lQi1sR1Q4WWNVQW1GbU9FYzhOblM0YzJZaUpiTjdab3VRc2I0WnRKMnRhTDM0QmRzdWFMRnJmczZ5azRRRWY5NkhwYTF4WmlaUWJ4UkZzVG1UNktHQWFkajFTTFVBTGJNNnVUSjBtYzlnMXdWaF8?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "EN DIRECT - Présidentielle 2027 : des sondages décevants ne veulent pas dire que «c’est plié», estime Édouard Philippe",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOb3lDQXdXTXNNNTNGaEtrLUhzN3RhLTZSQmdONHExdk5IZlQ5X0NiY3puRGo5N1kxdkpZa2NSY3dpLUh4Ql9meGNzTFZIbXdiaTF4TkdVajUwS1ZWdlh4aG1fVnoxelBmVXk4YWFsb0VsYXJNTXlWYVNyMzlnZllyc2swUm5wRFo4d2hERFVvaS1qTV9hdkRTeHZ2MEdCYTdjZHZWNDF3UGRxZUU1ZV94bE9lQ1pTZ21aVV9obDF0RUhRVy1XNkdNSGlkUlJpazcwdW1za3B5TlNsTko5VlVFbjRGSkstY0JnMWt2amhDajVVZw?oc=5"
     }
    ]
   },
@@ -3800,6 +3818,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La Croix",
      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxONkdUMWM4bnRNOFZ6TjBqLUdtQi1GV1duUUdPeFBzV2VkQmhjVEx3bjAycHpaWjNKYjV6UmFDdWRLdUVISTBGRV9oQy11U2wwMDVCclF0TS04M3g1RUhnT0dnWVhVYlVBWEQzSUJSOXd3amJDalJoYXZ3TjdHa0JBaHR5dVZldDVkTDkyNEp6TlRIbWlHd1J5cnBnbzh4TTZubDlZTUVOZ3lKTERMZTh1RmxpdFhRWUxGZDlsX245VlREZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Présidentielle 2027 : Gabriel Zucman démonte le programme économique de David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOMWZBV3V3NnBtNnZWVlprRUNYSGJSOXExbVUzZ0lmWFdKNlJud1Fxb1hOdGFPOHhaenNZYXdHQjNtQkJvQUJMdnQyV01FWk9zWl9zZjJxZnVVTXNzdjJvTTVIcW1GWTVDeXBvZUlUTXRlTURWZmpuYmZsNzJUVFVKc2VWWDJuaEkzOEN6ZXluZEQ1YnJsbkJ6SmJncDVRV2JJSDA3MlBNbV9CUHRVMm5CQTBjOGMwR214eHJTTzBfX1V0bXJGbFZuRWl5X3k?oc=5"
     }
    ]
   },
@@ -4357,6 +4384,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQaGZOWWNLRFoyQnFCVy1qY1R1aEEwV3JkVUpmY3I4b2loUnpxLVc2ZkdQVzFwZURPOXBmSDZWQ1dZOS1uNWJlS1RUaTNHZUtGclhaMmtXYUkybXZsR25LdVBUS21tQ3dQNVJqWDB5S2E2aHo2enh4ZTJoSjBqNjJhS2s2ZjJpRl9pOVlPVnd4ZVU5M3ktTEZROWE4d0VNQ29vVlJtZzJFNUEtM2IxSGtYVWpIcHdiUlMyUU9JZVdwUFNZR3N6cE1LNmR5Vy1oM085dlN4T1I0QWZLd095YUVkTWgxbXN6ZGUxMmdpNW9LeWlYNnRVWE5HTHJ1WkVBakVSSEZ3UEU3SEVWM1hT?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-19",
+     "titre": "Présidentielles 2027. Dans le Tarn, Jad Zahab, porte-parole de Gabriel Attal dévoile les ambitions du candidat de Renaissance",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "letarnlibre.com",
+     "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQRGJEbDVtZmw1X2J0V0NOd2Yxa185R3kycEVtQ1NGMjFDd0x4dGdsdUlnWVhpRjdZY2JXVjFDNndpdDdLRDVqN1FHMGMwYTlvaFNNcE0tUlMzOENDN1dWMXBjYmtCNTVqZUZMdjNYUGhGTTByUTdsd3ZrSUhmci1uVGxqWVh4V2s4YzVmREYtMS1PN2hZNENOaG5ka2d6QlpZNjhiTE5iV2gzekhEVjV1anZJZHVvQm9QcHhGcWtoTUl2UDdwNzNoWGZodWxaMmxwN1hQZF9zVnF3UjlkMnFmVVROeUl2Q29oTENlZVNWSF84NzZuX2sxUDNR?oc=5"
     }
    ]
   },
@@ -6572,6 +6608,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "RCI",
      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOOTBvY3pjMjcxSjZaTEVpT1BGUDBKek11bi1ETllVS2xmdVZ3UFZkb2JmamV5WmQwRVJVczlfS3ptS2dETG5QQ0IwRU1sa0V1Q0Z0dnhGdS1UTi0tb21lU2lPbkdCc0NYX0RtX3F6YVFrT2ZEa2c1aFhZMkVLNTZYMThaRFI4andUclJqWDYtN0xJWTVmV0ZsOWl0QlZ3Zk9NY3Ftb19GVHdYSmI2V003bXE1NldKZmx5?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Dominique DE VILLEPIN / Edouard PHILIPPE : comparer les programmes - Présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMHVBWm9qbjhyRHZiNVZTalBIVG5lU29sOVpVdElBT3F4WC0xUlNvbHdZV2lmZkQ2dG1od0RQUTl2eFExYjBrTnFZT1M5XzFlVWtucE53cjFzYkZhaDRBbVZBSFZSNGJudlZFMVU1cktpd09tc1ZUeTFGSHNXdkk3WmhlLUxoRERPX2o0blgwOFNtSnFJaEtCNUNaaWJkSmNQeEE?oc=5"
     }
    ]
   },
@@ -9922,6 +9967,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNU081X3lVZHhwenJvaFo5QzF3VjJOeXQyQVNPOHBPZWZyTDR6clpaR3cxUkZMRnhxdUtsUDZDZlZick5rQkpITlpGQXExSTd4LWhKZEdYSzhiS2VCSFlBc0NpNFg1LS10WlhsNGFzbS1Ta2h2NGJMSWpJcTRFd2lvLWtDa2JCMU80ZEllZTlFeTNHN0l0Qnp1TTFBbVNmZEEwRmlaWEFZVTVmSFBodHM2NVJfNmZaNXpYTDZaRFV4bjFoVHMxbWFLUGxVSW5sUk9tYXVGTldvdlVRUEtUQzBYXzZWUDN4c2FoNHVjVHUyNTBTRDlNYjNvbnNvLTR5QjZWUktLQmZtMml2Yy10bkxQVXRJMGt4eGp5ZDJkYzZHUk4zSlI4?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Natacha Polony dit avoir obtenu \"324 parrainages\" en vue du premier tour de la présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQR1lHNDd4YzRISVd0UWJiLTBjZk9vZk5nUklpX3ctRzVvOTg2Z3VtTkd1dzVNNkt1SHpYWG5qZnZfa0d1LWlCc0kxTXNoWWV5cGFSUUI4aTFfWWVONy12eUxsVXBIUDlPVXZjOUdyZFhBVS0zRGpkd3pMVEQ5bWwtVW5NTXRvV1VOQWNIU3dwWnJDNU1BRVpnVUZUTnFTWWFObElzU29YTnhOa0NoR0xPNWdCZkRIX0dRVHlEemh5Z2VPaHFYUEs3WmhtbkFTdFhQOF9oU3JtUXExdU4wWEV6Ty1kSWFfOTB6VzY4U2pXZHU1U1drOTl5MGlXRklYUQ?oc=5"
     }
    ]
   },
@@ -10320,6 +10374,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONzZyU1l4SUxxMkNSYmpFVlNrSW4tRUJ3ZjN6MTgtOTctZ29RSlVocXM0S2RtRzU1cEU0MlZ3dDRMRFE2V0RBZ0tYbEgzZy1BeGtJTFRZY2ctNEhNVzBWZjV6U1doa1lJemRWV05NLVQ3SVo4aDBGaEN6TThZSFdfWDctc1ZqRC1fUVkzaGJzRUwwWld2NURDOE9BN0MzVnM?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Delphine BATHO / Teddy RINER : comparer les programmes - Présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPalo1TzVUQ0hqX01WdVQzaTRyN015cHQzbmkyYURJaGtKNUxyTmxQcnlEbzZZWjdzY0syTWp4TFJ1R2NSRTAyemdUdHpOVXJFN1hGR2tjNk9IYkpRWEVHWkJzT1Z4bVNHZmh5V0dlNC1say1Takl0LVFyemdMMG5nZEV2X050S25iSnVZdXNKb01pdw?oc=5"
     }
    ]
   },
@@ -11411,6 +11474,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Revolution Permanente",
      "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPY2hMMl9QYS1zckhycTJKN3ZMd0x4b1dhRWNQWGl3UEFnUWRDZkFYX2JiWTkyeU0xb2xldEFVSWtIbWlCdXh6aVd4QXFnbV9TY1VHRXE3QjBoT2RfUWZyZGhNT3NrbUFUc3ZkN09yZ3ZKam1IXzJxQlRUdkFHMS1PaE5tSDc5d2ZSU3lYOWxtS05NVzZ4WTNQc3dHV0ZBS3E4blpaaEpfZ0dMaFhPZzBpUGhJR09iaGtpMkJYctIBxAFBVV95cUxPeG5tS0hNaTBNOWNCWnp4SlhrRHViakFOTVdIUFJya21JSFJYSzhHS2JYLXFITUNQck1UaV9lemp0bG1ZNWFpbTZXTTJKTFhDSW1mODQ3ODNubTFwQjlsaWpwRXVZZVhUZmpuMWI1c3liQ2FoUk1xc2VoREdOZ0ZJRFYyd010OFpzcXBfTTNPdjBfcFJTSURGTVRoS3o0d3draXJyakI5aEl4dU4wUWw4TWxfM0MybkNDY1BTbGt6elVSNXpI?oc=5"
+    },
+    {
+     "candidat_id": "cand_24",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "ANASSE KAZIB à MARSEILLE, pour porter une candidature OUVRIÈRE et RÉVOLUTIONNAIRE en 2027 !",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Revolution Permanente",
+     "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNNk80MzVPSWVxWU9xYm56UTRXODBoLV9iV2xjeG1EckRhbTJwck9rWVYxWmpuc3RfV3BHb1M4UExSZkpiLWlrd1RabTdsMWZrbDBYVGtISlJacEpJNTZkbnVZdnZRbzV5Ymc2bXhNSS15ME5OcENqT0lLNExBNGdkM3FPaC02YXI0aVdiRGlFeTlVc0EwY3l0WENYZC1vUHdSZ2N1RmRyaEk2UF9DbW03c3p3X1hiUjkzQW5FUjQ4N1RZd9IBygFBVV95cUxQcTlFRVlrT09jQ3NQQzdlYlVRVW5DTTk2b2REaGIzbE1MN1JDMGt3M0loRXBiNFFzcThIb0V2eU1vY3pXVFJxT21mSjdzeDV1T0s2RGpPVFpiNGRQUEw0NXBJcGVQb0k2X2kwZlRjVUQ3MXJiWkRPaXpWa2F0a0NZRkZTVmhOVW84cTNVRHRadVNYckFnYW1sRlZyRUVmcUJnV1FFNDBvbUlCQkdKZmVJZFpHSm9zS2doNmZTSWRGTm1wOVo0d3R0TmV3?oc=5"
     }
    ]
   },
@@ -12026,6 +12098,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Marianne",
      "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQMjFLOEZqbUhWaHptX3VCWUpKY0VYWFgybHlRcE1PMk5rWDQ0eXNFN21ldmlZWTBEbWZtem9KSDNPZEpsbS1hMlpQcmc2MjNaYnI3N1hENllGb1h1ellkSW56RnYxdndmX0RFY21vTWFKU3ROVjJaYmo0dER0MGw2Y2U1bW9iTkI4OWRZQTVoM0s1YVhQTUd0NDZKWWdYTGlLbnNYOUZNa2VFQndCRVNLR2JIWVhQMnhxTFA4anBCSWh3TUU2NG0xcXNmUVpJSE5wWnlkTldtdw?oc=5"
+    },
+    {
+     "candidat_id": "cand_30",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Mon Fils, Président, 1h19, Comédie De Mathias Mlekuz Avec Mathias Mlekuz, Philippe Rebbot, Manolo Mlekuz, Josef Mlekuz à Toulouse : places, billets - Cinéma L'Oustal Auterive",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "jds.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNbWNzRkY1Q2ZiQng5RnBubkVMWEczRjJObVMyWWNjOW52Wkh2V04zQXh1RXlMa2ItbjZmMmE3ajFEYjJrMjBIQktjZDlObU44WktUby1nXzR3Z2N5U1RHTy0tNXZOODloVmRKZ0dGTEp1ZXpTMnNjTTJyU29HemxOcFVhRnlyQTFNTFQzSmx1RC1pVlZfT0RydXoyVDNld0szdW54UU5rb1RJS3NiSjNyamxrSEhwbDR6SWx1THRmRnBacUc2NEd3ekVuTWxMc0tpOGdHUy1SZEZncDU0dmZ1Z0ItOVFaQkRBb0FyUl9GUmc3U05HNGVLSDhPTUs?oc=5"
     }
    ]
   },
@@ -12714,6 +12795,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "lanouvellerepublique.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxONUxuaWY2cTIwZU1CekpRdzdhNkI1c0hDT1pONnUwNEpFODlIbnJ2R1hlYlpId3A2dGtDTG9EQlAxX1JhTVVZNEY0T2c1Mk5vTFhJU2pJdzc0b2p2dHpLMkxxXzBFZnA2UVJmZllPQUptUUt3a091TzBOLUp1ZVZiTk03c0tEaUlUc2lESmFZbVJvdU9qd1JXRGR5NXVoRkoxSXFmeG4yT29VTVBnQmRGMlgtUi13bXpVN1Q2OUZ4N2pSN29iNzhRTkxYWkFrU2VKSnRPTWpDcm42YXlwOERVTFc2T2dJSkVpaXlFQ3dRRDRPbjJhbXc?oc=5"
+    },
+    {
+     "candidat_id": "cand_40",
+     "type": "Veille presse",
+     "date": "2026-09-11",
+     "titre": "Présidentielle 2027 : qui sont les candidats ? Qui pourrait se lancer dans la course ? Notre suivi en temps réel",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOOWd3eGZzV0U1eTQ4WXRQOF9HWk1KaWhqTzRVTE5fZWpEckVvb0tOWFVYSC0yYjItcjN0UGk4d0NEckpTejhwTktXSjdRWS1sRi1JOENLTEZkYUVCeWZpeHRQbnduXzFtUUo2aXdoajZ3VlptRDhTUHFPMGUtMk9xNmRkeGpwalhZRHQ3MmRMNXdNU01CWHhyV2EyVk5OcGxfYVRkNFhGaFZfYUgzaDFFVnNLWUtLVF9MSjE2dEN2QUxfN0xYc3JyUERLOUFWQWU0Z0FVYlpTMHlERklnT1pTdEl6ZVpaci12dGJZSERONHBtbWt3b3VYRll0a0VfYW5FWk9haTVYQjhYSUpONlpKNHdB?oc=5"
     }
    ]
   },
@@ -12791,6 +12881,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQYjdHMDBFUEtRUW50NTJjMmpRMWVSMnVCcDVFVktCcWswc2FsVFpLU1NnSTMyZEdiYlEwNnZsU3ZiTDRKQ0QyT21FMmtCU0hCV1p3TE4wYUFVTEFMOER1Y054WVdPZW9GOE9VNGtrX2x3bHRZR2plNmxsWTQ3bW1lU0pxU3psOGhlRjdzTjREZ3ViNXJLTElfc2Z0OXFoVHdMa3NfdU1SeWlOUXRtTUhFZFVxUWVSSWswT0hBT3NtcHYzZWNFN2NaV2dISHU3Q2pHZU90cWduM1JOYjBaYVpJN0R6QXMwMUE?oc=5"
+    },
+    {
+     "candidat_id": "cand_41",
+     "type": "Veille presse",
+     "date": "2016-02-19",
+     "titre": "Le colibri",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "www.society.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE54TUNBdVlvWGdtdldtd0Z6dTNhZ3hsSzdIalFiUEp0TGk0aktkTHlNdFlDUmRBaWVBQk1KX0dNQTlpMFBnMzltc3RuSTVSU0RWaVNhcmUyTEQ3SzQtOHNyVFdNRGh4R1k1?oc=5"
     }
    ]
   }
