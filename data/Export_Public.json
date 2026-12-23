@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-22T19:27:53.616Z",
-  "derniere_mise_a_jour": "2026-12-22"
+  "generated_at": "2026-12-23T00:34:03.463Z",
+  "derniere_mise_a_jour": "2026-12-23"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-22 18:28",
+   "Valeur": "2026-12-23 00:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1065,6 +1065,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "CNews",
      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQVHpnemZYMTE4ZjZ2aURWTHVZaGZJanZnanp6NVFULTNHb0xndEcxY0hvWTF2Q19GT1JSc001WGZRNzVjVko4SzViTThCeTI4YzlfUGJybW5RRVlybmsyWnVxWHlDWUNIWHEyMGhQYVlKVjg4SXZnclNfRVFjTEVyNU8xNVp0bE5wZndJY3hGUUtkaThTUU1tRjNVNWplazViMWE3ZURnMV9fc01MeHU3SmV6eF9rRmY5?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "SONDAGE Présidentielle 2027 : Le Pen, Mélenchon, Lisnard, Glucksmann… qui monte, qui baisse ? La courbe qui résume les dernières évolutions",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPSVFYc2loS1NjUUdfWUtSSENsSGNiUVRKdEhSTEJySXpXcXhyaHZsU09SaU5YcnZ3UHpMcldLSTM3X3pxRzRhSy13dWdWNHZBdXVIRlR1VUt3Y1lOOVNpZXR6RlV6RG8wNnR6R3RiSVBsUk5BYWhmSWR6TExiT0NZaFFleXpHT0tVMVN0NjJKTTJ1elVQV3hrX0pkMllWZ1ZyeUlfUmlfV2c3bTlVVHlzU3FIZUZWcTBKc1lmcXB3YzhHT0VpdmN1RnJNS2FuNGdwSjdMVUN4RFd2bE1iWkd1YjU0dUJXRm9NaXU5bHI3dDBTcVA3NjRSSG5FWU9OWDAzNWgtcDN4SVljMlk?oc=5"
     }
    ]
   },
@@ -1779,6 +1788,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Ouest",
      "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQSkdTdlBPeW9LUm82Q1hWTHhHMVhwMEVMRUNuUlo2ck5iSVljdHlrUmdDU0lmTXlhaHVRdG51MXVkM0JKaW15TVk0TS03SVBHbG5hRkN6R005QlJTRGc0YjFBY0M4YnBrT1ZQTjlWRmU5MWtiWEIwMnVQUHJGbUhKWDItMlN3YkV1VDAteVJDNGdtYXZlQk8zMmNrOGMxSDc0cTl1aVJVYjZCSlhKTVZxblJEWGZkVlNnbXRWZDJ2aHNlSTVzN3diNw?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : \"Nous lui demanderons de s'en aller\", Jean-Luc Mélenchon veut pousser le gouverneur de la Banque de France vers la sortie s'il est élu",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNbUlpRFROVTg2Z2FqQ2ZDQUREb20yNENnNE1hbGpLbngxR2taT3kyS3EzVVFabzFVUkJrcjFOeVJpTzN0Y0tMb1pTSmJoU2YwUDZoX0N0Wm5BZjRxZ3htMmhuUHNJeUptanE0bWtxeDBSc05xTWpmb0lPV2dhVVNOamk1OW03cm9id2J6MHVLS04yZjAzYlNRLVZYdzdqVlpTMWdYMFlnYTRTWXlEMnhSTExEZXNIWFNiNFR5c2tVdFFWS25LUjdXSkkwcFB1M2REcXJpTDNMQXQ0Qm9IZER4dFZKWE1HMlJ1bUFxTUhZbEhiX3lFUW5NVkxHRmhHT3VEQzFjNlF0M3k0MzlvRllwbzNwVnBpZDUxdkQ4UW80dTRQaU4w?oc=5"
     }
    ]
   },
@@ -3890,6 +3908,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOMWZBV3V3NnBtNnZWVlprRUNYSGJSOXExbVUzZ0lmWFdKNlJud1Fxb1hOdGFPOHhaenNZYXdHQjNtQkJvQUJMdnQyV01FWk9zWl9zZjJxZnVVTXNzdjJvTTVIcW1GWTVDeXBvZUlUTXRlTURWZmpuYmZsNzJUVFVKc2VWWDJuaEkzOEN6ZXluZEQ1YnJsbkJ6SmJncDVRV2JJSDA3MlBNbV9CUHRVMm5CQTBjOGMwR214eHJTTzBfX1V0bXJGbFZuRWl5X3k?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : David Lisnard est cousin avec la femme de cet ancien James Bond",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOU2Znd2s3YWo4U0xKUHRZMFVGOU81ZFd5cy1HdlNNcmIyNUcwaE9wenVINUEwVmhfOU5JdmdLSnctUG5WQjg4QmwxUllDN0hkSVJBVVVrdnBWMEZyX0FhdWV0STdIN2lHcXhCMzhEOUtXQVRYZG84QWo4M0VZSFVVdFZsTml2XzJvSnFCSkZ1bUJaNGRTYTZwYzVEcklnS29TbFYwNmw4Wl9CSlZfc1JXZV9jSXNCd1RQ?oc=5"
     }
    ]
   },
@@ -11600,6 +11627,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Revolution Permanente",
      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQWW9TQ3NDN29INGZrdnFvQV8zRFhhMnd0TnpYeWFMSVhwZmFnTVlHYlFlNUhkSU1fZnlzSk9yS1Y5VDlOVzl2YUswUS1zb19MbFV1SFNoZEpzYnhBX0hua2lYMXA2WWVfUnNlTmdkcXVkODJON1VIWWlycHlWTWhhZC1pZ2hPM2RRVDdiOVlLOWJRRVEyNURvSkxSenNpalplcl9tLVFzZFJUNGcwMFhqWThxT2JlUdIBvgFBVV95cUxONnhwY0c0bzlYaHBKNEZjbDRJSW96VVc4X2xUNjRRQjhrNkZLaFBhbVhOTzRzV3hmbE5ORVhZcEVwajV1RkRuNWZ6UWtqMC1pOHZoQ0Q1QkZDM3lMREFyWDVycTBuTXRveDhkd2xRQmNucUstV2YwazR2Um96akhpRHJVU1hYV1FmUW5qTkVPNkNJMzRNU0lmTG5rOVZRTXREOTJnNzdkV1I3VG1JV3UyNGlpS2ZOME40Y1dmaHBn?oc=5"
+    },
+    {
+     "candidat_id": "cand_24",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Rejoins les COMITÉS ANASSE 2027 pour faire entrer LA LUTTE DES CLASSES dans la PRÉSIDENTIELLE !",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Revolution Permanente",
+     "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd1FldlJ0ZDR2ckpWUDN0YzV0QmdRTEl5YjFQeklWYTk4R0taY0dtVjZSa05KUnJQcHd2eTg3OE5mN2ZqYl93T1gtZkVjUExCcncxYXdOMHZEQmRpdjBkYmJXbkhKbUV3a1Q5TnNaT0c2V2RiMW5qN1hDYksxZm1MVHlhZEJpZXJzZ1lqVUVaODZqdFBZSG80eVIzLWhMSlJRZEhfdEkwMG5zV29TeVl5M2JoVUVILVFwU2NrS1NuZ0hrbmk3MWxON9IB0AFBVV95cUxQYnVVTjBoY21NSk9yV01XbFFpeGNqR2VQWXhqQTNTX0tJdUprbWo3NkZCdVFMWGZ6WHltX0dIdkM3VzZZcXdOWHYxZW5tOFpGcTBvVUdsZDFObDVKcHdhYnFZalIzdTJCZDNIblgwN2preXA3clp4YnVBN3gtQjdHb3N1eUFJMlRGRVNiM2M5UWJiYzJ2bW1jUVNPRjNCa05DMElNWEpkRzh6V1Zjd1hGcDVPbWRLYXdTVXZEYmtLUjVBdEhZZmN1dWtqaGdnTW5h?oc=5"
     }
    ]
   },
