@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-23T00:34:03.463Z",
+  "generated_at": "2026-12-23T07:22:03.589Z",
   "derniere_mise_a_jour": "2026-12-23"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-23 00:28",
+   "Valeur": "2026-12-23 06:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -2516,6 +2516,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPYkVnM3JFV3VnQ0hOYlFiWnk5bHpMR1M2MDljODBnbEhOT0Q5OC1BeFNGUElBcW9DanZ4dTVBNmluaGU1d25odGNxWnNjNFBpNUxzdnJjbGE1cUtrekxVcVdoR2RMcTRBMXVScnZoMV9vdDNrWng5V2VIOGp4cTBhN1VqdDRHdXdkV2wtOEtlQ1BGS3dKMHlSdnRYRXlaSGtUblJUMjZidWpJaXNGZTFpOGNURFlfb3FLcW5EcHNuY01QTGJsVnJIMlVqd0ZGZ1RZeTBvWEhWZ2N1bXhZR1E1djh1U0tYanJnbTA0ZTlLcFpRTkdaaG9jd2d4WUVXWkRRc3NUeHpoMWVUZW1aaEsycHlZMW00YWc?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "Edouard Philippe paye-t-il sa campagne présidentielle « à la papa » ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcW1fU0N6UnlxZmU1cm41Smpzc1dPLTd6Zko1MElKZzNLUHdoWjc4OVBVZ0N2dFRfYmdzYnR6S0V3Q19qZGdUTXlUa3l4SjJCN1dkUGg3NEY1dGxBaUV0LWdRczZQM3RTMUhUdlpucVNFOFBWbVhVUGhxT0o1dDg3RUVMWEEyVjFzNGk1aENQN1VZTFRvS2lmSHZfSmx4M29CeEk5U2VVdkdvc0hrTmZIQlZCaWVmNXdqMHJfZ1g3dGhmcXlySGc?oc=5"
     }
    ]
   },
