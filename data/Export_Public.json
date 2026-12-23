@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-23T07:22:03.589Z",
+  "generated_at": "2026-12-23T15:51:43.919Z",
   "derniere_mise_a_jour": "2026-12-23"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-23 06:28",
+   "Valeur": "2026-12-23 15:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1074,6 +1074,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
      "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPSVFYc2loS1NjUUdfWUtSSENsSGNiUVRKdEhSTEJySXpXcXhyaHZsU09SaU5YcnZ3UHpMcldLSTM3X3pxRzRhSy13dWdWNHZBdXVIRlR1VUt3Y1lOOVNpZXR6RlV6RG8wNnR6R3RiSVBsUk5BYWhmSWR6TExiT0NZaFFleXpHT0tVMVN0NjJKTTJ1elVQV3hrX0pkMllWZ1ZyeUlfUmlfV2c3bTlVVHlzU3FIZUZWcTBKc1lmcXB3YzhHT0VpdmN1RnJNS2FuNGdwSjdMVUN4RFd2bE1iWkd1YjU0dUJXRm9NaXU5bHI3dDBTcVA3NjRSSG5FWU9OWDAzNWgtcDN4SVljMlk?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : Marine Le Pen pourrait renoncer à son pourvoi en cassation… pourquoi elle aurait stratégiquement intérêt à reconnaître sa culpabilité",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPZzNMcjRZbUZhaGNmT19jc2JrYWw2YkVWM1drTWtEVU1FZG1abl9pTzZBcTFSUDNiU3RaVTdkS1BCczc3QVdybzBNYWUyMjM1M3FUNTJkZGNHaC1hd3owZWNsb2k2Q0xZTmJ5SW9OaGptcUIwV1FMY3dWTE1uU01icjI2aHZ1MGRUU2V2MG04aURVU0VIbTFqZEhmWmFfUXlVeWRHd3N5WXp6QjZxdlJuczNJQVpRc1FKSGF0T3JTT2I0a1JzaWtvbEhmSzRnSXRyMmNlcnJxX05fRFNYd205eVRKVFV5c3dfanZ6S2FSeTR4ekptUEt0YmtqRlNqRXVUQU02bU1TaW9Rb2pFaVhLblpJTjZRakNU?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Marine Le Pen : les trois raisons pour lesquelles la favorite peut encore perdre",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Point",
+     "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSzBacllTUHJadmZBWGJIRm5GNk5oWFRMQk1UMTI1Z0hBenE3V1NpMWFOVG43RVhNc2hsT21CR1ZXby01VTdZLTdSSjJDWVB5eVk0VHZVSE5oZmkzRkt2NzAzcE80V2c5N2VadXk4ZDVPX0RYQW1VUzBlWDZWZzFMcnhoa3E0SDNydmFzWlZXLWxFUFpvWWdRcEFQWDNVSlozbS1YdXhsRi1WdXpaejRfNVJR?oc=5"
     }
    ]
   },
@@ -2525,6 +2543,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
      "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcW1fU0N6UnlxZmU1cm41Smpzc1dPLTd6Zko1MElKZzNLUHdoWjc4OVBVZ0N2dFRfYmdzYnR6S0V3Q19qZGdUTXlUa3l4SjJCN1dkUGg3NEY1dGxBaUV0LWdRczZQM3RTMUhUdlpucVNFOFBWbVhVUGhxT0o1dDg3RUVMWEEyVjFzNGk1aENQN1VZTFRvS2lmSHZfSmx4M29CeEk5U2VVdkdvc0hrTmZIQlZCaWVmNXdqMHJfZ1g3dGhmcXlySGc?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "REPLAY. Présidentielle 2027 : après avoir quitté les Ecologistes, Amine Kessaci annonce son soutien à Raphaël Glucksmann",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNOER5eURrUVhWeWprM0J2UFMzU01VWHFPSnhKYWdPZ0lldnI1YVB2NENBeTUtRUIyNVpjdU5oNGhyS2h1MmdXeFZURzhLUlNjRFJVMjZHT0FoMmxzcjM5MWl6T0xETlFMREVWS0I1NXIyTTJ3UThGcHBwaVFpOWlWNDNXeDltc3RCd2RDNzI5UGx2UlpkQXNxSmFYRktjRkxVTTZnLV8xdTdaeEhtSDhXVFhhTThKTEdVbXFyb2VyMmt5MXRod3Ywc3FXaTQtRU41eGp2d29tZllVaHBfUEVUOERMNTUzanlncjRzYnhPYUtjY3J6WEVnSg?oc=5"
     }
    ]
   },
@@ -3217,6 +3244,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPSzJJTG1GTEd2RlFqejVVbFMyWGNubmhQZ2JQc25INmxWbFd4Tm9takNGR1M0dXJ6ZV9fYzdSLTM2RGJnU1lMTWxySUVTdGxqR2M4R0VneHJUaE9acnJPSnRhZFhpZFEyUnNORE9NdXlmNUtFTzR2TVFpc2d3eHlqcEd3a19vTGRFYnNKeUExRHNyUTVLNTJseGxCQUg5YWs4M2lKOGhpbkhTMHpsdE5rS1dqOF91eFR4LVVFei1ET1RYS0txOVZKUkx2dzM3akd5MEJ3MkU1SVRsdnprMGoyYVFYMkhjdUFwaWxwUTJQQjZoS0hjdTZ1TmhEVWpUZllaRTVVWkdYMGRDMmlxWUVoaUViVmVrVlhPaVV2MWdiSXA?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : opposé à l'accord avec LFI, Amine Kessaci quitte les Écologistes pour Raphaël Glucksmann",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "TF1 Info",
+     "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPZFJCWktKR2tHZ3Nua05hRmlSUkJ3aWhtYlNCTlYwcXBNMmw4SThpXzgtQ09qejdvandqdU9lZnRLd2NEQ0loX3FldF85b05TSFBZT1dYdUVpdVpDUGpSMk44cGZwMWtyMDZSVnlKY1ZKYUNSbW16emI0VFpSY1EtYmxVSnpFdGVsTnkteUswNGxLXzdhZUVUNjQwbXhaVGo0SThPcWZNajlkaHhJcTVYcXVDeEZHQ3BiOEVwbTVqQWJQWWN2dVBUUm10UGtweEJCNzR0WHd6ZmhhS3JvQ2JyVjNmUzlBS0l1dk5TSmtsNWN6TkF6MXFudGV3bWM0aGkwMEM4YXlocHl1Zw?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : Amine Kessaci soutient Raphaël Glucksmann ; Bruno Le Maire « pas candidat »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "La Croix",
+     "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaXZOcTZIRUNEbVNqSnRjNEFMem5VLUJ6YTdrVDZNNjZ6cEtWdXF1T0JfZTNvckJMVkY4bGgtcW5TdHBFc2ZQbVZyTkJ4ZXdEYVR3VWlJZWNiajZIQmZDcENaSE9fMG1pX2pENFFXRnFVaURtREl2Um9ReFRCQWFRaHUxamxwZnBMNElFZ29UNUdaNGcxcXFUUE9VRDBWcE1wY3BwZm5fbEJjekVIbkVIVmVEVHI5b0JaZ2Q5RmJLOGNYS2Zn?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Après avoir claqué la porte des Écologistes, Kessaci rejoint Glucksmann",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNdEgtMlBvanRRM3FMRTdnNEU2SV95VEVWMDFCQ25DaHVjaE9OQmZhWnpfUElodmpocURZZnZtQmk0a2tEdFRoWUhoSEkycmJlY2R3ZS1jTGJFRHdKdUluQmJrNk5QUG1RMnI3TmxoMHZER2lEcjJ3STlzdGdybzBXUjdwUlhsTGtxMy14U09ab2tNVW1xeUpKOTJSclhfMktZbXpvWGtha3g5eFJwVEo3b2ltaldYQzhoYkpDSXcybTF0WExHajgxVkhWVm1vRDFSQVB6RktxM1R2c2FHOHUzaWdWMA?oc=5"
     }
    ]
   },
@@ -3926,6 +3980,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "CNews",
      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOU2Znd2s3YWo4U0xKUHRZMFVGOU81ZFd5cy1HdlNNcmIyNUcwaE9wenVINUEwVmhfOU5JdmdLSnctUG5WQjg4QmwxUllDN0hkSVJBVVVrdnBWMEZyX0FhdWV0STdIN2lHcXhCMzhEOUtXQVRYZG84QWo4M0VZSFVVdFZsTml2XzJvSnFCSkZ1bUJaNGRTYTZwYzVEcklnS29TbFYwNmw4Wl9CSlZfc1JXZV9jSXNCd1RQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "EN DIRECT - Présidentielle 2027 : David Lisnard fustige «ceux qui perdent leur temps à émettre des réserves sur son projet»",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQOXlSZWJrVTJoZlp6b1lsYWRjYm12UGcyWERGZy05QXNqUWVwNl9iYzFkb0NidC12V0c1T1hXdnhhYnN2SmlHdHAyMFE5T0NOdUEydWlka09uckpQUlJYdTF2dWFWOHdqTHozLWVTeDJTbVJMUkxPN0ItVjNBTkljQzBQSTVQX2MzY2ZfejVFRU94Zzh0cm5lcmM0aTRoTklVWFlyaWIxZC1qS2tmbE1udVVFbzJkY2NNdUVVcTlCTHE2NmtobFo4QnRGRzAwS21OUzVsbmRoTk5pYzJMWklnUl9reUdNOTBnZVRWME9BYXBrd2V0bkhMVGdwSFNqWnZ6aGZKbVp0QQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : David Lisnard dénonce «ceux qui, désormais regardent vers moi et perdent leur temps à émettre des réserves»",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOU1FDRFh4T29ob3Z5bGwwNXBSS25jRDgzcFcxTWE2Yk42Z2txZU9LdEZtbU1wamhOSW5vSm5fNlFLOGtkOTREY2tlOHp2NkQzYVJ6cFB5cUhUUDlxcHoyc0J2Vy1kTEI4THdocUMwSWgxSWRrRG1tNjhITHpzOHppaS0wVU00cUhLYlprc2ZJOTRfVzhzWnRFVzliaFpuMkVsNFpsUFUxSTFEbW9xY2czNTRwSFZycUdNMlJhVjBuRW5oOUhwSmlJMEVxZ2E5cmtSZUVqMmhtekpiRjNnbmJmNW8xM2ZYa2N0MHMzcU9hYWswcWhxeE1wbmFBM2dDek03d0ttZUdvZWYxVTU2SHBNbQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-20",
+     "titre": "SONDAGE Présidentielle 2027 : David Lisnard et Raphaël Glucksmann continuent de faire leur chemin dans le cœur des Français, selon cette dernière étude",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQS19oVDdheWxYRkk3akY0WVdFbjhCeGx5NEg4VFBQMzRucnFVUEY1SkE2b0F1T0JpdEdZRzVMM3d2bFVHbk9kUk1SVEpyd21wOUJvaGRuSTZkdG43N005c1FNbFBsSDBRc05NczZYTGdtRmNJV05maHVjUFJrMGowRzl0U2tXeC1FSTUySjV2N1FQQ2tqcjI5OTV6UTRUNXQ4UnFNLWc0S2pTTGZ1T2ZoR3E0NGpKcDlmdk05MGI2MVd5bG92V1NrcEpiWERMdkZTX0xiY3lSMjdzZENfckhhY19CY21XNnJOeDdEM0dTNFhOY190a2pCZlFLOTNTMzhyZlF5Vy1YeVpVZlNfelpLWXpjWGRaVzdTa2h5by0tV3UyYWhD?oc=5"
     }
    ]
   },
@@ -5666,6 +5747,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "l'Opinion",
      "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcDBhb2lVdVFvQWdqZTlBTnMtajh3VmtWTXA2TVR4eFlhN2VjdWxFdXdXV0kzTlo2T1Z5T0p6U0ktNGZCb2hxZ1c3QXViX1ZveGlqYUt4bGJHSHlsbU9yc0lXY0hLNmtrNlBuYXFBSExlYm96QTN5WDB5UU9kcDIwaWtXcU1YMnBLVHdFN0lJWmdWTXJtVE5Ebk12ZTVqQnhmbzQxWjhqbnZkdmtmc0gw?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Qui est Éric Zemmour, candidat de Reconquête à la présidentielle 2027 ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Stéphane Larue News",
+     "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWGlQajlXbjBSVHVMX2h2NE54WW1TMXp5LTAxejQyUWFmQkc3UFE1Y1ZBOWRLTTRQUmpsY21heE54YXV1czVQNmhSd1l4RWhQckY3N04td1E0czBBdVEyTEFDa1ZneHhoT3BsblBibjNUQ0xvVzJtd0hOWEhIR3dYQ2VnZERXd1BSSWhkZUFvTjdYSkNWOThCOGg2bw?oc=5"
     }
    ]
   },
@@ -6214,6 +6304,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
      "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPMVo1RnF5ZncySXlyem1lNlhTX3hUcnpiSzNUcHI5Q0kwMXJqczZWaVVLcW82ZjQ1aXplUmk4U2Y0RFpMNkEyNUhVRWl6RklmSkUxa3hxb0IzSV9XZG1FZEdlU1pEUTR3NzNlbHlQWW84My1telV4U2E2WEQtN0RueFpsa3R6RkhIQ0pmMC1mWVlIMnhLbXU5Wm1ZUzZEdjd4bzNYdmlUa1NGZ1QzMktNZ2J5WGxjQnBVbXFjSnE4S0J5RmJfeDBVcEpQb2t5LVNFN2Eyby04Zl92eHQ3TEwzR29zNHF2ZlROQnFaZHRrX2tJTG4xYVJIUFdpUDlSOEUySHJ2QXdyM0NXYjItRmZuUnRIWlpka3M?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Qui est Fabien Roussel, candidat du PCF à la présidentielle 2027 ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Stéphane Larue News",
+     "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMHZJaVpYLXFxZGxBTWc2UUNXcnd2NnN4S3BjcnlSTWpEM3NIWkRpSzdlMzhjN2d6UER0QnJocjA3aWI4Y1ItbGY5NkhTS1ZHdmFweVJHdHhLSnJSRm5zZEJ4Y19JbnVlVURoN1RsRXJJcy1WZDBWazYyMzk5RS10NEI0WGQ4V0JjaDF0dDdrX2hWWEhS?oc=5"
     }
    ]
   },
@@ -6761,6 +6860,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMHVBWm9qbjhyRHZiNVZTalBIVG5lU29sOVpVdElBT3F4WC0xUlNvbHdZV2lmZkQ2dG1od0RQUTl2eFExYjBrTnFZT1M5XzFlVWtucE53cjFzYkZhaDRBbVZBSFZSNGJudlZFMVU1cktpd09tc1ZUeTFGSHNXdkk3WmhlLUxoRERPX2o0blgwOFNtSnFJaEtCNUNaaWJkSmNQeEE?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-01",
+     "titre": "Présidentielle 2027: pour Dominique de Villepin, David Lisnard n’a \"aucune chance d'arriver au pouvoir\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "LCP-Assemblée nationale",
+     "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdmN0UlhTcEFvS0RjWHY1WVUtc2dkcm5VcTVPNUtjZjRkVGJiRHhJdG03Yk1QR2VaM0p6X2ZFa21haW1hdW1ObnFtVWQ4OC1mVXB0dlJIWFd1TGxmcHliWlJEcFh6WTVVVUN0ZmF4SUI4VHVLQWJnWUdVZ1FxOE9ud1lxdmUyWnljcXlGTHVSc1RkeHNjbXZORDBVckc1cUxLQTZjOXVLemZSMk9ucXhsWTdZWXM?oc=5"
     }
    ]
   },
@@ -7283,6 +7391,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxPc0s4cGJOMjlLOThRSllrc3otQ1JTVXNiMTJ3M1hWWnpyRlVUMlNSd3Z1UkF4V2JBcmRfQWdIaUZVWjhET2xoNDFKTTFtcEYzcXpDUkJhd0E5bDNidG85am5tTEJkdnczZU5yY0U2ZklBN1BOckYyRDd5OWxhQTQyelYtMHRnalRlbkVGeU41cFBGVFFrQTRGMkFpemhSa2MwMUJETlo5VmdyUTdoeGJTZ3ViWkkwUTdkV1g3TG1pMS1SQ3U2c005cWJBZ201SmdFZEdKTS1QS1MxNVU4T1ZrcE9qZFpxU0J2ckFJSm9RbE1FTGlsNV9jVE5LdzVad0c1VmlMb2RwS1BFMmxaMmg2Y0hxMFpsRmJmRkJrbXJyWHNXWXZIVWRUTEViamE3dDRNMXFEQw?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-03",
+     "titre": "Présidentielle 2027 : les sociétés de Teddy Riner condamnées pour impayés à hauteur de 100 000 euros",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOOE4waEdjNmtpeFIzTy1vZXdyaGthU1NMdnRHQ01RdHRFR0gzVDRLeE5jTlJkU1FQT1dDUEhxUmlqV2VJclo5U29MZXdsdWU5bzBpUXRDMlBzSjZnTWlpVWplTGNKZk5GTXAyZmoxcEhMeVVlQzdTa0I5Z1JTeXdNeWNCb2dhUkdXYi11enpZcTNJRjlOQ3dsbldaSVJZaFlKNnRYZXdqQThjQW55dThUdUN1M0txVHpVZ3hGekV3QW8tRlVIU0Z6VnFURS1FQXJfWGRyQ2JDeTl1YUM5VmV4RTRCRXotSmM3X0psYTdPQU4yNTZvcS0wTnZQZl9sREE2a1NLOGxYMTdPdDFXV0E?oc=5"
     }
    ]
   },
@@ -10120,6 +10237,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQR1lHNDd4YzRISVd0UWJiLTBjZk9vZk5nUklpX3ctRzVvOTg2Z3VtTkd1dzVNNkt1SHpYWG5qZnZfa0d1LWlCc0kxTXNoWWV5cGFSUUI4aTFfWWVONy12eUxsVXBIUDlPVXZjOUdyZFhBVS0zRGpkd3pMVEQ5bWwtVW5NTXRvV1VOQWNIU3dwWnJDNU1BRVpnVUZUTnFTWWFObElzU29YTnhOa0NoR0xPNWdCZkRIX0dRVHlEemh5Z2VPaHFYUEs3WmhtbkFTdFhQOF9oU3JtUXExdU4wWEV6Ty1kSWFfOTB6VzY4U2pXZHU1U1drOTl5MGlXRklYUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "Présidentielle 2027 : un comité de soutien à la candidature de Natacha Polony dans la Vienne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "lanouvellerepublique.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQQ2YwWmJORU9YbjROWlZEbWJYT0F3a0JRRmxHLV9oSjVSc1ktdzZaYWQ3R0U1a200MDBET0F2dEp6aVNpOWl0SWVGYTVtTG4yTkl0YnJCQ0FwNDJicWdSRkVCUlE0RXB5ekJxWUdmRmdyT0tjZUFMZ01rN1NPMGF3S1MxcmRDQmR3ZTZ2WmVjZTNzSlBGLTRHOHloa0c2TEJQUzBRTHpYYVMxMXEyaXVXaDcxTVA1ZmFSb3dLd1l2VUVaaWhaQVIxS2psazlsYlN0VlVIaVVKYlFFU0NmUTFNalY5WkRodw?oc=5"
     }
    ]
   },
@@ -11356,6 +11482,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Echo des Tribunes",
      "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQX3hQYjlKdUpGelBJZmxBRF9tRHJacXduZkY3dDF2azVDYXlmdFI5R3dlbk4weXNPTVZNQWJZNVpkMFZ2RXBrdkVWWk04Y2ZPNkY5bVB5QXVtNWxzMXlrU0F3RWx6LXNaUDdTUE82S0o4V0dSNnA2RjhreElCV0pvelNUNm9WRzFSSnhGU1o4WmZqbEtHOVdIX0VnejZkWEk5eTBVaXFwa3o1U3ZfYmtDUUtUdFRPSm5MekYxc3pvRUk2bXdiZmtNMFp4VFEyT0hMb1FkR1pDcVVZdXlweEFR?oc=5"
+    },
+    {
+     "candidat_id": "cand_22",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : en plein tour de France, Olivier Becht assure avoir entre « 200 et 250 » promesses de parrainages",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOaExDaUhRaU9ZXzNYTTRDRFA2d3lhdnA0Mk1sakJhV3RON01sVGdNeTB2YzNPTnJweWZMT2JQbl9sVjNfczBMdHlJWTNaeXZPcVY2akZhZ2FGdEpyYUpwcGQ4RkQ1TEJlWnFkbTFXZWhQSkNHVXpicUVwX0pEcmZzS2htQ05HbHpLYmlLd1dFOEVId2IxZHliUUNVRy1sbEJCSDBKWW9ZTzBmMkk0akNpUE9wbFpYdEF1ckZLMHRMWjVmbmhJZTl4TnRLTTA1dkJmUnEzLXB4dTJpdjN3elkwS3pIM28yTF9PbmFLWHJXd2NpTzVWeURkOU53Zy1hYUM1VkY2OGlMTTYxMHRZY3pyanlMejN4bkhGMnZBT2UwWUNvS2NVQ0JXWklUREpfdw?oc=5"
     }
    ]
   },
@@ -12889,6 +13024,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La Provence",
      "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQcDEzWDNqd1VjSlBqUmFCc2Z3ZW5qaFRRQkF6V2dQVVJkZFFUSzJZVW5HYnJTeXhPTk9EM2RCeWlFUk5kellnc29BNW5BWUFwZ3RYbkY4Qk5vSk5KcDdHZmVEck1YUEpxdVBWWE5CMzlzOHhuNkNpdnFZUWJvTm5Sc0JnMTJ5dEtIbkN0dzRDWjAxQjBLckwwdTFtTkdaNXljOWhZUUhOVTlmOGh4RTFvTV83VnJxd1dHXzlWQmVhLVFFcWE0Z25fSTJFeTBkS3dJS0IxeWZYSTRGd1FXcWloTjRDT2hKM0VrQU40ZExsVkIyZFdPeHc?oc=5"
+    },
+    {
+     "candidat_id": "cand_39",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "\"On n'a pas encore déterminé qui sera sur le bulletin\" : cinq candidats à la présidentielle unissent leurs forces pour décrocher les 500 parrainages",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RTL",
+     "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPWFlQVUtjMnk1NW5DcTVVUnRVM0JvRjFHSjBOUHZHbjQxZHd1VGF5RURnOFBfdVFHTkdzUXFKbGUweFB4UXBFbDMzZlFEV3Ftbi1SWkNfbGY3TkdOUEV1Tngwd0E0alVDVGJ1LXRtTmxWT1k5aXVyOVNXenpkRnhMU1dUN0VIcG93YlRYdFhVU2REYndFSzJlc2JHYzRfM2VuSmpXOG96c09Dc3dZQndPV2VQTHZJUkpXQzdvd0NNa2VZQld6aUxjUjRFTjA0ZVNpY3I5eVFSLS1vVTN1LU5BaWhtTEtTT0hySkp5anVCZ01UdlVsWFZKbWRQNVVwZ1k4UVk1aEJ2YW1ZWDlQY1RSZzRmRDI0YklC?oc=5"
     }
    ]
   },
