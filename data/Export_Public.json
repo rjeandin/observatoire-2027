@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-23T15:51:43.919Z",
+  "generated_at": "2026-12-23T21:23:43.072Z",
   "derniere_mise_a_jour": "2026-12-23"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-23 15:28",
+   "Valeur": "2026-12-23 21:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1092,6 +1092,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Point",
      "source_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSzBacllTUHJadmZBWGJIRm5GNk5oWFRMQk1UMTI1Z0hBenE3V1NpMWFOVG43RVhNc2hsT21CR1ZXby01VTdZLTdSSjJDWVB5eVk0VHZVSE5oZmkzRkt2NzAzcE80V2c5N2VadXk4ZDVPX0RYQW1VUzBlWDZWZzFMcnhoa3E0SDNydmFzWlZXLWxFUFpvWWdRcEFQWDNVSlozbS1YdXhsRi1WdXpaejRfNVJR?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : tout comprendre aux nouvelles dates de l'élection fixées aux 11 et 25 avril",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Humanité",
+     "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVE9wc2hZTnBRdjJGd0t3M3ZITWJSNXAxcExaUThrX0hjNFJYZTRjY21qY3E0b2lVYjZrSWROVDV3MWlXTndIbDV4TnZzRFlLV2pxbmJSOHd5S3pfRHVOalNqOE10SFdEU2JWV1h4VGJ0MEl0amlEVVNLZW9pTk5SaXlZSWRqQUhGcjF1c3ZtRUMwSk5vaFo5T0ZpUWlkUDZtU1ZMZWdyTGRSbjNSdDNNdDVGVFJ4aW9uNG9ZUXB3?oc=5"
     }
    ]
   },
@@ -1815,6 +1824,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNbUlpRFROVTg2Z2FqQ2ZDQUREb20yNENnNE1hbGpLbngxR2taT3kyS3EzVVFabzFVUkJrcjFOeVJpTzN0Y0tMb1pTSmJoU2YwUDZoX0N0Wm5BZjRxZ3htMmhuUHNJeUptanE0bWtxeDBSc05xTWpmb0lPV2dhVVNOamk1OW03cm9id2J6MHVLS04yZjAzYlNRLVZYdzdqVlpTMWdYMFlnYTRTWXlEMnhSTExEZXNIWFNiNFR5c2tVdFFWS25LUjdXSkkwcFB1M2REcXJpTDNMQXQ0Qm9IZER4dFZKWE1HMlJ1bUFxTUhZbEhiX3lFUW5NVkxHRmhHT3VEQzFjNlF0M3k0MzlvRllwbzNwVnBpZDUxdkQ4UW80dTRQaU4w?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Mélenchon a « déclaré la guerre aux médias », selon le patron de RSF",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTXR6dEtYd0E0elNZTkVLZVdKNFRIYzI1WnBKTnhmbk5BQWdaU0JrcDNZWTdVamtRVmxramU0Tjh5dHFqRzNVdUk4WHlmRGlVNEFrcWNtNl9jMWdQLW54VXBzVXZDQ2pZcnp4bVFQRmY3SUxTdFIzelhFeFZ0em9wRlJzQjc5a2NYSkM5UGJoQV9WWHZzVW1fTUJlRG5mZlZmeGhFRms4ODl1NHE2RmptN1dab1c4anc3TnNkdTBiZFg?oc=5"
     }
    ]
   },
@@ -2552,6 +2570,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNOER5eURrUVhWeWprM0J2UFMzU01VWHFPSnhKYWdPZ0lldnI1YVB2NENBeTUtRUIyNVpjdU5oNGhyS2h1MmdXeFZURzhLUlNjRFJVMjZHT0FoMmxzcjM5MWl6T0xETlFMREVWS0I1NXIyTTJ3UThGcHBwaVFpOWlWNDNXeDltc3RCd2RDNzI5UGx2UlpkQXNxSmFYRktjRkxVTTZnLV8xdTdaeEhtSDhXVFhhTThKTEdVbXFyb2VyMmt5MXRod3Ywc3FXaTQtRU41eGp2d29tZllVaHBfUEVUOERMNTUzanlncjRzYnhPYUtjY3J6WEVnSg?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : pour le directeur général de Reporters sans frontières, Jean-Luc Mélenchon a «déclaré la guerre aux médias",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNQjZFUkVJLUd1cW94Y3otWUo3S1E3djdNaTRKWmVEdHJfNDV4Q2dtQ1M3YUNybUpCWFV4VTFNRWJTUzlwYWk1MjVyVTNOYnBvR3Nmbmhadzk0MzdoRWNQRnJxQUhxZUR4ZTdHZHFKNHh5ckhSR2FlVVgtWl92czZBbUJLcDNjcmdoSXpIQm5MZXZUdlQwaG5xTENVQnBMdUM0TTU5U1lZX3ZBNC13YXZ3Vk1BWEVFaUVsdUx6dXpXTlR6ZEdRWWhnV0I5WlV5TjBGaDNYRTlMWGYtMGx5b0V5R1p3cFBUMkFBTVUxNFpsSDdwV2lSQ3lPQmJackF4T2xQa2E0ZFpHd2ZId3NkODRrdkVSRVpGd1kzTWEzdXBfeXZ6YTNCUm5WNFEwc3k?oc=5"
     }
    ]
   },
@@ -3271,6 +3298,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
      "source_url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNdEgtMlBvanRRM3FMRTdnNEU2SV95VEVWMDFCQ25DaHVjaE9OQmZhWnpfUElodmpocURZZnZtQmk0a2tEdFRoWUhoSEkycmJlY2R3ZS1jTGJFRHdKdUluQmJrNk5QUG1RMnI3TmxoMHZER2lEcjJ3STlzdGdybzBXUjdwUlhsTGtxMy14U09ab2tNVW1xeUpKOTJSclhfMktZbXpvWGtha3g5eFJwVEo3b2ltaldYQzhoYkpDSXcybTF0WExHajgxVkhWVm1vRDFSQVB6RktxM1R2c2FHOHUzaWdWMA?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "EN DIRECT – Présidentielle 2027 : l’élection avancée d’une semaine, Raphaël Glucksmann «prend acte», Jean-Luc Mélenchon furieux",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQM21wb2RDdUJiX280YkZsTjhFOTA1aDlkTThwMUpfU1lJQVRaUlhTM3VXdUxubjA4Vms0RnZfemZzVHNKNFdKaGtMRXFqdEwzY1NTc2hSU0czSnJlYU1VT1F5b2ZNeldkSDNvR2VLY1AtZDVIMXQtUmUzT3F6cTR1ZXVCRkt3TW94MjJDUXdzQ1JTVlBkU2gzTXQ0YS1nbzEwcXBhNktiOGNoNUR6X1B1eFR2bUtDdS1PRWpycFNWUmozckw1RkxFeEloWmFvRHgxc2FVQlJqMXl1NUdqYWNZNXZtbVNNS3ZhQ0l2d3FRc3FFOGtTN1l4WFFWQnl1bUZpYjNaZVVKdjhZQUc4ZVJWTkhCVmY1UTc4LTdMVGV3?oc=5"
     }
    ]
   },
@@ -4582,6 +4618,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
      "source_url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNRzlPNDQ4NzQyUjlhYkJERHR4a29ub3VzTFdOaWNtTjdBQUZYc1ZlTEFZSjQyeWgxSTZtcFV5OHVZVnQtaVNPckFBd1RjS01VUFR4OFZ0VlBna0dPZ01wcHlhZlhpcmhPMHpHTjRLbGtDMWJleVR5RGZQNjRfSEVaZ1R2amNUaFZXdGptUk1JclZudzh2eTJxTnFmU0tHckhyV09Odzh1eXktYnJHZTJpMko0N0dXaEp1Xy1SNXBOUzFpNkR0cFN0c2ZvdnZ0OUszdlluQkNXc0tPTDRXeWdMRGlkbFhHeDVtZ0EtUHcySGxDX2d6Uk5yTDZCaURfbDIxbEI0T2Z2QVlqMUZSVTZVSVg0cXplVk56bEtuMw?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : entre défections et hypercommunication, l’étrange campagne de Gabriel Attal",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Valeurs actuelles",
+     "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQc2RNLWl4cW1qNzMzSlJ3eUJCaVRhM3JGVzRVUlNiMjgtM3BwVFptUlUxUmZSUDdHYTQ0R2hqWndIQUdJeXhHOFdmb1phMjlVUVlod3lPcjIwMnN2WDBHREYyWUQ0NXNUVHFXei1pbFdONVBhX2thLWlRRFVZS19CMXpBb2xjR3EzZVBKaUtTZjU1azRqS1libUgweUF2OV8wNk0xTC1DU19iNWFrcW9lY1daQWxvbW9BaERLSU1fRmUzMWNzY1k5VGpwZDZwVUI4Yk80bExNVUVBcTFZNS1hX0ZR?oc=5"
     }
    ]
   },
@@ -5202,6 +5247,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "TF1 Info",
      "source_url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxNNlNkdzc1QjNoVHVyeDhPcVdDaUY4d3QzbWV3MDNCZnhjbjVpQUJCNHRPLUpYTkZ0VGVGV2dDVUowR3VyUUMza3M5Qmk4Q2EtMFlyUWZYS2Z2aUl2ckpmblJFMS01OXcycjlmRmFfZGNNSVdUbURHTUhiQTlXaDRIZnFKSzNUSlN2X2xFMzJOSExhRFB3am9BOVdxSldqN0pPMkNJLURwckxpVXVjSGFZeWgxX2Q1YXJjc3djS2NVNkVJd0dWY2podmRIeVhxZlRzcHNRWnlfcUNyV0lOV2tWYnV4T2tKUEdITFZqZzZmQWVqNkplTXJ0bzF6TkFnaGUyeWRFMHRQaWVJT0xCZ0JoLUhKcW5XZ2pIaXAydEtpdTZnQ3prMjBHQmp1bWt5TVJqWXlZZ09wanN3bkVFd0JfVExtbXMxUHY4bVF0X0ctR3Y0UQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "\"Mieux vaut tard que jamais\": Bruno Retailleau, candidat LR, salue le changement des dates de la présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPaXBwSlo1SVc5SDZxQ0tXSnpZQUZleWNVLTZtTnlDRjVOT0x1NE1LaU5yNFFEemkzRFU1SFZha3RvaUIzZy1rcjJadF9hamEyZW1KSHVSSE5EU3FTb0ZhNFVoMi1iaGJ2WmZjM09aaVZyRllLcElFbVZ2ZEJ6a1c3ZlNnV3NUNEQ2LUFfZ19QZm9pRW9VeFE5dG5EZmZRYnJ1ZjVNU3dpMHhnOUsxbERuc2hacGF3MjVkc1JMamZvUDNMT1dMUC05N0Z0dU9qWTV2YWdWMTNralFtdXZSSm9wNDJuNG1hVGh6R1ZXZGR5aFg4VUlzdGRBWnhBRDVlNFh2bUg1d2gxZVBMS3lEUURMX3FRUjZDQWhONHVLV0ZTT0M?oc=5"
     }
    ]
   },
@@ -6313,6 +6367,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Stéphane Larue News",
      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMHZJaVpYLXFxZGxBTWc2UUNXcnd2NnN4S3BjcnlSTWpEM3NIWkRpSzdlMzhjN2d6UER0QnJocjA3aWI4Y1ItbGY5NkhTS1ZHdmFweVJHdHhLSnJSRm5zZEJ4Y19JbnVlVURoN1RsRXJJcy1WZDBWazYyMzk5RS10NEI0WGQ4V0JjaDF0dDdrX2hWWEhS?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : les dates de l'élection avancées d'une semaine",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTWlsQ0F1OTd0TGd2NEJRYUJwV0VTV2ZfNDJhTHJvQ2NSWHdXQmVZMDJFelpDVUM3alpxM21peUczR3drVW1lcm1jeG16eUFlMjVXQ2RodTVuZndhaUhwejkzQmI5ZWRhcHMzTzI4Smw1eURONF8yYXpzRjNJNFZCeUp5RUhoQzY3WlY2ZVpOSV8wYzQ3N1o5SDBZc1ZLWGc?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : les dates de l’élection modifiées… voici quand auront lieu le premier et le second tour",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPV1FFQUtwOFZnWFRXX01nWlVfTFJTVENvUUF5TERvTU45Q0k3UVUzMHJ4QTJzWTdrdzdGc0t4V001dGlCMFZkMEJTWHU3ZGFIdXIwRUE5QjdOVHJjY1NaS2ZqdzVjdWRNYUx2bFVUWVViU3czVDg0VXlGd0d2N3VwbnRnS016VnpyZmRzaU1WVkVOb2s4SjBMMGtvR1RPZVFFNFJ3QjUzVEQ0LTB3bUtEMjZqQnJYNXJvbmt0bkpQWmUzSGhFZ1Z2UFFBNTM2TGlaX3JXbXM4Z0NVWGZ0S1dEMTZHeUFYaFNWd2c?oc=5"
     }
    ]
   },
@@ -10653,6 +10725,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPalo1TzVUQ0hqX01WdVQzaTRyN015cHQzbmkyYURJaGtKNUxyTmxQcnlEbzZZWjdzY0syTWp4TFJ1R2NSRTAyemdUdHpOVXJFN1hGR2tjNk9IYkpRWEVHWkJzT1Z4bVNHZmh5V0dlNC1say1Takl0LVFyemdMMG5nZEV2X050S25iSnVZdXNKb01pdw?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Qui est Delphine Batho, candidate de Génération Écologie à la présidentielle 2027 ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "stephanelarue.com",
+     "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNOGNlWnZ2dUZWaDM1T3QtZ2JNckx6a1ZjZEZuSE40Z3NjTm81dnpzZ2hSS3pUMWlhQy1pVUNsRlFLNjJxcXpyaHFNaW9mSGRQazA0elFLNUpqZjR1cl9OSEZucnJ6Z3cwaTRxcFBhZ2ktVF80Yk15cFZiSnp2bDNqTlhrQVpqd2xwbDBwUkNuSnU2dzhSMHpvdEZPLWZYWjJ2MFQwYlhDWDVaQ1k?oc=5"
     }
    ]
   },
@@ -11613,6 +11694,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Moniteur des pharmacies",
      "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQkpaRkdJd1VDMlU0RXh0U0tDbTZKVWNVaVVtekRnMHBfdl9VVmNBSFpqZGRLd2RLNzFOeXJWMXA3bnZxc0c2WTdGbjhoUFdtMHc4SHhaT1hmdGpsZmRWNjVfenVaX1dTNFVCcUJNV2g4U1liYzF6S2p1a1h6cmxmaUxNM2ozUFd1bmVrREp5STVFeEwwX3pTb2JackViVWNuSUcyYlVRTUFiWUdhSjhfaEVmdzE4UVlzcE96Q2oxNzQxSVMwYlI1VmlCS0plMUFGcWc?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "« L’homosexualité est un complot des nazis de l’OTAN » : les dérives de Sylvain Durif, le « Christ cosmique »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNU3VUOU5ZbFNTNWtSNzR3MUVfeTNpVGJ1dFZCbTU0aWEyN1JIM1ZDYk9BNW8wSDZvbUYzRjN1MEs4UHN0b204NXQ2ZUNoN3lMa2Q3cVRhckpPVzB4WHBhVW45NXRrMGp2NEg4T3hFR1h5T3hFUmlYX296ZHBNalZSOFhudV9CMlg2Ym9DVktXYlRTOVp2LWZ3MVdnMEYwdzBkczBiamVPOVVzbDlFR0xQeElZemlPMEswNUE5RkNRVGZMTWloUTF4elk5YUhlTFhjMlJqLVZLMWVTNVgtWkN6VHl4dFNBVkdKeDNIbHRKZjBTc21zTFFBakZpaUJvam1sMHc?oc=5"
     }
    ]
   },
