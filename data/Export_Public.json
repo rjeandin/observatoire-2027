@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-23T21:23:43.072Z",
-  "derniere_mise_a_jour": "2026-12-23"
+  "generated_at": "2026-12-24T02:44:34.799Z",
+  "derniere_mise_a_jour": "2026-12-24"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-23 21:28",
+   "Valeur": "2026-12-24 03:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1101,6 +1101,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Humanité",
      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVE9wc2hZTnBRdjJGd0t3M3ZITWJSNXAxcExaUThrX0hjNFJYZTRjY21qY3E0b2lVYjZrSWROVDV3MWlXTndIbDV4TnZzRFlLV2pxbmJSOHd5S3pfRHVOalNqOE10SFdEU2JWV1h4VGJ0MEl0amlEVVNLZW9pTk5SaXlZSWRqQUhGcjF1c3ZtRUMwSk5vaFo5T0ZpUWlkUDZtU1ZMZWdyTGRSbjNSdDNNdDVGVFJ4aW9uNG9ZUXB3?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : les dates du scrutin enfin dévoilées",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Point",
+     "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPX0toNVpRVFFfMThUSXNhZ0s1b3JHWEpub0RHazVvWUI1Q2c1NFhvTUE4cUZyM1JsTU9uODZaM3NVVlp6ZEt5ZV90Rjcta1hkaHpNOFhvelEtcGprbHhSdks2dnROQnJzSnNIVzk3SzZRMnFCb1pfNWNOYlhFX0RLMUJtQmI1Yy1PVnNybGdGbjVrTFplTFNuUFpMUWxwb1NOZ0pucDU3N3pIeks1VlFQNU9PYWV2empN?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Les dates de la présidentielle avancées, la perspective d’un bracelet électronique s’éloigne encore pour Marine Le Pen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "l'Opinion",
+     "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQTZZOFBpb0t1RFgzeEhseGFXR2RiWURJN2tmUk0wMnlhWlp1VkxJTkd0M3RuQVZ5VUVweFgxel9ZcFFNM0duTXJjTVFJTVdoeEpMY2lqZEZfdWo4dmlxLVJHYVhfZVZKTmtMUG9RQ0Zfa0JNckxWOWFnblJ4TU1rMjlJby1xS09RSzJkX0dVTEVxaExoMkZ0OHNBNVVXTThISWEtZm85R05IX2tEWFE?oc=5"
     }
    ]
   },
@@ -1833,6 +1851,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTXR6dEtYd0E0elNZTkVLZVdKNFRIYzI1WnBKTnhmbk5BQWdaU0JrcDNZWTdVamtRVmxramU0Tjh5dHFqRzNVdUk4WHlmRGlVNEFrcWNtNl9jMWdQLW54VXBzVXZDQ2pZcnp4bVFQRmY3SUxTdFIzelhFeFZ0em9wRlJzQjc5a2NYSkM5UGJoQV9WWHZzVW1fTUJlRG5mZlZmeGhFRms4ODl1NHE2RmptN1dab1c4anc3TnNkdTBiZFg?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : la GRS des Bouches-du-Rhône choisit de soutenir Jean-Luc Mélenchon",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "La Provence",
+     "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOOWFsNlN1aWsxeGpySnNjd000enR0cGJDVnZiakx2dnExV1pQVGtHaTA3bkJCVmpSbDRnVEpBazdMTVNMR21yWjJja0pqWEFPQlRxOFRBYmd3UHJMdlJka0RpalBNTmZmakpSR0M3eUNZS1VkOGtRd3pvdENkRXFGazktRTh0cXJaeHkzNjc4N1k5bFlGclJ0dGxvOVZmaGtqdFBvMXVXVmVoVnVjdkRfSHFrQkowbVhsa2Rua0tNMy1mQmFsSUt5d0N2dDJjUDFraGxHQ3p3MGo0TW1XN1BR?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : l’Élysée a avancé les dates du scrutin aux 11 et 25 avril, Jean-Luc Mélenchon dénonce « une situation insupportable »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxOUEdEMHlnekZHNGlJT0RZVWcxWFdTVnBsQnBqMUdPeXh2UU96b3ZrZ04tSkVHY2xnb1FnOThqQUFwV3M3TGpGdjVsd3BiNFZzVGdSZlhFYVRCMG5iemdhNDh4N2tzOGZPYnZ1VGxRSldRSlpXNzJKaVZZQWFmTS1pRXFFbm9INjI3aTVHNkdzdllTUXlodnRqckZFa0t2LVotaUMxVDljZEFjZFQyYzZ1NFJ4S1lWZUpmVi1fOThUeXVVeUFKdExnb3ZqWTQyWTdFZldfTlFESTJJd0VtdlRBNE9OQ2FQWGFfYlEyZFVoUW05LUpKMnZCc1RZWDVtc1NhaU9tVEVRdE85aWlieHpuWHQzVjQ0dTlPVU1IRXBFQVVRc3Jad09HZ0hEQXN0bmcxQXJOUU0zNDRIaklMdWZzc2NEdw?oc=5"
     }
    ]
   },
@@ -2579,6 +2615,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNQjZFUkVJLUd1cW94Y3otWUo3S1E3djdNaTRKWmVEdHJfNDV4Q2dtQ1M3YUNybUpCWFV4VTFNRWJTUzlwYWk1MjVyVTNOYnBvR3Nmbmhadzk0MzdoRWNQRnJxQUhxZUR4ZTdHZHFKNHh5ckhSR2FlVVgtWl92czZBbUJLcDNjcmdoSXpIQm5MZXZUdlQwaG5xTENVQnBMdUM0TTU5U1lZX3ZBNC13YXZ3Vk1BWEVFaUVsdUx6dXpXTlR6ZEdRWWhnV0I5WlV5TjBGaDNYRTlMWGYtMGx5b0V5R1p3cFBUMkFBTVUxNFpsSDdwV2lSQ3lPQmJackF4T2xQa2E0ZFpHd2ZId3NkODRrdkVSRVpGd1kzTWEzdXBfeXZ6YTNCUm5WNFEwc3k?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : Édouard Philippe revoit sa copie pour tenter de remonter la pente",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "La Croix",
+     "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSXBiRmVaYlN6YzBKd1JEMkprNzA5OUNNenNacjNSUW8zOWFQSWlNTjBKQVI3MUdWdUgyR0R4eV9Tb0s5MWNXb3gxb2txMnNVS29wRzI5UmFmd1FtYW05RHV6NDNGTjl0eTBBTjJWN1VkVGtvSU1Ybk5jcWxQN0RTSVRKUDk4Zlc3eDNYOVc0SG1xY2ZJSHlHRlFFYnpLVGo2Y1JseUJaQW5FV2s0SHA1TkV6T0lJU0J4VlNWem9fNXdaZXhuNDlySQ?oc=5"
     }
    ]
   },
@@ -3307,6 +3352,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQM21wb2RDdUJiX280YkZsTjhFOTA1aDlkTThwMUpfU1lJQVRaUlhTM3VXdUxubjA4Vms0RnZfemZzVHNKNFdKaGtMRXFqdEwzY1NTc2hSU0czSnJlYU1VT1F5b2ZNeldkSDNvR2VLY1AtZDVIMXQtUmUzT3F6cTR1ZXVCRkt3TW94MjJDUXdzQ1JTVlBkU2gzTXQ0YS1nbzEwcXBhNktiOGNoNUR6X1B1eFR2bUtDdS1PRWpycFNWUmozckw1RkxFeEloWmFvRHgxc2FVQlJqMXl1NUdqYWNZNXZtbVNNS3ZhQ0l2d3FRc3FFOGtTN1l4WFFWQnl1bUZpYjNaZVVKdjhZQUc4ZVJWTkhCVmY1UTc4LTdMVGV3?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : Amine Kessaci annonce son soutien à Raphaël Glucksmann et quitte Les Ecologistes",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPemZubzcybF9GM3lJbzZrZ2xGS1BYMWVXemtKc1c3aVNhc2JiTWJvMU0tUGJMZ09wTTdWeC1QSzI2UEZMS1BhellRX0JCSnlfZmgzWnc3ZFc4UzBTeE1uZG1CMXRLMDZ0NkhqZzhHek1fSEZnVmZ3Q19oVTZxZWg3MVZzQWpUNFp4NlFlMWFwYXEzWlVmdk9lcDVZMWpHTWhXYUMtbEZqNEt2b1RIb2lmaXdwcS1DTS1CMll6bmhUajJCY0ZqdTRtT1JPNnRxUUNkVzczV1dWSlNsci02LUhNeUxrMHRoZV9LMGxDRmFzdzdtWTZEVjlmclh3NlFIQmh1TXc?oc=5"
     }
    ]
   },
@@ -6385,6 +6439,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
      "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPV1FFQUtwOFZnWFRXX01nWlVfTFJTVENvUUF5TERvTU45Q0k3UVUzMHJ4QTJzWTdrdzdGc0t4V001dGlCMFZkMEJTWHU3ZGFIdXIwRUE5QjdOVHJjY1NaS2ZqdzVjdWRNYUx2bFVUWVViU3czVDg0VXlGd0d2N3VwbnRnS016VnpyZmRzaU1WVkVOb2s4SjBMMGtvR1RPZVFFNFJ3QjUzVEQ0LTB3bUtEMjZqQnJYNXJvbmt0bkpQWmUzSGhFZ1Z2UFFBNTM2TGlaX3JXbXM4Z0NVWGZ0S1dEMTZHeUFYaFNWd2c?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Présidentielle 2027 : des communistes d'Ardèche lâchent Fabien Roussel",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ici.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPNER5Smk0emItOUpwVFJYRUpVYzBvLXRXRldyMm84QS0wV1V1X2g2NmRHN1JkdEJ4amFWcmtmZ3FUVGVRblZyMjNGODVYSnc5R3RBM3ZJVWRzQTctdXRZZEdtUkEyaXA0UEVRWU9OUExQbWFaVnV0Y19McUVCMHpXYjdIOXkwNnpKbThndEljelRMdlpKZnhld1pqdHotU054WE5YX1hlWGc1RzQ?oc=5"
     }
    ]
   },
@@ -7472,6 +7535,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOOE4waEdjNmtpeFIzTy1vZXdyaGthU1NMdnRHQ01RdHRFR0gzVDRLeE5jTlJkU1FQT1dDUEhxUmlqV2VJclo5U29MZXdsdWU5bzBpUXRDMlBzSjZnTWlpVWplTGNKZk5GTXAyZmoxcEhMeVVlQzdTa0I5Z1JTeXdNeWNCb2dhUkdXYi11enpZcTNJRjlOQ3dsbldaSVJZaFlKNnRYZXdqQThjQW55dThUdUN1M0txVHpVZ3hGekV3QW8tRlVIU0Z6VnFURS1FQXJfWGRyQ2JDeTl1YUM5VmV4RTRCRXotSmM3X0psYTdPQU4yNTZvcS0wTnZQZl9sREE2a1NLOGxYMTdPdDFXV0E?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "INFO BFMTV. Teddy Riner va se rendre en Outre-mer pour faire campagne à partir de samedi",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNNnFEM0dYWlB4OG80cmE1MmdDbWxLRWROUF9mSXNOOXcweUFISmQwVWx4cjNDRGx0enVoVktuMjZoSUhHbzZ6ejlvb2NMNHU3WTFOVHhqdGlRbUZPV2NpTEtId0l1d3I2UkFwd3F4NWxFRk9kams2S01VNFVvXzNSdTlkWlFYQzNkRDg5WGI3MkZBdUJyZ1lsNGZVT0VMMGpVMjl5SjNXWDBMY05YZm9vUWQtVUJIWVVESjU4YXJ1MkJ5ZDAyVmM3X0F3anRZYy1Oam5LalJOUFdfNS1TMXJsbXpZYnpsSUd0VTFacG1EOWFVRFN4VlBsQw?oc=5"
     }
    ]
   },
@@ -9237,6 +9309,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNREdYbzRXZUhRT0NoSnpZTDVmNDRTX3E0Szc5WGtWV1Y1bWplazljZGl5VV9DUE5IOWwtZnBpamt1eGFHV1QwOEJMT2pWd2R0ZDc0d2FIRlFNTW5KX3BJN21ZMk5ZcURpZ2hhY1RZR3hMZFN6cGduT1YyN2o5akJsUTJjc0FJcXRjY181bmJLTkxENWpRWGJvaEVJSlFPZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "Edouard PHILIPPE / Nicolas DUPONT-AIGNAN : comparer les programmes - Présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVWZHWUw4VkM1RkJrNDVUVkJ0SEhRdWhIc0hxZU5mZWJzTGxqbUd6VW9hSFZzbGNCWHpTSWU4VzhWSGZPUTFXdjRyNkViMzF3SWc3OWo0d0hhMEtXZWVnWDMxMWRCRldnZkNpdzlEN1ZWb3dKTnhJZlJtT0pRdzZjN2twTFNndWZWOXBWbmdkVW1Lb2ZsZjhKamxJUWlab2pnakE?oc=5"
     }
    ]
   },
@@ -12087,6 +12168,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Marianne",
      "source_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPV0V5WWpFYVdqZldZaG1XTXJlazN4XzEwUWNiM2ZveTRMcGFJZDFJMDdoUS14cE5uaFNrNHZtUkhWbjdUS1B2Wk5KN2xRNndiTlRmajMwQ2U0SWtoYzJtZGJvcXFJYUhQd1l0VTlWSTBFeEtNbnlNb19OZnJKelk4OUlnSVhwQVJHX0U2R1Q5R1JKYnJmNDhMWWtjakIwems0S3M5ZVZn?oc=5"
+    },
+    {
+     "candidat_id": "cand_26",
+     "type": "Veille presse",
+     "date": "2026-11-30",
+     "titre": "Présidentielle 2027 : Francis Lalanne et Dieudonné annoncés en meeting à Saint-Nazaire",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "SaintNazaireNews.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNekVtVmZXbUJLa21URHBsN2thWk50VnA5clJOOHlrQ3V1bk5TdDJhc1hyc3dnU2lnT0ZqakM2VmRIaUNaT21OQS1HdzVCZDZPeXNHSVJ1WmxWTmNxVEhRYXBFOHpTUnVPblhGMl9VV0Q0SGxjVnJHWnRwb0VWNEZ3WWJacG1QeFZKNUJzVkh5YUlsYXJiREpSN1RWQ3VoUVpJSHJHU0V5V0pyY3Q5bUJyVFE4eVlHYzFwTVBORm9R?oc=5"
     }
    ]
   },
