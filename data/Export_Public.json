@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-24T17:49:55.738Z",
+  "generated_at": "2026-12-24T23:04:20.415Z",
   "derniere_mise_a_jour": "2026-12-24"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-24 18:28",
+   "Valeur": "2026-12-24 21:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -3424,6 +3424,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPemZubzcybF9GM3lJbzZrZ2xGS1BYMWVXemtKc1c3aVNhc2JiTWJvMU0tUGJMZ09wTTdWeC1QSzI2UEZMS1BhellRX0JCSnlfZmgzWnc3ZFc4UzBTeE1uZG1CMXRLMDZ0NkhqZzhHek1fSEZnVmZ3Q19oVTZxZWg3MVZzQWpUNFp4NlFlMWFwYXEzWlVmdk9lcDVZMWpHTWhXYUMtbEZqNEt2b1RIb2lmaXdwcS1DTS1CMll6bmhUajJCY0ZqdTRtT1JPNnRxUUNkVzczV1dWSlNsci02LUhNeUxrMHRoZV9LMGxDRmFzdzdtWTZEVjlmclh3NlFIQmh1TXc?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "DÉCRYPTAGE. Présidentielle 2027 : après Cazeneuve, Kessaci au soutien de Raphaël Glucksmann... que valent les récentes \"prises de guerre\" du candidat Place Publique",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPVFBySWlHUTVwVkdZcGxycTl3OVhQS1MwbmlEaUhlY1Nhem1OVGphVjdPOG10cTZuSU1OUTRwUzRvZTU1UlpucGhJMkhmV0tTQjdBZlF5NmF5eW13WHpWVTVjNm1tUTUyOTNOWEdXTldjcXhVZk5OWG5JZXl2T0wzTEFhT0Z5MmRvYWRUd3lKdV8tNTFadFBOWm9KbkR3TFRsSXg5NTM0ekFJNlpnNDJzYkNwVVhTOEJFZ2QyWU5KTllaLWpZTW1lbG9tNXpxZTk4MVlEMUFMRlVMUVJzZUlxSHdXZlpCRXF1dmxnZDFxalFib1gyVUcxWEhRX2F0akVhTjJDblI2cTd4ZDlRNnR5WmQwWnVTSDhOb0tXaUhNMVM?oc=5"
     }
    ]
   },
@@ -7688,6 +7697,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPRGJNZjJXTmxPNDJSM1llY1VYMXVVUjZiSU1SaVE0OHRES3hmYno3SXEzOWlXcEo3NGtyaE51T3NwU1BwVldBYTFUTnBjdERlSnA2NWt3enpvSVFlanVmWDdYMG5BUGZ1VS03UFEzc2x5TXk0LW13SlREQkRuSU4yUjE0c05Md2lOOTdkTUg1X0I1NWtHQVY2Nk03ZHA0T0VxQldGak9lU0VzcUNmODUxcEVoLVBnTExscmhXaHdXOUVURzhER2RoRS0xQ2RmOVdPTEFMVG1vNXJNSkpBTTEyVVFZQWVtb25COG93WkpGbWhwYk5fVUJ4Si1fWlFhZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-21",
+     "titre": "« Je veux tenir mon cap » : à Paris, le discret déplacement de campagne de Teddy Riner",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQVXpUbE5EbjFmeXV5M3ZLYXVJLW1HeTdrVDViVzkwWVRCc1c4bGJGX0MzdFBaeDlUelB0R3B6TE8xdlZyQmFib1pWLVpQU202anRSQzNQWTRxeHprRXR4MmhEblN4RGhndi1mVmNiSWNSeE5JeS1KMzI5SnEtbW40TWJyY0tLWmQ2RWhWLS1uMHpNX2ZWRFpkMS1IRFNfc21VVkpSYXNuQnJVUXNtN25sX2liMUpvZUhadGpSWjNQSThQLTd1Q1M3eGtzYXhzTjc5VndlaF9BM21ZVm5JYXNFMkNwSjBuaXFhWVplQUNGUWdLWmN6THFHRjY3bndqUQ?oc=5"
     }
    ]
   },
@@ -11824,6 +11842,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOaExDaUhRaU9ZXzNYTTRDRFA2d3lhdnA0Mk1sakJhV3RON01sVGdNeTB2YzNPTnJweWZMT2JQbl9sVjNfczBMdHlJWTNaeXZPcVY2akZhZ2FGdEpyYUpwcGQ4RkQ1TEJlWnFkbTFXZWhQSkNHVXpicUVwX0pEcmZzS2htQ05HbHpLYmlLd1dFOEVId2IxZHliUUNVRy1sbEJCSDBKWW9ZTzBmMkk0akNpUE9wbFpYdEF1ckZLMHRMWjVmbmhJZTl4TnRLTTA1dkJmUnEzLXB4dTJpdjN3elkwS3pIM28yTF9PbmFLWHJXd2NpTzVWeURkOU53Zy1hYUM1VkY2OGlMTTYxMHRZY3pyanlMejN4bkhGMnZBT2UwWUNvS2NVQ0JXWklUREpfdw?oc=5"
+    },
+    {
+     "candidat_id": "cand_22",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Présidentielle 2027 : le changement de dates du scrutin peut-il perturber les élections législatives",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQSER5blhOeDFPQmQ2ZnM4RVFIdG85RTk4UkU3WDBIUG5CZVQzWEdhWjVJYUpOQ0k2LUhBRnliWDFJYzM2VE40Qy03MHVXS1dmc0FXbkNFQkEtZ0xfTUh0aEExVnYyMWlERVJXODBDQi1BY3hmYzBtcEJTOVBRMzFqb3F4T0VCT21Pbjd1Snc4X1ZDTXUtOEdBcTlCVzFrTVktRG5ZaXFYZ1NYOV9hR3RPVUxJeVZka3cyeEd0VTJPdF9rbDFRR3lQdjJBd3FOUGVMb3ZvdkFZT0hxaU50OWt3SUxRTXJ6dXpfc1U4UkJ2TEY5b2lpekNSOW5Lc1BmcWpGZmNPc0NvRlVsM29KWl9wZ0VSeGluXzVkRkRN?oc=5"
     }
    ]
   },
@@ -13035,6 +13062,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOZFgyNGdELVJZRC1melhtLXhSR3lHMC1sVjJsd0lpdlpHMzRnWmMtY1RJb015NEV1MHpjVzdublVDRXJwb0xrS215Z2ppUVUyRlotMGJReE14Ny0yd1B6eFh1Nk9qSlMyMVQ0ckRsNDY1MTRWUjNYelo0bksxME5GV3BFRktPSlFtTVlncGliUEhlRnJqUkRmZHAyOGQ1N25QdlRvNHBJRUJzREVQdmZjSW9sbjU4U0hFcm9CT3hNMGMxdGFzeDBOa2M4QnlOZDl2Y242VmI1QTZnTFRuR0MwOEZMWWRVOWk0YXZBWFM0WXh3VHJ2N2R1QzFkeFFiaWZqWm11WS12QXRrSjNfdmxiYlpHNmxhdw?oc=5"
+    },
+    {
+     "candidat_id": "cand_34",
+     "type": "Veille presse",
+     "date": "2026-11-01",
+     "titre": "Présidentielle 2027 : Juan Branco fait un détour par le palais… de justice",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Canard enchaîné",
+     "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPNnJLbVdialBmNjY0aVBJWVpDbGptUWo4aDRZRjI4WW1vOEJjbmxlX2Rrb01nbVc0VU16TUZneUJWS1JQUjVYT2U3VXZNamtHeGtONkxoUC1mXzJOVU1yVkZ0aTZtU1NTZ0ZTMFFVd3o1cGVhSVQ1REFTMHdMNklVWlphcnk3RjVrMTlMUkxUNWZhaW9QVk9GaVFJb0l6NUF1YW9OdTFIX0tKRGpNRGlKS3NzM1lBOGYwNk1lbjd5OTVoNkJtVG5rRFRNS0Q?oc=5"
     }
    ]
   },
