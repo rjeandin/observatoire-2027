@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-24T02:44:34.799Z",
+  "generated_at": "2026-12-24T10:40:08.385Z",
   "derniere_mise_a_jour": "2026-12-24"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-24 03:28",
+   "Valeur": "2026-12-24 09:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -2624,6 +2624,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La Croix",
      "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSXBiRmVaYlN6YzBKd1JEMkprNzA5OUNNenNacjNSUW8zOWFQSWlNTjBKQVI3MUdWdUgyR0R4eV9Tb0s5MWNXb3gxb2txMnNVS29wRzI5UmFmd1FtYW05RHV6NDNGTjl0eTBBTjJWN1VkVGtvSU1Ybk5jcWxQN0RTSVRKUDk4Zlc3eDNYOVc0SG1xY2ZJSHlHRlFFYnpLVGo2Y1JseUJaQW5FV2s0SHA1TkV6T0lJU0J4VlNWem9fNXdaZXhuNDlySQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Présidentielle 2027 : quelles sont les 5 principales différences entre Edouard Philippe et Gabriel Attal ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdnFHUEtxa21yemVuZzlSUFBCMzVpMC1zTk1raDFyeXRNdWRpLTMyZW5vanBCaXhUZTlRdzJxMFBycTBTQ1hQeE5uSmxjZEt6NFRiRjhvMWZaUWQwbXR3V0lkMVFVVXNrVFRfTWZ4S3ZiZEMwZU1zVWFjNFF4cFdVRWhONWNNb2kyc2JjbXcwT1VJYThDWVNmR0VfWjNaRHh5eENzZUtUalNGbXNyeDRGVmYzUTJDdw?oc=5"
     }
    ]
   },
@@ -4097,6 +4106,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Midi Libre",
      "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQS19oVDdheWxYRkk3akY0WVdFbjhCeGx5NEg4VFBQMzRucnFVUEY1SkE2b0F1T0JpdEdZRzVMM3d2bFVHbk9kUk1SVEpyd21wOUJvaGRuSTZkdG43N005c1FNbFBsSDBRc05NczZYTGdtRmNJV05maHVjUFJrMGowRzl0U2tXeC1FSTUySjV2N1FQQ2tqcjI5OTV6UTRUNXQ4UnFNLWc0S2pTTGZ1T2ZoR3E0NGpKcDlmdk05MGI2MVd5bG92V1NrcEpiWERMdkZTX0xiY3lSMjdzZENfckhhY19CY21XNnJOeDdEM0dTNFhOY190a2pCZlFLOTNTMzhyZlF5Vy1YeVpVZlNfelpLWXpjWGRaVzdTa2h5by0tV3UyYWhD?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Élection présidentielle 2027 : David Lisnard déjà rattrapé par ses soutiens gênants",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le HuffPost",
+     "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPRHBHN0tIZFl2RUotUlI1aXhzRTNzRnVlQWJfS0FaOHg4M1FndVp3VFRuOVU5Y0luYV9BeGZqbHR6eFBib3Y4b05ELXR2Y1Zyd0NkNlBodzhVZ1BjZEg2Sm1WVFBVcl9wVDduZ1dQU1VnVEllclpTZFhmUlh6WGVvSlNFVXcwbHA1V3QtcUpFdy1EOEMyeVJqLTF6QTZ5bzhiQlBNN250N0JGVEdYZnRTNXBlSjNKQ3RfSXlMQUk1ZWV4eWhodm1EVTJLWE01MHI1Mktvaw?oc=5"
     }
    ]
   },
@@ -5310,6 +5328,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPaXBwSlo1SVc5SDZxQ0tXSnpZQUZleWNVLTZtTnlDRjVOT0x1NE1LaU5yNFFEemkzRFU1SFZha3RvaUIzZy1rcjJadF9hamEyZW1KSHVSSE5EU3FTb0ZhNFVoMi1iaGJ2WmZjM09aaVZyRllLcElFbVZ2ZEJ6a1c3ZlNnV3NUNEQ2LUFfZ19QZm9pRW9VeFE5dG5EZmZRYnJ1ZjVNU3dpMHhnOUsxbERuc2hacGF3MjVkc1JMamZvUDNMT1dMUC05N0Z0dU9qWTV2YWdWMTNralFtdXZSSm9wNDJuNG1hVGh6R1ZXZGR5aFg4VUlzdGRBWnhBRDVlNFh2bUg1d2gxZVBMS3lEUURMX3FRUjZDQWhONHVLV0ZTT0M?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Présidentielle 2027 : \"Mieux vaut tard que jamais\" pour Retailleau, une \"situation insupportable\" selon Mélenchon, les candidats réagissent au report de l'élection",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Orange Actualités",
+     "source_url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxPT1NCenFxVkJ1eW9yMEQ2Y1VIU3RsLXJmQ3FqMmlILS1pY2Q4cWxzS0FUbEdwcTh4LW95WG1KQnYtTDBvVElZWnlYTmFrNzdSUi1TemIwWlB4OURLZmNqMnV5SVlablFJRVNlYzBEWmRWYnhmelBtQmF3NHRwN051NnVOX0xFUGhCdEpTaGVKdE00NE1PWlNneVZZdktoYXREdy1CRHpSd3dxblNOLWVMVkM4Y1VReWFDMXN5ZFdfd1diSExGLWd2ZHlNWnRQb1BmRXM2VGhPOWZqNzlSZ2NIQk5nMFdMblRQMURLSWNrSlFPNDRBV2ZDdnJVdkNmRHBVZHp4bUZacjZ1cGFWUElMYmFkM3lwU3R1NDF2TWt4VU1GYWoySDVBWVRmMG1BcFBrTXN6ZFgwOWU3eS1SWF9xZ3R2amMtMEFiaGUxVS1mSQ?oc=5"
     }
    ]
   },
@@ -12439,6 +12466,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "France 3 Régions",
      "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxNdzQ4YjhuOUdyQW51eFhHOEl2bGxEb2E2SnVLVW52ZkhfN3ZuTXowYTF3UkladG1wYy1RZjljd0VjazNaWElJT01QUnhGTTRQWE9odjZvY1Q3Tl9UYkRlR29yYS0xVXN4c0FRZXNwV2pGaERfOC1oZ2xWRzhEVHJmQkVIb05uRVdWbGx1c1c1cl95SDltakNYN0tpSTR2Rk9uMEJNV2tDbVRNZS1ZczNWX0NYX0JSZGF0VzB3Q1FjaDZsSVZ6QmNkZnJ0UDJ3RWVPaDU0QWJBTGJrNlo2R1hTNzRJYVh2YVdvWnMzTEtncXA5R1hLM0N6dnpadFpqMkxSeXpCbHQ3MlVPMHd6R3RzdjZQRVZEU085cG80dWg4dDZnMHFicy1veFNn?oc=5"
+    },
+    {
+     "candidat_id": "cand_28",
+     "type": "Veille presse",
+     "date": "2026-10-12",
+     "titre": "Benoit Mathieu, l’ancien prof qui ausculte la France à vélo et cherche des parrainages pour la présidentielle : « Ce qui ressort, c’est un sentiment de colère »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQMGhJYjc2MHZMZXpRYnppbWNyQVI2SlUzRkYtTzRIWUpuUlItY1hhbU9xaEdTU3JqR3gzLXp6dmtTMGxfQ0F2RzlHb2tYa09FeGg5M0wzeXFVTVM3OGthTDhFempPU1VpYktqQ1ViSEhIYVMzREl2ejNqbnAzQjdYNWtDOXVYWUdNWHVucGF4dEVfdFNJbVNMemdGUEJDb0ZESDhrTU5xUmNlbFo2NE5NcWNLanRRQ3F6MEpKZVp1ZGM2czJkYTF6eUFBVTdMeUJfQlJPc2poMjJJMmdIYVpZaGFYS2FYYzBUVEFmNTFLbFFhaEdzbG9qVHRtUGpFTHRwMnlhdVVmeHdDdFozcmdQU2ZWQ2FYX3NTT2sxZmZwSXc1UQ?oc=5"
     }
    ]
   },
