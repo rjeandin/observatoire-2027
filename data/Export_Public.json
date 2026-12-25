@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-25T17:50:29.959Z",
+  "generated_at": "2026-12-25T23:03:20.513Z",
   "derniere_mise_a_jour": "2026-12-25"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-25 18:28",
+   "Valeur": "2026-12-25 21:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -4268,6 +4268,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQOU5pVXVpWkhKSXRRX2NULXFLSTExcnBGdWJRWmlCZlFSN0xwT2I5b1c2R1BQaHIteUw3X1psd19mak5lMG1Cbkdwb0NNak96a3dBd1JZMTgzUmYzRHZSSGQtMnlSRVRteWZmYVNuRnVVWTd6WDlNazk2cnpDZV83eWtZaFFZNEN5TUJMdEQ1VWxTZnZ5STJSNUo0Z1NfYTZvajF6VE1IMV9UOXJ2SjhpZS0tOU83UTY0VE9BbDlVeHg1RGVCREZsbTBXZDgtYVZ0aHVKakNKTVlHLTcwcnJIbEpXekl3SnpZSU9tR0l2X0pxdlRIMDJlNFVR?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027 : après une ascension spectaculaire, David Lisnard voit son influence en ligne reculer",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQRVdkZ0IwNUNQbndneWo0RVBmRlZ0NkxnUjNaZE9UZlBhRjJrenhOVnZHT25idXlvbFJON0FxZlhlVV9uenNHOWpXZ0t5M29abDBnNS1Ia2xua1ZXeVg4eWQ4Z29xOGJfcU9yUFk4ZVozU0NMSlNCZVYteUE2Sl9jQlpNVU9IWGF6b2t2dlBoSEJzWm1ITzNYVUU0TXEtOHFkXzlwMFRkY0tOck9zQTFOYXp5M3dTVHdCa2JEWHJNV29VVlRrbEkzOF9MaWJ1TEFoWGx6NkZvSzhhRFZUMzNWWDF6OS1yMmNrOUl3cDc4ZTc0Q0RIdm9WWlJxcy1HS1lsb0k1dzk4N3gwX3l0RVRhWjlOMS1vMDlBdkdVRXBCREcwZw?oc=5"
     }
    ]
   },
@@ -6080,6 +6089,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQLWUydkw1TTdSNFlXQmZLTGhmazBWSGQzOXdpY0hpak8yNjlwbEVhVEMwLTdLUmJPajRLMjFqRFIySFUwYlpQaWNMbjdNUnRqeUdVRUpQbEdwak03OWtKMlFsVkZldVFkSFEtMlBIZmZEUTlVZllKRGJQQ1RUQ2VibnVJbW5UeVFkcU9UNk9XcmFsU0l1b1E?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027 : à moins de quatre mois du scrutin, les candidats ont misé sur Noël",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Europe 1",
+     "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOaC1BdzZJTnhSTjZBNUNDNXNpVG1lYXpqelg4QjRQalRCcl9Hdm9zRmx3NU00TWpzdXdEOWZielA4RVpJUk1kOVpfODlpWjBESGU0UHg5VV95NkpTMTBPQTN4NzMyN3JLLUU5VlUtY0tKUE55blkteTZpZ0dKS3A3dHVNOXVYZUQ1anpndmwwUklLOG5TOXJWUF9FWGJQZFo0T1RXMTFUTTlnRm5DU3ZEaU00UTRBRkJsSTFOblFiU2dhNDJn?oc=5"
     }
    ]
   },
@@ -6673,6 +6691,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQc2MteEpkcFg3REpOdVFmelJhZVh1VzVyT2d0UzFnU2h2Q3dVbXlIUHhPaUF1emZRRXBkV05HWEJYT1lZcm1MQXl3SVF3WTJPTTJFZVI1Z2wxUE1KV0ZINHN0dVN4UmhEQmxqVEwtNXB2MGFGQjRCT1B0T0ozWDRXMUxWU3g0RTh3eHpDZTZ1NHR1cVJnaTJGSw?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle en France: les vidéos de Noël, un passage obligé pour les candidats?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RFI",
+     "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNcC1NOWl6RE9CTzBpNTFJZnE1TGFTRkc0WEp6T2s4WDJXaEFxMDlvWjZQZ2s5XzdzU25OYzB2SHdoRDNQYWJza1Q2T284NVNGclJhRFlQcm5Ec3ExRXY5R3VjSmN0OER5Z1BtNTNXaS1zQlFCSkQ3ZnRYRndwSkk2N1dia1daZVJmN29VdEVReEc5eE92blQyTFl5SmRkQ1p0TGZsTldPc0lyRzNtVFFMcTlkVjNRdGNPYmRyUWRveVFyTlBrOHh0WC1vOXE0cVMxWDF2bw?oc=5"
     }
    ]
   },
@@ -7832,6 +7859,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPdGFYSjRfazV2aHhNdklIZ3hoNkVub3c5dkt5Y283M0pLOFNYQ2ZNTVV4bDQ3XzZ6bi1QWGxyT2ZaQ1c1TmxiZHc3eG1pOHBpMkFOcGtFUTlpRElEZG5FOHhWcmZteDdLUTd2YmFhQ3FrYzQtZlplelZRZ08yY3JEVWZZS1ZaejlJZi15TGtJRThpZERIcTdyMjhRQ3pvQW44YjVmN2hfcW00MUdHNVBsODZ3eGJKeFVJVHhPV2Rlc2dwTF9SZ0YxaFZuc3poYUZoZVZxVjJOa0Q3UGRLSVRCdzZaYzRtN3MxTHM4bnA3XzFUUW1IUTRuU2RRdGVEcFRDNV9fT0d2eF9mRlFvV3FKTG81Y0toS0M0NHFiYVpoYkN6NjNVNE1HS3FNZnJqY1BNLXBYdE5Ed2J4bkhJaXJZ?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027. Teddy Riner s'interpose pour stopper une bagarre en pleine rue à Saint-Ouen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Dauphiné Libéré",
+     "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNNzc5bXhybUYwOXdicURsZmlvYXI3VXFJbk1FSHVta0NKbDd1RUhEdmZzSVpocjUzTVdWVklSUG9HVXZHUVRyNlQwc19Ncm1YSTlIMFVzVkg5enlmVjk5eU96Q25HMWo2RE9QZExpQjhGeXhBazZZWHRmTVlvSWFaMk82ZDFSQ1EwdFBRMnlHTWhhYjJxSUpiYlJmTkRSQXFZTFpUSHFzeHkzb1VfR2JHdnFkSmd5VUt5WUNlTHRKZHU4eEpWNnFOdkZseWRzMDQ?oc=5"
     }
    ]
   },
@@ -9092,6 +9128,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPdzZqNGRMajREcWljd1lsdjFjTS1PcjJqemlaRmFZSkpUWlpnNi1CVXlUTlBJVXJXU0tiS3hJNUNuSVdUMHVvZ3lRWndBaGY2a3pDei1GaHlFRG9SY0hHY2R1SE9QTk1mbEx3d2RrNVhCT3dINnoxcURIMTBaTHlHQXVNVkdDRlRuUEJ1WTh3N3hwcFJuTW9Na0hXbmluZ0swY2hEV0xZNmxicVdRY09RdXZhaUlVMXpwREZ6elF5WHJRYlc1TFJITmFsSE8wVkR4RXp6ckNJSXFfVjlYU1BDNnF6eXl6ZGQwSGtVaQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027 : Xavier Bertrand lance un premier signal avec sa campagne XB27",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Aisne nouvelle",
+     "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLTNZajlheG03cVRaZFE4LV9FRFB1T3phQlVib3ZFQl9kYmx5emV6YXpTM2YzZGhVTXRxRnVxbVgwWTctNDJ5UnZ0eWpVUEMwSkhzRTc4X0EtZ1FIWThZUjI2eFBQX2JDOFlkcFVCN25pX1oyOFlhNE4yWUh0bllqclNzQ1NYRVctb0k0Z2xlM3hVc0plcU81cHpWdjJ0QWV1U0psRG5PSF9GODh5WjlWRkVJU25ZN0lZNzVYZm52UFBsMzlhWU83QVFkanloQQ?oc=5"
     }
    ]
   },
@@ -9606,6 +9651,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVWZHWUw4VkM1RkJrNDVUVkJ0SEhRdWhIc0hxZU5mZWJzTGxqbUd6VW9hSFZzbGNCWHpTSWU4VzhWSGZPUTFXdjRyNkViMzF3SWc3OWo0d0hhMEtXZWVnWDMxMWRCRldnZkNpdzlEN1ZWb3dKTnhJZlJtT0pRdzZjN2twTFNndWZWOXBWbmdkVW1Lb2ZsZjhKamxJUWlab2pnakE?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Qui est Nicolas Dupont-Aignan, candidat de Debout la France à la présidentielle 2027 ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Stéphane Larue News",
+     "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNb1VGWllYcnBWZy1TY2taaUxQa21qZEg4RHR5dkZwcktkRjg4TFlxT3kwNVRsQmk3TTNNRl9VbHVRbVRFUzI5MlFCdVktNU9nTmJjelVicjMzWWhnVGtLT08yNHZoQldxX1lISUtqa0l5aEdqZHZ1azNyTXl4NE12Ny00X2Y4U0llZ0lDU2JCVTNGelpmTjhyNEd4bEdnb0xnV0xzRklNcEVrMEtTVm9R?oc=5"
     }
    ]
   },
