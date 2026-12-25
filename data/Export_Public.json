@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-25T10:48:10.126Z",
+  "generated_at": "2026-12-25T17:50:29.959Z",
   "derniere_mise_a_jour": "2026-12-25"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-25 09:28",
+   "Valeur": "2026-12-25 18:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1932,6 +1932,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNY1dUR1dYQzFYeFVIZTlIb3hma2lrN0xuQmdBVHhMU0JFN2dvSG5yLS1RUkNvRjdZR2NwLXZOZ1BNZkN0dDAxNHFlWXh3X2xwdndTdXpFZkpNVzI3X0c3WHVWWUZnalFXM1pKN0J1V1BrdzFqNExPRU9qUmpwMFZyNmZBSXJKWHl5VFo2ajNzVWFrbXV3U3dUWXRQZmpfenZScnJKdUFmTk5fLW1qSEIyWG4tQ3Ita3J3MTFBWEZuN1RSc1RNdlNDWmlOVlpKYUZ5ZWxLSkRpaUVvcFVrOHlLMHd2dHlNWkdzakFjcWptalNrQURadlRfeV9WTDNzaHc?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "La France insoumise estime que la modification des dates de la présidentielle engendrera un surcoût de \"1,4 à 2 millions d'euros\" pour la campagne de Jean-Luc Mélenchon",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxOdi14bWlOYU9fV2NRcjUtMUZiMHhHZDB4MDZic2Z4ZnZsVXh5TjlpWU9SUGJkYXJSUHp5OVZ2Y3pfaE1uM0ZiZEZDT3d4RVlNa3JMUHNnaWxwY3RhVVRkWkg3Z0FyQkFSTk1obGtoQWcwX0FqTXlfNEdQeFhOMEJzMkpLZ3JJdjZLbmE1T3RYQ0pJYkxyUTVkRHFrX1JvZWVGNzEtTkRXMi05bWtQd2o0REZkOFlhenVkTHpEZTNXN1pHbnM0a3pwSkVpY2Q1Zld6enYxMXlCUGN3MmhydTZDWnRndzljTUNBZjFzWG93NF9iX3FtVVRMNzVYbDVRNlRNaWxqeGo3eElXczNJUmFfaWVmbzZqSGF0QVFyNmR2NVl6Mk5OWWMxOXpiMk4xMG5zcGYxQTNCSzlKVXljTFBsQkNfaVFyakE5Y09tSQ?oc=5"
     }
    ]
   },
@@ -2714,6 +2723,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Les Dernières Nouvelles d'Alsace",
      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPaVNWZ3ZpTnl1YWZtaHRTSGgycnI2azdHVk0zZDZmX3JMTURrbUFwNTRuMkl1T0llbTRnb1RrWUVjYnBkNldiOTZWNkJLMUpOLW9ULW85ZDlSdkdrRXYxUFZjMkx2alROYU9nNTBMNVBQR1J5ZTVCZkR0eXNaSXJGMy1mcV9OeU5JUThDT3lfVmR1UlBFcDNpNWpRbnpWUDZtM0NmVWVNS05VNUNNVVBXeHRmc2w4MHFZSTNIWEV2MWo4QnQ1?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Présidentielle 2027 : dans \"Les Dossiers\" de Gaspard G, Édouard Philippe assure qu'il \"prendra ses responsabilités\" s'il n'a \"pas de chances de gagner\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "TF1 Info",
+     "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxOUzVjSi1TS2FrMVdwUEVHRW5qR3ctejNJaW9qNnIxd3NzZGktcVJBMnlSTG9QOWxRNkp5YXVocUdmam15Q0ctT3dfcGNhMVdlR0NrMFRCa0ZkQUdtTGF2VFk3RHFELU5PN3g2STZCUFdaUjJETEV0OHJ5TkkxS1U0MFpsRDhCeHN0RUhMZ0ZyeHBTVHUxUFI5cG92SXdMWnNCeERaVlVhYVo0ZThjd1plWERKZGFDeDdQUURNZ19SZWJFeGgzVXJNU0tRbjFLalAwdS1jZHZMMmx4QUExUlpySnVtMExsVVdMYThaNk5TRUZ2d1YxWjZlTFplVXlNZFE4Zm5JQWM2SThfR3hWUU42UmVhMEpsalpQc3ZDUFFTRkN5NS05aUdRS3Rpa1V1TV9zT01LdDdwR2I?oc=5"
     }
    ]
   },
@@ -3478,6 +3496,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNeFQwbDIzd0ZxUU9DYmtUN2VEcUVVMWdUUXBTcVJrRURqUVZYQ3JOV3c1OTVuOGI2dm1yM2NKRHVnaWc1WE5GRjBxZWhxRGUxbkRPN1pZbVVBeWg1bXZDNmFIa1lNNG1maWdyMHUwVjh5UDBXV3dDbVNrT05fa2JlZmpDd0hMaXY4cUw5X0xqWUxocEhmMXE2d2ZEVkZ1bFo2cWpfamp3MkxxeXpCTzhTSUkycXhKOUh2TU5QbExpem0yWEdkd3pIbFVOTmRvaHJTMEcybThQN2ZDQ0VlRGtUNXpR?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027 : « Il reste encore un frère », Amine Kessaci visé par de nouvelles menaces de mort après son soutien à Raphaël Glucksmann",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxNdWh3QXVVODVYS29Fem9mNW52MnZQMk1SMW5ELWNPQS04ZXhsZHFfQWFySVVjNjNuMlIxb21FXzNoRVZzWks4S3lfWlhaR0VNQm00OGdSV2dyTG85S2dMam5BSG9qWVNpNWJvODJlM2JBSHNRQlY3MXpKRVFrNGdrbHJvdDJlb2poRnNTVk5TVFlFckVCVWk3cTRpYjNvVDdvbmc5UVYzbjA4WkR3R3Znc1FaRERHejN6UWtuT1hkZVRGZFZlUHNRbW9WTkVfaGw4dTRZMW9YX0M4NlRwN3pXM2dFMW5EQjFpbkY3bUcyaEJnYU5KMVFmTkN4U3lxb3dWdFZCR1ZzemxwZDdjbWJlU0M3Q0xWV29vYi1mTWNxTFNZWHhjU3B4SzVYVmlKTzc3UGdLNThqOUUtSkdLTm5GdHFmbXlYWENHSTNfcQ?oc=5"
     }
    ]
   },
@@ -4232,6 +4259,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxNTWVER29od09idGlpSWRkWElwRHpFOVdUX2xxTlQyM19jQ1MwVTNOa1FiOVZFOXhHb0pXMnRIR0NOdmpmc2VBTk00b1ZnclRLYVQ2V0loLVkzUzE3Wng1NVJUbTVTZ3ZMLXlKYllxWWNodVVncHRzdldlY2NuSjFLUHRZdHdDazROY0NRWHVJTWRlTFBfb0paWHA3Z3NwWnBiQm1JbFROQ2xLYUhCRk5Rd0ppbEJQQzhOZHNlWm82NUNya3c4UVJWUHN5UVRXZzBwZ05TQ2VhT2gtNzRYU2FERXlZLWhXZjVjU0NtV1RSNm9kZElfX1hQZURUdHN6OHpTeS14ZFMwelQ0SmhDNGQzb2ZBQ2d6d2tNU1kyWFRyNUd3aDMySDZ3U2JUM2VXMW5tU2liUUlTQnpVM25EMWFmY0lNTVVnbEticXdJ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027 : après avoir affolé les compteurs sur les réseaux sociaux, David Lisnard voit sa dynamique retomber",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQOU5pVXVpWkhKSXRRX2NULXFLSTExcnBGdWJRWmlCZlFSN0xwT2I5b1c2R1BQaHIteUw3X1psd19mak5lMG1Cbkdwb0NNak96a3dBd1JZMTgzUmYzRHZSSGQtMnlSRVRteWZmYVNuRnVVWTd6WDlNazk2cnpDZV83eWtZaFFZNEN5TUJMdEQ1VWxTZnZ5STJSNUo0Z1NfYTZvajF6VE1IMV9UOXJ2SjhpZS0tOU83UTY0VE9BbDlVeHg1RGVCREZsbTBXZDgtYVZ0aHVKakNKTVlHLTcwcnJIbEpXekl3SnpZSU9tR0l2X0pxdlRIMDJlNFVR?oc=5"
     }
    ]
   },
@@ -7787,6 +7823,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPd2Fya3R0NTU0ZFBLY1k5NzN2bWIwYlgzX1lMY2FWQnB0aVRjcGYyM1RQcXhQMEJwak5aUEZEcUZTWWdpdnE4Ym1pVWhmalFhX1BVVTRVejlfb3kzcGl0YXQ1ajhqY2pORGI5Wlk3aHl5TllUaVdjYm84Y1F3V2pjN1RhWU0xbkhaai1pMmVlVVowUjlXQW4yNmZ2Y1lIZTJmY0FTZ29TS21DTFZCQmt5dWN6VGtsSUFvNlowLWJ5ZzhkeW9Za3VjaUZkSHBUZUFsQS0tMk1RMV9tRVk4Y0ZQQmNQUndMTV9lc3YtOGN4cUF5MHU3Tjh1bG4wTHdqdl9pZm1JVUhRcFNfWGtzaFJR?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027 : Teddy Riner est filmé en train de s’interposer dans une bagarre à Saint-Ouen et dément toute mise en scène",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPdGFYSjRfazV2aHhNdklIZ3hoNkVub3c5dkt5Y283M0pLOFNYQ2ZNTVV4bDQ3XzZ6bi1QWGxyT2ZaQ1c1TmxiZHc3eG1pOHBpMkFOcGtFUTlpRElEZG5FOHhWcmZteDdLUTd2YmFhQ3FrYzQtZlplelZRZ08yY3JEVWZZS1ZaejlJZi15TGtJRThpZERIcTdyMjhRQ3pvQW44YjVmN2hfcW00MUdHNVBsODZ3eGJKeFVJVHhPV2Rlc2dwTF9SZ0YxaFZuc3poYUZoZVZxVjJOa0Q3UGRLSVRCdzZaYzRtN3MxTHM4bnA3XzFUUW1IUTRuU2RRdGVEcFRDNV9fT0d2eF9mRlFvV3FKTG81Y0toS0M0NHFiYVpoYkN6NjNVNE1HS3FNZnJqY1BNLXBYdE5Ed2J4bkhJaXJZ?oc=5"
     }
    ]
   },
