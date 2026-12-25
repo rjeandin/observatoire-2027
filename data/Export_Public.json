@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-25T03:12:56.903Z",
+  "generated_at": "2026-12-25T10:48:10.126Z",
   "derniere_mise_a_jour": "2026-12-25"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-25 03:28",
+   "Valeur": "2026-12-25 09:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1914,6 +1914,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNaFVFX3hhMmNwMlFiNzZ3WWQ3enh1VllKUGhBeldWU1g2ZTl1bmpfd3VUd05rdVhHSERQZDg5UVFaclB4UndzcjRfSV9lUnRQRUNXcU40YmxmZG5qb1V2bTYyQW9vMUNkYU1ETERBVlgyclJjaVRrVTRkU2YxamYtTlRqT2dSNWxhUVIwbXBHcDIwVzVNaHRTZFI0WngybEY0cFNiNHFJYmwtSXJwalNCREw0Z0FrUUlodzVfX0VSdlFkQzBBY0U5T2QyUzA3QjBGN2pDTGhwdXdtR25OOGYzLU5JT3gzbGtjZ3lsdnZDRjR3VllydmhaOHZNY0VoNWRmNnZjV0tHalVLSVhfc2ZoaG84N0RGTHBIVV9MUzNlMHRYSHRLc3VycURqb1BCVVNESmkyLQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "SONDAGE Présidentielle 2027 : Le Pen, Mélenchon et Lisnard font la course en tête… mais qui était annoncé favori à Noël lors des précédents scrutins",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMingJBVV95cUxPS0FlcThTQWR1ZUQ5VjhXcVlRMTVMVDMzQzM1ZlpQT0xCdG1RZzltWlYyMW9KTVRTX3Jpb3d1YnlLdlB1a1hqbHJGbVJfbW9DczFseXR5by1pX2ZiVFdXTlJLZXFVcWo0YW5TSXRxZ0tfcEF5cjRYaVAwRjd3dFczQ2lqSXExZG42NGFkV1NRajFSUDZQMHQtZUZIb19reGFlbVRBMVh3NktVR0h1bFJUUGFZNUcxa2NHcDZGMG5lYkRDSXVTb1pqMHRETy14LXR2TDBkTzI3bFRxcFRpektWVmJNU29ETDBwTHlnQ1ZtdkxlMXNJOEdCbzFSSUdOU19tYUpyZ2FISHFPRjJmeVA5UThLMzZhOS11YWZTemVR?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Présidentielle 2027 : pourquoi le changement des dates du scrutin pourrait coûter des milliers de voix à Jean-Luc Mélenchon",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNY1dUR1dYQzFYeFVIZTlIb3hma2lrN0xuQmdBVHhMU0JFN2dvSG5yLS1RUkNvRjdZR2NwLXZOZ1BNZkN0dDAxNHFlWXh3X2xwdndTdXpFZkpNVzI3X0c3WHVWWUZnalFXM1pKN0J1V1BrdzFqNExPRU9qUmpwMFZyNmZBSXJKWHl5VFo2ajNzVWFrbXV3U3dUWXRQZmpfenZScnJKdUFmTk5fLW1qSEIyWG4tQ3Ita3J3MTFBWEZuN1RSc1RNdlNDWmlOVlpKYUZ5ZWxLSkRpaUVvcFVrOHlLMHd2dHlNWkdzakFjcWptalNrQURadlRfeV9WTDNzaHc?oc=5"
     }
    ]
   },
@@ -3451,6 +3469,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le HuffPost",
      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOa0xTaTNIaUsyN1NaSEEyd0Jrb2Z1dHczVjBUb2c1WGFHM0VwOEljOXg0b05OYm9DWnJ4M3hVY3ExM0RBYjhvcDdyYUdpYkwwUzN1QkFnWDhBRDcxc2hpaER1NG9Oa3NNQUFaVmxoS2tfMndUSW5najhCcHlMQTNpckhheDZWQXRGU2FZcTRVQnlRSTkxSFkyd0FLRl9wZmFsM2lNbzZ4dWlqdjNQdnFJaGs2WndaSUtkeE9RMV9RTHFZaDVCSXpVNDNscExINmVLV05nYXpva3UzOUdfTDBpbEVKQmF4REkxZXBwUlhwM3o4NFM4RnBJ?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027 : et si Raphaël Glucksmann et Jean-Luc Mélenchon n'étaient pas si irréconciliables",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNeFQwbDIzd0ZxUU9DYmtUN2VEcUVVMWdUUXBTcVJrRURqUVZYQ3JOV3c1OTVuOGI2dm1yM2NKRHVnaWc1WE5GRjBxZWhxRGUxbkRPN1pZbVVBeWg1bXZDNmFIa1lNNG1maWdyMHUwVjh5UDBXV3dDbVNrT05fa2JlZmpDd0hMaXY4cUw5X0xqWUxocEhmMXE2d2ZEVkZ1bFo2cWpfamp3MkxxeXpCTzhTSUkycXhKOUh2TU5QbExpem0yWEdkd3pIbFVOTmRvaHJTMEcybThQN2ZDQ0VlRGtUNXpR?oc=5"
     }
    ]
   },
@@ -4196,6 +4223,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le HuffPost",
      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPRHBHN0tIZFl2RUotUlI1aXhzRTNzRnVlQWJfS0FaOHg4M1FndVp3VFRuOVU5Y0luYV9BeGZqbHR6eFBib3Y4b05ELXR2Y1Zyd0NkNlBodzhVZ1BjZEg2Sm1WVFBVcl9wVDduZ1dQU1VnVEllclpTZFhmUlh6WGVvSlNFVXcwbHA1V3QtcUpFdy1EOEMyeVJqLTF6QTZ5bzhiQlBNN250N0JGVEdYZnRTNXBlSjNKQ3RfSXlMQUk1ZWV4eWhodm1EVTJLWE01MHI1Mktvaw?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027: David Lisnard décroche de notre baromètre des réseaux et retrouve la troisième place derrière Jean-Luc Mélenchon et Marine Le Pen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxNTWVER29od09idGlpSWRkWElwRHpFOVdUX2xxTlQyM19jQ1MwVTNOa1FiOVZFOXhHb0pXMnRIR0NOdmpmc2VBTk00b1ZnclRLYVQ2V0loLVkzUzE3Wng1NVJUbTVTZ3ZMLXlKYllxWWNodVVncHRzdldlY2NuSjFLUHRZdHdDazROY0NRWHVJTWRlTFBfb0paWHA3Z3NwWnBiQm1JbFROQ2xLYUhCRk5Rd0ppbEJQQzhOZHNlWm82NUNya3c4UVJWUHN5UVRXZzBwZ05TQ2VhT2gtNzRYU2FERXlZLWhXZjVjU0NtV1RSNm9kZElfX1hQZURUdHN6OHpTeS14ZFMwelQ0SmhDNGQzb2ZBQ2d6d2tNU1kyWFRyNUd3aDMySDZ3U2JUM2VXMW5tU2liUUlTQnpVM25EMWFmY0lNTVVnbEticXdJ?oc=5"
     }
    ]
   },
@@ -4789,6 +4825,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxQSXhXT3h4ZjJ6U2plUUtJOC1HUE11SmZzRWxsN291UDFlMUFhYmFLUjVpaU12NE40UV9zcnRQNHpqaEI4WWI0UktiNWpYekxScllmSEwxU09TUnJzTnkza0Q2N1F4aHc0enJvOGYtZXNfcXJBNElGdklQVlBuc2w2QWItTnd1X1Y3a1ItYlpxd0JaVDZSS2ZlUmdlNW5Vd2pzQVZaXzRsaHZHNGEwY051LWVfR3lyZ1dHalNLZWxjYXVrYVRZelpUUmlQVUotaUJiMkpxNkwwYkhMc3Z1eWV1TUJRXzJyX0RyLXRfeTFMd3FzVWh4amJmSjdhdVdiZFFGMmo2UUk2NTNVOF9tQU4zV2VnVFlVYXdYVWlwUG81dmRWZWZFNlpDRHRMTDltZ0drNGx0ZEhMUGdvcjc0Yk1RMw?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "DÉCRYPTAGE. Présidentielle 2027 : ralliement ou désistement de Gabriel Attal et Bruno Retailleau, candidature de François Hollande contrariée... Que peuvent changer les nouvelles dates",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQdmZ0c3NlTkQ4aWg5U3Z6aFJhOXNVRWpTSEVsZ1RKcG1Td1lsa2JfOVRlb3dTZ0VUUmViaHlPaGlEcnlPb01YclJRaTBWT21MN1hPdFdSOWYwWFAtUTV4Z1FLMGtQU1JqMkRVcVNhSDUtQ1BEZ0NSRm0tSE1Edm1XQUJ4LWFUNEx5THc3OGJBTUZXNE5MUnktU1dINU9IUHVWalpPSGVFRG9SOHAxaXFXUnVrWkNDcGJ0WFVvQXJmTzVBcEROOWoxMDBDY1d5cl95a1o4N2xaZFdpMFRxamhWbTFsanZTZ1QxOUpKaVlCQkU5VWVmSnFTMTU3WlNLMk1IMUdEM1JERkk1blAybjdzQl9MOHcxZjg5QXN6WmJsTTg1bW9E?oc=5"
     }
    ]
   },
@@ -7733,6 +7778,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQVXpUbE5EbjFmeXV5M3ZLYXVJLW1HeTdrVDViVzkwWVRCc1c4bGJGX0MzdFBaeDlUelB0R3B6TE8xdlZyQmFib1pWLVpQU202anRSQzNQWTRxeHprRXR4MmhEblN4RGhndi1mVmNiSWNSeE5JeS1KMzI5SnEtbW40TWJyY0tLWmQ2RWhWLS1uMHpNX2ZWRFpkMS1IRFNfc21VVkpSYXNuQnJVUXNtN25sX2liMUpvZUhadGpSWjNQSThQLTd1Q1M3eGtzYXhzTjc5VndlaF9BM21ZVm5JYXNFMkNwSjBuaXFhWVplQUNGUWdLWmN6THFHRjY3bndqUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Présidentielle 2027 : après l’attaque raciste de Lisieux, la gauche pointe les dangers de l’extrême droite",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPd2Fya3R0NTU0ZFBLY1k5NzN2bWIwYlgzX1lMY2FWQnB0aVRjcGYyM1RQcXhQMEJwak5aUEZEcUZTWWdpdnE4Ym1pVWhmalFhX1BVVTRVejlfb3kzcGl0YXQ1ajhqY2pORGI5Wlk3aHl5TllUaVdjYm84Y1F3V2pjN1RhWU0xbkhaai1pMmVlVVowUjlXQW4yNmZ2Y1lIZTJmY0FTZ29TS21DTFZCQmt5dWN6VGtsSUFvNlowLWJ5ZzhkeW9Za3VjaUZkSHBUZUFsQS0tMk1RMV9tRVk4Y0ZQQmNQUndMTV9lc3YtOGN4cUF5MHU3Tjh1bG4wTHdqdl9pZm1JVUhRcFNfWGtzaFJR?oc=5"
     }
    ]
   },
@@ -11031,6 +11085,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOMzVCQkY4blhnZE5mTldKWlZUb0tSYjZjYWNKRmxsaTh2V0l0M2hDVVVDMExzYkFCYnUydGx6M2NGU29YY3F4czNDaEFJVi0wRTBkX283ZG8zMEdHT3l4MDh6anpBZl81V0VXbkZUMGswaDlkaXNrRmFxTlhWcjFCX2ItcExyd25wVWZna3FaTnZjZWltUHBlMFl1UUtzNXNOeFlKaGJlWnFlQXhnMjYydVdJc3pSMS1ycXRLOGtEZ1JORFNOd3lhdHRxYWhCMWZZSTJ0bmM4SnlFRjNGc3VSLVBtYzVSZHoyVWF2c040WlQ4LTJ2UWlr?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Présidentielle 2027 : Delphine Batho récoltera-t-elle les 500 parrainages ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZ3BTWTRSWHUxV0lCbHZkQVUzd0FvUUtBUXF0eVdLTGIzTk85bTVLVTBLS3dKZ29XZ3VrUlFlbDFkMlRmcmxRNmdIS2ZJSUkySVVVcWtEc0M4LU55SHo4ODZuaFo4bmthZWU4VEZBdF94QW9qenB0dlVPMlh1dnFxbkFWaEMxV1I3WmhpenlBRnlWSlVTVFpBRXRrdERpS213cEVjQzlmNHhHS01rbFc0TGgxYU4yeFZ4VWhyMnpwcw?oc=5"
     }
    ]
   },
@@ -12009,6 +12072,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNU3VUOU5ZbFNTNWtSNzR3MUVfeTNpVGJ1dFZCbTU0aWEyN1JIM1ZDYk9BNW8wSDZvbUYzRjN1MEs4UHN0b204NXQ2ZUNoN3lMa2Q3cVRhckpPVzB4WHBhVW45NXRrMGp2NEg4T3hFR1h5T3hFUmlYX296ZHBNalZSOFhudV9CMlg2Ym9DVktXYlRTOVp2LWZ3MVdnMEYwdzBkczBiamVPOVVzbDlFR0xQeElZemlPMEswNUE5RkNRVGZMTWloUTF4elk5YUhlTFhjMlJqLVZLMWVTNVgtWkN6VHl4dFNBVkdKeDNIbHRKZjBTc21zTFFBakZpaUJvam1sMHc?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "France : les dérives antisémites de Sylvain Durif, \"Christ cosmique\" et candidat à la présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "i24NEWS",
+     "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQkRZanBIYnJ1R2E2UjQyVDgzLUY4cE1jNXRKZjVFdGVLeG9ac0EyTkg4eHBGWHM3MThmVHNvZGhhRjRhaWpJZlFrY2EtRHpGT2IzVGZxUWhQSEc2Mmk4dUtFRzJmS1lXSFBhT3lMdmE1X0NzbW14WnRnaTBlT0NlWVY3Z1RmbHMzeVpTNE1FeXh0Um5QdFJ0R3VGNWxqVXBobktWdjRWSkppb1JlR1Q0U192dkJvMURFU1VnRG5jU1FlOTdOeWR1UzVIeS1XZkFVMDA2Qw?oc=5"
     }
    ]
   },
@@ -14417,7 +14489,16 @@
    "date_saisie": "2026-12-16"
   }
  ],
- "alertesStatut": [],
+ "alertesStatut": [
+  {
+   "candidat_id": "cand_06",
+   "signal": "Ralliement possible",
+   "titre_article": "DÉCRYPTAGE. Présidentielle 2027 : ralliement ou désistement de Gabriel Attal et Bruno Retailleau, candidature de François Hollande contrariée... Que peuvent changer les nouvelles dates",
+   "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQdmZ0c3NlTkQ4aWg5U3Z6aFJhOXNVRWpTSEVsZ1RKcG1Td1lsa2JfOVRlb3dTZ0VUUmViaHlPaGlEcnlPb01YclJRaTBWT21MN1hPdFdSOWYwWFAtUTV4Z1FLMGtQU1JqMkRVcVNhSDUtQ1BEZ0NSRm0tSE1Edm1XQUJ4LWFUNEx5THc3OGJBTUZXNE5MUnktU1dINU9IUHVWalpPSGVFRG9SOHAxaXFXUnVrWkNDcGJ0WFVvQXJmTzVBcEROOWoxMDBDY1d5cl95a1o4N2xaZFdpMFRxamhWbTFsanZTZ1QxOUpKaVlCQkU5VWVmSnFTMTU3WlNLMk1IMUdEM1JERkk1blAybjdzQl9MOHcxZjg5QXN6WmJsTTg1bW9E?oc=5",
+   "date_article": "2026-12-25",
+   "date_detection": "2026-12-25 09:28"
+  }
+ ],
  "questions": [
   {
    "question_id": "Q01",
