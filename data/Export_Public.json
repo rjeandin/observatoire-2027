@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-24T23:04:20.415Z",
-  "derniere_mise_a_jour": "2026-12-24"
+  "generated_at": "2026-12-25T03:12:56.903Z",
+  "derniere_mise_a_jour": "2026-12-25"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-24 21:28",
+   "Valeur": "2026-12-25 03:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1905,6 +1905,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNM0psOW56QVl6XzBXX2ZVS2VnR3duVnVJUzYxZ0toOHp1elZTdzZKRUNJT05KNjBYeWMyQTAwRDlKbGRoZ09EQzl5ZmNGdEM4SVp5QzdMV1VFOTgxVjJCYVA5VzVmZGQzb2pmTURtbjYway01Z2N4a1pXbnltQ3ktNTNITFduYTVrVjV4SWpFOWQ1bGdnZDBuSUhQQklYT0R6cUxsYldxWnp3c1R1cnBLSm9scEQ0QklQVTdLYUM3UElmN25KZDY1RWU0VE95QjZhWV9TeGE3N3YyZnAzSXdLeWtHbUtTR0tEeGZmUEZINkFnWThLZ0I2ay1udDZZVlZFcy02YmRHckdnZmFBU0ZlWEpfTUh4TzNjR3B4N0FyaXNrMUst?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Sondage présidentielle 2027 : 70 % des Français ont une mauvaise opinion de Jean-Luc Mélenchon, selon cette nouvelle étude",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNaFVFX3hhMmNwMlFiNzZ3WWQ3enh1VllKUGhBeldWU1g2ZTl1bmpfd3VUd05rdVhHSERQZDg5UVFaclB4UndzcjRfSV9lUnRQRUNXcU40YmxmZG5qb1V2bTYyQW9vMUNkYU1ETERBVlgyclJjaVRrVTRkU2YxamYtTlRqT2dSNWxhUVIwbXBHcDIwVzVNaHRTZFI0WngybEY0cFNiNHFJYmwtSXJwalNCREw0Z0FrUUlodzVfX0VSdlFkQzBBY0U5T2QyUzA3QjBGN2pDTGhwdXdtR25OOGYzLU5JT3gzbGtjZ3lsdnZDRjR3VllydmhaOHZNY0VoNWRmNnZjV0tHalVLSVhfc2ZoaG84N0RGTHBIVV9MUzNlMHRYSHRLc3VycURqb1BCVVNESmkyLQ?oc=5"
     }
    ]
   },
@@ -3433,6 +3442,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPVFBySWlHUTVwVkdZcGxycTl3OVhQS1MwbmlEaUhlY1Nhem1OVGphVjdPOG10cTZuSU1OUTRwUzRvZTU1UlpucGhJMkhmV0tTQjdBZlF5NmF5eW13WHpWVTVjNm1tUTUyOTNOWEdXTldjcXhVZk5OWG5JZXl2T0wzTEFhT0Z5MmRvYWRUd3lKdV8tNTFadFBOWm9KbkR3TFRsSXg5NTM0ekFJNlpnNDJzYkNwVVhTOEJFZ2QyWU5KTllaLWpZTW1lbG9tNXpxZTk4MVlEMUFMRlVMUVJzZUlxSHdXZlpCRXF1dmxnZDFxalFib1gyVUcxWEhRX2F0akVhTjJDblI2cTd4ZDlRNnR5WmQwWnVTSDhOb0tXaUhNMVM?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-22",
+     "titre": "Présidentielle 2027 : Amine Kessaci a officialisé son soutien à Raphaël Glucksmann dans un lieu symbolique",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le HuffPost",
+     "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOa0xTaTNIaUsyN1NaSEEyd0Jrb2Z1dHczVjBUb2c1WGFHM0VwOEljOXg0b05OYm9DWnJ4M3hVY3ExM0RBYjhvcDdyYUdpYkwwUzN1QkFnWDhBRDcxc2hpaER1NG9Oa3NNQUFaVmxoS2tfMndUSW5najhCcHlMQTNpckhheDZWQXRGU2FZcTRVQnlRSTkxSFkyd0FLRl9wZmFsM2lNbzZ4dWlqdjNQdnFJaGs2WndaSUtkeE9RMV9RTHFZaDVCSXpVNDNscExINmVLV05nYXpva3UzOUdfTDBpbEVKQmF4REkxZXBwUlhwM3o4NFM4RnBJ?oc=5"
     }
    ]
   },
@@ -6565,6 +6583,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ici.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPNER5Smk0emItOUpwVFJYRUpVYzBvLXRXRldyMm84QS0wV1V1X2g2NmRHN1JkdEJ4amFWcmtmZ3FUVGVRblZyMjNGODVYSnc5R3RBM3ZJVWRzQTctdXRZZEdtUkEyaXA0UEVRWU9OUExQbWFaVnV0Y19McUVCMHpXYjdIOXkwNnpKbThndEljelRMdlpKZnhld1pqdHotU054WE5YX1hlWGc1RzQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "Edouard PHILIPPE / Fabien ROUSSEL : comparer les programmes - Présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQc2MteEpkcFg3REpOdVFmelJhZVh1VzVyT2d0UzFnU2h2Q3dVbXlIUHhPaUF1emZRRXBkV05HWEJYT1lZcm1MQXl3SVF3WTJPTTJFZVI1Z2wxUE1KV0ZINHN0dVN4UmhEQmxqVEwtNXB2MGFGQjRCT1B0T0ozWDRXMUxWU3g0RTh3eHpDZTZ1NHR1cVJnaTJGSw?oc=5"
     }
    ]
   },
