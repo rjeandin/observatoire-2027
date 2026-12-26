@@ -152,7 +152,10 @@ function axesLinesHtml(data) {
       <details class="ax-details"><summary>Définition et détail par question</summary>
         <p class="ax-def"><b>◀ ${esc(ax.negS)}</b> : ${esc(ax.neg)}.<br><b>${esc(ax.posS)} ▶</b> : ${esc(ax.pos)}.<br>
         <small>Place sur l'axe = moyenne des positions sourcées du candidat sur ces questions (première option = bord gauche, dernière = bord droit).</small></p>
-        <div class="table-wrap" data-nofold><table class="ax-table"><thead><tr><th>Question</th>${vals.map(x => `<th>${esc(shortName(x.c))}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="wide-mobile">${ax.qs.map(([qid]) => { const q = axQ(qid); if (!q) return ""; const g = {}; const unk = [];
+          vals.forEach(x => { const p = positionOf(x.c.id, qid); if (!p) { unk.push(x.c); return; } (g[p.idx] = g[p.idx] || []).push({ c: x.c, p }); });
+          return `<div class="pm-item"><div class="pm-title">${esc(qid)} ${esc(q.intitule)}</div>${Object.keys(g).sort((a, b) => a - b).map(i => `<div class="pm-row"><span class="pm-val">${esc(q.options[i - 1])}</span><span class="pm-cands">${g[i].map(({ c, p }) => `<a href="${safeUrl(p.url)}" target="_blank" rel="noopener" class="pm-c">${esc(shortName(c))}</a>`).join(", ")}</span></div>`).join("")}${unk.length ? `<div class="pm-row pm-unk"><span class="pm-val">❔ inconnue</span><span class="pm-cands">${unk.length} candidat(s)</span></div>` : ""}</div>`; }).join("")}</div>
+        <div class="table-wrap wide-desktop" data-nofold><table class="ax-table"><thead><tr><th>Question</th>${vals.map(x => `<th>${esc(shortName(x.c))}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
       </details>
     </div>`;
   }).join("") + `<p class="panel-desc"><small>Contour pointillé = candidat placé à partir d'<strong>une seule</strong> question de l'axe : sa place est moins représentative. Survolez un point pour voir les positions utilisées.</small></p><p class="panel-desc"><small>Questions non rattachées à un axe (pas d'orientation commune avec les autres) : ${AXES_UNUSED.map(id => { const q = axQ(id); return q ? esc(id + " " + q.intitule) : ""; }).filter(Boolean).join(" · ")}. Elles restent dans « Mon choix ».</small></p>`;

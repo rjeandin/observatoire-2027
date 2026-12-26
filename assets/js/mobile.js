@@ -125,7 +125,8 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("hashchange", () => setTimeout(syncNavMenuLabel, 0));
 
   // Sélection
-  setSelectionOpen(initialOpen("selection"), false);
+  // v2.22 : repliée par défaut sur tous les écrans (une ligne), sauf si l'utilisateur l'a dépliée
+  setSelectionOpen(readFolds().selection === true, false);
   document.getElementById("btnSelCollapse").addEventListener("click", () => {
     setSelectionOpen(document.getElementById("selectionBar").classList.contains("sel-collapsed"), true);
   });

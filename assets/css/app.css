@@ -284,7 +284,7 @@ select.filter-select {
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
   gap: 16px;
 }
 .cand-card {
@@ -479,7 +479,7 @@ tr:hover td { background: #f8fafc; }
 /* TWO COLUMN LAYOUT */
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -716,7 +716,7 @@ footer {
 .selection-drawer.open { display: block; }
 .candidates-checkbox-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   gap: 8px;
 }
 .cand-check-btn {
@@ -1056,7 +1056,7 @@ header.header-collapsed .header-meta { display: none; }
 .q-quote blockquote { margin: 6px 0; font-style: italic; color: var(--ink-soft); }
 
 /* v2.1 — Fiches candidats */
-.fiches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.fiches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 10px; }
 .fiche-card { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; transition: box-shadow .15s, transform .15s; }
 .fiche-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); text-decoration: none; }
 .fiche-card.retired { opacity: 0.65; }
@@ -1278,7 +1278,7 @@ input[type=range].dimmed { opacity: 0.4; }
 /* v2.8 — Positions en bref */
 .prof-h { font-weight: 700; margin-bottom: 6px; }
 .prof-h small { font-weight: 400; color: #64748b; margin-left: 6px; }
-.prof-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 12px; }
+.prof-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 4px 12px; }
 .prof-row { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px dashed #e2e8f0; font-size: .86rem; }
 .prof-row.nd .prof-val { color: #94a3b8; font-style: italic; }
 .prof-lbl { color: #334155; }
@@ -1528,9 +1528,34 @@ tr.jud-row-red > td:first-child { box-shadow: inset 4px 0 0 #dc2626; }
 .coverage-note { margin: 10px 0; font-size: 0.86rem; }
 .coverage-note details { margin-top: 6px; }
 /* v2.21 — débordements horizontaux sur mobile (la page entière se dézoomait) */
-.filter-select, .search-input { max-width: 100%; min-width: 0; }
+.filter-select, .search-input { max-width: 100%; }
+.toolbar .search-input { flex: 1 1 220px; min-width: 0; }
 .grid-2 > *, .grid-3 > * { min-width: 0; }
 .panel-box { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .t2-side { min-width: 0; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; } }
 #report-form { grid-template-columns: minmax(0, 1fr); }
 #report-form > * { min-width: 0; }
+
+/* ---------- v2.22 — navigation et mise en page ---------- */
+/* Seul le menu reste collé en haut : l'en-tête défile (il prenait 116 px en permanence) */
+header { position: relative; }
+#sync-status, #header-subtitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46ch; }
+/* Barre de sélection masquée là où elle ne filtre rien */
+body.no-selection #selectionBar { display: none; }
+/* Tableaux très larges : liste par question sur téléphone */
+.wide-mobile { display: none; }
+@media (max-width: 720px) {
+  .wide-desktop { display: none !important; }
+  .wide-mobile { display: block; }
+}
+.pm-item { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 8px 0; background: var(--surface); }
+.pm-title { font-weight: 700; font-size: 0.88rem; color: var(--navy); margin-bottom: 4px; }
+.pm-row { display: flex; gap: 8px; align-items: baseline; padding: 3px 0; border-top: 1px dashed var(--line); font-size: 0.84rem; }
+.pm-row:first-of-type { border-top: 0; }
+.pm-val { flex: 0 0 38%; font-weight: 600; border-radius: 6px; padding: 1px 6px; background: var(--surface-alt); overflow-wrap: anywhere; }
+.pm-cands { flex: 1; min-width: 0; }
+.pm-c { white-space: nowrap; }
+.pm-unk { color: var(--ink-soft); }
+/* Menu : libellés courts, tous visibles sur un écran d'ordinateur */
+.nav-tab { padding-left: 8px; padding-right: 8px; }
+.tab-badge[hidden] { display: none !important; }

@@ -70,7 +70,9 @@ function pageKpiSet(tab) {
       const inst = new Set(declared.flatMap(c => c.sondagesHistorique.map(h => h.institut)).filter(Boolean));
       return { mini: silence ? "Sondages masqués (silence électoral)" : `${leader ? shortName(leader) + " en tête (" + fmtNum(leader.poll) + " %)" : ""} · ${(APP_DATA.sondagesTour2 || []).length} sondages de 2nd tour`,
         cards: [leaderCard, kpiCard("Instituts", `${inst.size}`, "dont le dernier sondage est retenu"), kpiCard("Sondages de 2nd tour", `${(APP_DATA.sondagesTour2 || []).length}`, "duels publiés dans la base"),
-          kpiCard("Parrainages validés", `${cands.reduce((s, c) => s + (c.parrainagesValides || 0), 0)}`, "publiés par le Conseil constitutionnel")] };
+          (typeof parrCollecteOuverte === "function" && !parrCollecteOuverte()
+            ? kpiCard("Parrainages", "Collecte non ouverte", "ouverture après le décret (au plus tard le 31/01/2027), clôture le 05/03/2027 à 18 h")
+            : kpiCard("Parrainages validés", `${cands.reduce((s, c) => s + (c.parrainagesValides || 0), 0)}`, "publiés par le Conseil constitutionnel"))] };
     },
     budget: () => {
       const b = declared.filter(c => c.solde !== null);

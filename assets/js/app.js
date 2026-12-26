@@ -930,7 +930,16 @@ function initNav() {
     btn.setAttribute("aria-selected", "true");
     document.getElementById("panel-" + tab).classList.add("active");
     btn.scrollIntoView({ block: "nearest", inline: "nearest" });
-    if (push) history.replaceState(null, "", "#" + tab);
+    // v2.22 : chaque rubrique est une entrée d'historique (le bouton « Retour » du navigateur revient à la rubrique précédente)
+    if (push && location.hash !== "#" + tab) history.pushState({ tab }, "", "#" + tab);
+    // v2.22 : la barre de sélection n'apparaît que sur les rubriques qu'elle filtre
+    document.body.classList.toggle("no-selection", SEL_FREE_TABS.includes(tab));
+    // v2.22 : en changeant de rubrique, on revient en haut de la rubrique (juste sous le menu)
+    if (push) {
+      const navB = document.querySelector("nav.main-nav");
+      const top = document.querySelector(".container").getBoundingClientRect().top + window.scrollY - navB.offsetHeight - 8;
+      if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    }
     if (typeof renderPageKpis === "function") renderPageKpis(tab);
     if (tab === "positionnement" && typeof renderAxesMap === "function") renderAxesMap();
   }
@@ -963,8 +972,16 @@ function initNav() {
   updateArrows();
 
   const fromHash = location.hash.replace("#", "");
-  if (fromHash) showTab(fromHash, false);
+  showTab(fromHash && nav.querySelector(`.nav-tab[data-tab="${fromHash}"]`) || (typeof CHOIX_ALIAS !== "undefined" && CHOIX_ALIAS[fromHash]) ? fromHash : "accueil", false);
+  window.addEventListener("popstate", () => {
+    const t = location.hash.replace("#", "");
+    if (/^fiche-|^partage=/.test(t)) return;
+    showTab(t || "accueil", false);
+    if (typeof syncNavMenuLabel === "function") syncNavMenuLabel();
+  });
 }
+/* Rubriques que la sélection de candidats ne filtre pas : la barre y est masquée. */
+const SEL_FREE_TABS = ["accueil", "calendrier", "methodologie"];
 
 /* ---------- v2.0 : taille du texte (A− / A / A+), mémorisée dans le navigateur ---------- */
 const FONT_SCALES = [87.5, 100, 112.5, 125, 140];

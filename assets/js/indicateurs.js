@@ -98,7 +98,7 @@ async function renderProfilesGrid() {
   box.innerHTML = `
     <p class="panel-desc">${filled} case(s) sur ${cands.length * inds.length} documentée(s) par une source. Survolez une case pour lire la citation, cliquez pour ouvrir la source.
       Les marqueurs sont classés par <strong>pouvoir différenciant</strong> (nombre de candidats positionnés × écart entre leurs positions).</p>
-    <div class="table-wrap" data-nofold><table class="prof-table">
+    <div class="table-wrap wide-desktop" data-nofold><table class="prof-table">
       <thead><tr><th>Marqueur</th>${cands.map(c => `<th>${candChip(c, { short: true })}</th>`).join("")}</tr></thead>
       <tbody>${[...inds].sort((a, b) => b.power - a.power).map(({ ind, q }) => `<tr>
         <th scope="row" title="${esc(q.intitule)} — ${esc((typeof qUnits === "function" ? qUnits(q).map(u => u.short) : q.options).join(" → "))}">${ind.ico} ${esc(ind.label)}</th>
@@ -108,5 +108,15 @@ async function renderProfilesGrid() {
           return `<td><a href="${safeUrl(p.url)}" target="_blank" rel="noopener" style="background:${bg};color:${dark ? "#fff" : "#0f172a"}" title="${esc(det || propLabel(q, p.idx))}${p.citation ? " — « " + esc(p.citation) + " »" : ""}">${esc(indShort(ind, q, p.idx))}${det ? "*" : ""}</a></td>`; }).join("")}
       </tr>`).join("")}</tbody>
     </table></div>
+    ${/* v2.22 — sur téléphone, la grille (une colonne par candidat) est remplacée par une liste par marqueur, regroupée par position */ ""}
+    <div class="wide-mobile prof-mobile">${[...inds].sort((a, b) => b.power - a.power).map(({ ind, q }) => {
+      const groups = {}; const unk = [];
+      cands.forEach(c => { const p = indPosition(c.id, ind.qid); if (!p) { unk.push(c); return; }
+        const k = indShort(ind, q, p.idx); (groups[k] = groups[k] || { idx: p.idx, list: [] }).list.push({ c, p }); });
+      const keys = Object.keys(groups).sort((a, b) => groups[a].idx - groups[b].idx);
+      return `<div class="pm-item"><div class="pm-title">${ind.ico} ${esc(ind.label)}</div>
+        ${keys.map(k => { const { r: rk, n } = indRank(q, groups[k].idx), bg = indShade(rk, n), dark = rk - 1 >= (n - 1) / 2;
+          return `<div class="pm-row"><span class="pm-val" style="background:${bg};color:${dark ? "#fff" : "#0f172a"}">${esc(k)}</span><span class="pm-cands">${groups[k].list.map(({ c, p }) => `<a href="${safeUrl(p.url)}" target="_blank" rel="noopener" class="pm-c" title="${p.citation ? "« " + esc(p.citation) + " »" : ""}">${esc(shortName(c))}</a>`).join(", ")}</span></div>`; }).join("")}
+        ${unk.length ? `<div class="pm-row pm-unk"><span class="pm-val">❔ inconnue</span><span class="pm-cands">${unk.length} candidat(s)</span></div>` : ""}</div>`; }).join("")}</div>
     <p class="panel-desc"><small>Chaque case donne le <strong>sens</strong> de la position (ex. retraite : plus tôt / 64 ans / plus tard). * la position exacte est plus précise : survolez pour la lire. Couleur = position sur l'échelle de la question, de la première option (clair) à la dernière (foncé) ; elle n'indique ni la gauche ni la droite. ❔ = position inconnue : aucune source trouvée à ce jour.</small></p>`;
 }
