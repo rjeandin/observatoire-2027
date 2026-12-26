@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-26T03:07:43.963Z",
+  "generated_at": "2026-12-26T10:16:38.326Z",
   "derniere_mise_a_jour": "2026-12-26"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-26 03:28",
+   "Valeur": "2026-12-26 09:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -2732,6 +2732,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "TF1 Info",
      "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxOUzVjSi1TS2FrMVdwUEVHRW5qR3ctejNJaW9qNnIxd3NzZGktcVJBMnlSTG9QOWxRNkp5YXVocUdmam15Q0ctT3dfcGNhMVdlR0NrMFRCa0ZkQUdtTGF2VFk3RHFELU5PN3g2STZCUFdaUjJETEV0OHJ5TkkxS1U0MFpsRDhCeHN0RUhMZ0ZyeHBTVHUxUFI5cG92SXdMWnNCeERaVlVhYVo0ZThjd1plWERKZGFDeDdQUURNZ19SZWJFeGgzVXJNU0tRbjFLalAwdS1jZHZMMmx4QUExUlpySnVtMExsVVdMYThaNk5TRUZ2d1YxWjZlTFplVXlNZFE4Zm5JQWM2SThfR3hWUU42UmVhMEpsalpQc3ZDUFFTRkN5NS05aUdRS3Rpa1V1TV9zT01LdDdwR2I?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "« Techno », trop froid… Le style d’Édouard Philippe est-il un frein dans sa campagne ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le HuffPost",
+     "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPQWpURGpwOE1QR3lZVnNuOUtWaFhxREZaLXFxbmlma09MRWFzamFFeWVwcDdJdFFqMUxFU2JfdHk5d0xCVk9UbHlmUHVTY1dBRHhBLU9hNzJSRGRxZEJnSlZWOVhEeWxmV2ppdnQ1T0ViX3F2SlVKV1hNaFc3cEV1Z1YyUDJMLTRkNXlPQ1QzUnlkdE55YlpPYmZCa284bkdTT3I1LXpJQjVyWGc0VUV0RU82YWJzZk5pV3dNbm1KTmF3dGZQTkRqMi1vQ3N2YnQ2LWNKWmRZTngzWnZMU096RlpVNU1Nek1mbEtyNQ?oc=5"
     }
    ]
   },
@@ -3514,6 +3523,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOd1NFMGFvbmFIOUdXdUx2bFA4Q3R4T2o3OUUyUHlIRFJxRlQzVWVQVDg2clpDNWNKNUNuWHl6WU50QzhtQVY3anBRbzJuUDhITzY0RHRhNW1pSTJDV3NsR1NQd2NDTllZLWhtWVB6Mm1XUk9OdUt1U2NWd2lROFY0RVJkWEZzSXZnNHprWDFPTElKUENRdmRYazhuNlR2RjRxRHpYRnFrdm5vV1B4RnhDY041NzlLdkczVWlYQkVxMmhMTVJtUldFQ0R3bkR6V3daWEhKZ1ZFSzhDRXNuOEtSNTFVRlI3cHpVcnhBb25hd3p4R1A4SFE?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "Accord Mélenchon-Tondelier pour la présidentielle 2027 : après avoir claqué la porte des Écologistes, un ancien élu de Nice se range derrière Raphaël Glucksmann",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Nice-Matin",
+     "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNQTBadmc2UUpIQ3RuZVVPWWZEc0FPLXZ1cEFiUkR0aEpiUVZYV0dVVU9ST3VPc2NHNUxYdGU2S0x6UWJKV2hRQ1dGbzNVMG5BYUV5YVBRSmJBcDJNQ0JwQWNlU0ZNQUo3V2ptMTQwMy1VZ0ZFcUZQTlgxbDljZHRVMUpUSE1fNEJiWDVwRHpaRng3WWVqUGExVm1qOUY0OGZJSV8yRlh5R3hhVjkySGdINWdSRmtZb3FLeDZQZWtkQzM2UEk5VUcwZG5YVWM5Yk0zWVJJMVQtcDNZS1AtZHEza05GVmRTcGRhT1I1cUg0c293N19wSWhTYXhjQlU0MjBFSmNvSFVySGMxRi1CeWltajJYMXVJRFZkTExkQjJkTk8zUTJiOS1LYkdZOTJfYi13Vk5hWA?oc=5"
     }
    ]
   },
@@ -4286,6 +4304,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQRVdkZ0IwNUNQbndneWo0RVBmRlZ0NkxnUjNaZE9UZlBhRjJrenhOVnZHT25idXlvbFJON0FxZlhlVV9uenNHOWpXZ0t5M29abDBnNS1Ia2xua1ZXeVg4eWQ4Z29xOGJfcU9yUFk4ZVozU0NMSlNCZVYteUE2Sl9jQlpNVU9IWGF6b2t2dlBoSEJzWm1ITzNYVUU0TXEtOHFkXzlwMFRkY0tOck9zQTFOYXp5M3dTVHdCa2JEWHJNV29VVlRrbEkzOF9MaWJ1TEFoWGx6NkZvSzhhRFZUMzNWWDF6OS1yMmNrOUl3cDc4ZTc0Q0RIdm9WWlJxcy1HS1lsb0k1dzk4N3gwX3l0RVRhWjlOMS1vMDlBdkdVRXBCREcwZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-24",
+     "titre": "SONDAGE EXCLUSIF - La chute de Philippe, la « remontada » Mélenchon, Le Pen insubmersible, la surprise Lisnard… une année de popularité des candidats passée au crible",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Les Echos",
+     "source_url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxNSVdMNUxMYV8tZzJQTzVEUEZzbEZvUnl1SnJMZFFudGFxM1JQeEo3S3FYdDhpSl9tMWtMUm1FeDZaSlVSQnl2elh5UkZiNjdBWm9meXVHenFwNndsS3JacGRwd1lqTHJuTHNrcUZ4cHpxQ3djSmpHckpjaGRBX1dIMVFxRGhVbVAzM0hTbGVrM0k5dzBaNE1UUE44TUk4eTI0azZhSVc0WEtWUXlHMWE0dTFNXy1DYTRobUV3OTNiSXhSNGE1TDM3ZmVIVmg3TVNKWGRWTldOYS1UR1RpX2pyMkRCOW1BZGljallPN3E3dWpENnFaNXRLMVVVajlhUVlEU1BodkVSNGtwdUpNTDM5QzJqdkYzWG5yM0QtZG84TldTUUYyVFlrbDNhamxQdlB1?oc=5"
     }
    ]
   },
@@ -7877,6 +7904,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Dauphiné Libéré",
      "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNNzc5bXhybUYwOXdicURsZmlvYXI3VXFJbk1FSHVta0NKbDd1RUhEdmZzSVpocjUzTVdWVklSUG9HVXZHUVRyNlQwc19Ncm1YSTlIMFVzVkg5enlmVjk5eU96Q25HMWo2RE9QZExpQjhGeXhBazZZWHRmTVlvSWFaMk82ZDFSQ1EwdFBRMnlHTWhhYjJxSUpiYlJmTkRSQXFZTFpUSHFzeHkzb1VfR2JHdnFkSmd5VUt5WUNlTHRKZHU4eEpWNnFOdkZseWRzMDQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027 : Teddy Riner s'interpose dans une bagarre en pleine rue, une vidéo de son intervention fait le tour des réseaux sociaux",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPVzZBZ3U5anU0b2ozbzgzWEIxQVE0OUNnQlhQajAzUF84N2JFWGhrLWFLLVFEeF8xZmRuWGI0cjBEX2tXdUJrS3Vvb0U3N2hjanMzbTg2VzZkUzVaTGF5VHBCUUFRRTBYZWxrSG9PZ2FyWDlfaWN3V2h0Xy16ck5QTnZURlBPTmdTYlFoSTI2RWw2Y0stOFhZUWFreGJ2SlFBamc4ZlhlWW5WYlBCeHBIVXJING1nV09JYmxlb2dvVXV4d1FTcS0tVllqY0VPemd3YTN5UkRPOE5ZZDhwMk1jTHM4T2pCb3VwM2NxbGJRdW1hUkgzamJTLXVQZm12OHhZNFltRUwwMWdPRXZHRVQwZDY3TQ?oc=5"
     }
    ]
   },
