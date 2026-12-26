@@ -282,9 +282,12 @@ function computeMatch(c) {
     sw += a.w; sa += a.w * agree;
     details.push({ q, a, p, agree });
   });
-  const common = details.filter(d => d.p).length;
+  // v2.23 : tendances (sens sur un axe, sans option précise) — poids ½, sans double compte
+  const tends = typeof tendMatchParts === "function" ? tendMatchParts(c) : [];
+  tends.forEach(x => { sw += TEND_W; sa += TEND_W * x.agree; });
+  const common = details.filter(d => d.p).length + tends.length;
   return {
-    c, answered: answered.length, common,
+    c, answered: answered.length, common, tends,
     coverage: answered.length ? common / answered.length : 0,
     // v2.6 : lissage vers 50 % (Q_PRIOR questions fictives à 50 %) pour ne pas favoriser les candidats avec peu de positions comparables
     score: common >= MIN_COMMON && sw ? (sa + Q_PRIOR * 0.5) / (sw + Q_PRIOR) : null,
@@ -348,6 +351,7 @@ function renderMatch() {
         ${r.common ? `<div class="table-wrap"><table class="q-why">
           <thead><tr><th>Question</th><th>Votre réponse</th><th>Position sourcée du candidat</th><th>Accord</th></tr></thead>
           <tbody>${why}</tbody></table></div>` : `<p class="panel-desc">Aucune position sourcée de ce candidat sur les questions auxquelles vous avez répondu.</p>`}
+        ${r.tends && r.tends.length ? `<div class="q-why-tend"><strong>↗ Tendances déclarées prises en compte</strong> (poids ½, pas de position précise sur l'axe) :<ul>${r.tends.map(x => `<li>${x.ax.ico} ${esc(x.ax.label)} : <b>${x.side > 0 ? esc(x.ax.posS) : esc(x.ax.negS)}</b> — vous êtes ${x.u.v > 0.5 ? "côté « " + esc(x.ax.posS) + " »" : x.u.v < 0.5 ? "côté « " + esc(x.ax.negS) + " »" : "au milieu"} (${x.u.n} réponse(s)) → accord ${Math.round(x.agree * 100)} %<br><small class="q-quote">« ${esc(x.t.citation_exacte || "")} »</small> <a href="${safeUrl(x.t.source_url)}" target="_blank" rel="noopener">source</a></li>`).join("")}</ul></div>` : ""}
         ${r.details.some(d => !d.p) ? `<p class="q-why-unk">❔ <strong>Position inconnue</strong> (aucune source trouvée à ce jour, non comptée dans le %) : ${r.details.filter(d => !d.p).map(d => `<span title="${esc(d.q.intitule)}">${esc(d.q.id)} ${esc(d.q.theme || d.q.intitule)}</span>`).join(" · ")}</p>` : ""}
       </details>`;
   };
@@ -358,8 +362,8 @@ function renderMatch() {
     <p class="panel-desc">Classement calculé dans votre navigateur sur ${nAnswered} réponse(s), à partir de ${nPositions} position(s) sourcée(s).
       Un score n'est affiché qu'à partir de ${MIN_COMMON} questions comparables ; il est lissé vers 50 % (comme si ${Q_PRIOR} questions supplémentaires étaient à 50 %) pour qu'un candidat comparé sur peu de questions ne soit pas avantagé. À score égal : ordre tiré au sort.</p>
     ${(() => { // v2.21 — couverture : un candidat sans position sourcée ne peut pas être classé
-      const decl = pool.filter(c => isDeclared(c)), none = decl.filter(c => !QBANK.positions.some(p => p.cid === c.id));
-      return none.length ? `<div class="notice-box coverage-note">⚠️ <strong>${none.length} candidat(s) sur ${decl.length}</strong> n'ont encore aucune position sourcée dans la base : ils ne peuvent pas apparaître dans ce classement, ce qui ne dit rien de leurs idées. <details><summary>Voir lesquels</summary><div class="tw-chips">${none.map(c => candChip(c, { short: true })).join("")}</div></details></div>` : "";
+      const decl = pool.filter(c => isDeclared(c)), none = decl.filter(c => !QBANK.positions.some(p => p.cid === c.id) && !(typeof tendancesOf === "function" && tendancesOf(c.id).length));
+      return none.length ? `<div class="notice-box coverage-note">⚠️ <strong>${none.length} candidat(s) sur ${decl.length}</strong> n'ont encore aucune position sourcée dans la base : ils ne peuvent pas apparaître dans ce classement, ce qui ne dit rien de leurs idées. Leurs autres propositions éventuelles sont sur leur fiche. <details><summary>Voir lesquels</summary><div class="tw-chips">${none.map(c => candChip(c, { short: true })).join("")}</div></details></div>` : "";
     })()}
     ${scored.map((r, i) => row(r, i + 1)).join("")}
     ${renderQNext(scored)}

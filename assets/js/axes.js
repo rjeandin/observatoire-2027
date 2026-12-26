@@ -13,7 +13,7 @@ const AXES = [
     neg: "Moins d'intervention : moins de dépenses publiques, d'impôts sur le patrimoine et d'entreprises publiques",
     pos: "Plus d'intervention : plus de dépenses publiques, de redistribution et d'entreprises publiques",
     negS: "Moins d'État", posS: "Plus d'État",
-    qs: [["Q03", 1], ["Q01", 1], ["Q04", 1], ["Q05", 1], ["Q06", 1], ["Q36", 1], ["Q37", 1]] },
+    qs: [["Q03", 1], ["Q01", 1], ["Q04", 1], ["Q05", 1], ["Q06", 1], ["Q36", 1], ["Q37", 1], ["Q44", 1]] },
   { id: "retraites", ico: "👵", label: "Retraites",
     neg: "Partir plus tôt, financement par répartition uniquement", pos: "Partir plus tard, avec une part de capitalisation",
     negS: "Plus tôt", posS: "Plus tard",
@@ -55,9 +55,9 @@ const AXES = [
     neg: "Garder les institutions actuelles (Ve République, scrutin majoritaire, pas de RIC)",
     pos: "Les changer profondément (VIe République, proportionnelle, RIC)",
     negS: "Garder", posS: "Changer",
-    qs: [["Q29", 1], ["Q30", 1], ["Q31", 1]] }
+    qs: [["Q29", 1], ["Q30", 1], ["Q31", 1], ["Q42", 1]] }
 ];
-const AXES_UNUSED = ["Q02", "Q32", "Q33", "Q34", "Q35", "Q39"];
+const AXES_UNUSED = ["Q02", "Q32", "Q33", "Q34", "Q35", "Q39", "Q40", "Q41", "Q43", "Q45", "Q46", "Q47", "Q48"];
 
 /** Initiales du nom (Marine Le Pen → MLP) : courtes et sans ambiguïté entre Philippe et Philippot. */
 const axInitials = c => String(c.name || "").split(/[\s-]+/).filter(w => w && !/^(de|d'|du)$/i.test(w)).map(w => w[0].toUpperCase()).join("").slice(0, 3);
@@ -129,10 +129,26 @@ async function renderAxesMap() {
   box.innerHTML = legend + (AX_VIEW === "radar" ? axesRadarHtml(data, cands) : axesLinesHtml(data));
 }
 
+/** v2.23 — ligne « tendance déclarée » sous l'échelle d'un axe (candidats sans position précise). */
+function axTendHtml(ax, list) {
+  const side = sd => {
+    const l = list.filter(x => tendSide(tendOnAxis(x.c.id, ax)[0], ax) === sd);
+    if (!l.length) return "";
+    const names = l.map(x => {
+      const t = tendOnAxis(x.c.id, ax)[0];
+      const tip = `<b>${esc(x.c.name)}</b><br>${esc(t.resume || "")}<br><i>« ${esc(t.citation_exacte || "")} »</i><br><small>Tendance : sens indiqué sans option précise. Non placé sur l'échelle.</small>`;
+      return `<span class="ax-tend-c" ${tipAttr(tip, x.c.color)} onclick="openFiche('${esc(x.c.id)}')">${esc(shortName(x.c))}</span>`;
+    }).join(", ");
+    return `<span class="ax-tend-side">${sd < 0 ? "◀ " + esc(ax.negS) : esc(ax.posS) + " ▶"} : ${names}</span>`;
+  };
+  return `<div class="ax-tend">↗ Tendance déclarée, sans position précise : ${side(-1)} ${side(1)}</div>`;
+}
 function axesLinesHtml(data) {
   return data.map(({ ax, user, vals }) => {
     const placed = vals.filter(x => x.r.v !== null).sort((a, b) => a.r.v - b.r.v);
-    const unknown = vals.filter(x => x.r.v === null);
+    // v2.23 : sans position précise, une tendance déclarée est montrée à part (jamais placée sur l'échelle)
+    const tendL = vals.filter(x => x.r.v === null && typeof tendOnAxis === "function" && tendOnAxis(x.c.id, ax).length);
+    const unknown = vals.filter(x => x.r.v === null && !tendL.includes(x));
     // Les points proches sont empilés sur plusieurs lignes pour rester lisibles
     const lanes = []; placed.forEach(x => { let l = 0; while (lanes[l] !== undefined && x.r.v - lanes[l] < 0.06) l++; lanes[l] = x.r.v; x.lane = l; });
     const h = Math.max(1, lanes.length) * 22 + 10;
@@ -148,6 +164,7 @@ function axesLinesHtml(data) {
         <div class="ax-track" style="height:${h}px;"><span class="ax-mid"></span>${dots}${you}</div>
         <span class="ax-pole pos" ${tipAttr(esc(ax.pos))}>${esc(ax.posS)} ▶</span>
       </div>
+      ${tendL.length ? axTendHtml(ax, tendL) : ""}
       ${unknown.length ? `<div class="ax-unk">❔ Position inconnue : ${unknown.map(x => esc(shortName(x.c))).join(", ")}</div>` : ""}
       <details class="ax-details"><summary>Définition et détail par question</summary>
         <p class="ax-def"><b>◀ ${esc(ax.negS)}</b> : ${esc(ax.neg)}.<br><b>${esc(ax.posS)} ▶</b> : ${esc(ax.pos)}.<br>

@@ -1559,3 +1559,16 @@ body.no-selection #selectionBar { display: none; }
 /* Menu : libellés courts, tous visibles sur un écran d'ordinateur */
 .nav-tab { padding-left: 8px; padding-right: 8px; }
 .tab-badge[hidden] { display: none !important; }
+
+/* ---------- v2.23 — tendances et autres propositions ---------- */
+.tend-box { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.tend-list { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 6px; }
+.tend-item { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: .84rem; }
+.tend-badge { flex: 0 0 auto; font-size: .74rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; background: var(--surface-alt); border: 1px dashed var(--line); }
+.tend-badge.pos, .tend-badge.neg { border-style: dashed; border-color: #6366f1; color: #3730a3; background: #eef2ff; }
+.tend-txt { flex: 1 1 220px; min-width: 0; }
+.ax-tend { font-size: .78rem; color: #3730a3; margin: 2px 0 0; }
+.ax-tend-side { margin-right: 10px; }
+.ax-tend-c { cursor: pointer; text-decoration: underline dotted; }
+.q-why-tend { font-size: .8rem; margin: 6px 0; padding: 6px 8px; border: 1px dashed #6366f1; border-radius: 8px; background: #f5f7ff; }
+.q-why-tend ul { margin: 4px 0 0; padding-left: 18px; }

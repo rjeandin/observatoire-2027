@@ -1,11 +1,12 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.22
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.23
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Numérotation : depuis v2.13, le script porte le même numéro de version que le site
  * (index.html, assets/js/config.js, README.md). Un changement de l'un ou de l'autre = nouveau numéro commun.
  *
  * Historique :
+ *  v2.23 (2026-12-26) — export des onglets Tendances et Autres_Propositions (citation exacte et source obligatoires).
  *  v2.22 (2026-12-26) — numéro seulement (site : navigation et mise en page).
  *  v2.21 (2026-12-26) — detecterChangementsStatut : titres hypothétiques ou d'analyse ignorés (« DÉCRYPTAGE … ralliement ou désistement de X »).
  *  v2.20 (2026-12-20) — numéro seulement (site : 9 candidats ajoutés, décompte de référence presse).
@@ -62,7 +63,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v2.22',
+  VERSION: 'v2.23',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
@@ -682,6 +683,11 @@ function buildObservatoirePayload_(ssOpt) {
   const polemiques = getSheetData_(ss, 'Polemiques_Declarations');
   // v2.17 : alliances, ralliements et retraits (onglet Alliances) — chaque ligne avec citation exacte et source
   const alliances = getSheetData_(ss, 'Alliances').filter(a => a.alliance_id && a.candidat_id && a.source_url);
+  // v2.23 : propositions hors questionnaire et tendances (sens sur un grand axe) — citation exacte et source obligatoires
+  const autresPropositions = getSheetData_(ss, 'Autres_Propositions').filter(a => a.candidat_id && a.citation_exacte && a.source_url)
+    .map(a => Object.assign({}, a, { date_source: formatDateVal_(a.date_source), date_saisie: formatDateVal_(a.date_saisie) }));
+  const tendances = getSheetData_(ss, 'Tendances').filter(t => t.candidat_id && t.axe_id && t.sens && t.citation_exacte && t.source_url)
+    .map(t => Object.assign({}, t, { date_source: formatDateVal_(t.date_source), date_saisie: formatDateVal_(t.date_saisie) }));
   // v2.17 : signaux de presse (retrait / ralliement) en attente de vérification — affichés comme tels, jamais comme un fait
   const alertesStatut = getSheetData_(ss, 'Alertes_Statut')
     .filter(a => String(a.statut_alerte).trim() === 'À vérifier' && a.candidat_id && a.source_url)
@@ -801,6 +807,8 @@ function buildObservatoirePayload_(ssOpt) {
     thinkTanks,
     changelog,
     alliances,
+    autresPropositions,
+    tendances,
     alertesStatut,
     questions: banque.questions,
     positions: banque.positions,

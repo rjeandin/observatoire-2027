@@ -112,7 +112,9 @@ function renderCandidates() {
           <div class="metric-box"${parrCardTip(c)}><span>Parrainages</span><b>${parrCardText(c)}</b></div>
         </div>
         <div class="cov-line">${(() => { const n = typeof QBANK !== "undefined" ? QBANK.positions.filter(p => p.cid === c.id).length : 0;
-          return n ? `📍 ${n} position(s) sourcée(s) dans « Mon choix »` : `<span class="muted-note">📍 Aucune position sourcée à ce jour</span>`; })()}</div>
+          const t = typeof tendancesOf === "function" ? tendancesOf(c.id).length : 0, a = typeof autresOf === "function" ? autresOf(c.id).length : 0;
+          const extra = [t ? `${t} tendance(s)` : "", a ? `${a} autre(s) proposition(s)` : ""].filter(Boolean).join(" · ");
+          return n ? `📍 ${n} position(s) sourcée(s) dans « Mon choix »${extra ? " · " + extra : ""}` : extra ? `📍 Aucune position sur les questions · ${extra}` : `<span class="muted-note">📍 Aucune position sourcée à ce jour</span>`; })()}</div>
         <div class="prog-snippet">
           <div style="font-weight:700; color:var(--navy); margin-bottom:3px;">${esc(c.programme?.titre_programme || "Programme 2027")}</div>
           <div>${points || `<span class="muted-note">Programme non publié ou non trouvé à ce jour.</span>`}</div>
@@ -153,7 +155,7 @@ function openCandidateModal(id, activeSub = "programme", keep) {
   } else if (activeSub === "programme") {
     const fullText = esc(c.programme?.programme_complet || "").replace(/(\d+\.\s+[^:]+:)/g, "<br><strong style='color:var(--navy);'>$1</strong>").replace(/^<br>/, "");
     html = `
-      ${typeof profileHtml === "function" ? `<div class="panel-box" style="box-shadow:none;">${profileHtml(c)}</div>` : ""}
+      ${typeof profileHtml === "function" ? (() => { const ex = typeof extraPositionsHtml === "function" ? extraPositionsHtml(c) : "", hasPos = typeof QBANK !== "undefined" && QBANK.positions.some(p => p.cid === c.id); return `<div class="panel-box" style="box-shadow:none;">${hasPos ? profileHtml(c) + ex : ex + profileHtml(c)}</div>`; })() : ""}
       <div class="panel-box" style="box-shadow:none; background:var(--surface-alt);">
         <h3 style="margin-top:0; color:var(--navy);">${esc(c.programme?.titre_programme || "")}</h3>
         <p style="font-size:0.82rem; color:var(--ink-muted);">Mise à jour : ${formatDateFr(c.programme?.date_maj)} · <a href="${safeUrl(c.programme?.source_url)}" target="_blank" rel="noopener">Source ↗</a></p>

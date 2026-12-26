@@ -1,0 +1,108 @@
+{
+ "items": [
+  {
+   "candidat_id": "cand_24",
+   "axe_id": "etat",
+   "axe_libelle": "Rôle de l'État dans l'économie",
+   "sens": "Plus d'État",
+   "resume": "Candidature « communiste et révolutionnaire »",
+   "citation_exacte": "une candidature ouvrière, communiste et révolutionnaire",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_25",
+   "axe_id": "etat",
+   "axe_libelle": "Rôle de l'État dans l'économie",
+   "sens": "Plus d'État",
+   "resume": "Renverser le capitalisme pour une société communiste",
+   "citation_exacte": "Elle appelle les travailleurs à renverser le capitalisme pour construire une société communiste.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_28",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Changer",
+   "resume": "Démocratie plus directe, citoyens davantage consultés",
+   "citation_exacte": "Il entend défendre un modèle de démocratie plus directe où les citoyens seraient davantage consultés.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_35",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Changer",
+   "resume": "Nouvelle gouvernance par des « remontées citoyennes »",
+   "citation_exacte": "il compte élaborer et promouvoir une nouvelle gouvernance démocratique grâce à un mécanisme de ″remontées citoyennes″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_37",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Changer",
+   "resume": "Promouvoir le RIC (modalités non précisées)",
+   "citation_exacte": "veut promouvoir le référendum d’initiative citoyenne (RIC) et donner plus de pouvoir aux maires",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_39",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Changer",
+   "resume": "Davantage de démocratie participative",
+   "citation_exacte": "Il plaide pour davantage de démocratie participative, un pouvoir accru aux maires grâce à un ministère dédié",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_31",
+   "axe_id": "immigration",
+   "axe_libelle": "Immigration",
+   "sens": "Plus restrictive",
+   "resume": "« Rétablir les frontières »",
+   "citation_exacte": "veut abroger les 35 heures, ″rétablir les frontières″ et interdire le voile dans l’espace public.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_36",
+   "axe_id": "immigration",
+   "axe_libelle": "Immigration",
+   "sens": "Plus restrictive",
+   "resume": "Expulser les étrangers en situation irrégulière",
+   "citation_exacte": "Il veut aussi réduire le nombre de parlementaires et expulser les étrangers en situation irrégulière.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  }
+ ]
+}
