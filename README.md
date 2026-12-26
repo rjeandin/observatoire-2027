@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.23 — site et Apps Script)
+## Architecture (v2.24 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.23)
+Apps Script  apps-script/Code.gs  (v2.24)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -64,16 +64,24 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.23 | 2026-12-26 |
-| Apps Script (Code.gs) | v2.23 | 2026-12-26 |
+| Site (index.html + assets) | v2.24 | 2026-12-26 |
+| Apps Script (Code.gs) | v2.24 | 2026-12-26 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.24 (2026-12-26)
+- Questions remaniées après analyse (couverture et différenciation) :
+  - nouvelles : Q49 réponse pénale (fusion de Q16 peines planchers et Q17 prisons), Q50 nombre de fonctionnaires, Q51 salaire net (cotisations ou salaires bruts), Q52 encadrement des loyers, Q53 quotas SRU, Q54 service national ;
+  - retirées (`actif = non`) : Q16, Q17, Q34 tenue unique, Q35 salaires des enseignants, Q36 autoroutes, Q46-Q48 condition animale (passées dans Autres_Propositions).
+- 44 positions sourcées sur les nouvelles questions (comparateur iFRAP et sources déjà saisies).
+- Axes : Q49 dans « Justice pénale », Q50 dans « Rôle de l'État » ; marqueurs « Fonctionnaires » et « Réponse pénale ».
+- Tendances devenues positions exactes retirées (Le Pen, Mélenchon, Glucksmann, Attal, Zemmour sur la justice ; Retailleau sur l'État).
 
 ### v2.23 (2026-12-26) — Tendances et propositions hors questionnaire
 - 9 nouvelles questions, une notion chacune, pour des positions sourcées qui n'entraient dans aucune question : Q40 pouvoirs des collectivités, Q41 voile dans l'espace public, Q42 article 49.3, Q43 nombre de parlementaires, Q44 licenciements économiques, Q45 gratuité des transports, Q46 élevage intensif, Q47 chasse, Q48 corrida. Q42 rejoint l'axe Institutions, Q44 l'axe Rôle de l'État.
 - Onglet « Tendances » : un sens sur un grand axe sans option précise (ex. « plus de démocratie directe » → Institutions : Changer). Affichée sur la fiche et sous l'axe concerné (jamais placée sur l'échelle) ; compte pour moitié dans le % de « Mon choix », uniquement sans position précise du candidat sur cet axe, avec le détail du calcul.
 - Onglet « Autres_Propositions » : mesures sourcées hors questionnaire (ex. « CDI universel »), affichées sur la fiche et comptées sur les cartes, hors calcul.
-- Repli : data/tendances.json et data/autres_propositions.json tant que l'Apps Script v2.23 n'est pas redéployé.
+- Repli : data/tendances.json et data/autres_propositions.json tant que l'Apps Script v2.24 n'est pas redéployé.
 
 ### v2.22 (2026-12-26) — Navigation et mise en page
 - Smartphone : les deux tableaux trop larges (« Positions en bref », 5 600 px ; détail des Grands axes, ~3 500 px) deviennent une liste par question, candidats regroupés par position. La recherche de la page Programmes, réduite à un carré vide sur mobile, retrouve sa largeur. Grilles de cartes sans largeur minimale fixe (iPhone SE).

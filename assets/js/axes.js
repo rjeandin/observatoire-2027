@@ -13,7 +13,7 @@ const AXES = [
     neg: "Moins d'intervention : moins de dépenses publiques, d'impôts sur le patrimoine et d'entreprises publiques",
     pos: "Plus d'intervention : plus de dépenses publiques, de redistribution et d'entreprises publiques",
     negS: "Moins d'État", posS: "Plus d'État",
-    qs: [["Q03", 1], ["Q01", 1], ["Q04", 1], ["Q05", 1], ["Q06", 1], ["Q36", 1], ["Q37", 1], ["Q44", 1]] },
+    qs: [["Q03", 1], ["Q01", 1], ["Q04", 1], ["Q05", 1], ["Q06", 1], ["Q37", 1], ["Q44", 1], ["Q50", 1]] },
   { id: "retraites", ico: "👵", label: "Retraites",
     neg: "Partir plus tôt, financement par répartition uniquement", pos: "Partir plus tard, avec une part de capitalisation",
     negS: "Plus tôt", posS: "Plus tard",
@@ -35,7 +35,7 @@ const AXES = [
     neg: "Peines alternatives, pas de peines planchers, atténuation pour les mineurs",
     pos: "Plus de fermeté : peines planchers, plus de places de prison, mineurs jugés plus tôt comme des majeurs",
     negS: "Alternatives", posS: "Fermeté",
-    qs: [["Q16", 1], ["Q17", 1], ["Q18", 1]] },
+    qs: [["Q49", 1], ["Q18", 1]] },
   { id: "immigration", ico: "🛂", label: "Immigration",
     neg: "Plus ouverte : plus de titres de séjour, droit du sol, AME et regroupement familial maintenus",
     pos: "Plus restrictive : moins de titres de séjour, droit du sol restreint, AME et prestations limitées",
@@ -57,7 +57,7 @@ const AXES = [
     negS: "Garder", posS: "Changer",
     qs: [["Q29", 1], ["Q30", 1], ["Q31", 1], ["Q42", 1]] }
 ];
-const AXES_UNUSED = ["Q02", "Q32", "Q33", "Q34", "Q35", "Q39", "Q40", "Q41", "Q43", "Q45", "Q46", "Q47", "Q48"];
+const AXES_UNUSED = ["Q02", "Q32", "Q33", "Q39", "Q40", "Q41", "Q43", "Q45", "Q51", "Q52", "Q53", "Q54"];
 
 /** Initiales du nom (Marine Le Pen → MLP) : courtes et sans ambiguïté entre Philippe et Philippot. */
 const axInitials = c => String(c.name || "").split(/[\s-]+/).filter(w => w && !/^(de|d'|du)$/i.test(w)).map(w => w[0].toUpperCase()).join("").slice(0, 3);

@@ -299,6 +299,18 @@
    "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
    "statut_verification": "à relire (extraction assistée)",
    "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_27",
+   "theme": "Condition animale",
+   "type": "Proposition",
+   "resume": "Fin de l'élevage intensif, de la chasse et de la corrida",
+   "citation_exacte": "défend la fin de l’élevage intensif, de la chasse et de la corrida",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
   }
  ]
 }

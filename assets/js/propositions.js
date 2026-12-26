@@ -41,7 +41,13 @@ const PROPOSITIONS = {
   Q32: ["Ne pas légaliser l'aide active à mourir", "Légaliser l'aide active à mourir dans un cadre strict"],
   Q33: ["Garder la liberté d'installation des médecins", "Inciter financièrement les médecins à s'installer dans les déserts médicaux", "Réguler l'installation des médecins"],
   Q34: ["Ne pas instaurer de tenue unique à l'école", "Expérimenter la tenue unique à l'école", "Généraliser la tenue unique à l'école"],
-  Q35: ["Stabiliser effectifs et salaires des enseignants", "Revaloriser les salaires des enseignants", "Revaloriser les salaires et recruter massivement des enseignants"]
+  Q35: ["Stabiliser effectifs et salaires des enseignants", "Revaloriser les salaires des enseignants", "Revaloriser les salaires et recruter massivement des enseignants"],
+  Q49: ["Privilégier les peines alternatives à la prison (TIG, justice restaurative)", "Poursuivre la politique pénale actuelle", "Durcir la réponse pénale (peines planchers, nouvelles places de prison)"],
+  Q50: ["Réduire nettement le nombre de fonctionnaires", "Stabiliser le nombre de fonctionnaires", "Recruter davantage de fonctionnaires"],
+  Q51: ["Augmenter le salaire net en baissant cotisations ou CSG", "Augmenter les salaires bruts (indexation, négociations)"],
+  Q52: ["Supprimer l'encadrement des loyers", "Laisser les communes choisir d'encadrer les loyers", "Étendre l'encadrement des loyers ou les bloquer"],
+  Q53: ["Supprimer ou assouplir les quotas de logements sociaux (SRU)", "Garder les quotas actuels de logements sociaux", "Relever les quotas de logements sociaux ou durcir les sanctions"],
+  Q54: ["Pas de service national obligatoire", "Renforcer le service volontaire", "Rétablir un service national obligatoire (militaire ou civil)"]
 };
 function propLabel(q, idx) {
   const L = PROPOSITIONS[q.id];

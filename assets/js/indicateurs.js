@@ -20,6 +20,8 @@ const INDICATORS = [
   { qid: "Q27", ico: "🇺🇦", label: "Aide militaire à l'Ukraine", short: ["Arrêter", "Maintenir", "Accroître"] },
   { qid: "Q19", ico: "🛂", label: "Titres de séjour", short: ["Plus", "Stables", "Moins", "Beaucoup moins"] },
   { qid: "Q20", ico: "👶", label: "Droit du sol", short: ["Maintenir", "Restreindre", "Supprimer"] },
+  { qid: "Q50", ico: "🏢", label: "Fonctionnaires", short: ["Moins", "Stables", "Plus"] },
+  { qid: "Q49", ico: "⚖️", label: "Réponse pénale", short: ["Alternatives", "Statu quo", "Durcir"] },
   { qid: "Q31", ico: "🏛️", label: "Institutions", short: ["Ve République", "Révisions ciblées", "VIe République"] }
 ];
 const IND_SHADES = ["#dbeafe", "#93c5fd", "#3b82f6", "#1e3a8a"];

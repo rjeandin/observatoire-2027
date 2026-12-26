@@ -10,7 +10,7 @@
    ========================================================================== */
 
 const APP_CONFIG = {
-  VERSION: "v2.23",
+  VERSION: 'v2.24',
   BUILD_DATE: "2026-12-26",
 
   // Web App Apps Script (déploiement public). Renvoie le JSON à jour avec ?format=json
