@@ -103,6 +103,84 @@
    "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
    "statut_verification": "à relire (extraction assistée)",
    "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_03",
+   "axe_id": "europe",
+   "axe_libelle": "Union européenne",
+   "sens": "Plus d'UE",
+   "resume": "Achever le marché unique européen",
+   "citation_exacte": "achever le marché unique européen",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-combative-d-edouard-philippe/",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Article Toute l'Europe sur le programme 2027 (formulation de l'article)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_03",
+   "axe_id": "climat",
+   "axe_libelle": "Climat et environnement",
+   "sens": "Transition plus rapide",
+   "resume": "Renforcer le prix du carbone aux frontières européennes",
+   "citation_exacte": "renforcer les mécanismes de prix du carbone aux frontières européennes",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-combative-d-edouard-philippe/",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Article Toute l'Europe sur le programme 2027 (formulation de l'article)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_11",
+   "axe_id": "retraites",
+   "axe_libelle": "Retraites",
+   "sens": "Plus tard",
+   "resume": "N'écarte pas une part de capitalisation",
+   "citation_exacte": "même s'il n'écarte pas la possibilité de recourir à « une part de capitalisation »",
+   "source_url": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+   "date_source": "2026-11-10",
+   "niveau_preuve": "Article LCP sur les grandes lignes de son programme (formulation de l'article)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_18",
+   "axe_id": "nucleaire",
+   "axe_libelle": "Nucléaire",
+   "sens": "Nouveaux réacteurs",
+   "resume": "Défense du nucléaire (sans engagement chiffré sur de nouveaux réacteurs)",
+   "citation_exacte": "Et on renationalise EDF et on protège et on met en place une véritable politique urgente de défense du nucléaire.",
+   "source_url": "https://www.sudradio.fr/sud-radio/natacha-polony-je-lance-un-appel-aux-orphelins-de-la-politique",
+   "date_source": "2026-09-15",
+   "niveau_preuve": "Entretien Sud Radio (ses propos), avant l'annonce de sa candidature",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_18",
+   "axe_id": "immigration",
+   "axe_libelle": "Immigration",
+   "sens": "Plus restrictive",
+   "resume": "Inviter les étrangers qui enfreignent les règles à quitter le territoire",
+   "citation_exacte": "on doit les inviter à quitter le territoire quand ils ne sont pas des Français",
+   "source_url": "https://www.sudradio.fr/sud-radio/natacha-polony-je-lance-un-appel-aux-orphelins-de-la-politique",
+   "date_source": "2026-09-15",
+   "niveau_preuve": "Entretien Sud Radio (ses propos), avant l'annonce de sa candidature",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_18",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Garder",
+   "resume": "Défendre les règles de la République existantes",
+   "citation_exacte": "Donc, je défends les règles de la République telles qu'elles ont toujours existées.",
+   "source_url": "https://www.sudradio.fr/sud-radio/natacha-polony-je-lance-un-appel-aux-orphelins-de-la-politique",
+   "date_source": "2026-09-15",
+   "niveau_preuve": "Entretien Sud Radio (ses propos), avant l'annonce de sa candidature",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
   }
  ]
 }
