@@ -2,7 +2,7 @@
 <!--
   ==========================================================================
   Observatoire Présidentielle 2027 — page d'accueil (GitHub Pages)
-  Version : v2.20 (2026-12-20)
+  Version : v2.21 (2026-12-26)
 
   Architecture :
     index.html                 structure de la page (ce fichier, sans données)
@@ -19,7 +19,7 @@
     data/questions.json        instantané de la banque de questions (secours)
     apps-script/Code.gs        script Google Apps Script (copie de référence)
 
-  Historique : v2.20 9 candidats ajoutés (liste franceinfo, 37 au 18/12/2026) et décompte de référence presse sur l'accueil ; v2.19 Apps Script : correction de la détection (fausse alerte sur Jean-Luc Mélenchon) ; v2.18 détection automatique des retraits et ralliements dans la revue de presse (onglet Alertes_Statut), affichés « à vérifier » sur le site, confirmation en un choix dans la feuille, mise à jour automatique toutes les 3 h ; v2.17 alliances, ralliements et retraits (onglet Alliances) affichés sur la fiche des deux candidats, la mini-fiche, les cartes et une chronologie sur l’accueil ; Marine Tondelier retirée au profit de Jean-Luc Mélenchon ; v2.16 recherche globale (🔍 ou touche /), « Depuis votre dernière visite » sur l’accueil (nouvelles positions, sondages, articles), lien de partage de Mon choix ; Apps Script : le StressTest ne recopie plus le résumé judiciaire ; v2.15 fiche : lien « Référence » masqué quand une ligne judiciaire n’a pas de source ; v2.14 « ❤️ Mon avis & mes votes » dans chaque fiche candidat (avis et votes du parcours Mon choix, modifiables depuis la fiche, synchronisés partout), avis affiché sur les cartes des fiches, bouton « Afficher le tableau » au-dessus des tableaux repliés ; v2.13 numéro de version commun au site et à l’Apps Script ; bouton candidat unique (même couleur, même mini-fiche au survol, clic = fiche) ; mini-fiche enrichie ; « Positions en bref » au-dessus des fiches ; tableaux repliés en cartes de résumé ; condamnations et procédures en cours en rouge ; patrimoine déclaré (graphique) ; « Mon choix » : sauvegarde / restauration / effacement toujours visibles, podium aussi dans « Candidats les plus proches » ; v2.12 promesses de parrainage gérées dans la feuille (colonnes promesses_* de l’onglet Parrainages, total des élus dans Configuration), exportées par l’Apps Script v1.91 ; Apps Script v1.92 : veille presse sans les directs mal rattachés ; v2.11 accueil (Par où commencer + hémicycle), « Mon choix » (questions + départager en un parcours), « Grands axes » à partir des positions sourcées (axes explicités, radar tous candidats, ★ vous), chiffres clés par page repliés, parrainages annoncés sourcés, infobulles explicatives (chiffrages, complétude), tableaux repliables, page Équipes & transparence ; v2.10 positions inconnues affichées (fiche, revue, grille, mode éclairé, détail du classement) ; v2.9 sens des propositions (ex. retraite : plus tôt / 64 ans / plus tard) dans le questionnaire rapide, la revue et les mini-fiches,
+  Historique : v2.21 audit critique : dates avancées aux 11 et 25 avril 2027, fil presse paginé, parrainages avant collecte, couverture des données ; v2.20 9 candidats ajoutés (liste franceinfo, 37 au 18/12/2026) et décompte de référence presse sur l'accueil ; v2.19 Apps Script : correction de la détection (fausse alerte sur Jean-Luc Mélenchon) ; v2.18 détection automatique des retraits et ralliements dans la revue de presse (onglet Alertes_Statut), affichés « à vérifier » sur le site, confirmation en un choix dans la feuille, mise à jour automatique toutes les 3 h ; v2.17 alliances, ralliements et retraits (onglet Alliances) affichés sur la fiche des deux candidats, la mini-fiche, les cartes et une chronologie sur l’accueil ; Marine Tondelier retirée au profit de Jean-Luc Mélenchon ; v2.16 recherche globale (🔍 ou touche /), « Depuis votre dernière visite » sur l’accueil (nouvelles positions, sondages, articles), lien de partage de Mon choix ; Apps Script : le StressTest ne recopie plus le résumé judiciaire ; v2.15 fiche : lien « Référence » masqué quand une ligne judiciaire n’a pas de source ; v2.14 « ❤️ Mon avis & mes votes » dans chaque fiche candidat (avis et votes du parcours Mon choix, modifiables depuis la fiche, synchronisés partout), avis affiché sur les cartes des fiches, bouton « Afficher le tableau » au-dessus des tableaux repliés ; v2.13 numéro de version commun au site et à l’Apps Script ; bouton candidat unique (même couleur, même mini-fiche au survol, clic = fiche) ; mini-fiche enrichie ; « Positions en bref » au-dessus des fiches ; tableaux repliés en cartes de résumé ; condamnations et procédures en cours en rouge ; patrimoine déclaré (graphique) ; « Mon choix » : sauvegarde / restauration / effacement toujours visibles, podium aussi dans « Candidats les plus proches » ; v2.12 promesses de parrainage gérées dans la feuille (colonnes promesses_* de l’onglet Parrainages, total des élus dans Configuration), exportées par l’Apps Script v1.91 ; Apps Script v1.92 : veille presse sans les directs mal rattachés ; v2.11 accueil (Par où commencer + hémicycle), « Mon choix » (questions + départager en un parcours), « Grands axes » à partir des positions sourcées (axes explicités, radar tous candidats, ★ vous), chiffres clés par page repliés, parrainages annoncés sourcés, infobulles explicatives (chiffrages, complétude), tableaux repliables, page Équipes & transparence ; v2.10 positions inconnues affichées (fiche, revue, grille, mode éclairé, détail du classement) ; v2.9 sens des propositions (ex. retraite : plus tôt / 64 ans / plus tard) dans le questionnaire rapide, la revue et les mini-fiches,
   v2.8 « Positions en bref » (13 marqueurs, mini-fiches, grille comparative), questions séparées (Q06/Q14/Q35 → Q36-Q39), mode rapide par pouvoir différenciant,
   v2.7 parcours en étapes (1 Trouver / 2 Départager / 3 Vérifier), étape 2 reprend l'étape 1, export horodaté,
   v2.6 propositions ciblées + graduation (avis estimés), score lissé (chaque avis compte pour un), match lissé,
@@ -49,8 +49,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Observatoire factuel de l'élection présidentielle française de 2027 : candidats, programmes, sondages, parrainages, sources." />
-  <title>Observatoire Présidentielle 2027 — v2.20</title>
-  <link rel="stylesheet" href="assets/css/app.css?v=2.20" />
+  <title>Observatoire Présidentielle 2027 — v2.21</title>
+  <link rel="stylesheet" href="assets/css/app.css?v=2.21" />
 </head>
 <body>
 
@@ -60,7 +60,7 @@
     <div class="brand">
       <div class="tricolore"></div>
       <div>
-        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.20</span></h1>
+        <h1>Observatoire Présidentielle 2027 <span class="version-pill">v2.21</span></h1>
         <p id="header-subtitle">Chargement des données…</p>
         <p id="sync-status" class="sync-status" aria-live="polite"></p>
       </div>
@@ -195,7 +195,7 @@
       <button type="button" class="guide-card voter" onclick="guidePath('voter')">
         <span class="guide-ico" aria-hidden="true">🗳️</span>
         <strong>Pouvoir voter</strong>
-        <small>Dates clés, inscription sur les listes (jusqu'au 12 mars 2027), procuration.</small>
+        <small>Dates clés, inscription sur les listes (jusqu'au 5 mars 2027), procuration.</small>
         <span class="guide-go">Calendrier & voter →</span>
       </button>
     </div>
@@ -240,7 +240,7 @@
     <div class="cards-grid" id="candidates-grid"></div>
     <div class="panel-box">
       <h2>Mesures phares : quel texte faudrait-il pour les appliquer ?</h2>
-      <p class="panel-desc">Pour la mesure phare de chaque candidat sélectionné : faut-il une loi ordinaire, une révision de la Constitution, un référendum, ou une renégociation européenne ? (onglet <code>StressTest_Juridique</code>, avec la base juridique citée).</p>
+      <p class="panel-desc">Pour la mesure phare de chaque candidat sélectionné : faut-il une loi ordinaire, une révision de la Constitution, un référendum, ou une renégociation européenne ? (avec la base juridique citée).</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Candidat</th><th>Mesure phare & thème</th><th>Texte nécessaire / base juridique</th></tr></thead>
@@ -317,7 +317,7 @@
         <div id="q-clivantes"></div>
       </div>
       <div class="panel-box">
-        <h2>📋 Mesures de programme (onglet <code>Mesures</code>)</h2>
+        <h2>📋 Mesures de programme</h2>
         <p class="panel-desc">Une ligne par mesure, avec sa source et son statut de vérification. « à vérifier » = source à préciser (lien vers une page d'accueil).</p>
         <div class="table-wrap">
           <table>
@@ -402,7 +402,7 @@
             <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1367" target="_blank" rel="noopener">service-public.fr ↗</a></li>
           <li><strong>Vérifier son inscription et son bureau de vote :</strong> téléservice officiel « Vérifier votre inscription électorale ».
             <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1367" target="_blank" rel="noopener">accès via service-public.fr ↗</a></li>
-          <li><strong>S'inscrire :</strong> en ligne, en mairie ou par courrier. En mairie ou par courrier, la demande doit arriver au plus tard le 6e vendredi avant le 1er tour, soit le <strong>vendredi 12 mars 2027</strong>.
+          <li><strong>S'inscrire :</strong> en ligne, en mairie ou par courrier. En mairie ou par courrier, la demande doit arriver au plus tard le 6e vendredi avant le 1er tour, soit le <strong>vendredi 5 mars 2027</strong>.
             <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1367" target="_blank" rel="noopener">démarche ↗</a></li>
           <li><strong>Absent le jour du vote ?</strong> Donnez procuration à un autre électeur, en ligne avec le téléservice Maprocuration, puis en vous présentant à la police ou à la gendarmerie.
             <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1604" target="_blank" rel="noopener">vote par procuration ↗</a></li>
@@ -412,7 +412,7 @@
       </div>
       <div class="panel-box">
         <h2>📍 Où en est la campagne ?</h2>
-        <p class="panel-desc"><strong id="cal-ndecl">–</strong> candidatures déclarées sont suivies dans la base. Avant la liste officielle du 26 mars 2027, il s'agit d'intentions : beaucoup de candidats n'obtiendront pas les 500 parrainages.</p>
+        <p class="panel-desc"><strong id="cal-ndecl">–</strong> candidatures déclarées sont suivies dans la base. Avant la liste officielle (au plus tard le 19 mars 2027), il s'agit d'intentions : beaucoup de candidats n'obtiendront pas les 500 parrainages.</p>
         <h3 class="cal-h3">Désignations et primaires</h3>
         <ul class="cal-list" id="cal-designations"></ul>
         <h3 class="cal-h3">Débats télévisés</h3>
@@ -464,7 +464,7 @@
   <section class="section-panel" id="panel-budget">
     <div class="panel-box">
       <h2>Chiffrages des programmes & sensibilité de la dette (croissance, taux OAT 10 ans)</h2>
-      <p class="panel-desc">Montants de l'onglet <code>Audit_Budgetaire</code> (source du chiffrage à compléter dans la base). La colonne « simulée » est un <strong>calcul mécanique de sensibilité</strong>, pas une prévision : chaque point de croissance en moins par rapport à l'hypothèse du candidat ajoute 3,2 points de dette/PIB, chaque point de taux OAT au-dessus de 3,1 % en ajoute 2,5. Références : <code>UE_CROISS</code>, <code>OAT_10A</code> (onglet Benchmarks).</p>
+      <p class="panel-desc">Montants de la base de l'Observatoire (source du chiffrage à compléter dans la base). La colonne « simulée » est un <strong>calcul mécanique de sensibilité</strong>, pas une prévision : chaque point de croissance en moins par rapport à l'hypothèse du candidat ajoute 3,2 points de dette/PIB, chaque point de taux OAT au-dessus de 3,1 % en ajoute 2,5. Références : <code>UE_CROISS</code>, <code>OAT_10A</code> (onglet Benchmarks).</p>
       <div class="bi-card" id="bi-hyp"></div>
 
       <!-- v2.2.1 : curseurs placés juste au-dessus du graphique qu'ils modifient -->
@@ -542,7 +542,7 @@
     <details class="panel-box archive-box">
       <summary><h2 style="display:inline;">🗄️ Archives : ancienne cotation d'analystes (9 axes, double cotation)</h2></summary>
       <p class="panel-desc">⚠️ Ancienne méthode, conservée pour la transparence : des analystes de l'observatoire notaient chaque candidat de −2 à +2 sur des « marqueurs ». Ces notes ne sont plus utilisées pour les graphiques (charte de neutralité : aucune note maison). Les grands axes ci-dessus reposent uniquement sur les positions sourcées.</p>
-      <p class="panel-desc">Données complètes de l'onglet <code>Axes_Marqueurs</code> (scores analyste 1 & 2, niveau de preuve, justification et source officielle).</p>
+      <p class="panel-desc">Données complètes de l'ancienne cotation (scores analyste 1 & 2, niveau de preuve, justification et source officielle).</p>
       <div class="toolbar" style="box-shadow:none; background:var(--surface-alt);">
         <select id="filter-marqueur-cand" class="filter-select" onchange="renderMarqueursTable()">
           <option value="ALL">Tous les candidats</option>
@@ -574,7 +574,7 @@
   <section class="section-panel" id="panel-juridique">
     <div class="panel-box">
       <h2>Situation judiciaire, comptes de campagne et éligibilité</h2>
-      <p class="panel-desc">Faits datés et sourcés : procédures en cours ou jugées, éventuelle peine d'inéligibilité, respect du plafond des dépenses de campagne (contrôlé par la CNCCFP, Commission nationale des comptes de campagne). Onglet <code>Judiciaire_CNCCFP</code>.</p>
+      <p class="panel-desc">Faits datés et sourcés : procédures en cours ou jugées, éventuelle peine d'inéligibilité, respect du plafond des dépenses de campagne (contrôlé par la CNCCFP, Commission nationale des comptes de campagne). </p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Candidat</th><th>Situation (date)</th><th>Inéligibilité</th><th>Plafond CNCCFP respecté</th><th>Source</th></tr></thead>
@@ -585,13 +585,13 @@
 
     <div class="panel-box">
       <h2>💰 Patrimoine déclaré</h2>
-      <p class="panel-desc">Dernier patrimoine déclaré publiquement (HATVP ou Journal officiel), avec la citation et le lien de la déclaration. Aucun montant n'est estimé. Onglet <code>Candidats</code>, colonnes <code>patrimoine_*</code>.</p>
+      <p class="panel-desc">Dernier patrimoine déclaré publiquement (HATVP ou Journal officiel), avec la citation et le lien de la déclaration. Aucun montant n'est estimé.</p>
       <div id="patrimoine-bars"></div>
     </div>
 
     <div class="panel-box">
       <h2>Équipes de campagne et déclarations d'intérêts (HATVP)</h2>
-      <p class="panel-desc">Qui entoure chaque candidat, et ses éventuels liens d'intérêts déclarés à la HATVP (Haute Autorité pour la transparence de la vie publique). Onglet <code>Equipe_Campagne</code> — <span id="equipe-count">0</span> personnalités pour la sélection.</p>
+      <p class="panel-desc">Qui entoure chaque candidat, et ses éventuels liens d'intérêts déclarés à la HATVP (Haute Autorité pour la transparence de la vie publique). <span id="equipe-count">0</span> personnalités pour la sélection.</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -613,7 +613,7 @@
   <section class="section-panel" id="panel-actualites">
     <div class="panel-box">
       <h2>Fil chronologique : déclarations & veille presse</h2>
-      <p class="panel-desc">Intégralité des entrées de l'onglet <code>Polemiques_Declarations</code> filtrables par candidat, nature et mot-clé.</p>
+      <p class="panel-desc">Déclarations saisies par l'équipe et articles repérés automatiquement par la veille presse, du plus récent au plus ancien. Filtrez par candidat, origine ou mot-clé. Un article de veille presse n'est qu'un titre : ouvrez la source pour le lire.</p>
       <div class="toolbar" style="box-shadow:none; background:var(--surface-alt);">
         <input type="search" id="news-search" class="search-input" placeholder="Filtrer par mot-clé (ex: retraites, Lisnard, OQTF, nucléaire...)" oninput="renderNewsFeed()" />
         <select id="news-cand" class="filter-select" onchange="renderNewsFeed()">
@@ -667,7 +667,7 @@
       </div>
     </div>
     <div class="panel-box">
-      <h2>Indicateurs de Référence Macroéconomiques & Mondiaux (<code>Benchmarks_Macros</code>)</h2>
+      <h2>Indicateurs macroéconomiques de référence</h2>
       <p class="panel-desc">Valeurs étalons (AMECO, HCFP, BCE, AFT, IMD, PNUD, Eurostat, CCPI, WJP) servant à objectiver les programmes.</p>
       <div class="table-wrap">
         <table>
@@ -689,7 +689,7 @@
 
     <div class="grid-2">
       <div class="panel-box">
-        <h2>Organismes d'Évaluation & Think Tanks (<code>ThinkTanks</code>)</h2>
+        <h2>Organismes d'évaluation et think tanks</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -706,7 +706,7 @@
       </div>
 
       <div class="panel-box">
-        <h2>Journal des Évolutions de Campagne (<code>Changelog</code>)</h2>
+        <h2>Journal des changements de position</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -725,7 +725,7 @@
 
     <div class="grid-2">
       <div class="panel-box">
-        <h2>Paramètres Système (<code>Configuration</code>)</h2>
+        <details class="tech-details"><summary><h2 style="display:inline">⚙️ Informations techniques</h2> <small>(paramètres de la base, pour les curieux)</small></summary>
         <div class="table-wrap">
           <table>
             <thead>
@@ -738,10 +738,11 @@
             <tbody id="config-tbody"></tbody>
           </table>
         </div>
+        </details>
       </div>
 
       <div class="panel-box">
-        <h2>Signalements & demandes d'évolution (<code>Demandes_Features</code>)</h2>
+        <h2>Signalements & demandes d'évolution</h2>
         <div id="features-list"></div>
         <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--line);">
           <strong style="font-size:0.85rem;">Importer un fichier <code>Export_Public.json</code> local :</strong>
@@ -766,7 +767,7 @@
             <button type="submit" class="btn btn-primary">Envoyer</button>
             <span id="report-status" style="font-size:0.8rem; color:var(--ink-soft);" aria-live="polite"></span>
           </div>
-          <span style="font-size:0.74rem; color:var(--ink-muted);">Aucune donnée personnelle n'est demandée. Le signalement est enregistré dans l'onglet <code>Demandes_Features</code> et apparaît dans la liste ci-dessus.</span>
+          <span style="font-size:0.74rem; color:var(--ink-muted);">Aucune donnée personnelle n'est demandée. Le signalement est enregistré dans la base et apparaît dans la liste ci-dessus.</span>
         </form>
       </div>
     </div>
@@ -802,29 +803,29 @@
 </div>
 
 <footer>
-  Observatoire Présidentielle 2027 — site v2.20 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
+  Observatoire Présidentielle 2027 — site v2.21 · <a href="#methodologie" onclick="document.querySelector('.nav-tab[data-tab=methodologie]').click()">Charte de neutralité</a> · Données : base <strong>BDD_Candidats_2027</strong> (Google Sheets) · Chaque donnée renvoie à sa source · Outil citoyen non partisan.
 </footer>
 
-<script src="assets/js/config.js?v=2.20"></script>
-<script src="assets/js/utils.js?v=2.20"></script>
-<script src="assets/js/data.js?v=2.20"></script>
-<script src="assets/js/selection.js?v=2.20"></script>
-<script src="assets/js/hemicycle.js?v=2.20"></script>
-<script src="assets/js/questions.js?v=2.20"></script>
-<script src="assets/js/app.js?v=2.20"></script>
-<script src="assets/js/calendrier.js?v=2.20"></script>
-<script src="assets/js/indicateurs.js?v=2.20"></script>
-<script src="assets/js/propositions.js?v=2.20"></script>
-<script src="assets/js/revue.js?v=2.20"></script>
-<script src="assets/js/fiche-avis.js?v=2.20"></script>
-<script src="assets/js/ux.js?v=2.20"></script>
-<script src="assets/js/kpis.js?v=2.20"></script>
-<script src="assets/js/axes.js?v=2.20"></script>
-<script src="assets/js/parrainages.js?v=2.20"></script>
-<script src="assets/js/patrimoine.js?v=2.20"></script>
-<script src="assets/js/mobile.js?v=2.20"></script>
-<script src="assets/js/alliances.js?v=2.20"></script>
-<script src="assets/js/outils.js?v=2.20"></script>
+<script src="assets/js/config.js?v=2.21"></script>
+<script src="assets/js/utils.js?v=2.21"></script>
+<script src="assets/js/data.js?v=2.21"></script>
+<script src="assets/js/selection.js?v=2.21"></script>
+<script src="assets/js/hemicycle.js?v=2.21"></script>
+<script src="assets/js/questions.js?v=2.21"></script>
+<script src="assets/js/app.js?v=2.21"></script>
+<script src="assets/js/calendrier.js?v=2.21"></script>
+<script src="assets/js/indicateurs.js?v=2.21"></script>
+<script src="assets/js/propositions.js?v=2.21"></script>
+<script src="assets/js/revue.js?v=2.21"></script>
+<script src="assets/js/fiche-avis.js?v=2.21"></script>
+<script src="assets/js/ux.js?v=2.21"></script>
+<script src="assets/js/kpis.js?v=2.21"></script>
+<script src="assets/js/axes.js?v=2.21"></script>
+<script src="assets/js/parrainages.js?v=2.21"></script>
+<script src="assets/js/patrimoine.js?v=2.21"></script>
+<script src="assets/js/mobile.js?v=2.21"></script>
+<script src="assets/js/alliances.js?v=2.21"></script>
+<script src="assets/js/outils.js?v=2.21"></script>
 <div class="search-overlay" id="search-overlay" hidden onclick="if(event.target===this)closeSearch()">
   <div class="search-box" role="dialog" aria-modal="true" aria-label="Recherche">
     <div class="search-bar"><span aria-hidden="true">🔍</span>

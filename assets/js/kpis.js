@@ -19,7 +19,7 @@ function pageKpiSet(tab) {
   const leader = [...declared].filter(c => c.poll !== null).sort((a, b) => b.poll - a.poll)[0];
   const npos = typeof QBANK !== "undefined" ? QBANK.positions.length : 0;
   const nq = typeof QBANK !== "undefined" ? QBANK.questions.length : 0;
-  const t1 = new Date(String(getConfigVal("date_tour_1") || "2027-04-18").slice(0, 10) + "T08:00:00");
+  const t1 = new Date(String(getConfigVal("date_tour_1") || "2027-04-11").slice(0, 10) + "T08:00:00");
   const jours = Math.max(0, Math.ceil((t1 - new Date()) / 86400e3));
   const news = cands.flatMap(c => c.polemiques.map(p => ({ ...p, c })));
   const allMarq = cands.flatMap(c => c.axes);

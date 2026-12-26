@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.20 — site et Apps Script)
+## Architecture (v2.21 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.20)
+Apps Script  apps-script/Code.gs  (v2.21)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -64,10 +64,26 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.20 | 2026-12-20 |
-| Apps Script (Code.gs) | v2.20 | 2026-12-20 |
+| Site (index.html + assets) | v2.21 | 2026-12-26 |
+| Apps Script (Code.gs) | v2.21 | 2026-12-26 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.21 (2026-12-26) — Audit critique du site
+**Contenu**
+- Dates du scrutin avancées par l'Élysée le 23/12/2026 : 1er tour le 11 avril, 2nd tour le 25 avril 2027 (LCP). Configuration `date_tour_1` / `date_tour_2` mises à jour (compte à rebours, silence électoral) ; calendrier recalculé : décret au plus tard le 31/01, inscription et fin des parrainages le 05/03, liste officielle au plus tard le 19/03, campagne officielle le 29/03, outre-mer les 10 et 24/04, fin de mandat le 13/05. Retrait de Marine Tondelier ajouté ; Jean Lassalle retiré des « pressentis » (il est candidat).
+- Fausse alerte « ralliement possible » sur Gabriel Attal (titre d'analyse « ralliement ou désistement ») rejetée ; la détection ignore désormais les titres hypothétiques (Apps Script).
+- Parrainages : « 0 validés » remplacé par « Collecte non ouverte » ou le nombre annoncé tant que la collecte n'a pas commencé.
+- Programme absent : mention explicite au lieu d'un encadré vide.
+**Fond**
+- 20 candidats déclarés sur 38 n'ont encore aucune position sourcée : avertissement dans « Mon choix » (ils ne peuvent pas être classés) et nombre de positions sur chaque carte candidat.
+**UX**
+- Fil « Déclarations & presse » : 30 entrées à la fois, groupées par jour, compteur ; la phrase répétée « recueillie automatiquement » est retirée (la page faisait 90 000 px).
+- Débordements horizontaux sur mobile corrigés (sélecteurs, formulaire, cartes de méthode) : les pages Sondages, Presse et Méthode se dézoomaient.
+- Photos : les initiales s'affichent pendant le chargement ou si la photo est indisponible (plus de rond gris vide).
+- Vocabulaire interne retiré (noms d'onglets de la feuille dans les titres et textes) ; paramètres techniques repliés.
+- Tableaux repliés : résumé par colonne (min–max avec unité, répartition des valeurs, période couverte) au lieu de la liste des en-têtes.
+- Apps Script : filtre des titres hypothétiques (à redéployer).
 
 ### v2.20 (2026-12-20) — Candidats : liste complétée
 - France 2 / franceinfo recensent 37 candidats déclarés (« 37 candidats au 18/12/2026 »). Comparaison nom par nom : 9 manquaient dans la base et ont été ajoutés (cand_33 à cand_41) : Augustin Billetdoux, Juan Branco, Joël Chevé, Christian Collovati, Clara Egger, Jean Lassalle, Jean-François Legendre, Philippe Petit, Serge Tinland. Seules les informations de la fiche franceinfo sont saisies (parti, âge, métier, mandats).

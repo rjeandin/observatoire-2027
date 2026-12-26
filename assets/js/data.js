@@ -166,7 +166,7 @@ async function loadInitialData(onReady) {
 }
 
 async function refreshFromWebApp(onReady, opts = {}) {
-  Progress.set(opts.hadSnapshot === undefined ? 15 : 55, "Connexion à la base (Apps Script)…");
+  Progress.set(opts.hadSnapshot === undefined ? 15 : 55, "Chargement des données les plus récentes…");
   let ticker = 55;
   const tick = setInterval(() => { ticker = Math.min(92, ticker + 3); Progress.set(ticker); }, 600);
   try {

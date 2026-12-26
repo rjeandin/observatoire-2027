@@ -16,7 +16,7 @@
 
 /* ---------- En-tête & indicateurs ---------- */
 function initHeaderAndKPIs() {
-  const t1Str = String(getConfigVal("date_tour_1") || "2027-04-18").slice(0, 10);
+  const t1Str = String(getConfigVal("date_tour_1") || "2027-04-11").slice(0, 10);
   const t1 = new Date(t1Str + "T08:00:00");
   const diffDays = Math.max(0, Math.ceil((t1 - new Date()) / 86400e3));
   document.getElementById("countdown-label").textContent = `1er tour (${formatDateFr(t1Str)}) :`;
@@ -33,7 +33,7 @@ function initHeaderAndKPIs() {
   const totalMarqueurs = cands.reduce((acc, c) => acc + c.axes.length, 0);
 
   document.getElementById("header-subtitle").textContent =
-    `${cands.length} personnalités suivies · données issues de la base BDD_Candidats_2027`;
+    `${cands.length} personnalités suivies · chaque information renvoie à sa source`;
   document.getElementById("badge-cand").textContent = cands.length;
   document.getElementById("badge-news").textContent = totalNews;
   document.getElementById("retired-label").textContent =
@@ -109,11 +109,13 @@ function renderCandidates() {
         <div class="metrics-row">
           <div class="metric-box"><span>Sondage T1</span><b>${pollText(c)}</b></div>
           <div class="metric-box"><span>Temps de parole</span><b>${paroleText(c)}</b></div>
-          <div class="metric-box"><span>Parrainages</span><b>${fmtNum(c.parrainagesValides, 0)} validés</b></div>
+          <div class="metric-box"${parrCardTip(c)}><span>Parrainages</span><b>${parrCardText(c)}</b></div>
         </div>
+        <div class="cov-line">${(() => { const n = typeof QBANK !== "undefined" ? QBANK.positions.filter(p => p.cid === c.id).length : 0;
+          return n ? `📍 ${n} position(s) sourcée(s) dans « Mon choix »` : `<span class="muted-note">📍 Aucune position sourcée à ce jour</span>`; })()}</div>
         <div class="prog-snippet">
           <div style="font-weight:700; color:var(--navy); margin-bottom:3px;">${esc(c.programme?.titre_programme || "Programme 2027")}</div>
-          <div>${points}</div>
+          <div>${points || `<span class="muted-note">Programme non publié ou non trouvé à ce jour.</span>`}</div>
         </div>
         <div class="card-actions">
           <button class="btn btn-primary" onclick="openCandidateModal('${esc(c.id)}')">Fiche complète</button>
@@ -173,7 +175,7 @@ function openCandidateModal(id, activeSub = "programme", keep) {
           <h4 style="margin-top:0;">Sondages & parrainages</h4>
           <p><strong>Intentions de vote T1 :</strong> ${pollText(c, true)}</p>
           <p><strong>Institut / date :</strong> ${dash(c.pollInstitut)} (${formatDateFr(c.pollDate)})</p>
-          <p><strong>Parrainages validés (Conseil constitutionnel) :</strong> ${fmtNum(c.parrainagesValides, 0)} / 500 (${dash(c.parrainagesStatut)})</p>
+          <p><strong>Parrainages (Conseil constitutionnel) :</strong> ${parrCollecteOuverte() ? `${fmtNum(c.parrainagesValides, 0)} / 500 (${dash(c.parrainagesStatut)})` : esc(parrCardText(c, true))}</p>
           ${typeof parrClaimHtml === "function" ? parrClaimHtml(c) : ""}
         </div>
       </div>`;
@@ -199,7 +201,7 @@ function openCandidateModal(id, activeSub = "programme", keep) {
         <div class="kpi-card"><div class="kpi-label">Économies documentées</div><div class="kpi-value">${fmtNum(c.economies)} Md€</div><div class="kpi-sub">Par an</div></div>
         <div class="kpi-card"><div class="kpi-label">Dette / PIB 2032</div><div class="kpi-value">${fmtNum(c.dette2032)} %</div><div class="kpi-sub">Hyp. croiss. ${fmtNum(c.croissanceHyp)} % · infl. ${fmtNum(c.inflationHyp)} %</div></div>
       </div>
-      <p style="font-size:0.8rem; color:var(--ink-muted);">Montants de l'onglet <code>Audit_Budgetaire</code>. Source du chiffrage (candidat ou organisme tiers) : non renseignée dans la base à ce stade.</p>`;
+      <p style="font-size:0.8rem; color:var(--ink-muted);">Montants de la base de l'Observatoire. Source du chiffrage (candidat ou organisme tiers) : non renseignée dans la base à ce stade.</p>`;
   } else if (activeSub === "juridique") {
     html = `
       <h4>Propositions phares & stress-test constitutionnel</h4>
@@ -268,7 +270,7 @@ function openComparatorModal() {
     { label: "Parti / mouvement", fn: c => esc(c.parti) },
     { label: "Statut & âge", fn: c => `${esc(c.statut)}${c.age ? " (" + esc(c.age) + " ans)" : ""}` },
     { label: "Sondage 1er tour", fn: c => pollText(c, true) },
-    { label: "Parrainages", fn: c => `${fmtNum(c.parrainagesValides, 0)} validés (Conseil constitutionnel)` },
+    { label: "Parrainages", fn: c => parrCardText(c, true) },
     { label: "Temps de parole Arcom", fn: c => c.tempsParole ? `${fmtNum(c.tempsParole, 0)} min` : "—" },
     { label: "Dépenses / recettes / économies", fn: c => `${fmtNum(c.depenses)} / ${fmtNum(c.recettes)} / ${fmtNum(c.economies)} Md€` },
     { label: "Solde annuel & dette 2032", fn: c => `${signed(c.solde)} Md€ · <strong>${fmtNum(c.dette2032)} % PIB</strong>` },
@@ -338,7 +340,7 @@ function renderTour2Sim() {
   if (!polls.length) {
     const total = (APP_DATA.sondagesTour2 || []).length;
     out.innerHTML = `<div class="empty-selection">Aucun sondage de second tour publié pour le duel ${esc(cA.name)} / ${esc(cB.name)} dans la base
-      (${total} duel(s) enregistré(s) au total dans l'onglet <code>Sondages_Tour2</code>).</div>`;
+      (${total} duel(s) enregistré(s) au total).</div>`;
     return;
   }
   out.innerHTML = polls.map(p => {
@@ -502,12 +504,12 @@ function renderBudgetInsights(cands, gSim, oatSim, refOat) {
     ${dette}`;
   document.getElementById("bi-solde").innerHTML = `
     <h3>3. Solde net annuel des mesures</h3>
-    <p class="bi-note">Dépenses nouvelles − recettes nouvelles − économies documentées, en Md€ par an, selon l'onglet <code>Audit_Budgetaire</code>.
+    <p class="bi-note">Dépenses nouvelles − recettes nouvelles − économies documentées, en Md€ par an, selon la base de l'Observatoire.
       À droite : le programme creuse le déficit ; à gauche : il le réduit.</p>
     <div class="bi-cols"><span>Candidat</span><span>Solde (trait = 0 : ← réduit le déficit · creuse le déficit →)</span><span>Md€ par an</span></div>
     <p class="bi-hint">👆 Survolez (ou touchez) une ligne pour voir dépenses, recettes et économies.</p>
     ${solde}`;
-  document.getElementById("bi-warn").innerHTML = `ℹ️ Les montants proviennent de l'onglet <code>Audit_Budgetaire</code> ; la source de chaque chiffrage (colonne <code>source_chiffrage_url</code>)
+  document.getElementById("bi-warn").innerHTML = `ℹ️ Les montants proviennent de la base de l'Observatoire ; la source de chaque chiffrage (colonne <code>source_chiffrage_url</code>)
     renvoie encore à la page d'accueil d'un organisme et doit être précisée. À lire comme des ordres de grandeur.`;
 }
 
@@ -601,7 +603,7 @@ function newsItemHtml(it) {
         <span>· ${esc(it.contexte_source)}</span>
       </div>
       <div style="font-weight:700; margin-bottom:4px;">${esc(it.titre)}</div>
-      <div style="font-size:0.84rem; color:var(--ink-soft);">${esc(it.description)} <a href="${safeUrl(it.source_url)}" target="_blank" rel="noopener">[Source ↗]</a></div>
+      <div style="font-size:0.84rem; color:var(--ink-soft);">${/recueillie automatiquement/i.test(it.description || "") ? "" : esc(it.description) + " "}<a href="${safeUrl(it.source_url)}" target="_blank" rel="noopener">[Source ↗]</a></div>
     </div>`;
 }
 
@@ -622,10 +624,23 @@ function renderNewsFeed() {
     });
   });
   items.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+  // v2.21 — pagination : 832 entrées formaient une page de 90 000 px. On affiche par lots de 30, groupés par jour.
+  const key = q + "|" + candFilter + "|" + typeFilter + "|" + sel.length;
+  if (key !== NEWS_PAGE.key) { NEWS_PAGE.key = key; NEWS_PAGE.n = 30; }
+  const shown = items.slice(0, NEWS_PAGE.n);
+  let lastDay = "";
+  const html = shown.map(it => {
+    const day = String(it.date || "").slice(0, 10);
+    const head = day !== lastDay ? `<h3 class="news-day">${day ? formatDateFr(day) : "Date inconnue"}</h3>` : "";
+    lastDay = day;
+    return head + newsItemHtml(it);
+  }).join("");
   document.getElementById("news-feed-list").innerHTML = items.length
-    ? items.map(newsItemHtml).join("")
+    ? `<p class="news-count">${items.length} entrée(s)${items.length > shown.length ? ` · ${shown.length} affichées` : ""}</p>` + html
+      + (items.length > shown.length ? `<div style="text-align:center; margin:12px 0;"><button type="button" class="btn" onclick="NEWS_PAGE.n += 30; renderNewsFeed()">Afficher 30 entrées de plus (${items.length - shown.length} restantes)</button></div>` : "")
     : `<p style="text-align:center; color:var(--ink-muted);">Aucune entrée trouvée.</p>`;
 }
+const NEWS_PAGE = { key: "", n: 30 };
 
 /* ---------- Onglet 7 : Méthodologie ---------- */
 function renderMethodologie() {

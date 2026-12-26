@@ -20,6 +20,20 @@ const parrClaim = c => {
   if (a && Number(a.nombre) > 0) return { candidat_id: c.id, ...a, nombre: Number(a.nombre) };
   return (PARR_DECL?.claims || []).find(x => x.candidat_id === c.id) || null;
 };
+/* v2.21 — avant l'ouverture de la collecte (décret de convocation, fin janvier 2027),
+   « 0 validés » laissait croire à un échec : on affiche la promesse annoncée, sinon « collecte non ouverte ». */
+function parrCollecteOuverte() { return (APP_DATA?.candidates || []).some(c => Number(c.parrainagesValides) > 0); }
+function parrCardText(c, long) {
+  const v = Number(c.parrainagesValides) || 0;
+  if (v > 0 || parrCollecteOuverte()) return `${fmtNum(v, 0)} validés${long ? " (Conseil constitutionnel)" : ""}`;
+  const a = typeof PARR_DECL !== "undefined" ? parrClaim(c) : (c.parrainagesAnnonce && Number(c.parrainagesAnnonce.nombre) > 0 ? c.parrainagesAnnonce : null);
+  if (a) return `${fmtNum(Number(a.nombre), 0)} annoncés`;
+  return long ? "Collecte non ouverte (début février 2027)" : "Collecte non ouverte";
+}
+function parrCardTip(c) {
+  if (parrCollecteOuverte()) return "";
+  return tipAttr(esc("La collecte officielle des parrainages s'ouvre après la publication du décret de convocation (au plus tard le 31 janvier 2027) et se termine le 5 mars 2027 à 18 h. Un chiffre « annoncé » est une déclaration du candidat ou de son équipe, non vérifiée."));
+}
 function parrTotalElus() {
   const cfg = {};
   (APP_DATA?.config || []).forEach(r => { cfg[String(r.Parametre || "").trim()] = r.Valeur; });
@@ -64,6 +78,6 @@ async function renderParrainages(sel) {
     </div>
     <p class="parr-legend"><span class="parr-key claim"></span> promesses annoncées (déclarations, non vérifiées) · <span class="parr-key valid"></span> validés par le Conseil constitutionnel · trait = seuil de 500</p>
     ${rows.map(bar).join("")}
-    <p class="polls-untested">Promesses : chiffres <strong>annoncés par les candidats ou leurs équipes</strong> (survolez pour la citation exacte), non vérifiés. Les parrainages officiels pourront être envoyés au Conseil constitutionnel après la publication du décret de convocation (février 2027) et jusqu'au <strong>12 mars 2027 à 18 h</strong> ; 500 signatures d'élus d'au moins 30 départements sont nécessaires.</p>`;
+    <p class="polls-untested">Promesses : chiffres <strong>annoncés par les candidats ou leurs équipes</strong> (survolez pour la citation exacte), non vérifiés. Les parrainages officiels pourront être envoyés au Conseil constitutionnel après la publication du décret de convocation (au plus tard le 31 janvier 2027) et jusqu'au <strong>5 mars 2027 à 18 h</strong> ; 500 signatures d'élus d'au moins 30 départements sont nécessaires.</p>`;
 }
 document.addEventListener("DOMContentLoaded", () => { loadParrDecl(); });

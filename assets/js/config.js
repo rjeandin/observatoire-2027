@@ -10,8 +10,8 @@
    ========================================================================== */
 
 const APP_CONFIG = {
-  VERSION: "v2.20",
-  BUILD_DATE: "2026-12-08",
+  VERSION: "v2.21",
+  BUILD_DATE: "2026-12-26",
 
   // Web App Apps Script (déploiement public). Renvoie le JSON à jour avec ?format=json
   WEBAPP_URL: "https://script.google.com/macros/s/AKfycbw3sFGlK-jzK7BztFXPl8QtmJ2Pm_rDwo7bF6XdTRw3swlLSs2hVqCh9pZyX3WB_oj8Dw/exec",

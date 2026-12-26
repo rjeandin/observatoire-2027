@@ -80,7 +80,34 @@ function foldSummaryHtml(tbody, rows) {
   const red = rows.filter(tr => tr.classList.contains("jud-row-red")).length;
   const cands = ids.map(candById).filter(Boolean);
   const cols = [...(tbody.closest("table")?.querySelectorAll("thead th") || [])].map(th => th.textContent.trim().replace(/\s+/g, " ")).filter(Boolean);
-  return `<div class="tw-card"><b>${rows.length}</b><span>ligne(s)${cols.length ? " · " + esc(cols.slice(0, 6).join(" · ")) : ""}</span></div>
+  // v2.21 — résumé par colonne plutôt que la liste des en-têtes : intervalle pour les nombres,
+  // répartition pour les colonnes à peu de valeurs distinctes.
+  const colCards = [];
+  cols.forEach((label, ci) => {
+    if (colCards.length >= 4) return;
+    const vals = rows.map(tr => (tr.children[ci]?.textContent || "").trim().replace(/\s+/g, " ")).filter(v => v && v !== "—" && v !== "-");
+    if (vals.length < 2) return;
+    const nums = vals.map(v => parseFloat(v.replace(/\s/g, "").replace(",", ".").replace(/[^0-9.\-]/g, ""))).filter(x => !isNaN(x));
+    const units = new Set(vals.map(v => v.replace(/[\d\s,.\-+−]/g, "")));
+    const dateLike = vals.some(v => /\d{1,2}\/\d{1,2}\/\d{2,4}|\d{4}-\d{2}/.test(v));
+    if (dateLike) {
+      const ds = vals.map(v => v.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/)).filter(Boolean).map(m => m[3] + "-" + m[2].padStart(2, "0") + "-" + m[1].padStart(2, "0")).sort();
+      if (ds.length >= 2) colCards.push(`<div class="tw-card"><b>${formatDateFr(ds[0])} → ${formatDateFr(ds[ds.length - 1])}</b><span>${esc(label)}</span></div>`);
+      return;
+    }
+    if (units.size === 1 && nums.length === vals.length && nums.length >= 2) {
+      const unit = [...units][0];
+      const mn = Math.min(...nums), mx = Math.max(...nums);
+      if (mn !== mx) colCards.push(`<div class="tw-card"><b>${fmtNum(mn)} – ${fmtNum(mx)}${unit ? " " + esc(unit) : ""}</b><span>${esc(label)} (min – max)</span></div>`);
+      return;
+    }
+    const cnt = {}; vals.forEach(v => { const k = v.length > 40 ? null : v; if (k) cnt[k] = (cnt[k] || 0) + 1; });
+    const keys = Object.keys(cnt);
+    if (keys.length >= 2 && keys.length <= 6 && Object.values(cnt).reduce((a, b) => a + b, 0) >= vals.length * 0.8)
+      colCards.push(`<div class="tw-card"><span>${esc(label)}</span><div class="tw-dist">${keys.sort((a, b) => cnt[b] - cnt[a]).map(k => `<span><b>${cnt[k]}</b> ${esc(k)}</span>`).join("")}</div></div>`);
+  });
+  return `<div class="tw-card"><b>${rows.length}</b><span>ligne(s)</span></div>
+    ${colCards.join("")}
     ${cands.length ? `<div class="tw-card"><b>${cands.length}</b><span>candidat(s)</span></div>` : ""}
     ${red ? `<div class="tw-card red"><b>${red}</b><span>signalée(s) en rouge</span></div>` : ""}
     ${cands.length ? `<div class="tw-card wide"><span>Candidats concernés</span><div class="tw-chips">${cands.slice(0, 24).map(c => candChip(c, { short: true })).join("")}${cands.length > 24 ? ` <small>+${cands.length - 24}</small>` : ""}</div></div>` : ""}`;

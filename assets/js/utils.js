@@ -72,9 +72,9 @@ function avatarHtml(c, size = 56) {
   const bg = esc(c.color || "#1e3a8a");
   if (c.photoUrl) {
     return `<div style="position:relative; width:${size}px; height:${size}px; flex-shrink:0;">
-      <img src="${esc(photoUrl(c.photoUrl, size * 2))}" alt="${esc(c.name)}" class="avatar" loading="lazy" style="width:${size}px; height:${size}px;"
-           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-      <div class="avatar" style="display:none; width:${size}px; height:${size}px; background:${bg};">${initials}</div>
+      <div class="avatar" aria-hidden="true" style="position:absolute; inset:0; width:${size}px; height:${size}px; background:${bg};">${initials}</div>
+      <img src="${esc(photoUrl(c.photoUrl, size * 2))}" alt="${esc(c.name)}" class="avatar" loading="lazy" style="position:absolute; inset:0; width:${size}px; height:${size}px; background:transparent;"
+           onerror="this.remove();" />
     </div>`;
   }
   return `<div class="avatar" style="width:${size}px; height:${size}px; background:${bg};">${initials}</div>`;

@@ -4,7 +4,9 @@
    restent dans la base Google Sheets). Mise à jour : 08/12/2026.
    ========================================================================= */
 
-const CAL_UPDATED = "2026-12-08";
+const CAL_UPDATED = "2026-12-26";
+const LCP_DATES_2027 = "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee";
+const F24_DATES_2027 = "https://www.france24.com/fr/france/20261225-pr%C3%A9sidentielle-2027-l-%C3%A9lection-avanc%C3%A9e-d-une-semaine-projet-d-attentat-contre-lfi-le-r%C3%A9cap-hebdo";
 
 const WP_CANDIDATURES = "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027";
 const WP_ELECTION = "https://fr.wikipedia.org/wiki/%C3%89lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027";
@@ -17,19 +19,21 @@ const ARCOM_2027 = "https://www.vie-publique.fr/en-bref/305421-presidentielle-20
 
 /* Étapes officielles (date ISO de fin si période) */
 const CAL_EVENTS = [
-  { d: "2026-07-01", t: "Dates du scrutin fixées en Conseil des ministres", x: "1er tour le 18 avril, 2nd tour le 2 mai 2027.", src: SP_DATES },
+  { d: "2026-07-01", t: "Premières dates du scrutin fixées en Conseil des ministres", x: "1er tour le 18 avril, 2nd tour le 2 mai 2027 (dates remplacées le 23 décembre).", src: SP_DATES },
   { d: "2026-12-13", from: "2026-12-10", t: "Vote des adhérents des Écologistes", x: "Sur la proposition de Marine Tondelier de retirer sa candidature après un accord avec LFI.", src: "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/01/marine-tondelier-ouvre-la-voie-a-son-retrait-de-la-presidentielle-de-2027_6816915_6205049.html", campagne: true },
+  { d: "2026-12-23", t: "L'élection est avancée d'une semaine", x: "Annonce de l'Élysée : « le premier tour aura lieu le 11 avril et non plus le 18 » et « le second tour le 25 avril, et non plus le 2 mai » (LCP).", src: LCP_DATES_2027, key: true },
   { d: "2027-01-04", t: "Début de la période d'équité du temps de parole", x: "Recommandations de l'Arcom pour la radio, la télévision et désormais les grands créateurs de contenus.", src: ARCOM_2027 },
-  { d: "2027-02-07", t: "Date limite du décret de convocation des électeurs", x: "Il doit être publié au moins 10 semaines avant le 1er tour.", src: SP_PROCHAINES },
-  { d: "2027-03-12", t: "Inscription sur les listes électorales : date limite", x: "La mairie doit recevoir la demande au plus tard le 6e vendredi avant le 1er tour (date calculée à partir de cette règle). Vérifiez aussi le délai de la demande en ligne sur service-public.fr.", src: SP_INSCRIPTION, voter: true },
-  { d: "2027-03-12", t: "Parrainages : date limite de réception (18 h)", x: "500 signatures d'élus d'au moins 30 départements ou collectivités, reçues par le Conseil constitutionnel.", src: PARRAINAGES_2027 },
-  { d: "2027-03-16", t: "Équité étendue au temps d'antenne", x: "Deuxième phase des règles Arcom avant la campagne officielle.", src: ARCOM_2027 },
-  { d: "2027-03-26", t: "Publication de la liste officielle des candidats", x: "Au plus tard le 4e vendredi avant le scrutin, après examen par le Conseil constitutionnel.", src: PARRAINAGES_2027 },
-  { d: "2027-04-05", t: "Ouverture de la campagne officielle", x: "Égalité stricte des temps de parole et d'antenne entre candidats.", src: ARCOM_2027 },
-  { d: "2027-04-17", t: "1er tour dans plusieurs outre-mer", x: "Guadeloupe, Martinique, Guyane, Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et Polynésie française votent le samedi.", src: SP_DATES, voter: true },
-  { d: "2027-04-18", t: "1er tour de l'élection présidentielle", x: "Silence électoral et interdiction de publier des sondages à partir de la veille à 0 h.", src: SP_DATES, voter: true, key: true },
-  { d: "2027-05-01", t: "2nd tour dans plusieurs outre-mer", x: "Mêmes territoires que pour le 1er tour.", src: SP_DATES, voter: true },
-  { d: "2027-05-02", t: "2nd tour de l'élection présidentielle", x: "Entre les deux candidats arrivés en tête (sauf retrait).", src: SP_DATES, voter: true, key: true }
+  { d: "2027-01-31", t: "Date limite du décret de convocation des électeurs", x: "Publication « jusqu'au 31 janvier, soit dix semaines avant la date du scrutin » (LCP). La collecte des parrainages commence le lendemain de sa publication.", src: LCP_DATES_2027 },
+  { d: "2027-03-05", t: "Inscription sur les listes électorales : date limite", x: "La mairie doit recevoir la demande au plus tard le 6e vendredi avant le 1er tour (date calculée à partir de cette règle et du nouveau 1er tour du 11 avril). Vérifiez aussi le délai de la demande en ligne sur service-public.fr.", src: SP_INSCRIPTION, voter: true },
+  { d: "2027-03-05", t: "Parrainages : date limite de réception (18 h)", x: "500 signatures d'élus d'au moins 30 départements ou collectivités, reçues par le Conseil constitutionnel (6e vendredi avant le 1er tour ; date reprise par la presse après le changement de calendrier).", src: F24_DATES_2027 },
+  { d: "2027-03-16", t: "Équité étendue au temps d'antenne", x: "Deuxième phase des règles Arcom avant la campagne officielle (date fixée avant le changement de calendrier : elle peut évoluer).", src: ARCOM_2027 },
+  { d: "2027-03-19", t: "Publication de la liste officielle des candidats", x: "Au plus tard le 4e vendredi avant le scrutin, après examen par le Conseil constitutionnel (date calculée à partir de cette règle).", src: PARRAINAGES_2027 },
+  { d: "2027-03-29", t: "Ouverture de la campagne officielle", x: "Le deuxième lundi précédant le 1er tour (date calculée). Égalité stricte des temps de parole et d'antenne entre candidats.", src: ARCOM_2027 },
+  { d: "2027-04-10", t: "1er tour dans plusieurs outre-mer", x: "Guadeloupe, Martinique, Guyane, Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin et Polynésie française votent le samedi.", src: F24_DATES_2027, voter: true },
+  { d: "2027-04-11", t: "1er tour de l'élection présidentielle", x: "Silence électoral et interdiction de publier des sondages à partir de la veille à 0 h.", src: LCP_DATES_2027, voter: true, key: true },
+  { d: "2027-04-24", t: "2nd tour dans plusieurs outre-mer", x: "Mêmes territoires que pour le 1er tour.", src: F24_DATES_2027, voter: true },
+  { d: "2027-04-25", t: "2nd tour de l'élection présidentielle", x: "Entre les deux candidats arrivés en tête (sauf retrait).", src: LCP_DATES_2027, voter: true, key: true },
+  { d: "2027-05-13", t: "Fin du mandat du président sortant (minuit)", x: "« le 13 mai prochain à minuit » (LCP).", src: LCP_DATES_2027 }
 ];
 
 /* Où en est la campagne (faits datés, sources presse/encyclopédie) */
@@ -51,9 +55,10 @@ const CAMPAGNE = {
     { d: "2026-07-11", t: "Clémentine Autain (L'Après) — soutient Jean-Luc Mélenchon" },
     { d: "2026-09-09", t: "Lydie Massard (UDB)" },
     { d: "2026-11-21", t: "François Ruffin (Debout !)" },
-    { d: "2026-12-03", t: "Karim Bouamrane (maire de Saint-Ouen) — soutient Raphaël Glucksmann" }
+    { d: "2026-12-03", t: "Karim Bouamrane (maire de Saint-Ouen) — soutient Raphaël Glucksmann" },
+    { d: "2026-12-13", t: "Marine Tondelier (Les Écologistes) — soutient Jean-Luc Mélenchon" }
   ],
-  pressentis: ["Jean-Noël Barrot (MoDem)", "Aurore Bergé (Renaissance)", "Thierry Breton (divers droite)", "Bernard Cazeneuve (La Convention)", "François Hollande (PS)", "Jean Lassalle (Résistons)", "Matthieu Pigasse (sans étiquette)", "Philippe de Villiers (droite souverainiste)"]
+  pressentis: ["Jean-Noël Barrot (MoDem)", "Aurore Bergé (Renaissance)", "Thierry Breton (divers droite)", "Bernard Cazeneuve (La Convention)", "François Hollande (PS)", "Matthieu Pigasse (sans étiquette)", "Philippe de Villiers (droite souverainiste)"]
 };
 
 function calDaysTo(iso) {
@@ -74,12 +79,14 @@ function renderCalendrier() {
   const box = document.getElementById("cal-timeline");
   if (!box) return;
   const next = CAL_EVENTS.find(e => calDaysTo(e.d) >= 0);
-  const t1 = calDaysTo("2027-04-18");
-  const insc = calDaysTo("2027-03-12");
+  const T1 = String(getConfigVal("date_tour_1") || "2027-04-11").slice(0, 10), T2 = String(getConfigVal("date_tour_2") || "2027-04-25").slice(0, 10);
+  const t1 = calDaysTo(T1);
+  const insc = calDaysTo("2027-03-05");
+  const longFr = iso => new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   document.getElementById("cal-countdown").innerHTML = `
-    <div class="cal-count"><span class="cal-count-n">${t1 >= 0 ? "J-" + t1 : "—"}</span><span>avant le 1er tour<br><small>dimanche 18 avril 2027</small></span></div>
-    <div class="cal-count"><span class="cal-count-n">${insc >= 0 ? "J-" + insc : "Clos"}</span><span>pour s'inscrire sur les listes<br><small>au plus tard le vendredi 12 mars 2027</small></span></div>
-    <div class="cal-count"><span class="cal-count-n">${calDaysTo("2027-05-02") >= 0 ? "J-" + calDaysTo("2027-05-02") : "—"}</span><span>avant le 2nd tour<br><small>dimanche 2 mai 2027</small></span></div>`;
+    <div class="cal-count"><span class="cal-count-n">${t1 >= 0 ? "J-" + t1 : "—"}</span><span>avant le 1er tour<br><small>${longFr(T1)}</small></span></div>
+    <div class="cal-count"><span class="cal-count-n">${insc >= 0 ? "J-" + insc : "Clos"}</span><span>pour s'inscrire sur les listes<br><small>au plus tard le vendredi 5 mars 2027</small></span></div>
+    <div class="cal-count"><span class="cal-count-n">${calDaysTo(T2) >= 0 ? "J-" + calDaysTo(T2) : "—"}</span><span>avant le 2nd tour<br><small>${longFr(T2)}</small></span></div>`;
 
   box.innerHTML = CAL_EVENTS.map(e => {
     const n = calDaysTo(e.d);

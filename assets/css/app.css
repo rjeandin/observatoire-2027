@@ -1515,3 +1515,22 @@ tr.jud-row-red > td:first-child { box-shadow: inset 4px 0 0 #dc2626; }
 .alert-box h4{margin:0 0 4px;color:#92400e}
 .alert-item{padding:6px 0;border-top:1px dashed #fde68a}
 .alert-item:first-of-type{border-top:0}
+
+/* ---------- v2.21 ---------- */
+.muted-note { color: var(--ink-soft); font-style: italic; font-size: 0.82rem; }
+.news-day { font-size: 0.9rem; color: var(--navy); margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.news-count { font-size: 0.82rem; color: var(--ink-soft); margin: 6px 0; }
+.tw-dist { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 3px; font-size: 0.8rem; }
+.tw-dist b { color: var(--navy); }
+.tech-details > summary { cursor: pointer; list-style: none; }
+.tech-details > summary::-webkit-details-marker { display: none; }
+.cov-line { font-size: 0.8rem; color: var(--ink-soft); margin: 2px 0 6px; }
+.coverage-note { margin: 10px 0; font-size: 0.86rem; }
+.coverage-note details { margin-top: 6px; }
+/* v2.21 — débordements horizontaux sur mobile (la page entière se dézoomait) */
+.filter-select, .search-input { max-width: 100%; min-width: 0; }
+.grid-2 > *, .grid-3 > * { min-width: 0; }
+.panel-box { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .t2-side { min-width: 0; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; } }
+#report-form { grid-template-columns: minmax(0, 1fr); }
+#report-form > * { min-width: 0; }

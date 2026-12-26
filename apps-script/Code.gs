@@ -1,11 +1,12 @@
 /**
- * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.20
+ * OBSERVATOIRE PRÉSIDENTIELLE 2027 — ORCHESTRATEUR COMPLET v2.21
  * Synchronisation des 23 onglets (BDD_Candidats_2027) + Export_Public.json + Web App (JSON / JSONP / POST)
  *
  * Numérotation : depuis v2.13, le script porte le même numéro de version que le site
  * (index.html, assets/js/config.js, README.md). Un changement de l'un ou de l'autre = nouveau numéro commun.
  *
  * Historique :
+ *  v2.21 (2026-12-26) — detecterChangementsStatut : titres hypothétiques ou d'analyse ignorés (« DÉCRYPTAGE … ralliement ou désistement de X »).
  *  v2.20 (2026-12-20) — numéro seulement (site : 9 candidats ajoutés, décompte de référence presse).
  *  v2.19 (2026-12-16) — detecterChangementsStatut : le sujet du verbe est cherché parmi tous les candidats, retirés compris (corrige une fausse alerte sur Jean-Luc Mélenchon)
  *  v2.18 (2026-12-16) — detecterChangementsStatut : retraits / ralliements détectés dans la veille presse → onglet Alertes_Statut (« À vérifier », courriel à admin_email), décisions appliquées automatiquement (Confirmer le retrait → statut Retiré) ; export alertesStatut ; installerMiseAJourAuto (toutes les 3 h)
@@ -60,7 +61,7 @@ const APP_CONFIG = {
   FOLDER_NAME: 'Observatoire_Presidentielle_2027',
   JSON_FILENAME: 'Export_Public.json',
   PROJECT_NAME: 'Observatoire Présidentielle 2027',
-  VERSION: 'v2.20',
+  VERSION: 'v2.21',
   SITE_URL: 'https://rjeandin.github.io/observatoire-2027/',
   // Paramètres de l'onglet Configuration jamais publiés dans le JSON public
   PRIVATE_CONFIG_KEYS: ['admin_email'],
@@ -1211,7 +1212,8 @@ function parseGoogleNewsItem_(item) {
  *    Pour un ralliement, ajouter aussi une ligne dans l'onglet Alliances (citation + source).
  * ===================================================================== */
 const STATUT_VERBES_ = "(se rallie|rallie|retire sa candidature|se retire|renonce a sa candidature|renonce a la presidentielle|renonce a etre candidat|renonce a se presenter|ne sera donc pas candidat|ne sera pas candidat|jette l eponge|abandonne la course|abandonne sa candidature|se desiste|soutiendra|appelle a voter pour)";
-const STATUT_NEGATIONS_ = /\b(ne (se )?(rallie|retire|renonce|soutiendra|sera) pas|va t (il|elle)|pourrait|pourraient|envisage|ouvre la voie|refuse de|exclut de|dement|dementi|rumeur)\b/;
+// v2.21 : titres hypothétiques ou d'analyse (« DÉCRYPTAGE … ralliement ou désistement de X ») ignorés
+const STATUT_NEGATIONS_ = /\b(ne (se )?(rallie|retire|renonce|soutiendra|sera) pas|va t (il|elle)|pourrait|pourraient|envisage|ouvre la voie|refuse de|exclut de|dement|dementi|rumeur|decryptage|analyse|scenario|scenarios|hypothese|hypotheses|et si|faut il|doit il|doit elle|ralliement ou|retrait ou|desistement ou|ou desistement|ou retrait|ou ralliement)\b/;
 const ALERTES_HEADERS_ = ['date_detection', 'candidat_id', 'nom', 'signal', 'titre_article', 'source_url', 'date_article', 'statut_alerte', 'decision', 'commentaire'];
 
 function detecterChangementsStatut(ssOpt) {

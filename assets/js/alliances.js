@@ -91,6 +91,6 @@ function renderAlliancesTimeline() {
   if (!list.length && !alertes.length) { box.hidden = true; return; }
   box.hidden = false;
   box.innerHTML = alerteBoxHtml(alertes, `⚠️ ${alertes.length} changement(s) de candidature signalé(s) par la presse — en cours de vérification`) + `<details open><summary><h2 style="display:inline">🤝 Alliances, ralliements et retraits</h2> <small>(${list.length})</small></summary>
-    <p class="panel-desc">Chaque accord est affiché sur la fiche des deux candidats concernés, avec la citation exacte et sa source. Onglet <code>Alliances</code> de la base.</p>
+    <p class="panel-desc">Chaque accord est affiché sur la fiche des deux candidats concernés, avec la citation exacte et sa source. </p>
     <ol class="ally-timeline">${list.map(a => `<li><span class="ally-date">${formatDateFr(a.date_validation || a.date_annonce)}</span>${allianceItemHtml(a)}</li>`).join("")}</ol></details>`;
 }

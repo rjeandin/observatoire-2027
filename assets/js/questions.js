@@ -309,7 +309,7 @@ function renderMatch() {
     box.innerHTML = `<div class="notice-box">
         <strong>Aucune position de candidat n'est encore sourcée dans la base.</strong>
         Vos ${nAnswered} réponse(s) sont enregistrées dans ce navigateur. Le classement s'affichera dès que des positions
-        documentées (citation + lien vers le document) auront été saisies dans l'onglet <code>Positions</code>.
+        documentées (citation + lien vers le document) auront été saisies dans la base.
         L'observatoire ne déduit ni n'estime aucune position.
       </div>`;
     return;
@@ -357,6 +357,10 @@ function renderMatch() {
     ${typeof podiumHtml === "function" ? podiumHtml(scored.map(r => ({ c: r.c, pct: Math.round(r.score * 100) }))) : ""}
     <p class="panel-desc">Classement calculé dans votre navigateur sur ${nAnswered} réponse(s), à partir de ${nPositions} position(s) sourcée(s).
       Un score n'est affiché qu'à partir de ${MIN_COMMON} questions comparables ; il est lissé vers 50 % (comme si ${Q_PRIOR} questions supplémentaires étaient à 50 %) pour qu'un candidat comparé sur peu de questions ne soit pas avantagé. À score égal : ordre tiré au sort.</p>
+    ${(() => { // v2.21 — couverture : un candidat sans position sourcée ne peut pas être classé
+      const decl = pool.filter(c => isDeclared(c)), none = decl.filter(c => !QBANK.positions.some(p => p.cid === c.id));
+      return none.length ? `<div class="notice-box coverage-note">⚠️ <strong>${none.length} candidat(s) sur ${decl.length}</strong> n'ont encore aucune position sourcée dans la base : ils ne peuvent pas apparaître dans ce classement, ce qui ne dit rien de leurs idées. <details><summary>Voir lesquels</summary><div class="tw-chips">${none.map(c => candChip(c, { short: true })).join("")}</div></details></div>` : "";
+    })()}
     ${scored.map((r, i) => row(r, i + 1)).join("")}
     ${renderQNext(scored)}
     ${insufficient.length ? `<h4 class="match-sub">Positions sourcées insuffisantes pour comparer (${insufficient.length})</h4>${insufficient.map(r => row(r, 0)).join("")}` : ""}`;
