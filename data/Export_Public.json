@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-26T10:16:38.326Z",
+  "generated_at": "2026-12-26T16:31:02.669Z",
   "derniere_mise_a_jour": "2026-12-26"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-26 09:28",
+   "Valeur": "2026-12-26 15:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1146,6 +1146,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
      "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNcTVSNktaQmRZZFdNTXFsNnVRWm5yMzhGU1BHM21TRXRBa0dDLVBrM1dzdk53bzVxYS15SHhGTTROUjhYQm5XZEJaU2JnX0FGdjYwLUNaNVVlUjNRQnJpcklqU1d2a3NEWkhGOW5LTDdPRmxfMVI3YTZlYzFjSlNEb0xreGNyRmN0VXRtTF9BWlhqRHRhOU0tcWNkQWxQSUpyRVduN1QyRW1sZHk5TFVHb2JCT2llMndHU2U2VUZwY29vaUtmUUFTczBPRzRLQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "Présidentielle 2027 : l’avenir incertain d’Ambroise de Rancourt, artisan de la « normalisation » de Marine Le Pen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPSEJsWms2VlNOaUhxSmlYWHdiTllVRkF4a3lCS0kwZ29rYTFXY0VsVVFiTmkwUXY0OGVQRG1rZGtZMkF3TVN4QWxzS0s5QXlZc05WLXRDdVdMcnBZV0VSa1dFV3JrNGxwZl9jNWFzWUpOeUNfa0VOY3RyYlZuVkM4aDV0TkZFeTRydWhpcU5Pa181VDM0SXFSZ09vVHZqSGR2WDJFOFNkSTlhOXdaUVI4bmVGLW01Q0tJSzhkWlJ4OHU5TXBTc1RxTzl4TjBqczZxeGh1SXB0RWJRSEJzRFJKQVBNeWUxcTY1VDNjamxDQXhxR1pha25sODlESjdCb1N2cUdVWGxaQnB0Zw?oc=5"
     }
    ]
   },
@@ -3532,6 +3541,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Nice-Matin",
      "source_url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNQTBadmc2UUpIQ3RuZVVPWWZEc0FPLXZ1cEFiUkR0aEpiUVZYV0dVVU9ST3VPc2NHNUxYdGU2S0x6UWJKV2hRQ1dGbzNVMG5BYUV5YVBRSmJBcDJNQ0JwQWNlU0ZNQUo3V2ptMTQwMy1VZ0ZFcUZQTlgxbDljZHRVMUpUSE1fNEJiWDVwRHpaRng3WWVqUGExVm1qOUY0OGZJSV8yRlh5R3hhVjkySGdINWdSRmtZb3FLeDZQZWtkQzM2UEk5VUcwZG5YVWM5Yk0zWVJJMVQtcDNZS1AtZHEza05GVmRTcGRhT1I1cUg0c293N19wSWhTYXhjQlU0MjBFSmNvSFVySGMxRi1CeWltajJYMXVJRFZkTExkQjJkTk8zUTJiOS1LYkdZOTJfYi13Vk5hWA?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "Présidentielle 2027 : quelles sont les 5 principales différences entre Jean-Luc Mélenchon et Raphaël Glusckmann ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWHRXX2FCcVFuVVNvdm1FanBrNHZBaWdrdzd2RHQyU3BwM0pXRVAtWWNRZUgxRmpSbTFSLTlNdW8wT3g4WnNfYkVIakJ2cER3S3l2MjBZdlZ3NDdXVzVDQ2RwdVlQZXBoa2otN1I1TlYwd0RFUTlXYjJXUHZGVGFEeHZnWFRZZVo5eEdUSWRxdUxGckJDdXRRbkUzTnFkcUhPaFRHLTV2TWd4UTJfUjZMaGc2OWQtRHc?oc=5"
     }
    ]
   },
@@ -4915,6 +4933,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQdmZ0c3NlTkQ4aWg5U3Z6aFJhOXNVRWpTSEVsZ1RKcG1Td1lsa2JfOVRlb3dTZ0VUUmViaHlPaGlEcnlPb01YclJRaTBWT21MN1hPdFdSOWYwWFAtUTV4Z1FLMGtQU1JqMkRVcVNhSDUtQ1BEZ0NSRm0tSE1Edm1XQUJ4LWFUNEx5THc3OGJBTUZXNE5MUnktU1dINU9IUHVWalpPSGVFRG9SOHAxaXFXUnVrWkNDcGJ0WFVvQXJmTzVBcEROOWoxMDBDY1d5cl95a1o4N2xaZFdpMFRxamhWbTFsanZTZ1QxOUpKaVlCQkU5VWVmSnFTMTU3WlNLMk1IMUdEM1JERkk1blAybjdzQl9MOHcxZjg5QXN6WmJsTTg1bW9E?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "\"Son meilleur atout, comme son pire ennemi\" : Maxime Cordier, le stratège de Gabriel Attal pour la présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RTL",
+     "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOTG5zZ3BhUjRBZkk3YnpXYzdYYmZudHhMN0t2ZzVOX3hzOEp3RUk1V2tHVmpqS3htUjlGZF94WmtnVjJodlllWXJ1U3BNTU1LQWlRWWgyNkdueDVUUlBpYVNrbmJkRTJJVWJRc1AwMXppWHdUbDJlS1FWZGFQNDZEOUp0MzZRZEFqVDJ6VUpGcFBwQ3Y4a1RIeTRCakplZ1FSaDg1Q0p6TjE5Ny13c0VEMFIyRzFIYW13dS1vLVg5LWNuaHE2Z2h3a3NSOF9VOXVpNWFqT29YaXhWLXJSX29UN1pmUHcwSTMxdTJGMGZ3?oc=5"
     }
    ]
   },
@@ -12392,6 +12419,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Revolution Permanente",
      "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPd1FldlJ0ZDR2ckpWUDN0YzV0QmdRTEl5YjFQeklWYTk4R0taY0dtVjZSa05KUnJQcHd2eTg3OE5mN2ZqYl93T1gtZkVjUExCcncxYXdOMHZEQmRpdjBkYmJXbkhKbUV3a1Q5TnNaT0c2V2RiMW5qN1hDYksxZm1MVHlhZEJpZXJzZ1lqVUVaODZqdFBZSG80eVIzLWhMSlJRZEhfdEkwMG5zV29TeVl5M2JoVUVILVFwU2NrS1NuZ0hrbmk3MWxON9IB0AFBVV95cUxQYnVVTjBoY21NSk9yV01XbFFpeGNqR2VQWXhqQTNTX0tJdUprbWo3NkZCdVFMWGZ6WHltX0dIdkM3VzZZcXdOWHYxZW5tOFpGcTBvVUdsZDFObDVKcHdhYnFZalIzdTJCZDNIblgwN2preXA3clp4YnVBN3gtQjdHb3N1eUFJMlRGRVNiM2M5UWJiYzJ2bW1jUVNPRjNCa05DMElNWEpkRzh6V1Zjd1hGcDVPbWRLYXdTVXZEYmtLUjVBdEhZZmN1dWtqaGdnTW5h?oc=5"
+    },
+    {
+     "candidat_id": "cand_24",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "Qui est Anasse Kazib, le cheminot candidat à la présidentielle 2027 ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "stephanelarue.com",
+     "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeURvVkFwMi1PQnNHdFByYksxS2YwdXhCdm53SHk2cHFXRVhROWtmZURTRGpRbmtZOUdmY0wxekdHQzl6UmxxY3JXZi1JNGk4bm9jNUR6WXdxNjhiSVA0XzZtdF83bkUtMkp1TXluSmFIcXZqVGZxcUlTeE90dkhLT1ZqMGhvS2tUdHBQWmstd0puQ3lzLXJ6WA?oc=5"
     }
    ]
   },
