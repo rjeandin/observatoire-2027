@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.24",
-  "generated_at": "2026-12-27T15:27:27.401Z",
+  "generated_at": "2026-12-27T20:45:45.366Z",
   "derniere_mise_a_jour": "2026-12-27"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-27 15:28",
+   "Valeur": "2026-12-27 21:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1173,6 +1173,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Express",
      "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObXhCdjhDVXhXWV9CblRTRVZuVmNIV25OUl9zWmlJMl91NnVxdGd0TXRQdlBobzhpUXlQLVNmUjR5RGYyVndGckxfelE1MU9jLV9PTkJMNFVKZEJsSkZpR21GQTRCN25lckU4dGNiVzNCZkptSVd5RzNCSk1YQWtaYmFBMlpfWkZkdGZTU3MzaElJODQzNGFxRHNJaUZOR0RwaHJ6RWF6b1ZQd1Jvb3FDQ0JiVW1sR2FYU1lqbmx0Q2VjV2kyM2huaGNuQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Présidentielle 2027 : « On ne l’a jamais essayée… » Pourquoi 56 % des artisans et commerçants choisiraient Marine Le Pen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxQSUZGbm5SMFYzNXcxN2pfUTdTM1hWNldJdmZZLXNpaFFkVV8weldESnk5dUxRbVIzNUEtRjVyUllKekVncEN4UExJZHZfX3RRUFFXbEpUTW45VlhnZ2x6Qk5UQUUxX3RDQkZsSTV6MFVZWG1fbkpKejc1MWxQT1RuMHI0eGdtZkY2dlpIai1icS1NZ0UtRTRZN1VueWpCR2xWUHFYWTFSREZwMHZTVExTWkl3dzVYQmo5NnpBU2dYUXA4T2E2UUlKRTdNbERZZlZoTl9CaUFyaFdQMm43bUYzcy1GeXFnWXFvOUp1T05XTjFjcm40Z1R2cTRXNThRUjBNRU5DcFcyYzhiVkJKUVZSa2FBN1p3NDBwSUJhS3BYbTNSZy1hME81NXQtNA?oc=5"
     }
    ]
   },
@@ -3586,6 +3595,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "CNews",
      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPWHRXX2FCcVFuVVNvdm1FanBrNHZBaWdrdzd2RHQyU3BwM0pXRVAtWWNRZUgxRmpSbTFSLTlNdW8wT3g4WnNfYkVIakJ2cER3S3l2MjBZdlZ3NDdXVzVDQ2RwdVlQZXBoa2otN1I1TlYwd0RFUTlXYjJXUHZGVGFEeHZnWFRZZVo5eEdUSWRxdUxGckJDdXRRbkUzTnFkcUhPaFRHLTV2TWd4UTJfUjZMaGc2OWQtRHc?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Présidentielle 2027 : Raphaël Glucksmann affirme que des candidats veulent « soumettre » la France à Vladimir Poutine",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxPVnk4SzRxUFA0S2h5MkRrYWR6UjlPZGZ1WGJzU3JacHc2VWMtRnhYYkE5UlNmdTh6UVhxSlZWNTJiQjNVU1NPX2dnSGNsay1rR3BLZmE3TmdLZGZkRVpzMFZ3dzhfZlQxX3l3WFM1SS1INk0wVWlFTUZLRFgtUi1ERmJkbkliMnJnSEV1NUhjQWdHZ2ZJMUJkc3gxVTlEd2VYYjl3d1d6clo1bUI1VWNGMzJ0UnNiUjN1LTBobzl2VVZldGRvYVFBSUgwMVU1WWdNOWFFMzVGblVtUmxpa0JOcnMzdzQ3c01UblFCNGs5NFQ4U2JXTnlXVWZtUkhCVmo4dkFSSUp4dHYyQWVySFdsRmFtamNKU2tOaUg4dS1PUks4aEtsMjdqZzBmdk4?oc=5"
     }
    ]
   },
@@ -4996,6 +5014,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "RTL",
      "source_url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOTG5zZ3BhUjRBZkk3YnpXYzdYYmZudHhMN0t2ZzVOX3hzOEp3RUk1V2tHVmpqS3htUjlGZF94WmtnVjJodlllWXJ1U3BNTU1LQWlRWWgyNkdueDVUUlBpYVNrbmJkRTJJVWJRc1AwMXppWHdUbDJlS1FWZGFQNDZEOUp0MzZRZEFqVDJ6VUpGcFBwQ3Y4a1RIeTRCakplZ1FSaDg1Q0p6TjE5Ny13c0VEMFIyRzFIYW13dS1vLVg5LWNuaHE2Z2h3a3NSOF9VOXVpNWFqT29YaXhWLXJSX29UN1pmUHcwSTMxdTJGMGZ3?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Élection présidentielle 2027 : dates et vote | Gabriel Attal 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "attalpresident.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5lb1JhS1lhdzhtWlNKLW93R19QekROWkZEcE16cTg0MUhtWlMtUnN3VjNhUHJ6Z2pFOGE2dm9JVkt2ZFVZYlZ6OG1EX1VubndTdnRaelFtX2c?oc=5"
     }
    ]
   },
@@ -6215,6 +6242,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Europe 1",
      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOaC1BdzZJTnhSTjZBNUNDNXNpVG1lYXpqelg4QjRQalRCcl9Hdm9zRmx3NU00TWpzdXdEOWZielA4RVpJUk1kOVpfODlpWjBESGU0UHg5VV95NkpTMTBPQTN4NzMyN3JLLUU5VlUtY0tKUE55blkteTZpZ0dKS3A3dHVNOXVYZUQ1anpndmwwUklLOG5TOXJWUF9FWGJQZFo0T1RXMTFUTTlnRm5DU3ZEaU00UTRBRkJsSTFOblFiU2dhNDJn?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Présidentielle 2027 : A la peine dans les sondages, Edouard Philippe et Raphaël Glucksmann touchent le fonds de…",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Canard enchaîné",
+     "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQSWdVcUc5RGNIb0VzYjZrYlV0SHN6NUdxaW92d2cyRktucFp3eHJDRFl3U0YyMHZ3RXRwNXhPX1FCVm9OUFVZWFBqam1PNWduT18waGFtR3poNFEwdXZ4M213djdnVkpPTkFWRnphWXdqM3JRTTNiakp5clRqT2dBUHFTV3NJTGZybWoySjBia1I4TGZVbHpVRURLZlhNSXVNY1o5OVNZMmR0UFN3RmRUdXdxZ3BfcmNWbnM2LXVITU10OGRLTVJaMnliSExINEhXSWJYN204QkNZLTQ?oc=5"
     }
    ]
   },
@@ -7400,6 +7436,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNVEIyVmNVV1JQdlJIdnA4WnNYSFlSaHlPaER0SVlRVlVCdk5WWFB3bzFxc09uMk5FMDZGcjN1X2xuMm1RWkd2bGdQNVpNNnNUZThCcUVlSVBHWExmb2tZM0lnTVVUaDlsSTFVclFzSVlrZXpnVW5xUzQ4b0x3VTZndG9OczN3MmR5TTJRUXhNRU1yUG9aalYxejJMWWJ2LUR4TFpIeS0xaXNMaG9JRElyd25xOXJ6MkctTDNnZnNpZDZvM2xoSVdrbG9Qa0xzeEJZSG9TYS01Y2dudVJxV3BjNGkzZDJiMzg3VXFOWU0zTXd5M2dncmdac1plSVdLS0dFZWt5V2hmeG1vX2RYR1ROcWhzTjhJc3NrM0NqQ1JQbGpnc1RXcHRqSjBXODFTcnhlaTluSWpKTThlZ2xMdk51Q0xOd2dpdEVfVHFZRFhlWVpDZHI5N09NRUVWbVFfazdrUklkVjR1dFQ2UVJLeEE?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "120 personnalités soutiennent Dominique de Villepin",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPU2ZOT0l4OXQwMk5rMVVJMk4zZnpONnRXYmNrNWpUenlCcWI1SE5zSDk3OVRJRjBOVTgxZFg1Tm5xZ1FINlRjMEhrLVFJM3hYTmJZSDJDeExaRXpWVXpPRHJiQ05EbXhCOExrQ2l1YWV5YV93S2FuWFlhQ3Z5Q3Y3YnpTQl9CbGV1X2MxMWRrZUQtUmdIUUp4MERwdDdsaHVhVUlhcGJyUGlza2ZzRXRDMlVSY252S1Bublh4dEw0ZXlMc1BiOXQ2MTVFVUh6TjlMWmJOZGJhT20wMnlJY1lMX0JR?oc=5"
     }
    ]
   },
@@ -8048,6 +8093,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Outre-mer La 1ère",
      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNNDA1Q0hOS3ZiOERaU0owbVItQVlsUXJySWNaVUJFdC1VRWhqS2Z1MEdOOE8wbDJ2NGJyNzloV01VcGZ6Zlkxak51bjdjcDdfNEd3QmNydEczUU9UR0dZU2tWc2dxRER1YXBJR0FlT2x2bzQzQl8xSUpOck5BRUFFa2VJQy1EZEhyQlJyaGc0blhsWDhEbmVMeWZfd0Y1VHUtLWVOV2dmekVWSzg5U3prQjFGOW1YbHRwd0xPRGx0SWk3d3dFMDIzWm04Q1lhMHdhQ3N1YQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "VIDEO. Présidentielle 2027 : Teddy Riner filmé en train de séparer deux hommes prêts à se battre dans une rue de Saint-Ouen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNWjhjVmJULUdaV1dhbElNdHl0d1JKMnN4Mk4wNVptQkxDQm5mZVE5WGVoM3NpTkhCdkp1YzFBczFuMHc0c3VJamR6dU9kQlZ1TWJJX3BjclRUdHdzZDJJSGIyd1JOWnotMEZpdjk0ZEdwLU5VODJDb2R1RVNsck45ZTZpQUhOd081M2lxeG8xSmhrU3FMZ3U3RF9faTV2bHhLalhoZ19aSEd0WHdMUVk2a3RrcVBWb3ZaRExaVjVYRm9YNm10WDliMTVwbmRmYzNFRzZJVXVSQWxWQWN6XzdWaFpYdW9neFE1N1VCbk9WQU9iYk44d1RhaUJVZU9aNG4wVjloWkZPNkJ3SXF2?oc=5"
     }
    ]
   },
@@ -13205,6 +13259,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "jds.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNbWNzRkY1Q2ZiQng5RnBubkVMWEczRjJObVMyWWNjOW52Wkh2V04zQXh1RXlMa2ItbjZmMmE3ajFEYjJrMjBIQktjZDlObU44WktUby1nXzR3Z2N5U1RHTy0tNXZOODloVmRKZ0dGTEp1ZXpTMnNjTTJyU29HemxOcFVhRnlyQTFNTFQzSmx1RC1pVlZfT0RydXoyVDNld0szdW54UU5rb1RJS3NiSjNyamxrSEhwbDR6SWx1THRmRnBacUc2NEd3ekVuTWxMc0tpOGdHUy1SZEZncDU0dmZ1Z0ItOVFaQkRBb0FyUl9GUmc3U05HNGVLSDhPTUs?oc=5"
+    },
+    {
+     "candidat_id": "cand_30",
+     "type": "Veille presse",
+     "date": "2026-10-28",
+     "titre": "Présidentielle 2027 : à 20 ans, il cherche ses parrainages pour récrire la Constitution",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOT0FVb1FZQWp1M3lzMnNKSk5wTkZkTmgxbS1pY3c3TG95MnhaaHQycG1KODFKR1A1LWVPcUQzNGd2dGRiODdCcFVOYjEwb1pEV1JDaGdZbW9Ua0FqYzIxU2IxZ3lsSHVjcWVkRHd4M2VrVV9qVTFGc293QmoyaTBEMWdnUmpjdWhhY2JHZzdWNEhFWW55TXhsT0hxUEplLVpoXy0zQXJYQ1MxY280cFpxYmZ1a056MkQyb3puNXlIOFlzbVprNmtjeTlpNlZFMVFuNTFOZ2FZOHNHTnBCcTQydGl6bGZPbTVjM3NvTEtQbVZ5LTF0SnFlZGR4MVZscmlGN2dkZjJKcmJyMEJOa2ZGdQ?oc=5"
     }
    ]
   },
