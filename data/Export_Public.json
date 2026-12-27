@@ -2,8 +2,8 @@
  "ok": true,
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
-  "version": "v2.19",
-  "generated_at": "2026-12-27T07:23:39.257Z",
+  "version": "v2.24",
+  "generated_at": "2026-12-27T15:27:27.401Z",
   "derniere_mise_a_jour": "2026-12-27"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-27 06:28",
+   "Valeur": "2026-12-27 15:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1164,6 +1164,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNMmFCNEZWTkNTbk5OUTRoNVlJdExlZ2JEc1JnYVFzQkppaFgwVzBvSGtXeWlCT3BVNXZDMkdWcWFLZ2o3UWwtRTdSMFBlT0ZTRVJ0eGI4endobWtuMHlCcWtwTHNIUFVVOGpRd2xQQThvR1A3aVFCVVV2VFlJcHpqUFFOenJQcnFGY21Gcndna0dOLXZIZnNpWnVnOS03RzVnRHc4N0J4d3ZucVJ2UDllbi1xRzVTWEoyZVk4cEFucjk3RzlVUVp0WTVTYktkMXVWRmxXMGM4UEZ0anRPcmJtSGhHQjk4aFpreGFfZU12OEpVX3VvTUlHdFB4ZUhKTjlIaDItcHF3S01TdzBwX1FhT0lPUE4zMWlFeFA4dk9xV2NiVnNZSFE5S2JjaDk1cmllaG5mdDBvNC1Uck5XZGpEUXhYS1ROaGpKOWV1bExFMlo?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Présidentielle 2027 : Jordan Bardella, dans l'ombre de la campagne Le Pen",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Express",
+     "source_url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxObXhCdjhDVXhXWV9CblRTRVZuVmNIV25OUl9zWmlJMl91NnVxdGd0TXRQdlBobzhpUXlQLVNmUjR5RGYyVndGckxfelE1MU9jLV9PTkJMNFVKZEJsSkZpR21GQTRCN25lckU4dGNiVzNCZkptSVd5RzNCSk1YQWtaYmFBMlpfWkZkdGZTU3MzaElJODQzNGFxRHNJaUZOR0RwaHJ6RWF6b1ZQd1Jvb3FDQ0JiVW1sR2FYU1lqbmx0Q2VjV2kyM2huaGNuQQ?oc=5"
     }
    ]
   },
@@ -2768,6 +2777,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Express",
      "source_url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQbmlqdkVWVFhlUTFDQUVnZHFUMjNQWS1sZzhBUEJ3eTFmNnpvd1NwV3IyOXQ2MWJWN0hvejlJLWZOcG5QWDJ2WFd0OVA1MVl0RWpsRVpETkdyRDdkeWhRd1BWWmxJM3owWXZRQy1XTzFWM0ltYUpuWFdKV1VPdFBQX2F5bTlhVGZWMWdSZFdzN2NnNUl0TmpybWY5UHJpWWswdnlKR3MyeTJqNUZDLUZwSVZtN1dIUHFadHBob3hJdXY5RC1jbFZRZVp5UmFiYllCLVdYQjdIcldpUzFRWjUw?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Présidentielle 2027 : qu'est-ce que le «syndrome Juppé», qui a précipité la chute du mentor d'Edouard Philippe ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbVFEVm53NVIzaVhlU0Q4bHllNDR4bHJGbGZ1bDNCb3VvSm5HRmI3WVlReE92WG9ISWR2b2NMTHFiYkZERnduaUQybnlKWGprSHk2Vi1IZV9sdlZ5MXU1VEtVX0o5Sl81R3JfR2tweHVoUGtpRXRVSUI0akYzaEJlU2dLSlhIb1RmZkIxU3AzcjFCSWlIUklaOXIzNXpKVC1sdF9HeFpuU2twMlUyaUFtR0JyNEdQZw?oc=5"
     }
    ]
   },
@@ -7373,6 +7391,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Télégramme",
      "source_url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNTWNGVDhzNDFTbzlObE1BTnVJaXVjSmtjUk9aTDk4SkFYZDhlSVF2WVRPdDJZckhVR1NoX1pnSElWZklyU2d0VUJQMjJjUjlCcUZ6WUh2YU1FZmt3SEg0TGVWZXpnTTdFUlFsQXZmb0x5bkh0T3lkTWtoZ1JfUHZleGlRdFRVY1pjQ0lTR0plcXZsdnYzbWZCOVJlNU5FNG5NeVItTmhjV0ZfS2p5TjlWQUpmVkJROXlPZ3F2WjJ6VW92M2xSY29JMjdVY1EtZHFDcFB2WTd3WDd4Wnd3YmMtaHh6OWZiZGlVSExTTTdLR3pOWjNaUzM4dWpwRDBXWUU?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "\"Le seul à pouvoir incarner une alternative\": 120 personnalités de la politique et de la société civile signent une tribune demandant \"la victoire de Dominique de Villepin\" en 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNVEIyVmNVV1JQdlJIdnA4WnNYSFlSaHlPaER0SVlRVlVCdk5WWFB3bzFxc09uMk5FMDZGcjN1X2xuMm1RWkd2bGdQNVpNNnNUZThCcUVlSVBHWExmb2tZM0lnTVVUaDlsSTFVclFzSVlrZXpnVW5xUzQ4b0x3VTZndG9OczN3MmR5TTJRUXhNRU1yUG9aalYxejJMWWJ2LUR4TFpIeS0xaXNMaG9JRElyd25xOXJ6MkctTDNnZnNpZDZvM2xoSVdrbG9Qa0xzeEJZSG9TYS01Y2dudVJxV3BjNGkzZDJiMzg3VXFOWU0zTXd5M2dncmdac1plSVdLS0dFZWt5V2hmeG1vX2RYR1ROcWhzTjhJc3NrM0NqQ1JQbGpnc1RXcHRqSjBXODFTcnhlaTluSWpKTThlZ2xMdk51Q0xOd2dpdEVfVHFZRFhlWVpDZHI5N09NRUVWbVFfazdrUklkVjR1dFQ2UVJLeEE?oc=5"
     }
    ]
   },
@@ -8003,6 +8030,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZHZNYUZQQmVaMjduNkloRWpRQWE2djhSc1pqTzdOR19STE0ydGlPbW1yNFVzaU9jV0JEOWZuek5hODJjbDNKSDNlX0tYV0IyZWZyTWNCTGdRdjh2dnBZTVNzNk1GNGFBQXJFWHBYUDNNYWd5ZEVPN2gxdk9vcHd3NENvbkhSdE9oTXpKN21adkU1WjVUZ0Y2RmtERWdpUXhPa3JhcldCSUVGM0hiNUtfUnpzekt0c3F4TkVrWVQ2b2hQNXNuc2dYcXRRa0FSY2J3Tzk0d3UwWHNXSE9NZ0xWOElHc0poY1lfOU1B?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Présidentielle 2027 : Teddy Riner en Guadeloupe pour relancer sa campagne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQdnRjS0pVUXhrcUhKN0xWdnhBd2ZuOWVOQ3hkX05rTGV3WnNnU1Y1T2s0WDN1NXlsR0FZdFAzeUlxdFp5dHI1LThfWGhEcF9SbTlISGJkTlVfUFV6ZFVGazRUWkJUbjZrWnVqbkx2TUI4bE9rZzAxYVdNVnp1ZlRjWFFhc01SUUp5RE9MRE5HY2E3X2ZoMkEwUDhRR1dkdW9oc1gyZm9JamtpNEFRaTZsUkxCWEM0SlNMZTl2OXFwUGZ6Q093dG1SOUJYUDFuUG5uNnVLWWg3bWtwamRpdXM3SzVHeERRR3NfSGY4eXIyZEVkQVZ6YlE?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "Présidentielle 2027 : les ambitions politiques de Teddy Riner font réagir en Guadeloupe",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Outre-mer La 1ère",
+     "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNNDA1Q0hOS3ZiOERaU0owbVItQVlsUXJySWNaVUJFdC1VRWhqS2Z1MEdOOE8wbDJ2NGJyNzloV01VcGZ6Zlkxak51bjdjcDdfNEd3QmNydEczUU9UR0dZU2tWc2dxRER1YXBJR0FlT2x2bzQzQl8xSUpOck5BRUFFa2VJQy1EZEhyQlJyaGc0blhsWDhEbmVMeWZfd0Y1VHUtLWVOV2dmekVWSzg5U3prQjFGOW1YbHRwd0xPRGx0SWk3d3dFMDIzWm04Q1lhMHdhQ3N1YQ?oc=5"
     }
    ]
   },
@@ -10876,6 +10921,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "lanouvellerepublique.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQQ2YwWmJORU9YbjROWlZEbWJYT0F3a0JRRmxHLV9oSjVSc1ktdzZaYWQ3R0U1a200MDBET0F2dEp6aVNpOWl0SWVGYTVtTG4yTkl0YnJCQ0FwNDJicWdSRkVCUlE0RXB5ekJxWUdmRmdyT0tjZUFMZ01rN1NPMGF3S1MxcmRDQmR3ZTZ2WmVjZTNzSlBGLTRHOHloa0c2TEJQUzBRTHpYYVMxMXEyaXVXaDcxTVA1ZmFSb3dLd1l2VUVaaWhaQVIxS2psazlsYlN0VlVIaVVKYlFFU0NmUTFNalY5WkRodw?oc=5"
+    },
+    {
+     "candidat_id": "cand_18",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "Edouard PHILIPPE / Natacha POLONY : comparer les programmes - Présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMnBINDdWWUFqcVBnNnRyRVpIdEtDQjRXUG1aMG9zZTdvNWUtTkpzc21qVlhqV3UzVDloZmhwWDFBaERuMmR2SUhlNHlJZVExWWNKeEp4YUxULTEydkxVZ2RuaEJNUlNWZmJuQndQQUhxLXZYOVo3T2JjVzZ5SDNTRE0tS1JJUFBoVHdqNEdPMXhEdC1yekN5SQ?oc=5"
     }
    ]
   },
@@ -13065,6 +13119,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "l'Opinion",
      "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONnoxN2llUlNSTjNKa0NkLXNFeXlKV0hmMVVTWFM3Snc5MnZkaHo5RVE5dEozLXJOR3piOVM2VzJ3WXBuaF94Zk00QngxQTBlQ3FOd0poT0V1VkZ4UTNVMEt5UmE3Q1RNaGxkNkNFRVBycXRxazJkRDF5aUFlSk9sUzFoUUQxYUh5R2dJc214WWNxSEtzYnpkTlBFVU5RZGdJU2FJb0V1cWw5MVJFQ0NFSVJFMUpUaHdiNzZBWkVUUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_29",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "Présidentielle 2027 : Équinoxe, le pari d’une démocratie renouvelée",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "La Croix",
+     "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUG5xTDZ4bldXZlF1VVg1WkVjMkg4ZWF2WXQxQmFDNXgtWS1MeHRpMWwxZ3dMQmdkRGQzTHpkRUF4b3ZJbHRZcHJKblRvODlaM2RHaWt2R2xINHpndVNpVFBPRGl4NkNPZWZVMGU2SUN2QmM0dHFobTRvNnBnNU5YUVB1QV83d0RhYWFKVkMtcE9fNEVVN1ZlT29PUjg2cGgxZTVGdHJiVFRzalBE?oc=5"
     }
    ]
   },
@@ -14739,6 +14802,673 @@
    "citation_2": "Présidentielle 2027 : François Ruffin annonce le retrait de sa candidature",
    "source_url_2": "https://www.cnews.fr/france/2026-11-21/presidentielle-2027-francois-ruffin-annonce-le-retrait-de-sa-candidature-1958831",
    "date_saisie": "2026-12-16"
+  }
+ ],
+ "autresPropositions": [
+  {
+   "candidat_id": "cand_22",
+   "theme": "Europe / sécurité",
+   "type": "Proposition",
+   "resume": "Coopération de sécurité entre six et dix pays européens volontaires",
+   "citation_exacte": "de mener une coopération entre six et 10 pays volontaires en Europe, pour la sécurité",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_22",
+   "theme": "Emploi",
+   "type": "Proposition",
+   "resume": "Créer un « CDI universel »",
+   "citation_exacte": "créer un ″CDI universel″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_23",
+   "theme": "Institutions",
+   "type": "Proposition",
+   "resume": "Instaurer une monarchie absolue de droit divin",
+   "citation_exacte": "Il veut instaurer une monarchie absolue de droit divin.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_24",
+   "theme": "Orientation",
+   "type": "Orientation",
+   "resume": "Candidature « ouvrière, communiste et révolutionnaire »",
+   "citation_exacte": "une candidature ouvrière, communiste et révolutionnaire",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_25",
+   "theme": "Orientation",
+   "type": "Orientation",
+   "resume": "Renverser le capitalisme pour construire une société communiste",
+   "citation_exacte": "Elle appelle les travailleurs à renverser le capitalisme pour construire une société communiste.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_26",
+   "theme": "International",
+   "type": "Proposition",
+   "resume": "« L'amitié franco-russe »",
+   "citation_exacte": "″l’amitié franco-russe″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_27",
+   "theme": "Condition animale",
+   "type": "Proposition",
+   "resume": "Créer un ministère indépendant de la Condition animale",
+   "citation_exacte": "″d’un ministère indépendant de la Condition animale″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_28",
+   "theme": "Institutions",
+   "type": "Proposition",
+   "resume": "Une démocratie plus directe, où les citoyens seraient davantage consultés",
+   "citation_exacte": "Il entend défendre un modèle de démocratie plus directe où les citoyens seraient davantage consultés.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_29",
+   "theme": "Orientation",
+   "type": "Orientation",
+   "resume": "Une écologie pragmatique",
+   "citation_exacte": "pour défendre une écologie pragmatique",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_29",
+   "theme": "Orientation",
+   "type": "Orientation",
+   "resume": "Trois axes : décider collectivement, produire en France, vivre en bonne santé",
+   "citation_exacte": "″décider collectivement, produire en France, vivre en bonne santé″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_30",
+   "theme": "Institutions",
+   "type": "Orientation",
+   "resume": "Une démocratie participative faite par les citoyens",
+   "citation_exacte": "pour défendre une démocratie participative faite par les citoyens",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_31",
+   "theme": "Immigration",
+   "type": "Proposition",
+   "resume": "« Rétablir les frontières »",
+   "citation_exacte": "veut abroger les 35 heures, ″rétablir les frontières″ et interdire le voile dans l’espace public.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_32",
+   "theme": "Orientation",
+   "type": "Orientation",
+   "resume": "Une écologie « ni de droite ni de gauche »",
+   "citation_exacte": "défend une écologie ″ni de droite ni de gauche″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_33",
+   "theme": "Économie",
+   "type": "Orientation",
+   "resume": "« Un capitalisme de service public »",
+   "citation_exacte": "il défend ″un capitalisme de service public″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_33",
+   "theme": "Économie",
+   "type": "Proposition",
+   "resume": "Les entreprises privées s'attaqueraient aux « urgences sociales et environnementales »",
+   "citation_exacte": "les entreprises privées s’attaqueraient à leur échelle aux ″urgences sociales et environnementales″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_35",
+   "theme": "Institutions",
+   "type": "Proposition",
+   "resume": "Nouvelle gouvernance démocratique par des « remontées citoyennes »",
+   "citation_exacte": "il compte élaborer et promouvoir une nouvelle gouvernance démocratique grâce à un mécanisme de ″remontées citoyennes″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_36",
+   "theme": "Sécurité",
+   "type": "Proposition",
+   "resume": "État d'urgence pendant six mois et couvre-feu",
+   "citation_exacte": "avec le déclenchement de l’état d’urgence durant six mois et l’instauration d’un couvre-feu",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_36",
+   "theme": "Immigration",
+   "type": "Proposition",
+   "resume": "Expulser les étrangers en situation irrégulière",
+   "citation_exacte": "Il veut aussi réduire le nombre de parlementaires et expulser les étrangers en situation irrégulière.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_37",
+   "theme": "Institutions",
+   "type": "Proposition",
+   "resume": "Promouvoir le référendum d'initiative citoyenne (RIC) — modalités non précisées par la source",
+   "citation_exacte": "veut promouvoir le référendum d’initiative citoyenne (RIC) et donner plus de pouvoir aux maires",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_38",
+   "theme": "Agriculture",
+   "type": "Proposition",
+   "resume": "Soutenir financièrement les conjoints d'agriculteurs",
+   "citation_exacte": "Il propose notamment de soutenir financièrement les conjoints d’agriculteurs.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_39",
+   "theme": "Institutions",
+   "type": "Proposition",
+   "resume": "Davantage de démocratie participative",
+   "citation_exacte": "Il plaide pour davantage de démocratie participative, un pouvoir accru aux maires grâce à un ministère dédié",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_39",
+   "theme": "Finances publiques",
+   "type": "Orientation",
+   "resume": "« Briser la dette »",
+   "citation_exacte": "promet de ″briser la dette″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_40",
+   "theme": "Outre-mer",
+   "type": "Orientation",
+   "resume": "« L'identité de l'outre-mer » et « l'égalité territoriale »",
+   "citation_exacte": "porter dans cette campagne ″l’identité de l’outre-mer″ et ″l’égalité territoriale″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_40",
+   "theme": "Transports",
+   "type": "Proposition",
+   "resume": "Développer le transport ferroviaire",
+   "citation_exacte": "développer le transport ferroviaire",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_41",
+   "theme": "Justice",
+   "type": "Proposition",
+   "resume": "« Juger et incarcérer » les élites",
+   "citation_exacte": "qu’il souhaite ″juger et incarcérer″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_27",
+   "theme": "Condition animale",
+   "type": "Proposition",
+   "resume": "Fin de l'élevage intensif, de la chasse et de la corrida",
+   "citation_exacte": "défend la fin de l’élevage intensif, de la chasse et de la corrida",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  }
+ ],
+ "tendances": [
+  {
+   "candidat_id": "cand_24",
+   "axe_id": "etat",
+   "axe_libelle": "Rôle de l'État dans l'économie",
+   "sens": "Plus d'État",
+   "resume": "Candidature « communiste et révolutionnaire »",
+   "citation_exacte": "une candidature ouvrière, communiste et révolutionnaire",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_25",
+   "axe_id": "etat",
+   "axe_libelle": "Rôle de l'État dans l'économie",
+   "sens": "Plus d'État",
+   "resume": "Renverser le capitalisme pour une société communiste",
+   "citation_exacte": "Elle appelle les travailleurs à renverser le capitalisme pour construire une société communiste.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_28",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Changer",
+   "resume": "Démocratie plus directe, citoyens davantage consultés",
+   "citation_exacte": "Il entend défendre un modèle de démocratie plus directe où les citoyens seraient davantage consultés.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_35",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Changer",
+   "resume": "Nouvelle gouvernance par des « remontées citoyennes »",
+   "citation_exacte": "il compte élaborer et promouvoir une nouvelle gouvernance démocratique grâce à un mécanisme de ″remontées citoyennes″",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_37",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Changer",
+   "resume": "Promouvoir le RIC (modalités non précisées)",
+   "citation_exacte": "veut promouvoir le référendum d’initiative citoyenne (RIC) et donner plus de pouvoir aux maires",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_39",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Changer",
+   "resume": "Davantage de démocratie participative",
+   "citation_exacte": "Il plaide pour davantage de démocratie participative, un pouvoir accru aux maires grâce à un ministère dédié",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_31",
+   "axe_id": "immigration",
+   "axe_libelle": "Immigration",
+   "sens": "Plus restrictive",
+   "resume": "« Rétablir les frontières »",
+   "citation_exacte": "veut abroger les 35 heures, ″rétablir les frontières″ et interdire le voile dans l’espace public.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_36",
+   "axe_id": "immigration",
+   "axe_libelle": "Immigration",
+   "sens": "Plus restrictive",
+   "resume": "Expulser les étrangers en situation irrégulière",
+   "citation_exacte": "Il veut aussi réduire le nombre de parlementaires et expulser les étrangers en situation irrégulière.",
+   "source_url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html",
+   "date_source": "2026-12-18",
+   "niveau_preuve": "Portrait de candidat (franceinfo, liste des candidats déclarés mise à jour le 18/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_03",
+   "axe_id": "europe",
+   "axe_libelle": "Union européenne",
+   "sens": "Plus d'UE",
+   "resume": "Achever le marché unique européen",
+   "citation_exacte": "achever le marché unique européen",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-combative-d-edouard-philippe/",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Article Toute l'Europe sur le programme 2027 (formulation de l'article)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_03",
+   "axe_id": "climat",
+   "axe_libelle": "Climat et environnement",
+   "sens": "Transition plus rapide",
+   "resume": "Renforcer le prix du carbone aux frontières européennes",
+   "citation_exacte": "renforcer les mécanismes de prix du carbone aux frontières européennes",
+   "source_url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-combative-d-edouard-philippe/",
+   "date_source": "2026-12-01",
+   "niveau_preuve": "Article Toute l'Europe sur le programme 2027 (formulation de l'article)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_11",
+   "axe_id": "retraites",
+   "axe_libelle": "Retraites",
+   "sens": "Plus tard",
+   "resume": "N'écarte pas une part de capitalisation",
+   "citation_exacte": "même s'il n'écarte pas la possibilité de recourir à « une part de capitalisation »",
+   "source_url": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+   "date_source": "2026-11-10",
+   "niveau_preuve": "Article LCP sur les grandes lignes de son programme (formulation de l'article)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_18",
+   "axe_id": "nucleaire",
+   "axe_libelle": "Nucléaire",
+   "sens": "Nouveaux réacteurs",
+   "resume": "Défense du nucléaire (sans engagement chiffré sur de nouveaux réacteurs)",
+   "citation_exacte": "Et on renationalise EDF et on protège et on met en place une véritable politique urgente de défense du nucléaire.",
+   "source_url": "https://www.sudradio.fr/sud-radio/natacha-polony-je-lance-un-appel-aux-orphelins-de-la-politique",
+   "date_source": "2026-09-15",
+   "niveau_preuve": "Entretien Sud Radio (ses propos), avant l'annonce de sa candidature",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_18",
+   "axe_id": "immigration",
+   "axe_libelle": "Immigration",
+   "sens": "Plus restrictive",
+   "resume": "Inviter les étrangers qui enfreignent les règles à quitter le territoire",
+   "citation_exacte": "on doit les inviter à quitter le territoire quand ils ne sont pas des Français",
+   "source_url": "https://www.sudradio.fr/sud-radio/natacha-polony-je-lance-un-appel-aux-orphelins-de-la-politique",
+   "date_source": "2026-09-15",
+   "niveau_preuve": "Entretien Sud Radio (ses propos), avant l'annonce de sa candidature",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_18",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Garder",
+   "resume": "Défendre les règles de la République existantes",
+   "citation_exacte": "Donc, je défends les règles de la République telles qu'elles ont toujours existées.",
+   "source_url": "https://www.sudradio.fr/sud-radio/natacha-polony-je-lance-un-appel-aux-orphelins-de-la-politique",
+   "date_source": "2026-09-15",
+   "niveau_preuve": "Entretien Sud Radio (ses propos), avant l'annonce de sa candidature",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_01",
+   "axe_id": "social",
+   "axe_libelle": "Chômage et minima sociaux",
+   "sens": "Durcir",
+   "resume": "Renforcer les contrôles des chômeurs",
+   "citation_exacte": "Renforcer les contrôles du retour à l'emploi.",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_06",
+   "axe_id": "social",
+   "axe_libelle": "Chômage et minima sociaux",
+   "sens": "Durcir",
+   "resume": "Durcir l'assurance chômage (15 mois max.)",
+   "citation_exacte": "Durcir et réformer l'assurance chômage (présentée en 2024) pour inciter le retour à l'emploi et diminuer l'inactivité",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_08",
+   "axe_id": "social",
+   "axe_libelle": "Chômage et minima sociaux",
+   "sens": "Durcir",
+   "resume": "RSA limité à trois ans",
+   "citation_exacte": "Limiter à trois ans l'allocation RSA pour les bénéficiaires en capacité de travailler.",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_08",
+   "axe_id": "institutions",
+   "axe_libelle": "Institutions",
+   "sens": "Changer",
+   "resume": "Référendum obligatoire pour réviser la Constitution",
+   "citation_exacte": "Instaurer un référendum obligatoire pour toute proposition de révision de la Constitution, ratification de traité européen ou élargissement de l’UE.",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_09",
+   "axe_id": "climat",
+   "axe_libelle": "Climat et environnement",
+   "sens": "Transition plus rapide",
+   "resume": "Sortir des énergies fossiles en 15 ans",
+   "citation_exacte": "Planifier la sortie des énergies fossiles dans les 15 prochaines années.",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_09",
+   "axe_id": "immigration",
+   "axe_libelle": "Immigration",
+   "sens": "Plus ouverte",
+   "resume": "Régulariser tous les travailleurs sans papiers",
+   "citation_exacte": "Régulariser tous les travailleurs sans papiers.",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_09",
+   "axe_id": "defense",
+   "axe_libelle": "Défense",
+   "sens": "Moins d'engagement",
+   "resume": "Sortir de l'OTAN, geler les budgets militaires",
+   "citation_exacte": "Sortir de l'OTAN.",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_10",
+   "axe_id": "social",
+   "axe_libelle": "Chômage et minima sociaux",
+   "sens": "Élargir",
+   "resume": "Revenu de transition pour les reconversions",
+   "citation_exacte": "Garantir un revenu de transition aux personnes en reconversion professionnelle",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_10",
+   "axe_id": "penal",
+   "axe_libelle": "Sécurité et justice",
+   "sens": "Fermeté",
+   "resume": "Plus de peine sans exécution (incarcérations courtes)",
+   "citation_exacte": "Assurer qu’il n’y ait plus de peine sans exécution : -> En systématisant les incarcérations courtes",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_16",
+   "axe_id": "social",
+   "axe_libelle": "Chômage et minima sociaux",
+   "sens": "Durcir",
+   "resume": "Réduire le cumul des aides sociales",
+   "citation_exacte": "Réduire le cumul des aides sociales pour inciter à l'emploi.",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_17",
+   "axe_id": "social",
+   "axe_libelle": "Chômage et minima sociaux",
+   "sens": "Élargir",
+   "resume": "Indexer le Smic et les allocations sur l'inflation",
+   "citation_exacte": "Indexer le SMIC et les allocations sur l’inflation.",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_17",
+   "axe_id": "defense",
+   "axe_libelle": "Défense",
+   "sens": "Moins d'engagement",
+   "resume": "Arrêter l'armement massif",
+   "citation_exacte": "Arrêter l'armement massif.",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
+  },
+  {
+   "candidat_id": "cand_18",
+   "axe_id": "penal",
+   "axe_libelle": "Sécurité et justice",
+   "sens": "Fermeté",
+   "resume": "Imprescriptibilité des crimes sexuels sur mineurs",
+   "citation_exacte": "Rendre imprescriptibles les viols et agressions sexuelles commis sur des mineurs",
+   "source_url": "https://www.ifrap.org/comparateurs/presidentielle-2027",
+   "date_source": "2026-12-26",
+   "niveau_preuve": "Comparateur de programmes de la Fondation iFRAP (formulation de l'iFRAP, consulté le 26/12/2026)",
+   "statut_verification": "à relire (extraction assistée)",
+   "date_saisie": "2026-12-26"
   }
  ],
  "alertesStatut": [],
