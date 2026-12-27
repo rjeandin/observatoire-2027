@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.19",
-  "generated_at": "2026-12-27T00:56:25.358Z",
+  "generated_at": "2026-12-27T07:23:39.257Z",
   "derniere_mise_a_jour": "2026-12-27"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-27 00:28",
+   "Valeur": "2026-12-27 06:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1155,6 +1155,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPSEJsWms2VlNOaUhxSmlYWHdiTllVRkF4a3lCS0kwZ29rYTFXY0VsVVFiTmkwUXY0OGVQRG1rZGtZMkF3TVN4QWxzS0s5QXlZc05WLXRDdVdMcnBZV0VSa1dFV3JrNGxwZl9jNWFzWUpOeUNfa0VOY3RyYlZuVkM4aDV0TkZFeTRydWhpcU5Pa181VDM0SXFSZ09vVHZqSGR2WDJFOFNkSTlhOXdaUVI4bmVGLW01Q0tJSzhkWlJ4OHU5TXBTc1RxTzl4TjBqczZxeGh1SXB0RWJRSEJzRFJKQVBNeWUxcTY1VDNjamxDQXhxR1pha25sODlESjdCb1N2cUdVWGxaQnB0Zw?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Sondage présidentielle 2027 : Marine Le Pen, Jordan Bardella, Jean-Luc Mélenchon… ces politiques parmi les personnalités préférées des Français",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNMmFCNEZWTkNTbk5OUTRoNVlJdExlZ2JEc1JnYVFzQkppaFgwVzBvSGtXeWlCT3BVNXZDMkdWcWFLZ2o3UWwtRTdSMFBlT0ZTRVJ0eGI4endobWtuMHlCcWtwTHNIUFVVOGpRd2xQQThvR1A3aVFCVVV2VFlJcHpqUFFOenJQcnFGY21Gcndna0dOLXZIZnNpWnVnOS03RzVnRHc4N0J4d3ZucVJ2UDllbi1xRzVTWEoyZVk4cEFucjk3RzlVUVp0WTVTYktkMXVWRmxXMGM4UEZ0anRPcmJtSGhHQjk4aFpreGFfZU12OEpVX3VvTUlHdFB4ZUhKTjlIaDItcHF3S01TdzBwX1FhT0lPUE4zMWlFeFA4dk9xV2NiVnNZSFE5S2JjaDk1cmllaG5mdDBvNC1Uck5XZGpEUXhYS1ROaGpKOWV1bExFMlo?oc=5"
     }
    ]
   },
@@ -4349,6 +4358,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPdHVhaTIydlIwVlVyWDlCTkUtWUZ0SlZSeUozeFQwM2ZGODMzOWFobzk2dnNfZ1NCSEdvZnV1enB5VTFKNWVzV3JwRUh1bXRrNXA1bzQzV0QtYUh0dm5NdTd3SGNUZkhVMTVuSktNdG9EZ0lSd0xYdWM1NlV1bjBteVNJS05FRzNBcTBTNXhCQnN2Q1R1N0p0MWI2S3RrQ2lrVHNEaEN5U0JBZ09SSWlKT3pvWU9nYWVnb2lIeHQwcE9nM3NiNGtSelFZaFpLMXd3bXdobTNKdzBLUTZydDFaSG1kTXd0aDRJcUZUWWhtS0xNZ1lFTlVCZXRvQTJ2ZWFxNVE?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Présidentielle 2027 : pourquoi Bruno Retailleau n’a pas rejoint David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQSlIteXdPTFYyTHZ5SGx3bUI0YlFJTTUycWZTN2xINW9qcmtoUGg4cU5CbVVneVRWaGZBeGd5RnJQejJWVURCaDI4RDAxVi1EbExxeHhkN1JfRVJidWRPQk5BVG1BTHY3RTVHbHk2a0lkc2xBMlUtcnJ6ZVBrbFhPYVBFRmtXUm1IemRuZXFsNHRBQmR6SThfdC1EeHZUWjh6NWVrbDEwSVFELU1nU3lHeFFmemVoVjRqSUJjbzZuV1g4OEljdFpTRWFXcDZ4bDFDN05vcTlEZno1V1Z4MDBObDRzQUtJSTZWVjdYRFhfNEJmeVdqbjZyMEdDNA?oc=5"
     }
    ]
   },
@@ -7346,6 +7364,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "La Tribune",
      "source_url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOTUZ6RS1PV2FoTU1fOWx0Z2tjQmZfRGo1Y05HRndSNDdCbGFsSjdfRkZSSmxLSjFKRjQwY2p1STFlbjgxaTJNMWdWOXdPZG5JQjFxbkdZWnVMQk9SNGl6X3ZSbVNtOVdEVk96YjRkX2dVX1BXR3oxaHFuVnlRSjUwUFRDeURhblBOYnpBVjlBY3VNdU5KWU5qQ2xpUmtHWHBzaDA0M0FzdjRua0hYN1JtMWVyc0tPNkRGamNPWkM3OFRBTzhIT2NTbXJZYS16VG42OFVERklZbzlpVThFQmlpa3BCN29DaHRpMHNHdFJlSmIyeWlfTzExb3BydU9Rclo4MUdXZ0VEVFNQdDhYUWZCY1Y3ZEcya1c2aDNOLUtsOA?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Présidentielle 2027 : Dominique de Villepin, un Grand d’Espagne nostalgique et inclassable à l’épreuve des urnes et des plateaux",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Télégramme",
+     "source_url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNTWNGVDhzNDFTbzlObE1BTnVJaXVjSmtjUk9aTDk4SkFYZDhlSVF2WVRPdDJZckhVR1NoX1pnSElWZklyU2d0VUJQMjJjUjlCcUZ6WUh2YU1FZmt3SEg0TGVWZXpnTTdFUlFsQXZmb0x5bkh0T3lkTWtoZ1JfUHZleGlRdFRVY1pjQ0lTR0plcXZsdnYzbWZCOVJlNU5FNG5NeVItTmhjV0ZfS2p5TjlWQUpmVkJROXlPZ3F2WjJ6VW92M2xSY29JMjdVY1EtZHFDcFB2WTd3WDd4Wnd3YmMtaHh6OWZiZGlVSExTTTdLR3pOWjNaUzM4dWpwRDBXWUU?oc=5"
     }
    ]
   },
@@ -7967,6 +7994,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPVzZBZ3U5anU0b2ozbzgzWEIxQVE0OUNnQlhQajAzUF84N2JFWGhrLWFLLVFEeF8xZmRuWGI0cjBEX2tXdUJrS3Vvb0U3N2hjanMzbTg2VzZkUzVaTGF5VHBCUUFRRTBYZWxrSG9PZ2FyWDlfaWN3V2h0Xy16ck5QTnZURlBPTmdTYlFoSTI2RWw2Y0stOFhZUWFreGJ2SlFBamc4ZlhlWW5WYlBCeHBIVXJING1nV09JYmxlb2dvVXV4d1FTcS0tVllqY0VPemd3YTN5UkRPOE5ZZDhwMk1jTHM4T2pCb3VwM2NxbGJRdW1hUkgzamJTLXVQZm12OHhZNFltRUwwMWdPRXZHRVQwZDY3TQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-26",
+     "titre": "Présidentielle 2027: Teddy Riner organise son premier meeting de campagne en Guadeloupe ce samedi",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZHZNYUZQQmVaMjduNkloRWpRQWE2djhSc1pqTzdOR19STE0ydGlPbW1yNFVzaU9jV0JEOWZuek5hODJjbDNKSDNlX0tYV0IyZWZyTWNCTGdRdjh2dnBZTVNzNk1GNGFBQXJFWHBYUDNNYWd5ZEVPN2gxdk9vcHd3NENvbkhSdE9oTXpKN21adkU1WjVUZ0Y2RmtERWdpUXhPa3JhcldCSUVGM0hiNUtfUnpzekt0c3F4TkVrWVQ2b2hQNXNuc2dYcXRRa0FSY2J3Tzk0d3UwWHNXSE9NZ0xWOElHc0poY1lfOU1B?oc=5"
     }
    ]
   },
