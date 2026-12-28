@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.24",
-  "generated_at": "2026-12-27T20:45:45.366Z",
-  "derniere_mise_a_jour": "2026-12-27"
+  "generated_at": "2026-12-28T01:20:52.699Z",
+  "derniere_mise_a_jour": "2026-12-28"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-27 21:28",
+   "Valeur": "2026-12-28 00:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -3604,6 +3604,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxPVnk4SzRxUFA0S2h5MkRrYWR6UjlPZGZ1WGJzU3JacHc2VWMtRnhYYkE5UlNmdTh6UVhxSlZWNTJiQjNVU1NPX2dnSGNsay1rR3BLZmE3TmdLZGZkRVpzMFZ3dzhfZlQxX3l3WFM1SS1INk0wVWlFTUZLRFgtUi1ERmJkbkliMnJnSEV1NUhjQWdHZ2ZJMUJkc3gxVTlEd2VYYjl3d1d6clo1bUI1VWNGMzJ0UnNiUjN1LTBobzl2VVZldGRvYVFBSUgwMVU1WWdNOWFFMzVGblVtUmxpa0JOcnMzdzQ3c01UblFCNGs5NFQ4U2JXTnlXVWZtUkhCVmo4dkFSSUp4dHYyQWVySFdsRmFtamNKU2tOaUg4dS1PUks4aEtsMjdqZzBmdk4?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Présidentielle: Raphaël Glucksmann met en garde contre les candidats qui veulent \"soumettre\" la France à Vladimir Poutine",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPNlZDV0QyakZDNFI1S21zZG1wSG9TUkRiQzJsM3RQU29JY2RDaWVMOEp6UzJXRzJVTS1nODJJLXNORi0wOE1va3N6bWVaUW80VW5fR2FpRG9jcVlkWG80dFkxNkZZZjZFNVU2cF9wWm9FSGQ0ME5kU2ljeUJsbGV1MjBuWkFvdDVJUTFjaFJ1QWZmcDFYb1dJUjVOV19NLUQ5NXFTSWlHREdBSVdZUnlJWDdsUlFnQ0pTQl9tdlYybnFySkFWeXIyOVBacUQ2ZUtLN2FwM0RHTm9nVkhqYzdEekdoVTZvNFU4MXozd05yaFlhV19SbzVxNF9rNGJnVjQtS043NDVSLU9KbmVoenBxTlI2T3h5ampIZHNmZW9oZ1dvZw?oc=5"
     }
    ]
   },
