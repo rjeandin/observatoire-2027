@@ -166,7 +166,7 @@ function renderQuestionnaire() {
       <article class="q-card ${isAnswered(a) ? "answered" : ""}" id="qcard-${esc(q.id)}">
         <div class="q-head">
           <span class="q-id">${esc(q.id)}</span>
-          <span class="q-axe">${esc(axeLabel(q.axe))} · ${esc(q.theme)}</span>
+          <span class="q-axe">${typeof themeIco === "function" ? themeIco(q.axe) : ""}${esc(axeLabel(q.axe))} · ${esc(q.theme)}</span>
           <span class="q-npos" title="Nombre de candidats dont la position sur cette question est sourcée">${nPos} position(s) sourcée(s)</span>
           ${typeof questionPower === "function" && questionPower(q.id) >= 1.5 ? `<span class="q-diff" title="Les candidats positionnés sur cette question ont des positions très différentes : elle aide à les départager">🔀 différenciante</span>` : ""}
         </div>

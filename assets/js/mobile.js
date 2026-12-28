@@ -51,7 +51,7 @@ function syncNavMenuLabel() {
   if (!active || !label) return;
   const clone = active.cloneNode(true);
   clone.querySelectorAll(".tab-badge").forEach(x => x.remove()); // les compteurs changent au chargement
-  label.textContent = clone.textContent.replace(/\s+/g, " ").trim();
+  label.innerHTML = clone.innerHTML.trim(); // garde l'icône de l'onglet (contenu du site, pas de donnée externe)
 }
 
 /* ---------- Barre de sélection ---------- */

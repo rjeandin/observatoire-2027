@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.25 — site et Apps Script)
+## Architecture (v2.26 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.25)
+Apps Script  apps-script/Code.gs  (v2.26)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -64,10 +64,16 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.25 | 2026-12-28 |
-| Apps Script (Code.gs) | v2.25 | 2026-12-28 |
+| Site (index.html + assets) | v2.26 | 2026-12-28 |
+| Apps Script (Code.gs) | v2.26 | 2026-12-28 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.26 (2026-12-28)
+- Logo original (urne et bulletin tricolore, `assets/img/logo.svg`), aussi utilisé comme icône d'onglet du navigateur.
+- Icônes Lucide (licence ISC) intégrées en sprite dans `index.html` ; `assets/js/icons.js` remplace les émojis en tête des onglets, titres et boutons par l'icône équivalente (même rendu sur iPhone, Android et Windows). Les émojis d'avis restent.
+- Icône de thème sur chaque question (Économie, Retraites, Social…).
+- Nom du média ou de l'institution affiché à côté de chaque lien « source » (franceinfo, iFRAP, LCP…), sans image ni service tiers.
 
 ### v2.25 (2026-12-28)
 - Mon choix : mode **🎯 Express (5 questions)** — Smic (Q04), regroupement familial (Q22), Ukraine (Q27), nucléaire (Q12), nombre de fonctionnaires (Q50).

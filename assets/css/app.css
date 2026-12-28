@@ -1572,3 +1572,16 @@ body.no-selection #selectionBar { display: none; }
 .ax-tend-c { cursor: pointer; text-decoration: underline dotted; }
 .q-why-tend { font-size: .8rem; margin: 6px 0; padding: 6px 8px; border: 1px dashed #6366f1; border-radius: 8px; background: #f5f7ff; }
 .q-why-tend ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* v2.26 — logo, icônes, identité des sources */
+.brand-logo { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.ico { width: 1.08em; height: 1.08em; vertical-align: -0.17em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.ico-wrap { display: inline-flex; margin-right: .38em; color: var(--accent, #e63946); }
+.nav-tab .ico-wrap { color: inherit; opacity: .75; }
+.nav-tab.active .ico-wrap, .nav-tab:hover .ico-wrap { opacity: 1; color: var(--accent, #e63946); }
+.header-toggle .ico-wrap, .btn-small .ico-wrap, .q-mode-btn .ico-wrap { color: inherit; margin-right: .3em; }
+h2 .ico-wrap, h3 .ico-wrap { color: var(--navy, #0f2a4a); background: var(--surface-alt, #eef2f8); border-radius: 8px; padding: .22em; margin-right: .45em; }
+h2 .ico-wrap .ico, h3 .ico-wrap .ico { width: .95em; height: .95em; vertical-align: middle; }
+.ico-theme { margin-right: .3em; color: var(--navy, #0f2a4a); }
+.src-name { display: inline-block; margin-left: .35em; padding: 0 .45em; border-radius: 999px; font-size: .72em; font-weight: 600; line-height: 1.6; color: var(--ink-soft, #475569); background: var(--surface-alt, #eef2f8); border: 1px solid var(--line, #dbe2ec); vertical-align: .08em; white-space: nowrap; font-style: normal; }
+@media (max-width: 640px) { .brand-logo { width: 34px; height: 34px; border-radius: 9px; } }
