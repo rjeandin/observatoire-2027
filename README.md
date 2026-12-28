@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.24 — site et Apps Script)
+## Architecture (v2.25 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.24)
+Apps Script  apps-script/Code.gs  (v2.25)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -64,10 +64,14 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.24 | 2026-12-26 |
-| Apps Script (Code.gs) | v2.24 | 2026-12-26 |
+| Site (index.html + assets) | v2.25 | 2026-12-28 |
+| Apps Script (Code.gs) | v2.25 | 2026-12-28 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.25 (2026-12-28)
+- Mon choix : mode **🎯 Express (5 questions)** — Smic (Q04), regroupement familial (Q22), Ukraine (Q27), nucléaire (Q12), nombre de fonctionnaires (Q50).
+  Choisies par recherche exhaustive sur les positions sourcées : chacun des 10 principaux candidats est positionné sur au moins 3 des 5 (seuil du calcul), et 40 des 45 duels entre eux sont départagés. Liste dans `EXPRESS_IDS` (`assets/js/questions.js`), complétée par le mode rapide si une question manque.
 
 ### v2.24 (2026-12-26)
 - Questions remaniées après analyse (couverture et différenciation) :

@@ -39,7 +39,19 @@ let QBANK_FALLBACK = null;
 // v2.4 : questionnaire rapide (12 questions : la plus documentée de chaque thème, puis les plus documentées) ou complet
 const QLEN_KEY = "obs2027.qlen.v1";
 const QUICK_N = 12;
-let QLEN = (() => { try { return localStorage.getItem(QLEN_KEY) === "long" ? "long" : "rapide"; } catch (e) { return "rapide"; } })();
+const QLEN_MODES = ["express", "rapide", "long"];
+let QLEN = (() => { try { const v = localStorage.getItem(QLEN_KEY); return QLEN_MODES.includes(v) ? v : "rapide"; } catch (e) { return "rapide"; } })();
+/* v2.25 — Express : les 5 questions qui départagent le mieux les principaux candidats
+   (recherche exhaustive sur les positions sourcées du 27/12/2026 : chacun des 10 principaux
+   candidats positionné sur au moins 3 des 5, 40 paires sur 45 départagées).
+   Si l'une manque dans la base, on complète avec les questions du mode rapide. */
+const EXPRESS_IDS = ["Q04", "Q22", "Q27", "Q12", "Q50"];
+function expressQuestionIds() {
+  const have = new Set(QBANK.questions.map(q => q.id));
+  const ids = EXPRESS_IDS.filter(id => have.has(id));
+  [...quickQuestionIds()].forEach(id => { if (ids.length < 5 && !ids.includes(id)) ids.push(id); });
+  return new Set(ids.slice(0, 5));
+}
 function quickQuestionIds() {
   // v2.8 : on garde les questions qui DIFFÉRENCIENT le plus les candidats (positionnés × écart entre leurs positions)
   const n = q => (typeof questionPower === "function" ? questionPower(q.id) : QBANK.positions.filter(p => p.qid === q.id).length);
@@ -51,11 +63,11 @@ function quickQuestionIds() {
 }
 function activeQuestions() {
   if (QLEN === "long") return QBANK.questions;
-  const ids = quickQuestionIds();
+  const ids = QLEN === "express" ? expressQuestionIds() : quickQuestionIds();
   return QBANK.questions.filter(q => ids.has(q.id));
 }
 function setQuestionLength(m) {
-  QLEN = m === "long" ? "long" : "rapide";
+  QLEN = QLEN_MODES.includes(m) ? m : "rapide";
   try { localStorage.setItem(QLEN_KEY, QLEN); } catch (e) { /* */ }
   document.querySelectorAll(".q-len-btn").forEach(b => b.classList.toggle("on", b.dataset.len === QLEN));
   QFILTER_AXE = "";
@@ -123,6 +135,8 @@ function renderQuestionnaire() {
   if (!box) return;
   const QS = activeQuestions();
   document.querySelectorAll(".q-len-btn").forEach(b => b.classList.toggle("on", b.dataset.len === QLEN));
+  const nAll = document.getElementById("q-len-all"); if (nAll) nAll.textContent = `(${QBANK.questions.length})`;
+  const xh = document.getElementById("q-express-hint"); if (xh) xh.hidden = QLEN !== "express";
   const axes = [...new Set(QS.map(q => q.axe))];
   const sel = document.getElementById("q-axe-filter");
   if (sel) {
@@ -138,7 +152,7 @@ function renderQuestionnaire() {
     const eclaire = QMODE === "eclaire";
     const selC = eclaire ? selectedCandidates() : [];
     // v2.9 : en mode rapide, on répond par SENS (ex. partir plus tôt / 64 ans / plus tard) quand la question en a
-    const byDir = QLEN === "rapide" && qHasDir(q);
+    const byDir = QLEN !== "long" && qHasDir(q);
     const units = qUnits(q);
     const items = byDir ? units.map((u, k) => ({ v: k + 1, txt: u.label, sub: u.idxs.length > 1 ? u.idxs.map(i => q.options[i - 1]).join(" · ") : "", idxs: u.idxs, on: answerUnit(q, a) === k + 1 }))
       : q.options.map((o, i) => ({ v: i + 1, txt: o, sub: "", idxs: [i + 1], on: a.idx === i + 1, part: !a.idx && a.g && units[a.g - 1]?.idxs.includes(i + 1) }));
@@ -266,7 +280,7 @@ function updateAnswerCount() {
   const el = document.getElementById("q-count");
   const QS = activeQuestions();
   const nIn = Object.keys(QANSWERS).filter(k => QS.some(q => q.id === k)).length;
-  if (el) el.textContent = QLEN === "long" ? `${n} / ${QBANK.questions.length} question(s) répondue(s)` : `${nIn} / ${QS.length} en mode rapide (${n} au total)`;
+  if (el) el.textContent = QLEN === "long" ? `${n} / ${QBANK.questions.length} question(s) répondue(s)` : `${nIn} / ${QS.length} en mode ${QLEN === "express" ? "express" : "rapide"} (${n} au total)`;
 }
 
 /* ---------- Calcul de proximité ---------- */
