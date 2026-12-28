@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.24",
-  "generated_at": "2026-12-28T01:20:52.699Z",
+  "generated_at": "2026-12-28T09:57:42.679Z",
   "derniere_mise_a_jour": "2026-12-28"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-28 00:28",
+   "Valeur": "2026-12-28 09:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1182,6 +1182,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxQSUZGbm5SMFYzNXcxN2pfUTdTM1hWNldJdmZZLXNpaFFkVV8weldESnk5dUxRbVIzNUEtRjVyUllKekVncEN4UExJZHZfX3RRUFFXbEpUTW45VlhnZ2x6Qk5UQUUxX3RDQkZsSTV6MFVZWG1fbkpKejc1MWxQT1RuMHI0eGdtZkY2dlpIai1icS1NZ0UtRTRZN1VueWpCR2xWUHFYWTFSREZwMHZTVExTWkl3dzVYQmo5NnpBU2dYUXA4T2E2UUlKRTdNbERZZlZoTl9CaUFyaFdQMm43bUYzcy1GeXFnWXFvOUp1T05XTjFjcm40Z1R2cTRXNThRUjBNRU5DcFcyYzhiVkJKUVZSa2FBN1p3NDBwSUJhS3BYbTNSZy1hME81NXQtNA?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-28",
+     "titre": "Présidentielle 2027 : la conversion de Marine Le Pen à la retraite par capitalisation laisse toujours des questions en suspens",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQUW5USVlTUU5uS2VpN1Rxckt1Y1QtNF9NUEpwSTltb0NVV0VOclVGbDFpeU5DSENWclpMZVg5c2h4SU5EZkpVT1pnVVdkU2ZJdDJJQkVZaHo5Rkp3VktCX3duZzVEczZkSjZQQ0d3WDZHdGc0bVcyUFhMZ29yMlk5ZEJvRV9sTmFTbXJtWkRNUGVNLThtLThubE9XMG14OUp3WGxISnRCVUhERS1KRzVJXzVjUkhkSjdRWW1ISzBYWUVlbnQ1d3A2LW03aDFfSUNteG5QZUp2eDhZcTdKZm9mLVZEUUt1TUl4bW9keDdoQ2g4SVRfN3RPV0RTS3BONFlCSE5Wd25HUllGRWpqeHVUUXNoWkpZemtMTC1tSUUyOGxrNmgzQTh1YWc0NHpoREl1VDNtTmhwMHVhOHNw?oc=5"
     }
    ]
   },
@@ -1977,6 +1986,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
      "source_url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxOdi14bWlOYU9fV2NRcjUtMUZiMHhHZDB4MDZic2Z4ZnZsVXh5TjlpWU9SUGJkYXJSUHp5OVZ2Y3pfaE1uM0ZiZEZDT3d4RVlNa3JMUHNnaWxwY3RhVVRkWkg3Z0FyQkFSTk1obGtoQWcwX0FqTXlfNEdQeFhOMEJzMkpLZ3JJdjZLbmE1T3RYQ0pJYkxyUTVkRHFrX1JvZWVGNzEtTkRXMi05bWtQd2o0REZkOFlhenVkTHpEZTNXN1pHbnM0a3pwSkVpY2Q1Zld6enYxMXlCUGN3MmhydTZDWnRndzljTUNBZjFzWG93NF9iX3FtVVRMNzVYbDVRNlRNaWxqeGo3eElXczNJUmFfaWVmbzZqSGF0QVFyNmR2NVl6Mk5OWWMxOXpiMk4xMG5zcGYxQTNCSzlKVXljTFBsQkNfaVFyakE5Y09tSQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-27",
+     "titre": "Mélenchon contre Trump, Riner tente de relancer sa campagne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxObGF6T2dSa1oxVkNWald4cmozcjUteTVCLVFsYkdTU1pqeFFhWDNkVVVjenFfbTZDcFF2YjRjNEpHbVZhTmJVTFdmSWxqRnZ0MkN2NlZwR1lzUHVGTkQxOFpkcFRsOWpncUFtRDZHOGM3bXlQbVJXTmNQc1hHOEtsaGpSLWszZ1RDRDFzSDhzOGZ0R1l0RkF3QkNiZ3V3UGxHMGI1clZuWGF1LTVWRTRNbU9OcGFXTXhpWk1qajJHaTZCZw?oc=5"
     }
    ]
   },
@@ -6260,6 +6278,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Canard enchaîné",
      "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQSWdVcUc5RGNIb0VzYjZrYlV0SHN6NUdxaW92d2cyRktucFp3eHJDRFl3U0YyMHZ3RXRwNXhPX1FCVm9OUFVZWFBqam1PNWduT18waGFtR3poNFEwdXZ4M213djdnVkpPTkFWRnphWXdqM3JRTTNiakp5clRqT2dBUHFTV3NJTGZybWoySjBia1I4TGZVbHpVRURLZlhNSXVNY1o5OVNZMmR0UFN3RmRUdXdxZ3BfcmNWbnM2LXVITU10OGRLTVJaMnliSExINEhXSWJYN204QkNZLTQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2026-12-28",
+     "titre": "\"Sans elle, il n'y aurait pas eu de campagne\" : comment Sarah Knafo s'est imposée aux côtés d'Éric Zemmour en vue de la présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RTL",
+     "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNNnZCWmxNa2ViMUphMU1jUkc5dUxHMHhMM1FZVkcwdlJwNTMycFpFdGhvaDBwcEJWQlp5c2hVRno4NFVNVEl1ZlJPbmVBOTJ5NjBmUHdseEVvX3FLQjhqN3ZsSExOU0lOZ0Vsb1FTUG0xTkhjZVNvLUR0Tmt0aGt1ZzFSQktua29pX2JqbDJVRjNuSFlUVGF6bkRsZ3duWVdCWjNuR0tDZ2Z3NEVUMUN2dXlmdkV1aW5EMzUwcnM4b3lkQ1Eyel9TWV80enpsODJPdS1QRkxQNmI5Y3phLUZzM1V3MGd6V1FkeVRIZld5dXl1MmFiNXVPQ3hpRGc1TS03SFU2VDUzcHRtdnc?oc=5"
     }
    ]
   },
@@ -8111,6 +8138,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Ouest",
      "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNWjhjVmJULUdaV1dhbElNdHl0d1JKMnN4Mk4wNVptQkxDQm5mZVE5WGVoM3NpTkhCdkp1YzFBczFuMHc0c3VJamR6dU9kQlZ1TWJJX3BjclRUdHdzZDJJSGIyd1JOWnotMEZpdjk0ZEdwLU5VODJDb2R1RVNsck45ZTZpQUhOd081M2lxeG8xSmhrU3FMZ3U3RF9faTV2bHhLalhoZ19aSEd0WHdMUVk2a3RrcVBWb3ZaRExaVjVYRm9YNm10WDliMTVwbmRmYzNFRzZJVXVSQWxWQWN6XzdWaFpYdW9neFE1N1VCbk9WQU9iYk44d1RhaUJVZU9aNG4wVjloWkZPNkJ3SXF2?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-25",
+     "titre": "Présidentielle 2027 : Teddy Riner s'interpose lors d'une bagarre et dément toute mise en scène",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "TF1 Info",
+     "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNdEhnZVVKcVJ2OFF3Zm9HZTRtLVZEV002X0Y4UFRGVmx3U243dy0zazdwSTgxZHFSUTNsN1BJT1NLN3ZBY1hDRW5QMGxHRlJPZndGSWM4eFBmMTcwbzUzZnlmc2szbi1oeHEyWGlKNGlsaHE3VnZUMGRFYjBtak1uLTJaSmR4b0dKeTdsV2Q4b2dzLUNzYnRJczdQNE1BdzFPbEVRbnItbnhxYjBNb3dPN1V6djVjd1BUX2kzanQySFpaMHF0RHYtYlZwM1l6bjJjM1RsRGs5VjZtUTl4UnNmdDJsT3J0YWdhNG5ZWDZ2SkxzVWFQMmxnVXBoSnhLV0ZxSlE?oc=5"
     }
    ]
   },
@@ -9380,6 +9416,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Aisne nouvelle",
      "source_url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOLTNZajlheG03cVRaZFE4LV9FRFB1T3phQlVib3ZFQl9kYmx5emV6YXpTM2YzZGhVTXRxRnVxbVgwWTctNDJ5UnZ0eWpVUEMwSkhzRTc4X0EtZ1FIWThZUjI2eFBQX2JDOFlkcFVCN25pX1oyOFlhNE4yWUh0bllqclNzQ1NYRVctb0k0Z2xlM3hVc0plcU81cHpWdjJ0QWV1U0psRG5PSF9GODh5WjlWRkVJU25ZN0lZNzVYZm52UFBsMzlhWU83QVFkanloQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2026-12-28",
+     "titre": "Sophie Coignard – Villepin, Hollande, Bertrand : les acharnés de la présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Point",
+     "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPRUpRVU0wTE9pRlhCMHhvVTZ6d1FLZmxXUnFjcmdSSG5LMkJmaHZaRjBzSEdleUlYMW1UWGJERjlxNHQzS3dhel95TW1Gbmt3YXczN1hFVjRHY2dqY0pZRktzYlJRQlF5VHVLNld0Z3NPaDVHLVlGU0U1VUoyODFZVW1tWkpwX2VNeVhKUm4tSnZyNWxQb0x3aUtYZHVHU3N0Rno4a3JXSlpfNzh1SkFuMlJZajJFQ2FGZTZmMFB3?oc=5"
     }
    ]
   },
