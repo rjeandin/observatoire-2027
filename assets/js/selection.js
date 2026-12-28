@@ -105,7 +105,7 @@ function renderSelectionBar() {
 
   document.getElementById("candidatesCheckboxGrid").innerHTML = sorted.map(c => {
     const on = SELECTION.has(c.id);
-    const extra = mode === "poll" ? pollText(c) : (isDeclared(c) ? esc(c.nuance) : "Retiré");
+    const extra = mode === "poll" ? pollText(c) : (isAnnounced(c) ? esc(c.nuance) + " · annoncée" : isDeclared(c) ? esc(c.nuance) : "Retiré");
     return `<button type="button" class="cand-check-btn ${on ? "active" : "inactive"}"
               style="${on ? `background:${esc(c.color)}; border-color:${esc(c.color)};` : `border-left:5px solid ${esc(c.color)};`}"
               aria-pressed="${on}"

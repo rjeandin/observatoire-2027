@@ -4,13 +4,13 @@ Site de suivi **factuel** de l'élection présidentielle française de 2027 : ca
 
 Site public : https://rjeandin.github.io/observatoire-2027/
 
-## Architecture (v2.27 — site et Apps Script)
+## Architecture (v2.28 — site et Apps Script)
 
 ```
 Google Sheets  BDD_Candidats_2027  (base de données, saisie manuelle + scripts)
       │
       ▼
-Apps Script  apps-script/Code.gs  (v2.27)
+Apps Script  apps-script/Code.gs  (v2.28)
   • menu « Observatoire 2027 » : synchronisations + génération du JSON
   • Web App  …/exec?format=json   → données à jour (JSON ou JSONP)
       │
@@ -64,10 +64,15 @@ Le menu **🎨 Ajouter les colonnes d'affichage** crée ces colonnes et pré-rem
 
 | Composant | Version | Date |
 |-----------|---------|------|
-| Site (index.html + assets) | v2.27 | 2026-12-28 |
-| Apps Script (Code.gs) | v2.27 | 2026-12-28 |
+| Site (index.html + assets) | v2.28 | 2026-12-28 |
+| Apps Script (Code.gs) | v2.28 | 2026-12-28 |
 
 **Un seul numéro de version** depuis v2.13 : le site (`assets/js/config.js` → `APP_CONFIG.VERSION`, `index.html`, paramètres `?v=` des scripts) et l'Apps Script (`APP_CONFIG.VERSION` dans `Code.gs`, renvoyé par la Web App dans `meta.version` et affiché dans le menu de la feuille) portent le même numéro. Toute livraison de l'un ou de l'autre prend le numéro suivant, commun aux deux. Utiliser ce numéro comme description lors de « Gérer les déploiements → Nouvelle version ».
+
+### v2.28 (2026-12-28)
+- Nouveau statut `Candidature annoncée` (colonne `statut_candidature` de l'onglet Candidats) : la personne a dit qu'elle serait candidate sans s'être déclarée officiellement. Elle reste comparée partout, porte une pastille « candidature annoncée, non officialisée », et n'est pas comptée parmi les déclarés.
+- Xavier Bertrand passe à ce statut : « Je le serai », le 27/08/2026, mais « le moment n'est pas venu » ; en décembre la presse le dit « pas encore officiellement candidat ». La base compte donc 37 déclarés, comme franceinfo.
+- Site de Teddy Riner nommé (« La France qu'on veut »).
 
 ### v2.27 (2026-12-28)
 - Sites des partis et des candidats affichés avec un nom lisible (« Rassemblement national », « Campagne de G. Attal »…) et signalés « source partisane » (pastille ◆ orangée), liste `PARTY_SOURCES` dans `assets/js/icons.js`. Les domaines dont le propriétaire n'est pas établi restent affichés tels quels.

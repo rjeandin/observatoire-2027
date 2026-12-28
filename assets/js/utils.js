@@ -93,8 +93,16 @@ function candById(id) {
   return allCandidates().find(c => c.id === id);
 }
 
+/* v2.28 — « Candidature annoncée » : la personne a dit qu'elle serait candidate mais ne s'est pas
+   encore déclarée officiellement. Elle reste comparée partout (questions, axes, fiches) mais
+   n'est pas comptée parmi les « déclarés ». */
+const STATUT_ANNONCE = "Candidature annoncée";
+function isAnnounced(c) { return c.statut === STATUT_ANNONCE; }
 function isDeclared(c) {
-  return c.statut === "Déclaré";
+  return c.statut === "Déclaré" || isAnnounced(c);
+}
+function annonceBadge(c) {
+  return isAnnounced(c) ? `<span class="badge-annonce" title="A annoncé qu'il serait candidat, sans s'être encore déclaré officiellement">candidature annoncée, non officialisée</span>` : "";
 }
 
 let silenceOverride = false;

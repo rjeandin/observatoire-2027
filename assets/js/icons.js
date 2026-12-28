@@ -78,7 +78,7 @@ const PARTY_SOURCES = {
   "debout-la-france.fr": "Debout la France", "les-patriotes.fr": "Les Patriotes", "upr.fr": "UPR",
   "unenouvelleenergie.fr": "Campagne de D. Lisnard", "lafrancehumaniste.fr": "La France humaniste",
   "generationecologie.fr": "Génération écologie", "delphinebatho.fr": "Site de D. Batho",
-  "npolony.fr": "Site de N. Polony", "nousfrance.fr": "Nous France (soutien à X. Bertrand)", "polony.tv": "Polony.tv"
+  "npolony.fr": "Site de N. Polony", "nousfrance.fr": "Nous France (soutien à X. Bertrand)", "lafrancequonveut.fr": "La France qu'on veut (T. Riner)", "polony.tv": "Polony.tv"
 };
 function sourceInfo(url) {
   try {

@@ -14,7 +14,8 @@ const unitSpan = t => `<span class="kpi-unit">${esc(t)}</span>`;
 
 function pageKpiSet(tab) {
   if (!APP_DATA) return null;
-  const cands = allCandidates(), declared = cands.filter(isDeclared), retired = cands.filter(c => !isDeclared(c));
+  const cands = allCandidates(), declared = cands.filter(c => isDeclared(c) && !isAnnounced(c)), retired = cands.filter(c => !isDeclared(c));
+  const announced = cands.filter(isAnnounced);
   const silence = isElectoralSilenceActive();
   const leader = [...declared].filter(c => c.poll !== null).sort((a, b) => b.poll - a.poll)[0];
   const npos = typeof QBANK !== "undefined" ? QBANK.positions.length : 0;
@@ -36,7 +37,7 @@ function pageKpiSet(tab) {
   const refTip = refN ? `Décompte de référence : ${refN} candidats déclarés selon ${refSrc}${refDate ? " (" + formatDateFr(String(refDate).slice(0, 10)) + ")" : ""}. `
     + (declared.length === refN ? "La base suit le même nombre de candidats."
       : `La base en suit ${declared.length} : l'écart vient de candidats dont la déclaration n'est pas confirmée par cette source, ou l'inverse. Les listes de la presse diffèrent entre elles ; seule la liste officielle du Conseil constitutionnel (mars 2027) fera foi.`) : "";
-  const declCard = kpiCard("Candidats suivis", `${declared.length} ${unitSpan("déclarés")}`, `+ ${retired.length} candidature(s) retirée(s)${refTxt}`, refTip);
+  const declCard = kpiCard("Candidats suivis", `${declared.length} ${unitSpan("déclarés")}`, `${announced.length ? `+ ${announced.length} candidature(s) annoncée(s), non officialisée(s) (${announced.map(c => esc(c.name)).join(", ")}) · ` : ""}+ ${retired.length} candidature(s) retirée(s)${refTxt}`, refTip);
   const sets = {
     accueil: () => ({
       mini: `${declared.length} déclarés · 1er tour J-${jours} · ${npos} positions sourcées`,

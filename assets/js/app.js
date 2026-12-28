@@ -97,7 +97,7 @@ function renderCandidates() {
           <div class="cand-title">
             <h3>
               ${esc(c.name)}
-              <span class="badge ${isRet ? "badge-neutral" : "badge-ok"}">${esc(c.statut)}</span>
+              <span class="badge ${isRet ? "badge-neutral" : isAnnounced(c) ? "badge-warn" : "badge-ok"}">${esc(c.statut)}</span>
               ${judBadge(c)}${inelig && !judStatus(c).level ? `<span class="badge badge-warn">⚖️ ${esc(jInfo.ineligibilite)}</span>` : ""}
             </h3>
             <div class="cand-parti">${esc(c.parti)}${c.age ? " · " + esc(c.age) + " ans" : ""}</div>
@@ -888,6 +888,7 @@ function renderFichesTab() {
       <span class="fiche-txt">
         <strong>${esc(c.name)}</strong> ${judBadge(c)} ${typeof faBadge === "function" ? faBadge(c) : ""}
         <small>${esc(c.parti || "")}</small>
+        ${annonceBadge(c)}
         <small class="fiche-meta">${isDeclared(c) ? esc(c.nuance || c.statut || "") : "Candidature retirée"}${typeof allianceShort === "function" && allianceShort(c) ? ` · ${allianceShort(c)}` : ""}${nPos(c.id) ? ` · ${nPos(c.id)} position(s) sourcée(s)` : ""}</small>
       </span>
     </a>`).join("");
