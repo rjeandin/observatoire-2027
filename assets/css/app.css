@@ -1585,3 +1585,5 @@ h2 .ico-wrap .ico, h3 .ico-wrap .ico { width: .95em; height: .95em; vertical-ali
 .ico-theme { margin-right: .3em; color: var(--navy, #0f2a4a); }
 .src-name { display: inline-block; margin-left: .35em; padding: 0 .45em; border-radius: 999px; font-size: .72em; font-weight: 600; line-height: 1.6; color: var(--ink-soft, #475569); background: var(--surface-alt, #eef2f8); border: 1px solid var(--line, #dbe2ec); vertical-align: .08em; white-space: nowrap; font-style: normal; }
 @media (max-width: 640px) { .brand-logo { width: 34px; height: 34px; border-radius: 9px; } }
+.src-name.src-party { background: #fff7e6; border-color: #f5d08a; color: #8a5a00; }
+.src-name.src-party::before { content: "◆ "; font-size: .85em; }

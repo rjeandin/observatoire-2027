@@ -55,26 +55,54 @@ const SOURCE_NAMES = {
   "conseil-constitutionnel.fr": "Conseil constitutionnel", "hatvp.fr": "HATVP", "data.gouv.fr": "data.gouv.fr",
   "assemblee-nationale.fr": "Assemblée nationale", "senat.fr": "Sénat", "legifrance.gouv.fr": "Légifrance", "insee.fr": "Insee",
   "interieur.gouv.fr": "Ministère de l'Intérieur", "service-public.fr": "Service-public.fr", "wikipedia.org": "Wikipédia",
-  "news.google.com": "Google Actualités", "parlons-politique.fr": "Parlons-Politique"
+  "news.google.com": "Google Actualités", "parlons-politique.fr": "Parlons-Politique",
+  // v2.27 — institutions, instituts et autres médias
+  "commission-des-sondages.fr": "Commission des sondages", "commons.wikimedia.org": "Wikimedia Commons", "odoxa.fr": "Odoxa",
+  "tolunacorporate.com": "Toluna Harris Interactive", "cnccfp.fr": "CNCCFP", "justice.gouv.fr": "Ministère de la Justice",
+  "courdecassation.fr": "Cour de cassation", "conseil-etat.fr": "Conseil d'État", "aft.gouv.fr": "Agence France Trésor",
+  "ec.europa.eu": "Commission européenne", "europarl.europa.eu": "Parlement européen", "ecb.europa.eu": "BCE",
+  "imd.org": "IMD", "hdr.undp.org": "PNUD", "ccpi.org": "CCPI", "worldjusticeproject.org": "World Justice Project",
+  "institutmontaigne.org": "Institut Montaigne", "ofce.sciences-po.fr": "OFCE", "ipp.eu": "IPP", "euronews.com": "Euronews",
+  "tf1info.fr": "TF1 Info", "service-public.gouv.fr": "Service-public.fr", "vie-publique.fr": "Vie publique", "france24.com": "France 24", "la-croix.com": "La Croix", "lalsace.fr": "L'Alsace", "lessentiel.lu": "L'essentiel"
 };
-function sourceName(url) {
+/* v2.27 — sites des partis et des candidats : nom lisible + mention « source partisane »
+   (c'est le candidat ou son parti qui s'exprime, pas un média). Les domaines dont le
+   propriétaire n'est pas établi restent affichés tels quels. */
+const PARTY_SOURCES = {
+  "rassemblementnational.fr": "Rassemblement national", "lafranceinsoumise.fr": "La France insoumise",
+  "melenchon2027.fr": "Campagne de J.-L. Mélenchon", "republicains.fr": "Les Républicains",
+  "avecretailleau.fr": "Campagne de B. Retailleau", "parti-renaissance.fr": "Renaissance",
+  "attalpresident.fr": "Campagne de G. Attal", "horizonsleparti.fr": "Horizons", "edouardphilippe.fr": "Site d'É. Philippe",
+  "parti-reconquete.fr": "Reconquête", "ericzemmour.fr": "Site d'É. Zemmour", "place-publique.eu": "Place publique",
+  "lesecologistes.fr": "Les Écologistes", "pcf.fr": "PCF", "lutte-ouvriere.org": "Lutte ouvrière",
+  "debout-la-france.fr": "Debout la France", "les-patriotes.fr": "Les Patriotes", "upr.fr": "UPR",
+  "unenouvelleenergie.fr": "Campagne de D. Lisnard", "lafrancehumaniste.fr": "La France humaniste",
+  "generationecologie.fr": "Génération écologie", "delphinebatho.fr": "Site de D. Batho",
+  "npolony.fr": "Site de N. Polony", "nousfrance.fr": "Nous France (soutien à X. Bertrand)", "polony.tv": "Polony.tv"
+};
+function sourceInfo(url) {
   try {
     const h = new URL(url).hostname.replace(/^www\./, "").toLowerCase();
-    const k = Object.keys(SOURCE_NAMES).find(d => h === d || h.endsWith("." + d));
-    return k ? SOURCE_NAMES[k] : h;
-  } catch (e) { return ""; }
+    const hit = map => Object.keys(map).find(d => h === d || h.endsWith("." + d));
+    const kp = hit(PARTY_SOURCES);
+    if (kp) return { name: PARTY_SOURCES[kp], party: true };
+    const k = hit(SOURCE_NAMES);
+    return { name: k ? SOURCE_NAMES[k] : h, party: false };
+  } catch (e) { return { name: "", party: false }; }
 }
+function sourceName(url) { return sourceInfo(url).name; }
 function decorateSource(a) {
   if (a.dataset.src) return;
   a.dataset.src = "1";
   const txt = (a.textContent || "").trim().toLowerCase();
   if (!/^\[?(source|sources|référence|reference|lire)\b/.test(txt)) return;
-  const name = sourceName(a.href);
+  const { name, party } = sourceInfo(a.href);
   if (!name) return;
-  a.title = a.title || `Ouvrir la source : ${name}`;
+  a.title = a.title || (party ? `Source partisane : ${name} (le candidat ou son parti s'exprime)` : `Ouvrir la source : ${name}`);
   const b = document.createElement("span");
-  b.className = "src-name";
+  b.className = "src-name" + (party ? " src-party" : "");
   b.textContent = name;
+  if (party) b.title = "Source partisane : c'est le candidat ou son parti qui s'exprime, pas un média";
   a.insertAdjacentElement("afterend", b);
 }
 
