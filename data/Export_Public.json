@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-28T20:54:03.665Z",
-  "derniere_mise_a_jour": "2026-12-28"
+  "generated_at": "2026-12-29T03:46:24.916Z",
+  "derniere_mise_a_jour": "2026-12-29"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-28 21:28",
+   "Valeur": "2026-12-29 03:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -4511,6 +4511,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Libération",
      "source_url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQVHFOenFfb2FuSTMtdFJYV2phMTN1UTBuZkJtSGlaWloySWgzT294ZndNdUhqNFQxXzZFWVNkZEp5WGw2c05CRFNfRWdXVDY2ODdYNDJ4S3lfS1RiSUdMcElCT1NxOFlHbnpMVDZEYXdYV1h4dFVRWTExV19Qb3YydzlZdUpVemFZN01XUHNSZThZMnZQdkR4VklGVzVQZEdGWkRBYzRSY2gyQXl5cFFxcVNKS2diZHVneGRDZ0tpLXNmd01BdWw4RnBsdGozZ09aWHh2a3NKTnhOSlh3N2hCNlBtY2FtckI5a3l6SzhmTXFXMWF6ZmZYbk5RcXVsT284VmlqVENFMjhCWDZPT2gzLWd3?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-28",
+     "titre": "Présidentielle 2027 : David Lisnard veut «rétablir le septennat, renouvelable une fois»",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVXczaExkeEEtOTVPZEliUjN6VmY5VFZ0U3FGVEUzTUxYZnc0VDRsWF8tY3oyR3FBQVNhc2lmZVNXVnpkMnFMLWVhd0VMalpVWTJUVkNQRmRBX0s0eWxaandDa0dIVjBMZ0haajNHN2Ywdm9WUVVSRV9mQnpDU0MxU19SQkhFcDZtRTNoekF6eUNRUnFOZ1ZxanI0NGVoX0pvTFp0WXFxMDhEWFpDQlhwTkg3ZjhtUXJUbWZFQ2JGR0otTHRlWFR2Q3BkdHdEUlhrZFNERmU0UnQ?oc=5"
     }
    ]
   },
@@ -5796,6 +5805,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Stéphane Larue News",
      "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWTdzdy1zMVZQZFpTWTFXcHotVndFNU4wWEtwM0ttY1NUVWJpaTJWUXhuZ3dzQ0V2Q3BQMHE5RDZlSmo2dmFxS0hJa2Z3T1dlUFNjSkhnek1wUklhREJzN0NmUnd4SHJNR1ZhYndJNzB4UlRnR1F5QzJjRmR4TXd4TElmeWE2MWl3UFFyVjhNNEotVTUxQktOYmFCWWc2QQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-23",
+     "titre": "REPLAY. Présidentielle 2027 : les dates du scrutin avancées, Bruno Retailleau estime qu'il vaut \"mieux vaut tard que jamais\", Marine Tondelier dénonce un \"bricolage\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNWVdhTHNLWGpESEZpVXZYb1lZMXQtaV94VXJvTExqRXhYWHhKcTlvRE1YbUNJVnlyLU1TSHZhSWpIY0gtS1E4MUo0ZXo4d01PZnlBdVdKT1VabzhuaGRDalBlRFRtUUJVUzBjNzJQVTRtTEo2U1NiNzJjQ2dqTDAwemhRVEVLcXF0Nl83eDZFTGVIbXExZGRsS1JNbkhHWHFiWVRmYnlQR0dmOXFVa3lRdDFBYlVKbGJ3YWotSWRnbDBIMnI0WUxvdWMxUk9pckNCQVRrODd5UGJtSkhTX19EOVVDX0dYM0N0OE91cVc4ODQwbnE4UVE?oc=5"
     }
    ]
   },
@@ -12499,6 +12517,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQSER5blhOeDFPQmQ2ZnM4RVFIdG85RTk4UkU3WDBIUG5CZVQzWEdhWjVJYUpOQ0k2LUhBRnliWDFJYzM2VE40Qy03MHVXS1dmc0FXbkNFQkEtZ0xfTUh0aEExVnYyMWlERVJXODBDQi1BY3hmYzBtcEJTOVBRMzFqb3F4T0VCT21Pbjd1Snc4X1ZDTXUtOEdBcTlCVzFrTVktRG5ZaXFYZ1NYOV9hR3RPVUxJeVZka3cyeEd0VTJPdF9rbDFRR3lQdjJBd3FOUGVMb3ZvdkFZT0hxaU50OWt3SUxRTXJ6dXpfc1U4UkJ2TEY5b2lpekNSOW5Lc1BmcWpGZmNPc0NvRlVsM29KWl9wZ0VSeGluXzVkRkRN?oc=5"
+    },
+    {
+     "candidat_id": "cand_22",
+     "type": "Veille presse",
+     "date": "2026-12-28",
+     "titre": "Frappes américaines à Cuba: \"Il faut refonder le système international\", estimé Olivier Becht, député apparenté \"Renaissance\" et candidat à l'élection présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQZjNnUTUxSEZObHpiYmpFc0JUMllNeG5iVUQ0Uk1JSm1RRS1sZkpkY0JNYzFic3B6V1BTX1loNGQtSl80NUZaa0J2U3p2YUZRV09xcTIzZkkyazJzV1QzZENLXzF5UVN0SHF6U0VqZVdQU0NHQURXTV9rclBGbncycTVPTFd5LXRsMm9IZ1huWGt1bnhlM2JhcVpmR3JqODJxSTlSYW1lY21NV0o2VTk2MVZQSDdZcWRZQzZVVkZ1bjB5Sl9GMmxaaUNmUU5sZmFqOVl4b1BGRk1PVVBSb0ZxelktT05XM0hTTTNNcEFuZUc0cnNEblZyeVhVMG5PektfZmJpZEluRFNLYUpVbEQ1UXgyRV9YMVZJczRWM2ZobWdtN0RmMC1aTkM1ZVBLY1Y2WXNjWXJGNF9mOWNRVlNhd0VLSQ?oc=5"
     }
    ]
   },
