@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-29T12:47:10.255Z",
+  "generated_at": "2026-12-29T20:51:34.804Z",
   "derniere_mise_a_jour": "2026-12-29"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-29 12:28",
+   "Valeur": "2026-12-29 21:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1191,6 +1191,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Monde.fr",
      "source_url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxQUW5USVlTUU5uS2VpN1Rxckt1Y1QtNF9NUEpwSTltb0NVV0VOclVGbDFpeU5DSENWclpMZVg5c2h4SU5EZkpVT1pnVVdkU2ZJdDJJQkVZaHo5Rkp3VktCX3duZzVEczZkSjZQQ0d3WDZHdGc0bVcyUFhMZ29yMlk5ZEJvRV9sTmFTbXJtWkRNUGVNLThtLThubE9XMG14OUp3WGxISnRCVUhERS1KRzVJXzVjUkhkSjdRWW1ISzBYWUVlbnQ1d3A2LW03aDFfSUNteG5QZUp2eDhZcTdKZm9mLVZEUUt1TUl4bW9keDdoQ2g4SVRfN3RPV0RTS3BONFlCSE5Wd25HUllGRWpqeHVUUXNoWkpZemtMTC1tSUUyOGxrNmgzQTh1YWc0NHpoREl1VDNtTmhwMHVhOHNw?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027 : Marion Maréchal veut peser dans la campagne de Marine Le Pen, malgré les réticences de Jordan Bardella",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Orange Actualités",
+     "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxOazc5ZkVRZmFjS043OVRhMjMwWWpPaE9OcWVJczFmcVZfTnFjS0VQa3Z2SW54cENXY2hrX05UeFVWeWxFaExOTHhmcXY1dlAyb2FNdGthTkFxcTBYSmxfblNNV0k0bmVRY2J3amw1a19lbk5lbExmaHJkblNxYWNlZXdMSmRPTjVaa3BGTVEtZXN0Z0tySE1qRFhQS3JJbXQ2QlZrc2NFVGtUcDRwamFlY05ZVm0wUHQ0TEVaZkVzQ0NqT1ZGTmVHU2ZEMnZNTDhzSkttYzNhcVFsbjZBOTQ2UndQeFJ1bXNsZjBDcDF6S2pUNmd2RDJMLVpZaFNGblF4dTlRMVZ3MFZlMkJVUFBHXzB3b3ljZmdJR1ZqbUFmbFlvdw?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027: pour Marine Le Pen, une nouvelle année entre justice et campagne électorale",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Yahoo Actualités",
+     "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcW5WQUkyN3I2eFpSaWd2bzBwUUhjTTcxUlJaOENXUHZyNHp6ek1mSlViSHJKYm1pZEVqbTFSdGk4azZ4TGh6bWdwRTJDU1BJbzRLd01KYnMwNC1QWXRZdWhpVEJJZjR5cWdxSElhMnJjSWtoVDRSUTViUmUwbUd5ODFMTjllYUlNRGsxUUFR?oc=5"
     }
    ]
   },
@@ -2022,6 +2040,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPOTBBMzQyUUJ4WngzUlprdm1fdTZINkIzWXJGUFBmcExiaWdlaWg5Ym5NMWlmR1VLZWsteHF1MnpvM2xuSFhSS25vY01CeDRuaWFoVjBZNlJ2OVItbU1Ocm0wSnpOa21BZ3dmRDVtbjRpY0ZwZzFIZEhiNjg1TTJ0N21sWnJDaEd2d3ZUdWxLUXk4ODlIcGJWR0JmZEFHV0ZlMGhTalcwNDhwb0lSdm9lMmNlUHptUndXUTQtZnMwM3IyM1B3cGVvSzNFM2t4aFBNZl95MGFRbzVSdWNhZEl5MA?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027 : Jean-Luc Mélenchon veut remplacer les congés paternité et maternité par un congé d'accueil de l’enfant d’une durée de 20 semaines et obligatoire",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQSUp0OVRINFZIdlU5RnB6SFJTUkFYN1JzVklRZnVHclJBT0RFZzNGTGh0REtyTUJwT1laZ3BWc2xVOGdqTTNfY0QxTTVzQU1zdVV2ODFQYWNzRTQzVmlMSkdQZThUcTllaV81blBxampiX2E1dUszNUwwMXpLRmZtVkdXMkNMQWZkSGdxTDFXRE12Qm5KU1p0TG9wd3lUU2cybUt1dGNrQkY2VjFkT3QtLVNhV3lwdW5sUTBRdXZCZTlBcExiQUpUMkhBaktReUpKT0QyN1NiS2EtcnZBLWdxZGtta0NIM0s1a0NubXd0UkxNTElBc29NakJ4S2ZLR0FnaUVQM284b3dPcE82NFA2SWN1UDlHUlFtNldhTklxU2l2R1Mx?oc=5"
     }
    ]
   },
@@ -3676,6 +3703,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQd2JKdWItVlljMVh4clBsZ0Z1RXhBc2dtYUJaSFVsNW9OYTJtay15M0xBRUtsbHN0VWJ3RkE2cnk2Qmd4eWozTmtUZlNKVmh2SnZFSkZSVXR5SUh2M2xOQ2s0VW5kSTRialBvTHNPRGN2OXFBSGZQeDkzNmtOREJ0RFhCS3V6Q3NFMmlvVFJ5VEtoN3ZBUFZWNFEtcEg4X0dqSlgzTjBwZE9CaVVQS2h0QnF2Mm52WGdvbFk4dHpBOUdDek5ITUxBbW9VMGlEV0hOS0FtYXFDby1SZzhzMUhiQ010cTdHXzltZUJ4TE9jYUkyQ1NpZ0Q3MFJDcFB3Nk9fNjFiVzRGaEV5eGg3?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027 : l’équipe de campagne de Raphaël Glucksmann annonce avoir dépassé les 1 000 promesses de parrainage d’élus",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNandJT2I5ai12S1pudFNGb1J0bUlaNTVicUR3OW15Z3RPYUxHUkl4ZFA1Zm9SalVYR0FhVzZOWjgydktvemVxdm1ZbmtjeDZpSVg0TXNkZm4xUTBQU2Noa3g0aEhEM3NIcDA0cFdpWko2ZlQtelF3QzNBYVdNTUd0bzQwOWVYdndDcEpoZ2lFMHluVFc4elRnUUJMV2lfbnNWLTRUa3ZQREpIVVIzSm5oOEdfWmpNTXBjN29WQkpya3BJMnZ0RF9aa2JvLVFHSjZCU0R3QkpSY1FmbFl5OVlxbTdlRzhDX0hmeHJISXNYTjF4SlM2YjhLcGo3a1FYVVdlLXhvOGxLdnNGNHl4MlcxU1RRUkJ5VjM2NEhMZFY3Mk0xcnBYUWFVRkp2NUh3U052UFFXQVBrWU4?oc=5"
     }
    ]
   },
@@ -4529,6 +4565,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVXczaExkeEEtOTVPZEliUjN6VmY5VFZ0U3FGVEUzTUxYZnc0VDRsWF8tY3oyR3FBQVNhc2lmZVNXVnpkMnFMLWVhd0VMalpVWTJUVkNQRmRBX0s0eWxaandDa0dIVjBMZ0haajNHN2Ywdm9WUVVSRV9mQnpDU0MxU19SQkhFcDZtRTNoekF6eUNRUnFOZ1ZxanI0NGVoX0pvTFp0WXFxMDhEWFpDQlhwTkg3ZjhtUXJUbWZFQ2JGR0otTHRlWFR2Q3BkdHdEUlhrZFNERmU0UnQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027 : soutien de David Lisnard, Guillaume Kasbarian fixe «une ligne rouge» au ralliement de Sarah Knafo",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNcTl0M0N2UTVsUEdLbHk3STYtdk8xLWJUTGVLLVlROWdFdjBQWWZyS0FGZ3lqeFpFZURUUDRZZm8wNVh0SHZpbV9MeERSRUVWb01odGh6dEFXN0ZTYzJuM3pqcEstVVN5MWRsRklGbW9lWDhtQmhOX0pQY2d3cWg2cmZMMTZCMmNaMWV6aG9LWWxVWGt0MDFxS1F1bHY3aElEdk5ZNE5wM1ZXR0Vfa0ZaU1NiVmNSdnJZSjlvcHhvMmozZGpHbUZEUDRERTR1ZzN3cWdSejhCV3ItTEVydFlfVlJCVnppZlg4UnEyUG91c0lxR3EtMGM1bTdFLUtZbF9ncjJR?oc=5"
     }
    ]
   },
@@ -5832,6 +5877,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNWVdhTHNLWGpESEZpVXZYb1lZMXQtaV94VXJvTExqRXhYWHhKcTlvRE1YbUNJVnlyLU1TSHZhSWpIY0gtS1E4MUo0ZXo4d01PZnlBdVdKT1VabzhuaGRDalBlRFRtUUJVUzBjNzJQVTRtTEo2U1NiNzJjQ2dqTDAwemhRVEVLcXF0Nl83eDZFTGVIbXExZGRsS1JNbkhHWHFiWVRmYnlQR0dmOXFVa3lRdDFBYlVKbGJ3YWotSWRnbDBIMnI0WUxvdWMxUk9pckNCQVRrODd5UGJtSkhTX19EOVVDX0dYM0N0OE91cVc4ODQwbnE4UVE?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027 : « Il faut arrêter de s’obstiner », l’idée d’un débat entre les candidats de la droite et du centre fait pschitt",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxOVWVPallJVTl2dEQycUtfWGtkNHhtNGltWkd4dmRVY1F2LTVid0ZiQm8xSk9WcXlyNEdDZjhva0Z6QXZtVlliQk04ZXBYSm1uYWlvLVdIZHE1MmJaZDc3YS02V0RhUnBwRFZkd3hjTW5vdUIzdDZoX0lyZ1UxY0t5bUdQNHVUamh1dWE3Q2NKM0dnTXo3Z0d5RmJOSXNabko0X3R2dHRqVXJiMWVVVFplUVRqYzVmREpqNEVsYThZejUtMXJueWVwOHgwZ3ZtcDZUaVRWbXdIU042TXBsRFJNcmdzc293eFp3bnRGbHptMWFBNE82T29ENk1lamhFdUE2TmNCMV9KRGtOUWxVU2t3Z1JPcnZJNVBIYkZZWWI2LXUtUXhEZVQtX3pvUGJnQnVWVE9RRDlDZ0FDeHVq?oc=5"
     }
    ]
   },
@@ -7024,6 +7078,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "RFI",
      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNcC1NOWl6RE9CTzBpNTFJZnE1TGFTRkc0WEp6T2s4WDJXaEFxMDlvWjZQZ2s5XzdzU25OYzB2SHdoRDNQYWJza1Q2T284NVNGclJhRFlQcm5Ec3ExRXY5R3VjSmN0OER5Z1BtNTNXaS1zQlFCSkQ3ZnRYRndwSkk2N1dia1daZVJmN29VdEVReEc5eE92blQyTFl5SmRkQ1p0TGZsTldPc0lyRzNtVFFMcTlkVjNRdGNPYmRyUWRveVFyTlBrOHh0WC1vOXE0cVMxWDF2bw?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027 : Total, ArcelorMittal… Peut-on vraiment nationaliser les grands groupes ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Humanité",
+     "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPdWxoTE1nci1zb2RfdjlYWlQ1ZHZJeEZjRnZMNVpzWTFzM0hqbHlHS1hybElkVGlKYjV3M2RBck45akZiRk13SHgzVHFjb19XQ2JXNmVhU0hiMy1fUGhkTE5EclNRYzEyYUV6Ui14YkNrYl92RDR5bGJ2NXBiX1VhRWxVek10R1c4YnUwc2dIQ2MxamEyUUVTMWJOR2hrakFyb0I1UTRFQTJpWVdHRGtFWVZpUnROOUdpcExvVVZjWXZkbVNlaExNcmJEdkg4S2syQWhpWDVoeW5jZVphbVE?oc=5"
     }
    ]
   },
@@ -8336,6 +8399,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Orange Actualités",
      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNMW9RckZQRGZydHhFN0FFejRET0kyU1hOZDFHQS1PYkZMR3dQaExaRTNVaXlQSzU4WnF6My1lNTNIT2FWbHlxQ2FFdW9XMFZMYzlKME9fWFVoN1NyakZtVlJzWTNEUmo5TUJHUy1HYmowUGFPMENiU2JWb0IweGo3VkFENldvZmxHLUdiTExVdndEWHRHWEVFdWdxckJVNWRzLW5uNHJ2VFRyaW1JamJTLVQzNjRuY3lEbGdsUEpiMlZjTFg1ME5QQnB5QmQ1RXNXU3lGeVFEWDUxOW1KUVBYblBTWXRwTE1nS0ZGMnQxUXh6cTRD?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027 : « Une ligne rouge a été franchie », fustige Teddy Riner après les frappes américaines sur Cuba",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxQZUcySEswYUhDSXRORFVObll4ZkhkdkFRUWFaeWhZazhmMG9kcGd1Y1JfMEpYbDRiX3l0UFlLdzlYejdRTmtEVHROYWJfS0g0dWFhSnJwNlROandnNThncG1qM1A1QldIYzBjdU1GWWRqcnlqa2RyOUFFTWtOcENDMzlObmtQNElxNjJfVEVBY3NNRXp2cHctMThwQjRtR0hfbjFSVlpPSm1MS0JkY290YV9VWDRNNFZERUNQd1RRaThQc3BPQVFfSk5fMlBZNXZJdHM5THB1X3BPMXRUTzNNdlFCaG9vcHpLa29oR0lPQVVuVUtPM1pLN1Qzdm9OSGoxSWs1aGhVbnVXcktrQzVHdUhnbjRuenpjWUdtQ1BWZ0d6T05JUnBhTEx3?oc=5"
     }
    ]
   },
@@ -10660,6 +10732,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdWlrMkthcmVLeU4tOVJVY2Fnd0M1MXV4ZG13dHFwMmtWRWRVTVpCQmpWTldzcGNJRVdBYVhYVXRFSlJzY1dhNDV0cGxWQVVyMjdQTXF5bXgtOWhBdjJhMFpHOUwwYS1RNC1sdm5NY1BKM1NyVTBEaTY0c0t6S3hCdUpBZGczZTJiWVhQQ29oRkZPUjl6THk0MjlsQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_17",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Frappes américaines sur Cuba: Nathalie Arthaud, candidate \"Lutte ouvrière\" à la présidentielle, dénonce \"l'impérialisme\" des États-Unis",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQbFJoNWJoX3lndW9WenI1Nmd6Z2haS0hzWGNIM2Exd3hMMUlGNFpLUWxVU2hpSU4ydmEwNlY0bWlCd0RYODlhNzYxcjIzSEVlZTFlMk1faHpReVhPVHFVbUdDTmtoM2pNWDk4ZHNoNWVmU3Mxb1NaaDBhUDQ2YXNCeHdmc0dpOXpESklXMVhZZFhjNTA5UVJlYzBZd2tvaXFkaTNiUkxkd2Z2LXkwOW11QmxZc1Nvc3M1WmhFQmF1UjdKQkRSbTJWc0thWXphLU1mYnFvSDFXdGVaZXJuQnZjUHEzVWQ2Ym1abmdUZHBibWctclM2NndIZzdsU1d3UVlRd29yRVJhbmZsX09BR3QyUHk5Z1Qya29fU2dB?oc=5"
     }
    ]
   },
