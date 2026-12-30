@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-30T09:31:23.775Z",
+  "generated_at": "2026-12-30T17:46:33.446Z",
   "derniere_mise_a_jour": "2026-12-30"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-30 09:28",
+   "Valeur": "2026-12-30 18:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1227,6 +1227,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "RFI",
      "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOd1NiMkhoSE9oX1Z0QVZmaWgwQWl1dEhaS2pXRHVzWUMxV2dwbmtVVTA5YXllSEdGejltR0JieEJpUkx3WFQ3dTJNa19SSENBdHM0cHZDYXU3MEFCaWd1bERBVkpiMEN4eTJ4ZU8yLWtMUjlEeHpnZWJpWGRxR293S3pUTjJHcTA5bWMzOGpSZDVvcy1mLXhadUw0YUFvSkFuTTV3SVloOGUxWEdYdjJMVUhiTDhPZUJVVWp3TTRSYk5YYkpfNTdLTjVzREFhRDFCM0ZzRm5IUGl2aXJYcjZPZG9JVTB1SzJtbWNPaG9IeHRlSFFULUlLQ0c3MDBOZ0MzZERGUA?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027. Marine Le Pen condamnée à gagner pour bénéficier de l’immunité judiciaire",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPanpBUkY0NVFpbjJacDQxT0cyRDl2N1NPeFRCVzhEQlpmZnJMY2Y1SW1rWG1weXJ0N2lWVkg3RXVodlJzLTZZeXF6ZVBSM2RkQTFUUXlMN0dQaVNNWVVUWHA2SDA4VkNuVDVGODk1U0RPOFc1QWpPR3ZMb1ptODRtLTBlcDh4NHdFU1dvN1ItN3N2NXhfaE1ETk92QS1oaXNrZjJJR0ZMY3FubjQ5UHBRdGF6dVJfQUdkLTJNd0V5bVF1MldsNXBLY2ZtRGZjcG5rdjNhRDBHaTlsb1EtbFlQSWZwNTVEaHM5U2hmOUZPYW1jUEo2VHp1OFB1N1JtaXlrYTFRMlRsVGl3Zm51TkdF?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Marine Le Pen attend la Cour de cassation avant la présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Nice-Matin",
+     "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxOaEx1RDViZ0VQWnV0SC1XSzR3S2dIQ3JSYTdMLV9VUGR5NlNLamphNTZJMU1zelp2WkhzNjNCeTc0eXRPU045RHNuS3dlVEk3QVp5MXpqR1Zob2dldnZwZ3VVNkxoQXF6em1Oa0s3cnctTkVMSXZIeC1YWkk1eXphSGxmMjFKODhSVkxJbTNzTmN5VDFrTmdnTXhpdlRCTk9zejFRbHhTZXBwY3JEYXFRak9nOUVwX0RWUk5ZYkJRbzZkN19TUG5mSUJZNE45RjFkS3pRVUFscG0zQkMtOGJzX1BZOVBIZlladHZHZ3ZuRnBwR2FpOXhEblo3RGF2N1FSeHV5SGh3aE1TcDl2MHR3bzc1bFNpUV9Hcy1uN1gxUFhzUQ?oc=5"
     }
    ]
   },
@@ -2067,6 +2085,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQSUp0OVRINFZIdlU5RnB6SFJTUkFYN1JzVklRZnVHclJBT0RFZzNGTGh0REtyTUJwT1laZ3BWc2xVOGdqTTNfY0QxTTVzQU1zdVV2ODFQYWNzRTQzVmlMSkdQZThUcTllaV81blBxampiX2E1dUszNUwwMXpLRmZtVkdXMkNMQWZkSGdxTDFXRE12Qm5KU1p0TG9wd3lUU2cybUt1dGNrQkY2VjFkT3QtLVNhV3lwdW5sUTBRdXZCZTlBcExiQUpUMkhBaktReUpKT0QyN1NiS2EtcnZBLWdxZGtta0NIM0s1a0NubXd0UkxNTElBc29NakJ4S2ZLR0FnaUVQM284b3dPcE82NFA2SWN1UDlHUlFtNldhTklxU2l2R1Mx?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027 : LFI souhaite remplacer les congés maternité et paternité par un congé d’accueil de l’enfant d’une durée de 20 semaines",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxOYWZJVUt2YkVHanhpRnhhOGNRTGZSRlo4UjRkSVk5ekVxSl8xU2VwRlpGeW1BUE44QWhXT1VnY3F2aF9URXV6dDRsVUk3RlNMek5NbWRLalNCYWgzci1FZ0lhSXBGbUhnUTdzWVVvTmFoUjFkUnRmLXc4UGJzSWU2R0Zub3BGNld2ZGpOZHNac0l1bEliSkRtQ0VJSjl3WWZpTjNwZGhWR3RDd2s5NS1jUmNjMURlanNIbVVncjd3RmQyMm0yVWZJRzBTQUpGMEdHcDk2d1VmTzgxZnpWUlhzVTl3Mlk4QzlfNGQ1SEFKTzJTNnpZVkZsQkhPTzJaTVlpdkFrX09aWkYwcVJPYkRBQlZ2Nk0yTTQ0SG9IUm9BOWJXXzhuOVE3VV84MHVsT2tGMVBBMmpTeHVrZmEycW9QVFN2ZFlVb0c0aEVmWQ?oc=5"
     }
    ]
   },
@@ -2894,6 +2921,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNaU95SDdib1BKdWNVZDZ5eFBtX3ZRV0dEUHFqb2pWLUdpZ0NNZE9PZ1JzMF9PZnI0VHNMUjdMNDZmSE0ydk9qUG0zckxiRWQwcVplNlpqRy1NM0I1V2dBNXdIczI4QW52cEJiTDRObEx2V3NtME8tbk53STFkN1lmVC04T0E3M0ZFa1h2aEstbDlZTk9RM2pjWTBRb1BLYk5Db2dXa2Yta2h0VVg5bU1qOUVtdE9HOGNycDJRN1dFazg2NUZSU1lHX09fYWZldW9hZ0xFSXpKWmtyV3UwcDR5aWNyT1dqZ1FBN3RleHZobVY1MHFleG1MNXk3UUNsQTMxb0JnSThvYnpOZjNRb0lmSUlMNVU0ejRj?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Sophie Coignard – Alerte enlèvement : qui a une preuve de vie d’Édouard Philippe ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Point",
+     "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWXJRM3JZd1FFQUdBeUc4M2RPajFWcmFYYjBQdkNpMGtlTjB1dFc0SWhZWHdVRm1MaFJyT0JvSnpCV0ZYeGd6MXBoZUJZWXhRM1JkOElqaTBwZnZGbDJyVWk5dFRrY25hLXlJbnM2aFNoVWgxZkRaZUZTTzV1Z3BUQ2c4NGVmUXJoaHJ5Y0VPVkRUNGpEN1R4c2VPWlhjVW5tLU5zcjhKNHAtd2NqclFhVkFQTGxndEpk?oc=5"
     }
    ]
   },
@@ -5931,6 +5967,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxOVWVPallJVTl2dEQycUtfWGtkNHhtNGltWkd4dmRVY1F2LTVid0ZiQm8xSk9WcXlyNEdDZjhva0Z6QXZtVlliQk04ZXBYSm1uYWlvLVdIZHE1MmJaZDc3YS02V0RhUnBwRFZkd3hjTW5vdUIzdDZoX0lyZ1UxY0t5bUdQNHVUamh1dWE3Q2NKM0dnTXo3Z0d5RmJOSXNabko0X3R2dHRqVXJiMWVVVFplUVRqYzVmREpqNEVsYThZejUtMXJueWVwOHgwZ3ZtcDZUaVRWbXdIU042TXBsRFJNcmdzc293eFp3bnRGbHptMWFBNE82T29ENk1lamhFdUE2TmNCMV9KRGtOUWxVU2t3Z1JPcnZJNVBIYkZZWWI2LXUtUXhEZVQtX3pvUGJnQnVWVE9RRDlDZ0FDeHVq?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027 : deux conditions pour que Retailleau laisse la place à Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Stéphane Larue News",
+     "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQU9BdkZiMkpsM1lzcnpmWFhKamhSa1VkeVBxa0c4OHNuTW5HSXJwSDhOeFFvQjgwcV9RWnlXUC14aFpmdnhtS3B6TDA1RnVqWjM1ZG1NNi1RT1h5aUo3RnFWWjVuMDFMVFZaNFBwUGRrb3c0QUZGbnNaYU1TYnNFZVkxQlVGR2ZuUndRemZvbTBld0JVUzVlamJ0cnMxYTlXYWlFWHRiYVFnX1h3?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "« Je me suis trompé » : les confidences de Bruno Retailleau, prêt à renoncer à la présidentielle de 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Point",
+     "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcjktNWFlRlcyZFI0X05sRUh0b0ZkZGpqdFNlY1ZQUHVWWG51MS11MDMxaVVZb28zU0tmeS1BSVdCdDBmeE12WkpXaXZzaVdFZmFrbTd1V0VGUUNMRUZIaWhaNHZWQjYyNF8yOVFoMGg0VTZKcFNaQUVzZGRrLXBpSHFCZkFsTXVIVnBVQklkamlGRTJ6MXdSc3preFB6WnhxUkJXZjMxOTJxNVk?oc=5"
     }
    ]
   },
@@ -7742,6 +7796,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxPaTFHa1RBTUZhbTJDR3JOcC1aZFFuMEgyZ3BVeDhXeXVDSzdVd3NNNWhLbFFlMkJQQ2NCbkplWVdjbkNEYi1kNms0czhfck9WdzVZUGJ2bFhSY2V0UGtiQlNRWnA4ak5ZRHdzdFR2eGtTM09hR3BFVVM5aU43aXQzRG5BRXp1OVp1ZHlBSHFJamNMRnRRRjY1TXdGdXJXTm1LM3psakUtUzhEcm1SVGpqamd4RTIxZFoyc2VYbmZIaUY1YU5MaE5PWUdrWTdrTzZDR0dxVWdXSk5aWXpFakZTMnQ2ckFPOFZqejBPX1A2REZKWjJxb05qanNnVWdIaHZlc1FyWEFhTGE4cHBPUlJRbUhJejdkOC01Qkt5VDB5VGZNT2tDOTRNaEZ0Mm93Y0VOdVlWMV94WHJTLVpfYnA0Tm9URlFvVWhLUTBvYXl6SWY4ZGc?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027 : Dominique de Villepin accuse Washington de « déstabiliser l’ordre mondial » après les frappes à Cuba",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxPR3ZKUU9xRE5JSWRud2Vib0VlUEtscWtkYlh5MV91bXVkbFZHVHhXMk0zeVBoVERGSkUxUE9WRWEwQkxaQXIteWRwcElaSW1tbXJ6SS1HNmpTMnFWcjdhSkNMVnQ2QUpXWmkyeU1xMkhXLWlIQUZzUUZjTVRFZ0JlZ1BnelRSeTM2VVhOb29OT1dGZ0JOTXZqUlRxWnpPb1Z4UU9yTEFIVzJPbWlmM2s4VldaYVFoaVZmOExTV3h1M0pQNkR0cGxqSEtGbWY4WmFQRXM0NzBOZHZUTWNpRHFIdHdJRzdrdnhsWi1DSEJfNG1yYXliWVB4ZTJsTXRjeVF4VmJrYTl5cjFZYkxBNDNwcW1TbXZCSkowVHFtWE8xVUl1Z1hSNUd3R2FtYXlITHQ0NlE?oc=5"
     }
    ]
   },
@@ -8462,6 +8525,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOYTQ2clkySFlGQ3ZMeERlanVqeVJHaFl2ODJkVGRlcWdvMUhiTF93QjhTWnJVc3I5WkpQanAtMlJBZ2kwdHNrZ21vMUdZemw4NmswSjdZazlxVk5zOTZkc0tKb3Fsd0FrTkEtM0EzMFdoR2pQbm90YjctLVAwWTc0cDJsSGp0Q0tDakpXSV84ZXpuTGNYYVhyaGRnVlFMREUyd2NZMDNqbXlMeVVKTnM4cjRSbEZJazlTRlhvZzRqTVA0eVVsYVRkRTFOcWh5Z3IzU2VSM3dGWFFEaUpyUFBITUhtLWUwcGwyZERnNHRqTDZscWt3Z0c5alBsZUQ1a1haUWhORnFVU2lyX3FSUmc?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027 : Teddy Riner, la grosse chute ! Le judoka star et candidat à l'élection perd 57 places au classement des personnalités préférées des Français",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPTHVNa2hHU3VDbHhTSXZ5RVpHZFBlMllGRTdic0hxTnY2QkZxbTRhUG9ZT1JfLTV5cV9jTVpmM2lPU1ZXYzRQYVZ2UzdkVGFGOTYyNXlvNk9MYkdHRVFJWmZBYW4tOHAwa2M1TVEya0tJVXRmLVNReFJjYzR4YXpxalh2clY3SW94ZjBCMmlGZnpaY05ZRlVyTFJKN0MtNnFFVEhVSzZXV2w2NWZPeFdrSGVBVFN2ZkdKc2dfcG81OW5zQUg3bS1KUWR5U2JmZU0zSS1YcDNSUllrLTNWVnBSZzEwVE5FdDV5cUpEbEhFRXFHLU5mOGVUUW9wd2F3R0E3dTNOT09Cd2wwSGtwWENCcU8yUGpIbUdjSURlTzBFUnJtUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027 : Teddy Riner dégringole dans le classement des personnalités préférées des Français",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNUnM5dmJ3bDJ0NlpxNTdfdnRCNG5xSXVfSjh0ZDZfT3dMX2hRNTFpdzR4T3R4LWFxenJmeGU4MHUtUkpCRVBVekVia3JIWFZRWGNHM2l1Q214cWh1WHlUb2FHZ1lha1R1RFBlaEpEM1pHcnVxNDdhV1hVWjlfQ3JBZ2NRNHpUUFE5Q0RUbFlqdTJHUGJNMk9VYXJPdmJzMEZIQmZPWXFGTFF6akVNOHBGNGVKbXlxRmJzTEJ0cFhPc3lSazRKcHFiWGVYQ0t5NnZjSFFydDU0ZWxsOHZxXzY3US1RSTNiQW02ZXhTVkxRbW1acElN?oc=5"
     }
    ]
   },
@@ -9758,6 +9839,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMi6AJBVV95cUxNV0hmX0c3S1V0bnMyTVJ3cGFVY191aHZMWVlLQk1uQUxpR1J5am1jRVBFdUtZYXR4Y2FEU3M1a3QycVJwekl6Wl9ISVNXS05lTHkxeG9UOGlTZVhPMGRqdWhkZzJSc3ZuQXA2QWp3aklNei1TbnNMTFJpWEtDZ1NFQ1ozZHRYVjZkZWcydFBwWGxtZEkwSnEwbzN0TkV6QWE4SlVqcHRXWlNabjc5WEEwTGFsWGxoMkJRVXVkdmp6N0FQZHdVbXNicThqYWoyMmZGbGdXSDA1RGYxZG5JeHZZeGhHeGpQOFpWcHcxTWkxcktvaUxid0FpcVA5Sm5zOHlmVGI2SzllQWxIS05ZOXFjcXFRWGtiQU44RGpOaE5QMzc2SGlQTGFmaWhfa0xtLXdaZGkyX3BjMnIzazNIbmFzaGNfVkJlMHJSa1lfbzNBNVBRRjJfdHNQeG5HR0lVN1VVVFVFMng2MkM?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2026-08-27",
+     "titre": "2027: figure de la droite, Xavier Bertrand confirme qu'il sera candidat à l'élection présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "LCP-Assemblée nationale",
+     "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPc0tlYjkwcm1aV2VhbFN1TEQyNFRPRm9UVmhVTXpBR1RQNV9ockVjc1NxMXE4NGJZZTVRd09KQl9TNC1JSzJ5S3RPUkdFVTB2S1JoY25oUlRFSUdSXy1fZmZxSUtkSlZzV25NVnlIN0xUYUl4YnZlNGF2N21tejlKVXp0cWdLbXhPOWlZdUhNQXc0ZHhJQmtrUzRiMkNLeGRSTUNfS1dXdFR2SUNZ?oc=5"
     }
    ]
   },
@@ -14306,6 +14396,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Linternaute.com",
      "source_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPWUtNY3pfOTBmMWtCM0hfRkhETXQ2SDA4Y3dqeGU4ZklOeHlwRXhfUkhhbnlvYld6M295Q2FqTVdtVVoyRGY4SDNNUWNVemdUQW9jNlNGc2l6TFJUSk5yNXB4TF9DaWNHSFctQ0Q4cm1yYVgzSGZEOXpRcXJqVWkyQ1hRcEt3UEVIdjRxMTVENmVrbFoxdU9MUndaTHdENlpzaVdOY0JIQzQ2UnE2TlVXMnJTcExVb2R5ZFR2VG9Yc05KeUtiM2Fzcy1ITWVRMl9PV2k3c05NYTlMQ0IzVGJDVjdtaV8?oc=5"
+    },
+    {
+     "candidat_id": "cand_38",
+     "type": "Veille presse",
+     "date": "2026-11-08",
+     "titre": "Présidentielle 2027 : jamais deux sans trois ? Jean Lassalle veut retenter sa chance et part à la chasse aux 500 parrainages",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQa045dGJ0YlJFUHJwU0dfeUp2N1JtLVI5N21ub3U4bFRQNkhHOXFUY3M0ejg1Z1BlQlA3N0hTVlhTN28zaC1EWklKeDNSNy1PSFFTVDFmVV9RLTFsN24yeHdvVUQzV0E2RGdvcGNrN2VWSU91NGxXQTNOeWZLVFZxck84NERxdml5VEFaendwM2o5VUJZTWN0TkxEclpfd0tXRjBYU3UwOF91aVJoVEtYSFNWMXhHaDBiQmtTQU1TbUhnWU5OOHhjNnpTdXo5VnZnQ1dRMlozT3J5enFIRk5wbXVqQmlvN01Bd0k1ZF9RdnJsaVlHb2Q4Qm5RR1lOZw?oc=5"
     }
    ]
   },
