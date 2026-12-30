@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-29T20:51:34.804Z",
-  "derniere_mise_a_jour": "2026-12-29"
+  "generated_at": "2026-12-30T01:55:52.306Z",
+  "derniere_mise_a_jour": "2026-12-30"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-29 21:28",
+   "Valeur": "2026-12-30 00:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1209,6 +1209,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Yahoo Actualités",
      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcW5WQUkyN3I2eFpSaWd2bzBwUUhjTTcxUlJaOENXUHZyNHp6ek1mSlViSHJKYm1pZEVqbTFSdGk4azZ4TGh6bWdwRTJDU1BJbzRLd01KYnMwNC1QWXRZdWhpVEJJZjR5cWdxSElhMnJjSWtoVDRSUTViUmUwbUd5ODFMTjllYUlNRGsxUUFR?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "2027 : qui pourra empêcher Marine Le Pen d'être élue ? - 29/12",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVklVMDRGOWtTS1BzMjBiRUhoMWxfOEc2Vy1scndpd1g4UWl0T0x3eTVFNmthc1NNX1VSbWtJUkxoeFdTQlhYdWtIc1NUUml0enl3bWRabWNXQ2VMX1lVVl96TC11c2pLU3l1c2paLXlnbU55TlVvbFhnUGlBbHhfX28xSGhrWHF2WDFyMnhOZFczUkFHaVZUQUxvRDhJQ01KY0R2ZGdJOEtGWm45Qmc4ZXZscE9Fd0xJcXZhZENhbEFMb0VhQTlfUUlzVGZqT3JRby1R?oc=5"
     }
    ]
   },
@@ -3712,6 +3721,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Ouest-France",
      "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNandJT2I5ai12S1pudFNGb1J0bUlaNTVicUR3OW15Z3RPYUxHUkl4ZFA1Zm9SalVYR0FhVzZOWjgydktvemVxdm1ZbmtjeDZpSVg0TXNkZm4xUTBQU2Noa3g0aEhEM3NIcDA0cFdpWko2ZlQtelF3QzNBYVdNTUd0bzQwOWVYdndDcEpoZ2lFMHluVFc4elRnUUJMV2lfbnNWLTRUa3ZQREpIVVIzSm5oOEdfWmpNTXBjN29WQkpya3BJMnZ0RF9aa2JvLVFHSjZCU0R3QkpSY1FmbFl5OVlxbTdlRzhDX0hmeHJISXNYTjF4SlM2YjhLcGo3a1FYVVdlLXhvOGxLdnNGNHl4MlcxU1RRUkJ5VjM2NEhMZFY3Mk0xcnBYUWFVRkp2NUh3U052UFFXQVBrWU4?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "L'équipe de campagne de Raphaël Glucksmann annonce avoir \"enregistré 1 000 intentions de parrainage\" en vue de la présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOUEtzNGFlSzVPVUR4ak5xT3JNOHp0Tm5jVThvaHhFSDRPcnJxVFpMRWFKTjBYYmlTdm9MNkRwWnVCVzRBUDVjclM3VDJaZXctdG05aFB1c3djbjkzMVBHUHRhUlZ1RVhicW5acjA4TU5TWGtoMVV5S0N6RGtJMlFWVERkRDA0bmRkU3ZTYXduU19xSGlnTUFPUXFWdFZtUGtQOEpMQ1dFb1MzTWhLSlhtOXV6Uk45aFlCakpXQVZldFZ3SGtGd0g4aFlvUGNSX3dwQUZMVjVILURXcE1qZTNSVWxhT1pBak9pRDN0NW9ZVmtGU1o0UV9tbFFCSUtiZzBoY01fdFNzSHNZTm5lRDJwTXZncmRXbVptanI3bW5PcjM3aVEzamFj?oc=5"
     }
    ]
   },
