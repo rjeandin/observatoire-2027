@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-30T17:46:33.446Z",
+  "generated_at": "2026-12-30T23:45:43.252Z",
   "derniere_mise_a_jour": "2026-12-30"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-30 18:28",
+   "Valeur": "2026-12-31 00:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -7186,6 +7186,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Humanité",
      "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPdWxoTE1nci1zb2RfdjlYWlQ1ZHZJeEZjRnZMNVpzWTFzM0hqbHlHS1hybElkVGlKYjV3M2RBck45akZiRk13SHgzVHFjb19XQ2JXNmVhU0hiMy1fUGhkTE5EclNRYzEyYUV6Ui14YkNrYl92RDR5bGJ2NXBiX1VhRWxVek10R1c4YnUwc2dIQ2MxamEyUUVTMWJOR2hrakFyb0I1UTRFQTJpWVdHRGtFWVZpUnROOUdpcExvVVZjWXZkbVNlaExNcmJEdkg4S2syQWhpWDVoeW5jZVphbVE?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Sivry (54) : élection présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1BSFlrdmxLRDFTcHFsVUtySE9iUnJ3d050YnpaSUhHQi03alJCYkpfZ3JtME1Fb01TdDY5bzVZLUs2cnhmZ3B0WW5YNTZKSEN2bHM3T1hDenhEcDRWM3JjZTZtSTBZWlhzUDZqVUxhZUdjM1RDVmc?oc=5"
     }
    ]
   },
@@ -9848,6 +9857,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "LCP-Assemblée nationale",
      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPc0tlYjkwcm1aV2VhbFN1TEQyNFRPRm9UVmhVTXpBR1RQNV9ockVjc1NxMXE4NGJZZTVRd09KQl9TNC1JSzJ5S3RPUkdFVTB2S1JoY25oUlRFSUdSXy1fZmZxSUtkSlZzV25NVnlIN0xUYUl4YnZlNGF2N21tejlKVXp0cWdLbXhPOWlZdUhNQXc0ZHhJQmtrUzRiMkNLeGRSTUNfS1dXdFR2SUNZ?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "« Je vais me battre, les jeux ne sont pas faits » : Xavier Bertrand, un futur candidat aux portes de la campagne",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQZXhncmtUM2MySUtRM0pMY0Vyb1hyRjRDazU4X1h0MC15MFZHczNrUVBQZ195d1pTVjRVbTNNMG41OVQzS3FxWXdzMnNPMjl0SnZueVFrOFRySXQwSUVTbE5CQnRfdFd5WlJKdTZic3FibXRaa2VhTmdYa3J6Q1F6ZTZUY1V5RVphckE5MGYtRGcxQWRyUzZKZ3FpQkNITzlIbXRoTE9mcHItM3FZYUZtV2d4Q1JaWmFiSHhNWjd2V0tjN1BxNkZ3WnBlb0xKbjMtN0F0dzVYVXZHMS02bmgteXg3ZTJHUU45TUU3Sk44RmdtUG96bnc?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Xavier Bertrand veut séduire les électeurs sans choix : son pari peut-il dépasser la droite et le centre ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "https://www.parlons-politique.fr/",
+     "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPZGhIamFWdXp0MUtsYkNmZDRWeTJhelBNNklvSXl4c3hnRUJXVmtuWVNjcFVpV3RzR1VETWxrVmUtd2N2RFlYOTl2ZXlSM3ZncXRkSl90cFBFUnVyTVA4cTBfeC16SkJQV3V5ZDNYanlTY1VEb1ZRWGNWcjh4OFVWSG1pSmxraGxuTWlnemFMc3pma0Vrd25yNXBCazJZQXdfcnM5UGh0RG04QV9ZVmRKMXIxWHNIdEFtakJVa3ZYaFlKcGtQV0lUTl93RUdGZk52RGxMNlR4SmExWkZWeWdibGpZRk1LZ2c?oc=5"
     }
    ]
   },
@@ -13130,6 +13157,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "stephanelarue.com",
      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQeURvVkFwMi1PQnNHdFByYksxS2YwdXhCdm53SHk2cHFXRVhROWtmZURTRGpRbmtZOUdmY0wxekdHQzl6UmxxY3JXZi1JNGk4bm9jNUR6WXdxNjhiSVA0XzZtdF83bkUtMkp1TXluSmFIcXZqVGZxcUlTeE90dkhLT1ZqMGhvS2tUdHBQWmstd0puQ3lzLXJ6WA?oc=5"
+    },
+    {
+     "candidat_id": "cand_24",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "500 parrainages : on avance, mais on a besoin de votre soutien. Rejoignez-nous !",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Revolution Permanente",
+     "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNR1VqZUNib0VOcnFzSjhuWDl6MHdHZE1jeE0xMm5uM0ltM0lKbjRfeWtGS3J2Sms2cUdvazk0UEduWldlNmMxYjdndHpybHVqYW1CT3pUSTNER1VZRFdReEJNQWpScjlpTG0zQnBoc3B4UHN0akVGU3lQX2RRV2hEWkJfeUd4NzRjWEhRdlRXZ1REeUdxbHFYOU5ZLXY1N2lUUG9pWVpodl92c1NhdDAw0gG3AUFVX3lxTFBJbEN4SWtuVVpHNi1haHpVSHN2ZFFwWlQzYlM0SUxYRnZoT0hVOTlDOW1TUFdaZExFb254M2FIazU2UzljemRzWE84SVMzeTdiQTh4YjZPeFhUY3BtWHp4MXdVZ1NHOEFkZ3YycTY2dkROc1d2Wmo0NE9JMS1vNElUUDVBdGtyM0tleVB0cm1aTUtyM21TOTFwcjVNTFYtQkpjUnNyTjJQRXdCWUVhcGpfVGQ2T21Zcw?oc=5"
     }
    ]
   },
@@ -13826,6 +13862,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "TV-Programme.com",
      "source_url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPSklsYTRZMnBQa1ZlZUs0MkZscVo1S0xnUkVaa3RKUzRHa3hpNXMwU3VENnlWOGpHbTZGd1FwbkNKanFUdVg4TDFIY2FzeUNxZHJmbGE3WlJPTm1GZUdNYV9XTXJIb2hfbkJHQ0ZuWnVrMFBtZnRfRWM2TEtUTlhKZEpYVjUyQjM0WTVrMnp4NTFBY0ZCbzV3Nk9SeThlSTllamY0RFYyaUZJaEwwM0ZwWU1KWEtMeUpmd05FdWwxUVh5bjc1ZFE3TW51aU5SZm0xbklsSUUyN3lMWkQ3Z3BSaw?oc=5"
+    },
+    {
+     "candidat_id": "cand_30",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "VIDÉO : Manolo, candidat à la présidentielle, dénonce le poids de l’argent",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Stéphane Larue News",
+     "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSUd1ZGg0Y25NN0VPaHZZWXZjX2pHX0h2QjRRVFRUUnk4dDhnd3NqTXpoN3ZGQjlmd094eFFvOGZGQlFKcl9URU9SZUFnZDJ0YVJzSlV5REZJS3NQUVZuM0UyQVllWTVVdXlQbVpab1FscnltQVpqS0RjZzNwM25VTjVVVFFPakoyZDFueXBQV0hfamVyWUV2b0d2Wlg0QQ?oc=5"
     }
    ]
   },
