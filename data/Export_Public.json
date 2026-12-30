@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-30T01:55:52.306Z",
+  "generated_at": "2026-12-30T09:31:23.775Z",
   "derniere_mise_a_jour": "2026-12-30"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-30 00:28",
+   "Valeur": "2026-12-30 09:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1218,6 +1218,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVklVMDRGOWtTS1BzMjBiRUhoMWxfOEc2Vy1scndpd1g4UWl0T0x3eTVFNmthc1NNX1VSbWtJUkxoeFdTQlhYdWtIc1NUUml0enl3bWRabWNXQ2VMX1lVVl96TC11c2pLU3l1c2paLXlnbU55TlVvbFhnUGlBbHhfX28xSGhrWHF2WDFyMnhOZFczUkFHaVZUQUxvRDhJQ01KY0R2ZGdJOEtGWm45Qmc4ZXZscE9Fd0xJcXZhZENhbEFMb0VhQTlfUUlzVGZqT3JRby1R?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-28",
+     "titre": "Présidentielle 2027: Le Pen et Mélenchon en tête, Lisnard s'invite, Philippe décroche à trois mois du premier tour",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RFI",
+     "source_url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOd1NiMkhoSE9oX1Z0QVZmaWgwQWl1dEhaS2pXRHVzWUMxV2dwbmtVVTA5YXllSEdGejltR0JieEJpUkx3WFQ3dTJNa19SSENBdHM0cHZDYXU3MEFCaWd1bERBVkpiMEN4eTJ4ZU8yLWtMUjlEeHpnZWJpWGRxR293S3pUTjJHcTA5bWMzOGpSZDVvcy1mLXhadUw0YUFvSkFuTTV3SVloOGUxWEdYdjJMVUhiTDhPZUJVVWp3TTRSYk5YYkpfNTdLTjVzREFhRDFCM0ZzRm5IUGl2aXJYcjZPZG9JVTB1SzJtbWNPaG9IeHRlSFFULUlLQ0c3MDBOZ0MzZERGUA?oc=5"
     }
    ]
   },
@@ -2876,6 +2885,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "CNews",
      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbVFEVm53NVIzaVhlU0Q4bHllNDR4bHJGbGZ1bDNCb3VvSm5HRmI3WVlReE92WG9ISWR2b2NMTHFiYkZERnduaUQybnlKWGprSHk2Vi1IZV9sdlZ5MXU1VEtVX0o5Sl81R3JfR2tweHVoUGtpRXRVSUI0akYzaEJlU2dLSlhIb1RmZkIxU3AzcjFCSWlIUklaOXIzNXpKVC1sdF9HeFpuU2twMlUyaUFtR0JyNEdQZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027 : « Janvier, c’est le money time » d’Édouard Philippe, qui a un mois pour tout changer",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNaU95SDdib1BKdWNVZDZ5eFBtX3ZRV0dEUHFqb2pWLUdpZ0NNZE9PZ1JzMF9PZnI0VHNMUjdMNDZmSE0ydk9qUG0zckxiRWQwcVplNlpqRy1NM0I1V2dBNXdIczI4QW52cEJiTDRObEx2V3NtME8tbk53STFkN1lmVC04T0E3M0ZFa1h2aEstbDlZTk9RM2pjWTBRb1BLYk5Db2dXa2Yta2h0VVg5bU1qOUVtdE9HOGNycDJRN1dFazg2NUZSU1lHX09fYWZldW9hZ0xFSXpKWmtyV3UwcDR5aWNyT1dqZ1FBN3RleHZobVY1MHFleG1MNXk3UUNsQTMxb0JnSThvYnpOZjNRb0lmSUlMNVU0ejRj?oc=5"
     }
    ]
   },
@@ -4592,6 +4610,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNcTl0M0N2UTVsUEdLbHk3STYtdk8xLWJUTGVLLVlROWdFdjBQWWZyS0FGZ3lqeFpFZURUUDRZZm8wNVh0SHZpbV9MeERSRUVWb01odGh6dEFXN0ZTYzJuM3pqcEstVVN5MWRsRklGbW9lWDhtQmhOX0pQY2d3cWg2cmZMMTZCMmNaMWV6aG9LWWxVWGt0MDFxS1F1bHY3aElEdk5ZNE5wM1ZXR0Vfa0ZaU1NiVmNSdnJZSjlvcHhvMmozZGpHbUZEUDRERTR1ZzN3cWdSejhCV3ItTEVydFlfVlJCVnppZlg4UnEyUG91c0lxR3EtMGM1bTdFLUtZbF9ncjJR?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Lisnard démissionnerait s’il est élu à l’Élysée mais perd les législatives",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "20 Minutes",
+     "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOd05zWW9QUWJSM2poUEdkQ3poQ2t4THptUENNZWxCTkt4LVFkX3pkb0pUVVpnZnRUbjg1b3ZjVk56OXRaaEZaNUR5N21GdmpHZUJxaUpfNXk4UHdhcFBud3AzVExZR0Q0UHptM2FTM0FMdjk4Uk5GZHh4UHRvUnUzRFRabUpCaW85d0s3dzhmZC1NUmt0SWplbTNBckFrT19Qa3pzSlJPWERzUVRSd3lkdXdGVHJ0dHNrZHJXRW43OHhYU2tXT05BU2R3?oc=5"
     }
    ]
   },
@@ -8426,6 +8453,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxQZUcySEswYUhDSXRORFVObll4ZkhkdkFRUWFaeWhZazhmMG9kcGd1Y1JfMEpYbDRiX3l0UFlLdzlYejdRTmtEVHROYWJfS0g0dWFhSnJwNlROandnNThncG1qM1A1QldIYzBjdU1GWWRqcnlqa2RyOUFFTWtOcENDMzlObmtQNElxNjJfVEVBY3NNRXp2cHctMThwQjRtR0hfbjFSVlpPSm1MS0JkY290YV9VWDRNNFZERUNQd1RRaThQc3BPQVFfSk5fMlBZNXZJdHM5THB1X3BPMXRUTzNNdlFCaG9vcHpLa29oR0lPQVVuVUtPM1pLN1Qzdm9OSGoxSWs1aGhVbnVXcktrQzVHdUhnbjRuenpjWUdtQ1BWZ0d6T05JUnBhTEx3?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-29",
+     "titre": "Présidentielle 2027 : lutte contre le narcotrafic, emploi… Teddy Riner dévoile les premières mesures de son programme pour les Outre-mer",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOYTQ2clkySFlGQ3ZMeERlanVqeVJHaFl2ODJkVGRlcWdvMUhiTF93QjhTWnJVc3I5WkpQanAtMlJBZ2kwdHNrZ21vMUdZemw4NmswSjdZazlxVk5zOTZkc0tKb3Fsd0FrTkEtM0EzMFdoR2pQbm90YjctLVAwWTc0cDJsSGp0Q0tDakpXSV84ZXpuTGNYYVhyaGRnVlFMREUyd2NZMDNqbXlMeVVKTnM4cjRSbEZJazlTRlhvZzRqTVA0eVVsYVRkRTFOcWh5Z3IzU2VSM3dGWFFEaUpyUFBITUhtLWUwcGwyZERnNHRqTDZscWt3Z0c5alBsZUQ1a1haUWhORnFVU2lyX3FSUmc?oc=5"
     }
    ]
   },
@@ -12819,6 +12855,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "i24NEWS",
      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQkRZanBIYnJ1R2E2UjQyVDgzLUY4cE1jNXRKZjVFdGVLeG9ac0EyTkg4eHBGWHM3MThmVHNvZGhhRjRhaWpJZlFrY2EtRHpGT2IzVGZxUWhQSEc2Mmk4dUtFRzJmS1lXSFBhT3lMdmE1X0NzbW14WnRnaTBlT0NlWVY3Z1RmbHMzeVpTNE1FeXh0Um5QdFJ0R3VGNWxqVXBobktWdjRWSkppb1JlR1Q0U192dkJvMURFU1VnRG5jU1FlOTdOeWR1UzVIeS1XZkFVMDA2Qw?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Il se prend pour le Messie et raconte avoir soufflé 50 personnes : qui est vraiment Sylvain Durif ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Quotidien de La Réunion",
+     "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNm1rUXVHVlQyS3hpeVA4aFRwdlhRYUM4Q0tEVl93R0Z4eWk1dWRkZVFkdjRmRFNDaFZOX3hyWEFlRDExb0tvS2dPWkZTSnJaSGJaUTJJYUdkVUZMZUZFcEdzNE5zU3RJR0RkUkVwaXFxRUxSdF91RGFvd09XM083ZjQ3WkVmNEZHcHAzcVRrdFg2VThxZ1NRREVmclZZRzc0ZndjSmpIYzZYUTlPOHpWem9kNnZocGFIRjU1Y3VNUlJLSVJZVzhNVkRFUi1GUjBP?oc=5"
     }
    ]
   },
@@ -13221,6 +13266,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "SaintNazaireNews.fr",
      "source_url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNekVtVmZXbUJLa21URHBsN2thWk50VnA5clJOOHlrQ3V1bk5TdDJhc1hyc3dnU2lnT0ZqakM2VmRIaUNaT21OQS1HdzVCZDZPeXNHSVJ1WmxWTmNxVEhRYXBFOHpTUnVPblhGMl9VV0Q0SGxjVnJHWnRwb0VWNEZ3WWJacG1QeFZKNUJzVkh5YUlsYXJiREpSN1RWQ3VoUVpJSHJHU0V5V0pyY3Q5bUJyVFE4eVlHYzFwTVBORm9R?oc=5"
+    },
+    {
+     "candidat_id": "cand_26",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027 : \"Ce sera une dame, une vraie\", Francis Lalanne s'en prend à Brigitte Macron dans l'émission de Sam Zirah",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Indépendant",
+     "source_url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNeEVYbDdVTDFROEpsRzBCQ01CN0RRSnhER01pQzRHN25HLTRRUTZWODRSU3poRUlzNXJzLVRVQVY3RlZfMlozYjNBLXJvNzNubGQycEJfRlVwMjBUdmtLQWEtc2FwNllRdzlKam56RU1ZZHhxQU5qdkVueXBpeF9pcGZzQjlLM1A5d2tuQzhZbEJOLTkxWTFKb1BONHRwVWwtdlpFTlMySkl2WUdzMWpTX05MQUpwR09EQURWalNxMXRpdkJCazZXMGl0aUw1UDZod2ZFRnNKd0hkVGJEcy1aU01vX0FNSDdUUG43X1V3VjhTSWNRYUluNUhtNWl4cTg?oc=5"
     }
    ]
   },
