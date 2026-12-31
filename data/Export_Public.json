@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-31T15:26:58.532Z",
+  "generated_at": "2026-12-31T21:56:44.266Z",
   "derniere_mise_a_jour": "2026-12-31"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-31 15:28",
+   "Valeur": "2026-12-31 21:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1254,6 +1254,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPdkNhX3ZHZUxiWEhucDFiOGxWdDRjWFRqRzh1YnhXUEdvT05ONUNPVVdyWHBhS3FFX3ItOUNrX2xxa3I2ZzhBdER1cHdGc21rZVlYY0tnWENyVTBKZWJSdjVwTmpNU1g1WFJhWVByVl9hS3htampGTW9CZWVsUlUwd2lvdllEWG1UMUgzNEtDT21OelNaTXI5NFN4aENGaWZJdlkyQXM3LVpCaUtJU2FjTlpQNFlqY0w3cHUybk5nQi1nYmZOYlI2LUwtZlNoTUFnTFgtS3lhYWlvbXdPbjFYT2duVFBLSWkwRHhVd1QtZGhHODlxMDA0RDZDOVY4WTZ4eTlSaUNOU05jWXRURVY4bVpwaEZLVjg?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Sondage présidentielle 2027 : un tiers des Français pensent que Marine Le Pen pourrait « améliorer » la situation du pays",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxNc0NQbGRqMGdrbTlEYklNaVNTRnpzZGdMZzJsUTR0dEsxM3lfRENSN2NTaUdxa0gzU29CaVN1bjdjaTBlSEVOMTVCeHRLYmhqSjZ4N3FtVmM3eVBQRHBRcTVuRFNBal8yMGtnTXVQOGtwbm9lTnVjTVVURXBmT2ZXVnVuSlhFUWRSN1pHQnhXVXVDeTR2eDVra0lNSjA3ZnFXM2puVWhyN1kyMVVfZjE2cUZuMXVuNzZGNlZHdG80ckxWVmI5UVU4UTRRT2NBbmNiQW4xQnQ4aUJSdzdQSmVrS2d2TmpsY0c0eHlsaE15N2kwNzg2MzdtZENMa2FKTEZPdVB3dnRPemdWc1YzVTRONUxselBUb1A4b3dhVXRRTEozRHZtYjQ1b053LVdSY3NteEFMb0pmZWRJZXB6ZGc?oc=5"
     }
    ]
   },
@@ -2112,6 +2121,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Yahoo Actualités",
      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTHhWVFJheUtGQTZ2X3ZfandWMmxMZXo0aVphUTFMQzNSdmU2NDlQNHZhbUJZUURpdlRCWk1ROTg4MVlRanBYeXlvaENnWGxBZ24ybHRGbmVaLU8zZ3o4cG1ZczJPTG9wV25DOFg2X0gyXzlNS1VSVFk4emRUbU4wWFNNUzc4Z2pDRTZxN3h2VkVNaW8?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027 : la France Insoumise revendique \"4 000 soutiens supplémentaires\" à la candidature de Jean-Luc Mélenchon sur son site de campagne, rapporte Antoine Léaument",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOamFnMmI3T09aTWlVSEpzUjZvMjR1WlNNd3VDRzhpUTl6WjV6WWdTc256d1p5UXpzTkRreVBWRC0tV2xvOUpiRmhNX3gtVVVzTFprMzkzZGtualVuNDRtM2pyMjFHTURsQTQwSmtjbU8zRjdETEVpT2RTV3E2MXFEOXhiUzVtX0JVWkdVNDZjVVY0OS12ZHVYak5Jc3J4ZDZreXBQdmxwRXVFc1hrZGRnUTNCZG9GMWlNSXYwQVJSbmFPN05PWnFtdzdwTFRWcXNHSzlnTnBMdGFQakJqbEZGbEUxaE1IazZaRnhqZlMwOVR5MmhES0ViaGdhbHVqckVOSzZHTmVmQUthMThzZnlZZm9vbmUtcWd2RHpxOE1YUQ?oc=5"
     }
    ]
   },
@@ -3829,6 +3847,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
      "source_url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOUEtzNGFlSzVPVUR4ak5xT3JNOHp0Tm5jVThvaHhFSDRPcnJxVFpMRWFKTjBYYmlTdm9MNkRwWnVCVzRBUDVjclM3VDJaZXctdG05aFB1c3djbjkzMVBHUHRhUlZ1RVhicW5acjA4TU5TWGtoMVV5S0N6RGtJMlFWVERkRDA0bmRkU3ZTYXduU19xSGlnTUFPUXFWdFZtUGtQOEpMQ1dFb1MzTWhLSlhtOXV6Uk45aFlCakpXQVZldFZ3SGtGd0g4aFlvUGNSX3dwQUZMVjVILURXcE1qZTNSVWxhT1pBak9pRDN0NW9ZVmtGU1o0UV9tbFFCSUtiZzBoY01fdFNzSHNZTm5lRDJwTXZncmRXbVptanI3bW5PcjM3aVEzamFj?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Présidentielle 2027 : Raphaël Glucksmann visite les urgences de l'hôpital de Melun",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNHB4YWljNVhQcU1nVVl4bzlBNTBVbHRLYUpCcjZ5ZXJCLVpSSmw3MGpvWjhSQnY0NG0wUXlWSElyY1JQU2g1OGNRMHdEalpDeUNsN21GckJNOHV0M0l5aU1nSXc4VDhnckN0RE1RbFZQSXdjMU1UWG0xWU5FOWNUQXViV2ZVeENPTG5YR1ZXdVJmd0dZRW9Ha1dlZ3lrWnMzVk1zMkJIYno?oc=5"
     }
    ]
   },
@@ -4709,6 +4736,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOZi1TdUFFWkMzWGlUWE9EZGNQV0VoTl9Rb19JU1B0ZHhZbnhPY3hTNVRFTEItUDVmMWZkdjVXdjEtUFozdEdTdnJldlNCaXdwRkR2U293OWp5Z1hjOGJ5bXJfZDdXS05pVWZSVGxvR1otR1F3TjJPTnZuMHYxQzR2VEh1Z3UwOTQxSkgxcnpqM0NyTWtPNnZTSTJWbWNWZFd0UVl1ZmZGa3UzaXJtcGRrVTMtc0o3RUJVejFmb2NUcHhQYmJ6MmVVWGtqYWZqUnpSTERUdVBSYXBkQlBHTEFwR3BGdjE2bnFaRGhDbA?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "La dynamique Lisnard pourrait toucher un \"plafond de verre\"",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Radio France",
+     "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPeVZYV1ZYR3pCTkZkdm53VC01QzAyMmliV0tYVko0UDJsTE9VdkJDRlFzNFhZZlBSZ3lBNkVKUmt0MHI1NU12SkRvWkN2ZjlqVjVxbUg5YVNnWF9DWW5Za21iV2ZhbnBVUFpBVVE0UzNvYkhFMTlsc1daRFJUYnpKNlhKdjFKVVRHaTdLZmFqQ1Z3b3pjSjRoTVFmS2NZZVlhWkNXbWh0Z2RDTzVIRzJ0X096M1lVczMwYS1VY05PMlhSTjNydFhDZzRKMTVuRXdJcU5MR1ZnMA?oc=5"
     }
    ]
   },
@@ -7294,6 +7330,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
      "source_url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNMEtlOVdFbDdDdmFHSGZ2LVkxNEl3czdhZHF1bGQyRWtReGlZSGRqRWVTQWQ3RWFjcUw1MFM5M3VzdFFOLXRMcllCX2VvY1l5OV96emxWd3VGMXIxbkEwdk5fSGgtWkM5ZGVNS2xjYmxKX2xEbjRyUWhXWDVUaGRLOHhTZi1NdmxkQWlwbWRaOS10ZWxaSG04NU1YdWFyTXRTcXVOQ0RERmhYSzdwY05JNzRjaUQxQ3pXbDNuaGxNeXNGdUloYVFHZjRVUXdoWVA0Z2paVVlSbVNCcFBTWDloVEtGN0lkUGgtVW1DY1ctVndjT1kzOWFQLTljcDM3WHItMktDTU9wYnhBMGJqZmZ0NzdBZEtNTUJyYl9fekhpRQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Vidéos. Présidentielle 2027 : « changement », « sursaut », « apaisement », ce que souhaitent les personnalités politiques pour la nouvelle année",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Ouest",
+     "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQdjBNdzkyVThuc053ZDNRNy13eVJwcERyLWFZV3NaN3NrbTVmT0JJejM1Q0FTT2R4MnBGOXZ0dmZjdHI5NXJ5SXg2cms5Sy0wR2FGRXZGZG5kLTJ5TEFEdnhpVUx6dlRyeWcxRWZnSUd2VUhJNjdSVDFTczUzU2pPTml5bTJ1TFAxT3lnYWVUbGJvdFYzZ1lVcHptcmg4cFM0cjhIcHJjWjd5ZzdsdkRZRVJ3LThQcWhPaFVHbEdFUmZjbU4yeW5VbENIdGN0dV9WN2t3TmZOTjhfMWxwOVM0SEFwWGVuSks2QVJGdTA1UQ?oc=5"
     }
    ]
   },
@@ -7913,6 +7958,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxPR3ZKUU9xRE5JSWRud2Vib0VlUEtscWtkYlh5MV91bXVkbFZHVHhXMk0zeVBoVERGSkUxUE9WRWEwQkxaQXIteWRwcElaSW1tbXJ6SS1HNmpTMnFWcjdhSkNMVnQ2QUpXWmkyeU1xMkhXLWlIQUZzUUZjTVRFZ0JlZ1BnelRSeTM2VVhOb29OT1dGZ0JOTXZqUlRxWnpPb1Z4UU9yTEFIVzJPbWlmM2s4VldaYVFoaVZmOExTV3h1M0pQNkR0cGxqSEtGbWY4WmFQRXM0NzBOZHZUTWNpRHFIdHdJRzdrdnhsWi1DSEJfNG1yYXliWVB4ZTJsTXRjeVF4VmJrYTl5cjFZYkxBNDNwcW1TbXZCSkowVHFtWE8xVUl1Z1hSNUd3R2FtYXlITHQ0NlE?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027 : ces élus de Lorraine ont choisi Dominique de Villepin",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "La Semaine",
+     "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNb0RjcE5kREZvak1KbDJZS252bkFOMnJtV18zaFRuajBTS0MyM3ItcjFRTkg5SlN3cm5XNWVFM1ZQMzluZjVLZzdFdnlRQ0xIUUwwZGcwOWhqTjk4SWZvNm8xbHF2Q2NZbDh1TTJ0dDExQTNrdG90aVBuUnZhWHdXbW51b1BtUWR5aS1qSm0tV2t1X0NJYjMxREszeHJzZWZ0RTBKQW9qVDQ1eTlVY1E?oc=5"
     }
    ]
   },
@@ -8660,6 +8714,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxObEpHbDBBWGtYQlZha3FGS0dTaXpvLU9pajdIRUlqTVpwYll0bTZKa0Ezb0hEcW5tTkJFMXFqWDhBLVpaX052THRaODZiQ3g4YUJzaDRsaVNkaTBibzJ5Z1lsWHdoZHVGaXpjSGtYWlJRN281Zm4zb1ROcWw2RlJBWlh3eFFaUTBkc1gyRnRVRUpxNkpYZlZrZmoySmtqbnNMVG03Y29UMmNyNkF4MTJfUGIyMkpVM0NlVExpOTEzdDdyM0d2aUU5a3ZJVzk3U3VPMUVfOGQwOHR5NzRGdUFPSTZfSGphbnlFbWxKOXlLVmdNbFdCcUUzcmZ6U2xrb0xhTzhSX3cyVmlidmx5R3llTVVkLVRaSkw2MjgySjFHeVZibHVNWmRmWUxfMjBpUmR6dFgzdGxGbnRjS2N0anc?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Candidat déclaré à la présidentielle, Teddy Riner dévisse dans le classement des personnalités préférées des Français",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMiswJBVV95cUxQZHI5ZXhyMnFCQ2c5a1I2eFJBY05Bay1qSnlOMlF3cWFpRGpoY04zWnp2Z3Fxd3R5VmxnVkVOMWdfNGxZMTh4QVl2X1NQWGxpbmdZY0l1REJ5SzJlRWxGZy1DYnd0Y0tteVZpMjZaN0lSX1p0NS1BMzdYcU1HN0VSZXRsb2ExY3BMWGZjeFU0RE1xMlEtS1dIRlNBa3AtbVZ6bmV3blBMSng5Ty0wR1BudTVndWhMQlBCZkFDVEdCa0pCMmp6QjQteGNsQ3R6U2o0a1M0NG5YVUJ1MHM5eS1GTmtTSW5jYUVFUlZtMEhMMTUwMEFkUVlXX1UtSmVjSncxRDJCei0zWVdGdmhJYk51NUlMTnNkQmx3cHQyb2dJTU0tS1JVT1ZVOWlsaUFFT2Q4eE9r?oc=5"
     }
    ]
   },
@@ -9983,6 +10046,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "https://www.parlons-politique.fr/",
      "source_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPZGhIamFWdXp0MUtsYkNmZDRWeTJhelBNNklvSXl4c3hnRUJXVmtuWVNjcFVpV3RzR1VETWxrVmUtd2N2RFlYOTl2ZXlSM3ZncXRkSl90cFBFUnVyTVA4cTBfeC16SkJQV3V5ZDNYanlTY1VEb1ZRWGNWcjh4OFVWSG1pSmxraGxuTWlnemFMc3pma0Vrd25yNXBCazJZQXdfcnM5UGh0RG04QV9ZVmRKMXIxWHNIdEFtakJVa3ZYaFlKcGtQV0lUTl93RUdGZk52RGxMNlR4SmExWkZWeWdibGpZRk1LZ2c?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Présidentielle 2027 : Xavier Bertrand fait le pari du dernier entrant",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Sud Radio",
+     "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOS1tRHVfZmltOUkzbUZZRm04aVV1TEFxejVneVFwM3U4aUxEVzZ6aWdzYjZKUl9UOG9FNkVhWU9BM0Z6cDRpcDhUc1FCYktnQU1kV3B5bGtnUTZ0TkJQaXdBTUliQjlELTRQZmNROWlGdm05NkpzcEJFdTFjN3BocFlKMjhqR2FTZlhwME8tdFNzc3V4VVMwM3dlQUJKLWpKdWpv?oc=5"
     }
    ]
   },
@@ -12374,6 +12446,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Les Echos",
      "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOd0tLSWp2WlBVSzU3SVQ4SGtIaE5HZUV4ZlFic0pZbFB5WVBkaU5Wem40bS0zR3plQ3lXVk5wTUQzZXc4Y0laVkJJNVZpeUhNSXE1Wl85OEN1MktnQUVaM3AwelVVeUVWSVd5aTZIYkl1S2Ztbzd4N01LN0hheGtacmxZWW4xb0hDTWlKcUswYjcwNnUyNlU1RW5mLU11eHdCdnlDQU5FQy11QjYtUW5Qb0lKQlU2bERDMjl1RmlDRzBzRkdKaEVtNlNnTzZkQlRjM2dHVU5wVldxUUY4STVIUGprVUxhX1lsYnBqOQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_20",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Qui est Florian Philippot, candidat des Patriotes à la présidentielle 2027 ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Stéphane Larue News",
+     "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQ3dTbFpyTmZBMHFaZDlnZGRySVZzWmtXS0UyT19WMTRQOFdlelRhQWN4aGNocGh1T1NDSmdabnVVSjhEYjBoRFQ5UkFVS3pyUUZuYnFBMW13RHNDMjliU01fU2VZekZNZWR6THJlMDRlMnlkS01rMmhlc0JOYk14dzZVbG5kY2hMMDFZb0t6YUFGWFJBWGFVY25zRXY4QldOSVE?oc=5"
     }
    ]
   },
