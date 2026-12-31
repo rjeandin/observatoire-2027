@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-30T23:45:43.252Z",
-  "derniere_mise_a_jour": "2026-12-30"
+  "generated_at": "2026-12-31T06:47:46.649Z",
+  "derniere_mise_a_jour": "2026-12-31"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-31 00:28",
+   "Valeur": "2026-12-31 06:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -4655,6 +4655,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "20 Minutes",
      "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOd05zWW9QUWJSM2poUEdkQ3poQ2t4THptUENNZWxCTkt4LVFkX3pkb0pUVVpnZnRUbjg1b3ZjVk56OXRaaEZaNUR5N21GdmpHZUJxaUpfNXk4UHdhcFBud3AzVExZR0Q0UHptM2FTM0FMdjk4Uk5GZHh4UHRvUnUzRFRabUpCaW85d0s3dzhmZC1NUmt0SWplbTNBckFrT19Qa3pzSlJPWERzUVRSd3lkdXdGVHJ0dHNrZHJXRW43OHhYU2tXT05BU2R3?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "DÉCRYPTAGE. Présidentielle 2027 : David Lisnard veut créer des provinces, à quoi pourrait ressembler l’Occitanie",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOZi1TdUFFWkMzWGlUWE9EZGNQV0VoTl9Rb19JU1B0ZHhZbnhPY3hTNVRFTEItUDVmMWZkdjVXdjEtUFozdEdTdnJldlNCaXdwRkR2U293OWp5Z1hjOGJ5bXJfZDdXS05pVWZSVGxvR1otR1F3TjJPTnZuMHYxQzR2VEh1Z3UwOTQxSkgxcnpqM0NyTWtPNnZTSTJWbWNWZFd0UVl1ZmZGa3UzaXJtcGRrVTMtc0o3RUJVejFmb2NUcHhQYmJ6MmVVWGtqYWZqUnpSTERUdVBSYXBkQlBHTEFwR3BGdjE2bnFaRGhDbA?oc=5"
     }
    ]
   },
@@ -7195,6 +7204,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1BSFlrdmxLRDFTcHFsVUtySE9iUnJ3d050YnpaSUhHQi03alJCYkpfZ3JtME1Fb01TdDY5bzVZLUs2cnhmZ3B0WW5YNTZKSEN2bHM3T1hDenhEcDRWM3JjZTZtSTBZWlhzUDZqVUxhZUdjM1RDVmc?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Immigration : les propositions des candidats à la présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Hémicycle",
+     "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5aTklSb0FwbVBFQXpwckF3bTQzekNVRHNyR2R4enBVNHgyaUZNdnJVZEJ3a2hMR25OUkwtYUpLclBSeXZQU1hlNkI2V2VtQ3Yyc1Z3?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Taverny (95) : élection présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE16cUt5Ui1rUnlsbU52aWVUQlAzVmxoc0ZmUzBRdWZOT0VDZ2dUaEpWdjhKUmtjY3JqdHhqRmh5MlFYZUNZa0lBTzQyU28zLUVLWFBMRmJoVXF2ekcyUnlPV0xuejRPbUliT1M4UnpRYlJsWEVxTWhqdw?oc=5"
     }
    ]
   },
