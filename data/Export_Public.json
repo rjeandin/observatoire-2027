@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-31T06:47:46.649Z",
+  "generated_at": "2026-12-31T15:26:58.532Z",
   "derniere_mise_a_jour": "2026-12-31"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-31 06:28",
+   "Valeur": "2026-12-31 15:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -1245,6 +1245,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Nice-Matin",
      "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxOaEx1RDViZ0VQWnV0SC1XSzR3S2dIQ3JSYTdMLV9VUGR5NlNLamphNTZJMU1zelp2WkhzNjNCeTc0eXRPU045RHNuS3dlVEk3QVp5MXpqR1Zob2dldnZwZ3VVNkxoQXF6em1Oa0s3cnctTkVMSXZIeC1YWkk1eXphSGxmMjFKODhSVkxJbTNzTmN5VDFrTmdnTXhpdlRCTk9zejFRbHhTZXBwY3JEYXFRak9nOUVwX0RWUk5ZYkJRbzZkN19TUG5mSUJZNE45RjFkS3pRVUFscG0zQkMtOGJzX1BZOVBIZlladHZHZ3ZuRnBwR2FpOXhEblo3RGF2N1FSeHV5SGh3aE1TcDl2MHR3bzc1bFNpUV9Hcy1uN1gxUFhzUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_01",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Après une «mauvaise» année 2026, les Français comptent sur Marine Le Pen ou David Lisnard pour inverser la tendance en 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Figaro",
+     "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPdkNhX3ZHZUxiWEhucDFiOGxWdDRjWFRqRzh1YnhXUEdvT05ONUNPVVdyWHBhS3FFX3ItOUNrX2xxa3I2ZzhBdER1cHdGc21rZVlYY0tnWENyVTBKZWJSdjVwTmpNU1g1WFJhWVByVl9hS3htampGTW9CZWVsUlUwd2lvdllEWG1UMUgzNEtDT21OelNaTXI5NFN4aENGaWZJdlkyQXM3LVpCaUtJU2FjTlpQNFlqY0w3cHUybk5nQi1nYmZOYlI2LUwtZlNoTUFnTFgtS3lhYWlvbXdPbjFYT2duVFBLSWkwRHhVd1QtZGhHODlxMDA0RDZDOVY4WTZ4eTlSaUNOU05jWXRURVY4bVpwaEZLVjg?oc=5"
     }
    ]
   },
@@ -2094,6 +2103,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Parisien",
      "source_url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxOYWZJVUt2YkVHanhpRnhhOGNRTGZSRlo4UjRkSVk5ekVxSl8xU2VwRlpGeW1BUE44QWhXT1VnY3F2aF9URXV6dDRsVUk3RlNMek5NbWRLalNCYWgzci1FZ0lhSXBGbUhnUTdzWVVvTmFoUjFkUnRmLXc4UGJzSWU2R0Zub3BGNld2ZGpOZHNac0l1bEliSkRtQ0VJSjl3WWZpTjNwZGhWR3RDd2s5NS1jUmNjMURlanNIbVVncjd3RmQyMm0yVWZJRzBTQUpGMEdHcDk2d1VmTzgxZnpWUlhzVTl3Mlk4QzlfNGQ1SEFKTzJTNnpZVkZsQkhPTzJaTVlpdkFrX09aWkYwcVJPYkRBQlZ2Nk0yTTQ0SG9IUm9BOWJXXzhuOVE3VV84MHVsT2tGMVBBMmpTeHVrZmEycW9QVFN2ZFlVb0c0aEVmWQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Présidentielle 2027: Jean-Luc Mélenchon attaqué pour son «deux poids deux mesures» sur Cuba",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Yahoo Actualités",
+     "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTHhWVFJheUtGQTZ2X3ZfandWMmxMZXo0aVphUTFMQzNSdmU2NDlQNHZhbUJZUURpdlRCWk1ROTg4MVlRanBYeXlvaENnWGxBZ24ybHRGbmVaLU8zZ3o4cG1ZczJPTG9wV25DOFg2X0gyXzlNS1VSVFk4emRUbU4wWFNNUzc4Z2pDRTZxN3h2VkVNaW8?oc=5"
     }
    ]
   },
@@ -2930,6 +2948,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Point",
      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWXJRM3JZd1FFQUdBeUc4M2RPajFWcmFYYjBQdkNpMGtlTjB1dFc0SWhZWHdVRm1MaFJyT0JvSnpCV0ZYeGd6MXBoZUJZWXhRM1JkOElqaTBwZnZGbDJyVWk5dFRrY25hLXlJbnM2aFNoVWgxZkRaZUZTTzV1Z3BUQ2c4NGVmUXJoaHJ5Y0VPVkRUNGpEN1R4c2VPWlhjVW5tLU5zcjhKNHAtd2NqclFhVkFQTGxndEpk?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "DIRECT. Présidentielle 2027 : David Lisnard et Edouard Philippe en déplacement... La campagne se poursuit alors qu'Emmanuel Macron présente ses derniers vœux",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMi4gJBVV95cUxNRU9CWnY5cUdoU1ZoSkpaaXM2UUlIVlVBeEZSdTRwRDF5cGIwc1hnaW8xMHRIVjYxZmNmTHFQSGlUdVlZLXJWdzhHMnQzVTdrLWs4ODBYLXZRQ1o0TlR6SmJmcVdDc29jY3RFVFh4MERxQzVUYnVjUkhvUmFQMnExWDl3NU54TzNZX25GbDhEVFVqMmxBalNObzhBSXIwUWV0cldsVGJzOEllY19tcjBDMWJLQjRMMnVscF9aUjlrc0tySDBwbm1rd0swSEhSeG14Q0tmUUlxT04zQ256VmxOMjZXY1FMU1VYOWRzSXk0dVlEcGFNMkU2OGxtT2ZpNVdQVkY2N0dSMXhHR2JlNFp1NkxYb2NabmVXODFPVHctN2M5UWIxOTVrOW9BaG15SVV2TWp5eXI1ZXZvTjNoMDhjbXAxUHZodW9OUUNQWlRBVExiV2dzU3c2Z0Q2eFU2Y0NyaUE?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Présidentielle 2027 : « L'élection est-elle pliée ? »",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Les Echos",
+     "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOaDEyUUpLTE1FQ2lReXo5UXZfcms2WktOT1FOdmthZ3ZveEx1S0x6aWp4Zm1YRkd4VXJXb1NSMnREODVCYmhTa1pyWnNERWxhU0p3VWthY3JzTmIwVU5OY1I1YUltY3Iwek42eFdMUE5YSmJpc0ItY1h1eEpNNFNxS042NTZwV2pqcmhLTkRiLVJmd3JGNkhET0xVc1o?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "DIRECT. \"Rassembler les Français et ne jamais renoncer\": Édouard Philippe présente ses vœux pour la nouvelle année 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOUF85X2txdU13OF9RbFRTQ2FpUXNYbnVTNy1ockZrMGtSYzVuaGUzS1h1R1F2QXB0T1pUSjRnS0dtbGNmTWRqbmtJbXVmd2VFNFh5aFlRdzcxRWhrQ3AzbnBaUENqTEpFWmxXUG5aemEtT2htaUVBZnNQSGZGRWtFUGx6QzIyZDdGX2hqNTZ2UGZPSDY5ZUxfWDFQNWJQN3RjaFpnY005aFRxR19QSGRkUlZ4WDRsU0U3cXo0LXpzZFM4Q2xEQ0JuREd5SkhWZ2FOa1RNOWtFN2daOFliQXpsYW8tUE1xaUZFeTNTdG9xQllsQ21NVUh4eFd3?oc=5"
     }
    ]
   },
@@ -5994,6 +6039,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Point",
      "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcjktNWFlRlcyZFI0X05sRUh0b0ZkZGpqdFNlY1ZQUHVWWG51MS11MDMxaVVZb28zU0tmeS1BSVdCdDBmeE12WkpXaXZzaVdFZmFrbTd1V0VGUUNMRUZIaWhaNHZWQjYyNF8yOVFoMGg0VTZKcFNaQUVzZGRrLXBpSHFCZkFsTXVIVnBVQklkamlGRTJ6MXdSc3preFB6WnhxUkJXZjMxOTJxNVk?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Du clan des \"Vendéens\" à François Fillon : qui sont les \"gars\" de Bruno Retailleau qui le conseillent pour la présidentielle 2027 ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RTL",
+     "source_url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOSi1SckNGRVltN1IwQllXMDBNMFlKLS1ESEJodW56bWJNMm1kUjJja09OV0RoVXloSnA0NV9kcTZnVkJMYm8yNGprX056NG1WTjRlT29kSEJqd3hVcTlLWXZtUkxCSW1INmFZMzV3VVRmTU1INTZYZGgzbzhXNWFYX3NDVElTN3lpMlRxNjJ0MkhOWUNvX3VwM0NFTzBIREd3ZFNmNXlVRXB6bTduUGFJclE5V0ZNSm04aFppVjFQekF5TGtXRDJOQWQ4LXozY05vcDM5S05ZTnJkYm50SWNMWF9QNHNEaGpzODZKTmNUTFNpaWFQcXlscTluOVc?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Présidentielle 2027 : Bruno Retailleau et David Lisnard, les lenteurs d’un mariage de raison",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Valeurs actuelles",
+     "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcVdHaXRHUkVOOExvNEcyWEI0VmNfMEZMb2NoSVU1UUVQaUNjZm5iTS01aHZIOE9rNWFEc3BTZUJwdEtLeWpVb1Q2X3k5Z09kYWxTcTYteFc0VmJRRVMtOE5Vay0wMnNsRVNib3M1M0t6SlBETWdUenRyQ25tem1iX09uVW80ZHhDbGJveklhdVZDaTI3bWJrM09SUThoWExjNnZnM1BYQTdiSm92THA3cW1mOTZQdFlVZERvbXFKM2RkQWdhWmJuQVZnMTF0cFN5MFhCa05CRlEwd1U?oc=5"
     }
    ]
   },
@@ -7222,6 +7285,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE16cUt5Ui1rUnlsbU52aWVUQlAzVmxoc0ZmUzBRdWZOT0VDZ2dUaEpWdjhKUmtjY3JqdHhqRmh5MlFYZUNZa0lBTzQyU28zLUVLWFBMRmJoVXF2ekcyUnlPV0xuejRPbUliT1M4UnpRYlJsWEVxTWhqdw?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "\"Il y aura bien un bulletin de vote Fabien Roussel au premier tour\" de la présidentielle, assure Ian Brossat, directeur de campagne du communiste",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "franceinfo",
+     "source_url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxNMEtlOVdFbDdDdmFHSGZ2LVkxNEl3czdhZHF1bGQyRWtReGlZSGRqRWVTQWQ3RWFjcUw1MFM5M3VzdFFOLXRMcllCX2VvY1l5OV96emxWd3VGMXIxbkEwdk5fSGgtWkM5ZGVNS2xjYmxKX2xEbjRyUWhXWDVUaGRLOHhTZi1NdmxkQWlwbWRaOS10ZWxaSG04NU1YdWFyTXRTcXVOQ0RERmhYSzdwY05JNzRjaUQxQ3pXbDNuaGxNeXNGdUloYVFHZjRVUXdoWVA0Z2paVVlSbVNCcFBTWDloVEtGN0lkUGgtVW1DY1ctVndjT1kzOWFQLTljcDM3WHItMktDTU9wYnhBMGJqZmZ0NzdBZEtNTUJyYl9fekhpRQ?oc=5"
     }
    ]
   },
@@ -8579,6 +8651,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Ouest",
      "source_url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNUnM5dmJ3bDJ0NlpxNTdfdnRCNG5xSXVfSjh0ZDZfT3dMX2hRNTFpdzR4T3R4LWFxenJmeGU4MHUtUkpCRVBVekVia3JIWFZRWGNHM2l1Q214cWh1WHlUb2FHZ1lha1R1RFBlaEpEM1pHcnVxNDdhV1hVWjlfQ3JBZ2NRNHpUUFE5Q0RUbFlqdTJHUGJNMk9VYXJPdmJzMEZIQmZPWXFGTFF6akVNOHBGNGVKbXlxRmJzTEJ0cFhPc3lSazRKcHFiWGVYQ0t5NnZjSFFydDU0ZWxsOHZxXzY3US1RSTNiQW02ZXhTVkxRbW1acElN?oc=5"
+    },
+    {
+     "candidat_id": "cand_11",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Présidentielle 2027 : « Plus déterminé que jamais », Teddy Riner au défi de (re)trouver une dynamique après son déplacement outre-mer",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxObEpHbDBBWGtYQlZha3FGS0dTaXpvLU9pajdIRUlqTVpwYll0bTZKa0Ezb0hEcW5tTkJFMXFqWDhBLVpaX052THRaODZiQ3g4YUJzaDRsaVNkaTBibzJ5Z1lsWHdoZHVGaXpjSGtYWlJRN281Zm4zb1ROcWw2RlJBWlh3eFFaUTBkc1gyRnRVRUpxNkpYZlZrZmoySmtqbnNMVG03Y29UMmNyNkF4MTJfUGIyMkpVM0NlVExpOTEzdDdyM0d2aUU5a3ZJVzk3U3VPMUVfOGQwOHR5NzRGdUFPSTZfSGphbnlFbWxKOXlLVmdNbFdCcUUzcmZ6U2xrb0xhTzhSX3cyVmlidmx5R3llTVVkLVRaSkw2MjgySjFHeVZibHVNWmRmWUxfMjBpUmR6dFgzdGxGbnRjS2N0anc?oc=5"
     }
    ]
   },
@@ -13428,6 +13509,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "L'Indépendant",
      "source_url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNeEVYbDdVTDFROEpsRzBCQ01CN0RRSnhER01pQzRHN25HLTRRUTZWODRSU3poRUlzNXJzLVRVQVY3RlZfMlozYjNBLXJvNzNubGQycEJfRlVwMjBUdmtLQWEtc2FwNllRdzlKam56RU1ZZHhxQU5qdkVueXBpeF9pcGZzQjlLM1A5d2tuQzhZbEJOLTkxWTFKb1BONHRwVWwtdlpFTlMySkl2WUdzMWpTX05MQUpwR09EQURWalNxMXRpdkJCazZXMGl0aUw1UDZod2ZFRnNKd0hkVGJEcy1aU01vX0FNSDdUUG43X1V3VjhTSWNRYUluNUhtNWl4cTg?oc=5"
+    },
+    {
+     "candidat_id": "cand_26",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Présidentielle 2027 : interrogé sur une future Première dame, Francis Lalanne dérape et tacle Brigitte Macron devant l'animateur Sam Zirah",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Midi Libre",
+     "source_url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOaWhQMUN1MThkSlZsV1VMMm1tM216UTQ2S3lXMTVPSURMd1ZoTnk4aklOV3F6RkZjOElZVlAxam9mVWRMQW5VWGltNW9zWnFZRFpfaXk5WXZoWDFCRlJSVlp1eXBKa01ZNHh0NUdQTGFfaTNXT29icFlfdkdfT0ZXQ2hmOTRqbVMtZ2tPc1RXUVNmUGVEQ1VtTE40NXRnYzlsbldsdGcwY1VFWFI3SEVLSk9WOE93T2hiUjFNUDBFVWJmWTNsYW9JOE9xMlJmZjduSTFEWnNBVzh5WlhXczNyOEVEeGcwRHl0RUNONlBGU1RKYmhqTDM1cGxHS0NnMHNBa1gwU1RSRGthczZvSzREUQ?oc=5"
     }
    ]
   },
