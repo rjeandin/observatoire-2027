@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2026-12-31T21:56:44.266Z",
-  "derniere_mise_a_jour": "2026-12-31"
+  "generated_at": "2027-01-01T02:51:20.023Z",
+  "derniere_mise_a_jour": "2027-01-01"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2026-12-31 21:28",
+   "Valeur": "2027-01-01 03:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -4745,6 +4745,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Radio France",
      "source_url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPeVZYV1ZYR3pCTkZkdm53VC01QzAyMmliV0tYVko0UDJsTE9VdkJDRlFzNFhZZlBSZ3lBNkVKUmt0MHI1NU12SkRvWkN2ZjlqVjVxbUg5YVNnWF9DWW5Za21iV2ZhbnBVUFpBVVE0UzNvYkhFMTlsc1daRFJUYnpKNlhKdjFKVVRHaTdLZmFqQ1Z3b3pjSjRoTVFmS2NZZVlhWkNXbWh0Z2RDTzVIRzJ0X096M1lVczMwYS1VY05PMlhSTjNydFhDZzRKMTVuRXdJcU5MR1ZnMA?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2026-12-30",
+     "titre": "Présidentielle 2027 : comment David Lisnard est devenu le candidat des maires, les élus préférés des Français",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Point",
+     "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSkN4WjFGY1RSS096eGFJZUVYVlJJOWdHYng4VkMyU0lySXg3cnA4cGhvR1ljZXozc3A3TFd0MmVkZmFOcWFya2ZOSFBDcTJqOHRCSEpZbjFwOUZrcFotU2FkUE1aWGx0OGdiX1NWOGZ3WkpRc2l6VTNpRGc4Qy1wajdLWHpWU1ByQW5DaUdzaUk0SlROUWFFS1RkVDM?oc=5"
     }
    ]
   },
@@ -10578,6 +10587,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Stéphane Larue News",
      "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNb1VGWllYcnBWZy1TY2taaUxQa21qZEg4RHR5dkZwcktkRjg4TFlxT3kwNVRsQmk3TTNNRl9VbHVRbVRFUzI5MlFCdVktNU9nTmJjelVicjMzWWhnVGtLT08yNHZoQldxX1lISUtqa0l5aEdqZHZ1azNyTXl4NE12Ny00X2Y4U0llZ0lDU2JCVTNGelpmTjhyNEd4bEdnb0xnV0xzRklNcEVrMEtTVm9R?oc=5"
+    },
+    {
+     "candidat_id": "cand_16",
+     "type": "Veille presse",
+     "date": "2026-09-19",
+     "titre": "Présidentielle 2027 : Nicolas Dupont-Aignan candidat pour la quatrième fois",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Monde.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOV2hIaWtfRTAzVFFLYWQ4aEpIRmIxWWtMX2FBTjV4UlhfUHVCeEVka2p4U1J1VEhxVXFPdWZpcHRQR1JiN3psdmVHNWhyRm8zSUI1WHZXYl9Hc1luMDJrYnQxQWJQa183d1BQX0tiYkN2dHRFamVJaHNuZERWTWlSRTQ1T0t6UXlrUW16TUdrTHFtRWFqYW5jS0kxSmhURFVpaVFjcnBYc2pldFFXb1RfU3FpT3VSRmc1LWUwYlUtVmRSVW5IUktPWTY1ZVRFUXZJMWhlcm1GMEJ6Y01FVUE?oc=5"
     }
    ]
   },
