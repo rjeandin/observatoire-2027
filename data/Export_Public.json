@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2027-01-01T02:51:20.023Z",
+  "generated_at": "2027-01-01T11:24:41.968Z",
   "derniere_mise_a_jour": "2027-01-01"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2027-01-01 03:28",
+   "Valeur": "2027-01-01 09:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -2993,6 +2993,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "BFM",
      "source_url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOUF85X2txdU13OF9RbFRTQ2FpUXNYbnVTNy1ockZrMGtSYzVuaGUzS1h1R1F2QXB0T1pUSjRnS0dtbGNmTWRqbmtJbXVmd2VFNFh5aFlRdzcxRWhrQ3AzbnBaUENqTEpFWmxXUG5aemEtT2htaUVBZnNQSGZGRWtFUGx6QzIyZDdGX2hqNTZ2UGZPSDY5ZUxfWDFQNWJQN3RjaFpnY005aFRxR19QSGRkUlZ4WDRsU0U3cXo0LXpzZFM4Q2xEQ0JuREd5SkhWZ2FOa1RNOWtFN2daOFliQXpsYW8tUE1xaUZFeTNTdG9xQllsQ21NVUh4eFd3?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Du changement, « un sursaut »… Le Pen, Philippe, Hollande, ce que souhaitent les personnalités politiques pour 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Parisien",
+     "source_url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNeUJfRkw3V0lIOUp4QkdwZ0hYNmI0Y0RnUVdsMGtDWXNaYlUydEJGY1JkS3F0bHgwZXpZbzZJRDk2OWpVWmRZRHhETXVnX0hGVllrQk5EZmtwZ0FmMHE4aTFaTDktc0VqaEw0ODhfUlBjclN6Q2N3bERwUmVpQ1NpejJOeTBnTl84b3RJTDdDTW1qZXFIMEJ3REVPOUdmVVR0YUVDckJqeFhGU2lUbUpPMThJM3gzdXhIY1R5ek03U2NpOFI5eThTVkMwV1Bwbkxnb2sxTzQxRWlrSEg3LVBnbFdqTlplYlRybjB5S3JnZEwwTzRZZ1l5UEJZa0FzbEVJd2ZXNGVUTVUxWHhkY3NqMXl4V24tcW92NVBTOW9pM0psSjFfbkE?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "« Une année où on remet un petit peu d’ordre dans nos comptes » : le souhait pour 2027 d’Édouard Philippe en balade à Toulon ce 31 décembre",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Nice-Matin",
+     "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOcGU0ZGJNZzBTWlROcUF6UTBzVWdoeEk1NWkwVWNGa3NsWnVRU3VVeXdudlctNkVtX2lNOW14SFdEY1hGX2lJeG5kSEU4YUdzXzZUei1lME1xRTl6a1BhMTRPbjhsZE12MEwxYzdSYzlBZ1pucjJKN2JHWW9YQUNwLWVHTTJOb1dDaXVuTjhnQnVjenl6dVhmU3IxNmFGMWlqRWRDUEFpQWxZcWVER2MtTDMzb0ZSdjRpVkxEY0lpSjFPcTJfYUdpSWl1UVh3dHhUa0Y3VGg4cVNZX3J6WEVaNkdrZlBlalYxU1ZnNTF1dXg5WW9JSmxYTHg0VlhSOTdqQmFzOGpZZw?oc=5"
     }
    ]
   },
@@ -3856,6 +3874,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQNHB4YWljNVhQcU1nVVl4bzlBNTBVbHRLYUpCcjZ5ZXJCLVpSSmw3MGpvWjhSQnY0NG0wUXlWSElyY1JQU2g1OGNRMHdEalpDeUNsN21GckJNOHV0M0l5aU1nSXc4VDhnckN0RE1RbFZQSXdjMU1UWG0xWU5FOWNUQXViV2ZVeENPTG5YR1ZXdVJmd0dZRW9Ha1dlZ3lrWnMzVk1zMkJIYno?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "Présidentielle 2027 : le candidat Raphaël Glucksmann sera en meeting à Elbeuf",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Paris Normandie",
+     "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNYzBObVpWMUVrQUVrR3Y1dTlwNnp0aGpQZ0EyWkp3OEFLOGs0Yy1xY0thWFFlSkJocWx2X1lxXzdwMGtyTzJ6MDg1NG45U2VTUjdnM3VQVHdkWEYyZmxHT1VFSWdFNUp6VzR2RTcybHB0QXg2dlB6TFhVYWx0V2NjRHg2aW81V2ljOGZhQWt0Q0JwS3p2THVXUWh4QzVWbHFMRS00OTh3ZGpLWWxETUQyUmxOMl9Va0s2ZVRsMFBqaFJLN0F0Q3VSVWJ0RWQ?oc=5"
     }
    ]
   },
@@ -6102,6 +6129,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Valeurs actuelles",
      "source_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcVdHaXRHUkVOOExvNEcyWEI0VmNfMEZMb2NoSVU1UUVQaUNjZm5iTS01aHZIOE9rNWFEc3BTZUJwdEtLeWpVb1Q2X3k5Z09kYWxTcTYteFc0VmJRRVMtOE5Vay0wMnNsRVNib3M1M0t6SlBETWdUenRyQ25tem1iX09uVW80ZHhDbGJveklhdVZDaTI3bWJrM09SUThoWExjNnZnM1BYQTdiSm92THA3cW1mOTZQdFlVZERvbXFKM2RkQWdhWmJuQVZnMTF0cFN5MFhCa05CRlEwd1U?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "Présidentielle 2027 : \"Je me suis trompé...\" Pourquoi Bruno Retailleau pourrait bientôt annoncer le retrait de sa candidature",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNeHBQTnlMWXJ2VnE0UlozWFF2VXRSQ205TWhNWjA0N1ZTZ1BYY1VaSlIwRG5tTTBBZHA3ejhCcnppZFg2LTN2ZXBlWGV0TXREd3E2SER6SUlsUUQzTWJlZ1dhOG9jVWhKTHZFMHZMSko0d0lZR2xGeEVmSE9fNzg5Mmxmd2JjdUZ0TEF5akRmSURSQ1E5TGQ0eUZWNmZSUEZzTWcxWW9rT3NMVFZhQTdvYTBvNURyalYzTEFHNjJwbG1WNzAzcFlNS1l2NTBVNnhFWXJLZU05RlVQZEw3M05DWDA1NFEzVkFsdFNfTGZRTUpwc2p4ZlhKWnZYWQ?oc=5"
     }
    ]
   },
@@ -7348,6 +7384,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Ouest",
      "source_url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQdjBNdzkyVThuc053ZDNRNy13eVJwcERyLWFZV3NaN3NrbTVmT0JJejM1Q0FTT2R4MnBGOXZ0dmZjdHI5NXJ5SXg2cms5Sy0wR2FGRXZGZG5kLTJ5TEFEdnhpVUx6dlRyeWcxRWZnSUd2VUhJNjdSVDFTczUzU2pPTml5bTJ1TFAxT3lnYWVUbGJvdFYzZ1lVcHptcmg4cFM0cjhIcHJjWjd5ZzdsdkRZRVJ3LThQcWhPaFVHbEdFUmZjbU4yeW5VbENIdGN0dV9WN2t3TmZOTjhfMWxwOVM0SEFwWGVuSks2QVJGdTA1UQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "A 100 jours de la Présidentielle 2027, qui sont les candidats en lice ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZXJoaXk4S2h5a3AwUG1MS2xwWWU0NXQzQ2I1NU5MYTVoYzE4VVVOSnVzTVp3cE53dXp2NGdiejNrMElLdTY3SU1SaENhbmh4VG4tYnExVXJfc0NleTA2cWZ6THdPZWpOZnJ5YS1LVTQ3UnZuYVNiVkdBZEYyeEx0UURteFBycl96VDl1Smx2MzRlWkpYTmczQkFFcEw5eWNKcmJRd1V3SktaMTl4OUgwYmFLWQ?oc=5"
     }
    ]
   },
