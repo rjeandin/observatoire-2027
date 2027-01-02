@@ -3,8 +3,8 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2027-01-01T20:00:57.822Z",
-  "derniere_mise_a_jour": "2027-01-01"
+  "generated_at": "2027-01-02T01:16:56.800Z",
+  "derniere_mise_a_jour": "2027-01-02"
  },
  "config": [
   {
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2027-01-01 18:28",
+   "Valeur": "2027-01-02 00:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -2166,6 +2166,24 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxON1FWTUJPR2tsaEV4SmhFdWM2Si1OcU5pTHhiWTVkTUhFQVRZRExiM2NNS2x1dlZBOFJyN2FhajhWVkc2ckxZb015NTIya2h4ZklORjR2Z3BBaXNRNlFqUFV4SEcwSE40T2hEb3JHZkVzTzJDU3lkdDVNemNWa0w5a2owalZWclI2X0xWaDQ5T2N5SHd5c3ZSMW5UYzY0b0VIWkNoRzhyN1k0Y1B0aHlpTk9Mb2V3ckJQZDU4Wmg4Xy1DTl91WkxiTTFkUDd6ckRBdFYyUzZ2aHlyTFl3YTNUV3d5VTR0Z0xnUV9oRk9XMVA2SkVKelZFYXQzemtqSDBucUFsdE40NE1aWjFlTHdtY09ydTh3d2dHRjhndXZRcmhYZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "Présidentielle 2027 - Sondage : deux tiers des Français redoutent que Jean-Luc Mélenchon ne fasse que \"détériorer\" la situation du pays s’il est élu, selon une enquête",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNelYxVUNuSlo5VWx2eDRoellZSTVpRlYwbXk4OWlfV2hFNzhQZDVGd2RkUURNRUFQMVNmRW5qRmFlTGJNNmxhdkVOUXdlRlJfZ1E2cU0zeDZaY1FIMHlrNFhxWkhuakpvS1B4eHJfMV84NDY2TVBKZ0F1ZklaVTBBUlQxTkNCN0Q0S0NJNlNxME5JeU9nclB6WHY3VkhKUXhOSVJYNDNFVDIzVG9FODBQc09tT1U0TzZJaTJKbDJkLXJabVVZS1gzZ1RnM1J1eWoxR2RmcWJYTlVPUk5ueG5XeXl1RWw1S2NhNG1DeTc3RmlEekktRUhHX1lhZmJuSTJseW55Y0dlTFFwWVIwTUFhb1RvSW5aT1Atbjl2LTBvR1ctQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_02",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "En campagne pour sa 4e présidentielle, Jean-Luc Mélenchon fait salle comble au Havre, sur les terres d’Édouard Philippe",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "BFM",
+     "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNTXNwWkM0QVU0V3hEUGZvaGdiVzBqU2VIQjk2UTEzdDh0cW1FN0xaNTJaTjZFeC1QOXVWSTFhTU9sdENhZGI0TG4zaTZCOERiVzdCdDF3NE9CWWlEV2VjaFJIeGdIeDIyU2s0RkcteFJnTGtMZ2tCZ2VDSDBEaDh4T3ItTzBEMHpTYWxEdTB4NFcxSmhqUEZLeDJGdWY3SUMtMmszbG5sY0FYVG9EdGJWMl9rdWZRQTRiUks4TVowcVZzaU9LLVFKU0ktd2FjQWFMenFNbVlLVVZTSVptNjRhSkZmX2d5WXZ4YU9MMFAyUjB6OUpCclJTcDkwcWI0NWtRYWFVMGRqcw?oc=5"
     }
    ]
   },
@@ -4844,6 +4862,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQRzhudkp4VTRQaGRKdHRrTm5BTWhYOENvTTNGdnZVQ2o4UE1oY0xfd2VpTGxhc2xtV3NHVUl1N2ttS0dhZnhyX0ZOcXYyLVkybzVRTWN5VmJ2empkQloxeGdGX1dpa3o4bFJacnVYa0NJQlNQbklmLXZhSlFDTjNNcUpxb0JyX0xCTGlacjI1ejVtZ3JKR0ptSy16OFkyRE5xSDhPZjUwUWR0TUJuZUdaVWtOTnRMXy14VC01bjk1dEZVYzhCS2RlY2pmcGtLMmlD?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "Présidentielle 2027 : les Français, inquiets, font davantage confiance à Marine Le Pen et David Lisnard pour redresser le pays",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Valeurs actuelles",
+     "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxONDBxNXREbGdHalp2RmRhSWdlRFYyMWx4VXFGUEFyV0VzLXhkWXpRV0UwVTF5NlNsUFJ3YTZoYl81ZzV1dFVQQUJWaTBwalAtb1o3NzBULWhsZlNlRmNVMGdTSk5ZMHN6U2R3VmtkYkN0Tl80cldBd0FhUWNBTlJOYXZrUTlEc0ZyTEkxcnJWTUF1bjFJbWZETDNGcXc2UU14d253SC1jR0p5bFRWUkk5LUxPS0g1WmNBOHZNZ0lraXJ5MHJ2dGFTeURjNkZvZ0Y5bGt3YkR5Y0dEdDdyRXh1TGpreEtKcVV4bGEwcVFZQlhRNUM2dlFDZA?oc=5"
     }
    ]
   },
@@ -5482,6 +5509,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOdktsejZDUlVXckJ6b3plc1VIOU9tRms4aF85TUtJbU1tbU9fZDVmT1Z4MUZZWW1NR2tkaVJQQ1c1MHRsTk9XNmlFSjlwUm1fRFNmN1lienFkc2pMNmtyeE5uOFJNTlJxOWlGWEJ1MVVkUzktLXU1RWtnU3Z6R0lwVDRiYzkxX0Y1NW5kVElYRUp6dkM5bnd3cDZKY1NQTzViSGR0M1F5aEd3N1ZfQk11RkFITG5TaENwbkZ6b1RIUktkTnZnQ2RjM3Naci0wZ3hyc0pqZmtGVDFGbmtVdDdGOXgydWhzTW9U?oc=5"
+    },
+    {
+     "candidat_id": "cand_06",
+     "type": "Veille presse",
+     "date": "2026-12-31",
+     "titre": "« Et si en 2027 les choses se passaient bien ? » : les vœux de Gabriel Attal",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "attalpresident.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE12MXNnUktjRTRfRC1BbEp3RGdxWExPT1AtNnhReVJCOHBzNVYzSEdfYUkxbWFlNzNqWmhtQ3U5Z0pLck9wdXZIT2FpaWh2bDlPLTRpbks5WUt3NWtnbUhmMFZSYjJvdEpTSFZvd0RTZ011eXpQSjVQV180MA?oc=5"
     }
    ]
   },
@@ -6800,6 +6836,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "RTL",
      "source_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNNnZCWmxNa2ViMUphMU1jUkc5dUxHMHhMM1FZVkcwdlJwNTMycFpFdGhvaDBwcEJWQlp5c2hVRno4NFVNVEl1ZlJPbmVBOTJ5NjBmUHdseEVvX3FLQjhqN3ZsSExOU0lOZ0Vsb1FTUG0xTkhjZVNvLUR0Tmt0aGt1ZzFSQktua29pX2JqbDJVRjNuSFlUVGF6bkRsZ3duWVdCWjNuR0tDZ2Z3NEVUMUN2dXlmdkV1aW5EMzUwcnM4b3lkQ1Eyel9TWV80enpsODJPdS1QRkxQNmI5Y3phLUZzM1V3MGd6V1FkeVRIZld5dXl1MmFiNXVPQ3hpRGc1TS03SFU2VDUzcHRtdnc?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "Éric Zemmour",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "www.parlons-politique.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNT3R4alJ5WGhGZWRRZUZ1NDlBYllPbkhHbWF0UjItT1RRVWFHd2ZfVm9fUkNnSXBRd1BXWURaUkszbktMY2s5RlMtLUxlaks2cVJNUkN2MkIybmpSLWpZSGFyRU1GX3pDdUFUSHRiY0M4UGhncTNDM0M5cERTZ3NZX3J3?oc=5"
     }
    ]
   },
@@ -12327,6 +12372,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZ3BTWTRSWHUxV0lCbHZkQVUzd0FvUUtBUXF0eVdLTGIzTk85bTVLVTBLS3dKZ29XZ3VrUlFlbDFkMlRmcmxRNmdIS2ZJSUkySVVVcWtEc0M4LU55SHo4ODZuaFo4bmthZWU4VEZBdF94QW9qenB0dlVPMlh1dnFxbkFWaEMxV1I3WmhpenlBRnlWSlVTVFpBRXRrdERpS213cEVjQzlmNHhHS01rbFc0TGgxYU4yeFZ4VWhyMnpwcw?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "Lit-et-Mixe (40) : élection présidentielle 2027",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFByYzh1Ynl1NlpxcWpKUHpFbHBZT0NwR1ktWVljMWpBdEZ2VWxOVHl5NEN2V1p1bUlNdjNXWE1jbDV1Z0FSY18xbDZZZnZLQlhKZXRMSm5VYW5Jb0JqNFdoWU1YNXFrbDhUTzZZSnlGck1udlcxY0JhSC1USS1rUQ?oc=5"
     }
    ]
   },
@@ -14615,6 +14669,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "franceinfo",
      "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQeThUVk1sbUJlZC1OMlIzWGFwbTFUWHg2VURHVzJJcE1rSVJQQ1ZvT21QTXo2WVdnQ0k3WllHN2N2Z0RFdDh6YmlkdDBMT0FPdm9VR2FoWFJLS0RqRzVFM05qaFVodlp5WXc2SGdPei1kdVZTc2pMcG93WmR2NS03UXJCckFKbFBQZmtpOU93MmpVNVJpVlJJUWxGd29HYmNtd2U4TGd4empLV0NIS2U0cV9yU3hCeHlQZDBrMEQxeHd3RlNMQWVmMC1pMm4zT0NxQzQtX2RWTTc?oc=5"
+    },
+    {
+     "candidat_id": "cand_35",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "« J’ai écrit à 27 915 maires ainsi qu’aux 577 députés » : ce kinésithérapeute normand de 35 ans est candidat à l’élection présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Ouest-France",
+     "source_url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxQelFoU2E2aGV4ZHdjejdQWTlXVnVlV25ZSlNhc3Axa3J2U1VMM1UxNnB4cWlKOERnVFNaLWdudFZ5cUREakxmX2FmUkxHejdSbm5Ld2dnNVcxeXRoU1FrTWIySW5haVl1QksxWllBWUo2Sm1DT181YzB3SnRJaHBLQ3JxeW1tNG16MEh1OUZoSndYUFlIZUs4aFUydkRNT2dyLTJLRURJZ2NWWXNMMS16UDRsYjk1YkZrZk14Z2dOUVVoUWYxT3lXYzEtYVg0dDRzeldNb0gzOWZCMnV2Zm1FbGVXRl9LS0NEYlFNVHJrRTR2SFczWG1TekZSZm4wY0cySXlaVWtKTkEzTWdGZ0MwTGQ4RnZPb1ZaYmZ5eGl1TWFiVVhJTFM4eE0wQ1F4NWd4ZWxtNXZ1NGkzS0lkbGc?oc=5"
     }
    ]
   },
@@ -14846,6 +14909,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "ladepeche.fr",
      "source_url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQa045dGJ0YlJFUHJwU0dfeUp2N1JtLVI5N21ub3U4bFRQNkhHOXFUY3M0ejg1Z1BlQlA3N0hTVlhTN28zaC1EWklKeDNSNy1PSFFTVDFmVV9RLTFsN24yeHdvVUQzV0E2RGdvcGNrN2VWSU91NGxXQTNOeWZLVFZxck84NERxdml5VEFaendwM2o5VUJZTWN0TkxEclpfd0tXRjBYU3UwOF91aVJoVEtYSFNWMXhHaDBiQmtTQU1TbUhnWU5OOHhjNnpTdXo5VnZnQ1dRMlozT3J5enFIRk5wbXVqQmlvN01Bd0k1ZF9RdnJsaVlHb2Q4Qm5RR1lOZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_38",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "Qui est Jean Lassalle, candidat de Résistons à la présidentielle 2027 ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Stéphane Larue News",
+     "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWUJWanRpMkxmenZ3SzFKVWpuMHdfckpYNzZQcHpRNHFYQjA2bGFUZmpsd3I1MVoyU0VXSVZwenFnQU1ZVmpQeVBEc1lIdkViZEpDdmxrTlkxSGl5NlZ4eEJqSjZONVVUSy1jWjh3dXkyOXRldWpNQmJsQzNheS1NX1NCZk5Bd2JYcmMwMW5tdXVLamhjR0ZRQ3Q4Zw?oc=5"
     }
    ]
   },
