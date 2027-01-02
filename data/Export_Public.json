@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2027-01-02T07:54:50.485Z",
+  "generated_at": "2027-01-02T15:28:56.122Z",
   "derniere_mise_a_jour": "2027-01-02"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2027-01-02 06:28",
+   "Valeur": "2027-01-02 15:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -3065,6 +3065,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Nice-Matin",
      "source_url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOcGU0ZGJNZzBTWlROcUF6UTBzVWdoeEk1NWkwVWNGa3NsWnVRU3VVeXdudlctNkVtX2lNOW14SFdEY1hGX2lJeG5kSEU4YUdzXzZUei1lME1xRTl6a1BhMTRPbjhsZE12MEwxYzdSYzlBZ1pucjJKN2JHWW9YQUNwLWVHTTJOb1dDaXVuTjhnQnVjenl6dVhmU3IxNmFGMWlqRWRDUEFpQWxZcWVER2MtTDMzb0ZSdjRpVkxEY0lpSjFPcTJfYUdpSWl1UVh3dHhUa0Y3VGg4cVNZX3J6WEVaNkdrZlBlalYxU1ZnNTF1dXg5WW9JSmxYTHg0VlhSOTdqQmFzOGpZZw?oc=5"
+    },
+    {
+     "candidat_id": "cand_03",
+     "type": "Veille presse",
+     "date": "2027-01-02",
+     "titre": "Présidentielle 2027 : comment Gérald Darmanin tente d'aider Édouard Philippe, toujours devancé par David Lisnard dans les sondages",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNSzU0czQxVXRKQlp4aGI5Wk5qcVVEbUZWY3BSWjU3LW5jTWViMTdEbUFuWmU4TlRrRUtwYTJYLWJzVVF2bzVNOG5STUtqQ3otS1lweW5ld3lyTTRiVWhIczgyb1JKUnZfYUtyb1dkSC14Sml1aG50ZDROM3Z4Z205eC1GRGZYME9xaGVnMWxzSGpibG8wNVdFaEhDWXZ2VTVuektQTzRsZnFBeFRIb3NQeGZzUWV2b3hrM0N1dTlvWVpaNUV3MzBESTRydnhLVC1jNzVER2NGdzJWekFUd2xtNEotb0ZqbFljMERJOHB6T3RXMndlckpWamkycG1iWTZEMFJrQ1pR?oc=5"
     }
    ]
   },
@@ -3946,6 +3955,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Figaro",
      "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOY005ZGhBSGR5bHdwVUxhYnBDOVEwN1dmTzBGRWF6T1RWemhHM1VSMkVfSTZyMXczR3BnZzliM1pwSzRzQkNRT1FxSHlnSE0ydkJKMmdfaWV5QU9CWDlHdm5tbmJBMTgwN1ZidkJIenNIUXBudzhCMTktbDN4OUJmMFNabmJ3SlRUZnhNRk5uek90cXFSYy1PN1J2V0lUYVozTm5DdE9iaDh6aXhRQjZxdndZUVRka29IV2s1cVZnQzNWUm5ROVU1bG9qZWNBNUtjUTNBQ2MxTGlmTzJEQlZxLVl5eXE5ZGYwRlI1WUZiRXNfMG12dHdEYUVnbFBJeGtFS3VXRldHUHA2Q2RBOHhYMzlzbWw4WDg?oc=5"
+    },
+    {
+     "candidat_id": "cand_04",
+     "type": "Veille presse",
+     "date": "2027-01-02",
+     "titre": "Présidentielle 2027 : pourquoi Raphaël Glucksmann a-t-il choisi l’Estonie pour sa rentrée politique ?",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "CNews",
+     "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMnhMY3RBajhfUFNwQlB6Xy0wQVpFblRoZ3RKZFFoMWJRZVltdTBLVDNrdHZBTXVyVC1qVmxidlN3MEMyYkt1ZWtWN19KMGhOeFlWczhSSWRMeUxpWUdPelduaDJtSmlPTC0yemM4Wk53UnowNWhhRE5pdDcyMVh6UXd2LXZFY1poUHhac1FZT3FXaV9ZZFRzNWVOa3JmelBjalVRQW1lczFZdG15SXBFclk0ejBLUQ?oc=5"
     }
    ]
   },
@@ -4871,6 +4889,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Valeurs actuelles",
      "source_url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxONDBxNXREbGdHalp2RmRhSWdlRFYyMWx4VXFGUEFyV0VzLXhkWXpRV0UwVTF5NlNsUFJ3YTZoYl81ZzV1dFVQQUJWaTBwalAtb1o3NzBULWhsZlNlRmNVMGdTSk5ZMHN6U2R3VmtkYkN0Tl80cldBd0FhUWNBTlJOYXZrUTlEc0ZyTEkxcnJWTUF1bjFJbWZETDNGcXc2UU14d253SC1jR0p5bFRWUkk5LUxPS0g1WmNBOHZNZ0lraXJ5MHJ2dGFTeURjNkZvZ0Y5bGt3YkR5Y0dEdDdyRXh1TGpreEtKcVV4bGEwcVFZQlhRNUM2dlFDZA?oc=5"
+    },
+    {
+     "candidat_id": "cand_05",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "Présidentielle 2027 : \"Chacun doit prendre ses responsabilités\"... En difficulté dans les sondages, Bruno Retailleau pourrait bientôt abandonner la course à l'Élysée pour rallier David Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "L'Indépendant",
+     "source_url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNbk9VWTFCYzZZRG5JWVhQTzRWMG5kdlJHNWMxLXpYN19Fc0hRYWpobTNnMFZLSXhjWjNhbktER3JtekFONUlBZWxMc3R3ZTNpcENIUE1KOFQ4S3h0X2NENEV1cGJBdEk5Qlp1V0FjOUF4OENtWWtvcXJJS25Td0pENktrZ3B0LU53SkdWdHQ5UDhFTE9fS3EwdndhQkxyUzRDcTdEaHBoS2N4cUREbUxUazhWYVpEc1VKOFVBWmxUQ09wUC1FQ1VPMEU4Z0txSlNnQl93OEpGT2YxOVNycTVkWVRXSjhXX1hiNlZLejRLT3VjNnNoLW9ybGYyZVVWTTg5UlkxS1AyR05aRm9lc095OENUY2JBeTJLeGpET3ByalJua0EzWm5r?oc=5"
     }
    ]
   },
@@ -6246,6 +6273,33 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Orange Actualités",
      "source_url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQbU05N2NQdzZld0FOd3NHR1dhOG1VekpValBZN2djTElEYXI5WDE3LW9WQmRONHZMV0lQdi1nQkZpdmVUajE4Smw4ajFfa3NVMmNFWXRnaVBJRjNnX2xJaU9SMUVnamh1aS1hSzZQMDllRHdjMEtrX2JabnpWdVNGZkhPdFZXWWZLeDJGNGF1V1RVQl90OTBBUXlITHdJblVCNk54WDNyWG01Tkp4WTk0Q01nUmo1OHp1eDFDc19sNjZaSW1ac1V3TkVn?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2027-01-02",
+     "titre": "« David Lisnard a nettement creusé l’écart dans les sondages » : le vice-président des Républicains lâche Bruno Retailleau",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Les Dernières Nouvelles d'Alsace",
+     "source_url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxObUdqbTlIYjViWGpwYnpsbmk0SjFPeWJYUWptYUFRcUJXb3haTWtSYlgzdmxDY0s3YlhJdk5fejZIRTZqckVpNmsxczRjZVUxZlk5RlNIb3MwS2lOdHhUWUtCOHFzUEFqVkgzN2lUQ0FRLXpERGUzRTdGckRZNEcwc014MDR6bWIzMzh0ajJVcHZPdXRKWGNOT3d2UmRrdEtSd293c0VnN0FfbEJka0JPSDN0bldxcV9HQVBxeWk4azNqNmtMTHdIU0lvUTRXWks2c3g5V2hqOElzUFQwTGlra2huTVRGd3lXaVczUA?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2027-01-02",
+     "titre": "« David Lisnard a nettement creusé l’écart dans les sondages » : Daniel Fasquelle, vice-président des Républicains, lâche Bruno Retailleau",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Le Dauphiné Libéré",
+     "source_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPSDNXdE54R1YyMlNDbjBySGJIc1Q0Wm5TajRaRFMtaGotTWJsLUNteDI3RlNNQ3pUQnVFMDNpcnM4QU1oMFJDd29BX3pmVXZTZmdCMl9oYjk0elZPcDdJUTQzSERNVzRvQ1VKVUd2RXF6QlBVTGJRLWhxdGZQSTFncWZURHNFeWNqME02NVVlZVNMT3A5My1aYTllTGxJUGt3OUhMQWtxWHFOUy1md2x1SllMRksxWHg0a1lKNGVwRFhsc3hZUjRHZHdjM3VYd3NENF94QUZkT2lVZmxVYkNNUTVPd3dBVU5LREVJWmJXU2lDTVVfR21v?oc=5"
+    },
+    {
+     "candidat_id": "cand_07",
+     "type": "Veille presse",
+     "date": "2027-01-02",
+     "titre": "Présidentielle 2027 : le trésorier de Retailleau se fait la malle chez Lisnard",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Libération",
+     "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOR2hHNHpsRjZPOHBhYkV6YVRKNG96N0dkb25ySnJsWEk1Q3lDYjZCTFVpM18ycTA0ZUhpQ0lIUEp4bmsxc3BKX1V3WkN6NF9kLXc4MDA3Wkw0NGVHOC1OUS1pSk45V1NNaF9GS1FoeWZzUTNPQ2NqOU9HVm9mWGxCOTlidmZ6ZkFqLTFHRmgzb21jUUM0VEJHcDFrMlFIbTVURnpnekNYOHozbXhTdzFKazNBRHhocmpFQkVZUThESUFISElWN2VzbVBvN0NzNWg2T3NlRU41eUJBckVvSFQ0WF85d0x4dzVxb3A2cDJNc3c?oc=5"
     }
    ]
   },
@@ -6845,6 +6899,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "www.parlons-politique.fr",
      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNT3R4alJ5WGhGZWRRZUZ1NDlBYllPbkhHbWF0UjItT1RRVWFHd2ZfVm9fUkNnSXBRd1BXWURaUkszbktMY2s5RlMtLUxlaks2cVJNUkN2MkIybmpSLWpZSGFyRU1GX3pDdUFUSHRiY0M4UGhncTNDM0M5cERTZ3NZX3J3?oc=5"
+    },
+    {
+     "candidat_id": "cand_08",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "Pécresse, Zemmour, Fillon… La vérité de janvier est-elle celle d'avril en matière d'élection présidentielle",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Les Echos",
+     "source_url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNX1Q1c0E4MmxxV0dsRHdLbnlvb1RsUmJvcDRpRUVVN2pCVXZ1ajU4dFlKZVpWcUp5aG1QaGZPRW12VHZrQllvOEpzX2tCRXp4VHdoT3QyajhoTHJseU1HOEtONWRZdzJlN1hrZWd6SGgxQkRON01sLTN3ak13b245SkU5bGk0blRjVmFKaW1BTTFablVyY1lTZk51MGRFTkh2MmtsWEFFWm50Ymc5Xzd6R3o4ZEVyb2MwNUJkU3BjRkVtTEozNkRVakZac2Nqd2tzY1FTWFU3NFY4eEdaMXNSUHRTU0NGeE1VMnBiSTNiNFk?oc=5"
     }
    ]
   },
@@ -7519,6 +7582,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "parlons-politique.fr",
      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPc29mcm5OT1N0T0ZwczFPV1F4RTBON1BwVUFLU1lzMlZOMl9BcFpKbjZhTWxFNjVUai1OdWNlYkdlNTZBcEdmbDNRTWNTQ0NXb0Q1RjR0emJJY1dnOGZSQWh2QU8zY09lODJVZm4xQXR0eUdXQjZ4T2RLLUJkNjhpVjIzVEc?oc=5"
+    },
+    {
+     "candidat_id": "cand_09",
+     "type": "Veille presse",
+     "date": "2027-01-02",
+     "titre": "Présidentielle 2027 : pourquoi janvier s'annonce comme un mois charnière dans la course à l'Élysée",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "RTL",
+     "source_url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQZkRhdDU1b0k5dW5PcEFJT3ZyS0w0MVhMVjR6Nk9EaVJVVEk4V3VmeWl4RE5DWnFUM2tVeEJ4ZW80T2JfZEhFYllpS3JlUmlpaDJXSFM0cGRmT2prNmRudDJfNmpIZEFsOVlGMTNUay0zNHBUUmlpendSb3gzZUdFcUxkSmF3RnlBeEZER3VvdGJfYXdmcTltOFRQNUh3aUhOelB5ZnlyZ1F2dU1OZ0ZHbUNhdkdNakRmaGNTbmNwSlYweUtrR24xeENsQnlqVmNzMEVET05JeGg?oc=5"
     }
    ]
   },
@@ -8165,6 +8237,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "i24NEWS",
      "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaUNHYzhrWHdXd1BMZ0FYSFBPaDc1T0lkZFdvUjY0bVJUWVdROXV6RHVuYWZZSXpnbFhCYThHeGhZMmJDVnYwU1h0TFlLMXgyeDRYc0xUbHo3SUt3OW9KcVIybVQ5R0RRUXhsR0s0U2tvM05wRmQ4WGQ3X29xMlRiY0RDTXppZ3VSY2JOX0RHbnJZWmI1bVdkYk5kS2RTejN6YzBfVHV0UGRGQU5BcGJWYms1WVFOTjR1VlBhNHdTaFF3ZjdObkZCV0FkVXVwejYtQTVHZW1BNXJyQQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2027-01-02",
+     "titre": "Dominique de Villepin : ne jamais le mépriser",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Causeur",
+     "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBZVGRUSF9OYWFpRzFPVGtWazUySnZOTHAzS3BrREJ0eldCQmZGdjNwRkxXM2NhNTBXUDJ0U0k1MGhaQVVORDVRQ3JfNzVCbHdtcVpBbmUzNVhqa1dzUm51T3Rla2lyWnpUZ0FGZDZNS1BIMmc0bjg3ekpXZEpzUQ?oc=5"
     }
    ]
   },
@@ -10253,6 +10334,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Sud Radio",
      "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOS1tRHVfZmltOUkzbUZZRm04aVV1TEFxejVneVFwM3U4aUxEVzZ6aWdzYjZKUl9UOG9FNkVhWU9BM0Z6cDRpcDhUc1FCYktnQU1kV3B5bGtnUTZ0TkJQaXdBTUliQjlELTRQZmNROWlGdm05NkpzcEJFdTFjN3BocFlKMjhqR2FTZlhwME8tdFNzc3V4VVMwM3dlQUJKLWpKdWpv?oc=5"
+    },
+    {
+     "candidat_id": "cand_15",
+     "type": "Veille presse",
+     "date": "2027-01-02",
+     "titre": "Présidentielle 2027 : un candidat \"à la place, pas un de plus...\" Pourquoi Xavier Bertrand veut-il annoncer sa candidature dans les prochains jours",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "ladepeche.fr",
+     "source_url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZXF2YklScVlkYmhhS0ZROXNDRU5CWDhOM1JKWGdxQ25mTkR0eTF1U0VwR3VaOUdlM0w1UU9WUWQ5Ry1oemVodWlFcTZmVm05Q1pTWk1DdGZWeXI5X3E3dlY3bjVsclJqbXM5LWlZTDhSc251S1JWM1d1STJhOHhIOHBldGd3RTk2bzRDbzFpRkR0b3dlUURsTTZkYVNPUWlJX0pDa3htVm0tZkRiVnB6ZVA1ZlRPVHNpM0VuNEIxTnEyM3ZrblNwMVQ5WUVJdlR1ZVp2Qm15Q1NocXFrNW9Ga0RxUnl3UGk2TEFFeUdNSEt3UGpYT1hrVjN4Wkp4cVRwMXdtWm1HYW1sU1lLdzhMOU5mTnJsc0E?oc=5"
     }
    ]
   },
@@ -12390,6 +12480,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "mesinfos",
      "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFByYzh1Ynl1NlpxcWpKUHpFbHBZT0NwR1ktWVljMWpBdEZ2VWxOVHl5NEN2V1p1bUlNdjNXWE1jbDV1Z0FSY18xbDZZZnZLQlhKZXRMSm5VYW5Jb0JqNFdoWU1YNXFrbDhUTzZZSnlGck1udlcxY0JhSC1USS1rUQ?oc=5"
+    },
+    {
+     "candidat_id": "cand_19",
+     "type": "Veille presse",
+     "date": "2027-01-02",
+     "titre": "Marcoussis (91) : élection présidentielle 2027 - mesinfos",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "mesinfos",
+     "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBoWm0wbmFlZFN5Wm8waXpmbGdtb1dBaUZLNjBZWGNUOTdUaThtbThONng4VWVuN1V1S3ByblZ3akVhOXhSZTNHTmN5X1VJdm5weE1QZnlxQm9JbmJZWXdhR013bGhRdnhKLVBIcHlaYVlBVzYxOVNlRVVhckE?oc=5"
     }
    ]
   },
@@ -13422,6 +13521,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "Le Quotidien de La Réunion",
      "source_url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNm1rUXVHVlQyS3hpeVA4aFRwdlhRYUM4Q0tEVl93R0Z4eWk1dWRkZVFkdjRmRFNDaFZOX3hyWEFlRDExb0tvS2dPWkZTSnJaSGJaUTJJYUdkVUZMZUZFcEdzNE5zU3RJR0RkUkVwaXFxRUxSdF91RGFvd09XM083ZjQ3WkVmNEZHcHAzcVRrdFg2VThxZ1NRREVmclZZRzc0ZndjSmpIYzZYUTlPOHpWem9kNnZocGFIRjU1Y3VNUlJLSVJZVzhNVkRFUi1GUjBP?oc=5"
+    },
+    {
+     "candidat_id": "cand_23",
+     "type": "Veille presse",
+     "date": "2027-01-01",
+     "titre": "Sylvain Durif dans les sondages de la présidentielle 2027 : pourquoi aucun institut ne le teste, et un candidat peut-il l’ exiger",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "Hassan KOHEN",
+     "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNHM0WHRqdTRUSkVHWGhjSkpTMDdmTllQS1F4VEp2RTMwcEtod2JpbThlMWZXeFZRN1dOMlowVk9BaGVLaWJOaEpVQXB1MzZjTEI0TXl0MFptaHpobGdyak9LRWw4TVJLM3MzNnVPc0RSaW13U0x6MWMtUVNPUEdyNU9SX1JIaWNjVS1uZkdNTjFoUmtXXzFXZUg0MU1OclpaWFJCelpJSG1tZw?oc=5"
     }
    ]
   },
