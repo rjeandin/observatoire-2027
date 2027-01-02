@@ -3,7 +3,7 @@
  "meta": {
   "projet": "Observatoire Présidentielle 2027",
   "version": "v2.28",
-  "generated_at": "2027-01-02T01:16:56.800Z",
+  "generated_at": "2027-01-02T07:54:50.485Z",
   "derniere_mise_a_jour": "2027-01-02"
  },
  "config": [
@@ -34,7 +34,7 @@
   },
   {
    "Parametre": "derniere_maj",
-   "Valeur": "2027-01-02 00:28",
+   "Valeur": "2027-01-02 06:28",
    "Description": "Horodatage automatique de la dernière synchronisation"
   },
   {
@@ -8156,6 +8156,15 @@
      "description": "Actualité recueillie automatiquement via veille presse.",
      "contexte_source": "https://www.parlons-politique.fr/",
      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRW9pZlJOVWpMdlVZSlY4cmdjU1BSaEpsNU8tQ0kzYTVoZmljNGFRZF9ZQVAwVzY4MjgxME5aN1kydVg1ajlpRnE5aEp5ZnJFdC0xcDF6d1NhNHcyWDVLZUc2Y3JPWFV3VXlFZG0wdllaM1RGZFFjZkFjRl9JaHBlLVk4aXpydGI4VjNWb293?oc=5"
+    },
+    {
+     "candidat_id": "cand_10",
+     "type": "Veille presse",
+     "date": "2026-12-28",
+     "titre": "Présidentielle 2027 : 120 personnalités, dont 29 maires, affichent leur soutien à Dominique de Villepin",
+     "description": "Actualité recueillie automatiquement via veille presse.",
+     "contexte_source": "i24NEWS",
+     "source_url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaUNHYzhrWHdXd1BMZ0FYSFBPaDc1T0lkZFdvUjY0bVJUWVdROXV6RHVuYWZZSXpnbFhCYThHeGhZMmJDVnYwU1h0TFlLMXgyeDRYc0xUbHo3SUt3OW9KcVIybVQ5R0RRUXhsR0s0U2tvM05wRmQ4WGQ3X29xMlRiY0RDTXppZ3VSY2JOX0RHbnJZWmI1bVdkYk5kS2RTejN6YzBfVHV0UGRGQU5BcGJWYms1WVFOTjR1VlBhNHdTaFF3ZjdObkZCV0FkVXVwejYtQTVHZW1BNXJyQQ?oc=5"
     }
    ]
   },
